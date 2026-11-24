@@ -1,0 +1,60 @@
+// Fibers Radar: an internal radar for a polyester fibres business. One Worker, nothing else:
+//
+//   GET  /                      -> /radar
+//   GET  /radar, /radar/<trend>, /radar/edition/<week>, /radar/feed.xml   the radar's pages (worker/radar/public.js)
+//   *    /admin, /admin/*       the radar's back office (password: secret ADMIN_PASSWORD, user name "admin")
+//   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition)
+//
+// The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
+// makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
+// Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
+import { adminRoute, isAdmin } from './admin/index.js';
+import { radarRoute } from './radar/public.js';
+import { runRadar } from './admin-kit/radar-pipeline.js';
+import { applySeed } from './seed.js';
+
+const NOINDEX = 'noindex, nofollow, noarchive';
+
+function closed(res) {
+  const out = new Response(res.body, res);
+  out.headers.set('x-robots-tag', NOINDEX);
+  out.headers.set('referrer-policy', 'no-referrer');
+  out.headers.set('x-content-type-options', 'nosniff');
+  out.headers.set('x-frame-options', 'DENY');
+  // An internal tool: nothing is kept by shared caches.
+  const cc = out.headers.get('cache-control') ?? '';
+  if (/public/.test(cc)) out.headers.set('cache-control', cc.replace('public', 'private'));
+  return out;
+}
+
+async function route(request, env, ctx) {
+  const url = new URL(request.url);
+  const p = url.pathname;
+  if (p === '/admin' || p.startsWith('/admin/')) return adminRoute(request, env, url);
+  if (p === '/') return new Response(null, { status: 302, headers: { location: '/radar' } });
+  if (p === '/radar' || p.startsWith('/radar/') || p.startsWith('/radar-shell')) {
+    await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));
+    const r = await radarRoute(request, env, url, url.searchParams.has('preview') && (await isAdmin(request, env)));
+    if (r) return r;
+  }
+  return env.ASSETS.fetch(request);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      return closed(await route(request, env, ctx));
+    } catch (e) {
+      console.error(JSON.stringify({ msg: 'request failed', path: new URL(request.url).pathname, error: String(e?.stack ?? e) }));
+      return closed(new Response('Something went wrong on our side. Try again in a minute.', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } }));
+    }
+  },
+  /** The Cron trigger in wrangler.jsonc runs one small pipeline step. */
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil((async () => {
+      await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));
+      const r = await runRadar(env, 'cron');
+      if (r.errors.length) console.error(JSON.stringify({ msg: 'radar run errors', run: r.runId, errors: r.errors.slice(0, 5) }));
+    })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
+  },
+};

@@ -1,0 +1,32 @@
+{
+  // Fibers Radar: one Worker. Static files from ./public (the page shell, the stylesheet, robots.txt); everything else
+  // is worker/index.js. No build step.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard (Workers Builds checks this).
+  "name": "fibers-radar",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // The Worker answers first everywhere, so every answer carries the noindex header.
+    "run_worker_first": true
+  },
+  // The radar's tables (created by the Worker on first use).
+  "d1_databases": [{ "binding": "DB", "database_name": "fibers-radar", "database_id": "3f3abedf-7f44-48d9-b27a-1254fd5f86a5" }],
+  // Workers AI for the agents, and a Cron trigger that runs one small pipeline step every 30 minutes (at :08 and :38,
+  // so it never runs at the same moment as the sister sites' radars). Prompts, models, budget, sources and publishing
+  // are set in /admin/radar and kept in D1.
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["8,38 * * * *"] },
+  // Keep variables and secrets set in the Cloudflare dashboard across deploys.
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  // Invocation logs are off: the radar's audit trail is in D1 (/admin/radar/runs).
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+  // Secret (dashboard, or `npx wrangler secret put ADMIN_PASSWORD`):
+  //   ADMIN_PASSWORD  - password for /admin (user name: admin). /admin stays closed until it is set.
+}

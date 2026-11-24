@@ -1,0 +1,53 @@
+// /admin: the radar's back office, password-protected (HTTP Basic, user name "admin", secret ADMIN_PASSWORD). The
+// shared admin kit gives the sign-in, the design and every radar page. This site has nothing else to manage: no
+// store, no orders, no contacts.
+import {
+  callPage, editionPage, editionSave, editionsPage, feedbackSave, focusSave, itemPage, promptSave, promptsPage, promptTest, radarJson, radarOverview, radarRun,
+  radarSettingsPage, radarSettingsSave, radarStatusNeeds, radarStop, radarToggle, runProgress, runsPage, signalAdd, signalRetry, signalStatus, signalsPage,
+  sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
+} from './radar.js';
+import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
+import { page, sameOrigin, viewOf } from './ui.js';
+
+/** True when the request carries admin:ADMIN_PASSWORD. */
+export const isAdmin = (request, env) => kitIsAdmin(request, env.ADMIN_PASSWORD);
+
+const POSTS = {
+  '/admin/radar/run': radarRun, '/admin/radar/settings/toggle': radarToggle, '/admin/radar/settings/save': radarSettingsSave,
+  '/admin/radar/edition/save': editionSave, '/admin/radar/focus': focusSave, '/admin/radar/trends/save': trendSave, '/admin/radar/signals/add': signalAdd,
+  '/admin/radar/signals/status': signalStatus, '/admin/radar/feedback': feedbackSave, '/admin/radar/sources/add': sourceAdd, '/admin/radar/sources/save': sourceSave,
+  '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/prompts/test': promptTest,
+};
+const PAGES = {
+  '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
+  '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
+  '/admin/radar/prompts': promptsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
+};
+const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+
+/** Handles every /admin request. */
+export async function adminRoute(request, env, url) {
+  const stop = await adminGate(request, env, { realm: 'Fibers Radar admin' });
+  if (stop) return stop;
+  const p = url.pathname.replace(/\/+$/, '') || '/admin';
+  const v = viewOf(url);
+
+  if (request.method === 'POST') {
+    if (!sameOrigin(request, url)) return new Response('Forbidden', { status: 403 });
+    if (p === '/admin/radar/stop') return radarStop(env);
+    if (p === '/admin/radar/signals/retry') return signalRetry(env);
+    return POSTS[p] ? POSTS[p](request, env) : new Response('Not found', { status: 404 });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+
+  if (p === '/admin') return new Response(null, { status: 302, headers: { location: '/admin/radar', 'cache-control': 'no-store' } });
+  if (p === '/admin/radar/progress') return runProgress(env, url);
+  if (p === '/admin/radar.json') return radarJson(env);
+  // What the dashboard shows across sites: only the radar's open items here.
+  if (p === '/admin/status.json') return json({ v: 1, site: 'Fibers Radar', checks: [], needs: await radarStatusNeeds(env) });
+
+  const ed = await env.DB.prepare(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'ready'`).first().catch(() => null);
+  const badges = { radar: Number(ed?.c ?? 0) };
+  if (PAGES[p]) return PAGES[p](env, url, v, badges);
+  return page(v, { title: 'Page not found', body: '<div class="note warn">This admin page does not exist. <a href="/admin/radar">Go to the radar</a>.</div>', badges, periodic: false, status: 404 });
+}
