@@ -123,9 +123,16 @@ test('seed: the second edition follows the first and starts the trend lines', as
   const env = mkEnv();
   assert.equal(await applySeed(env.DB), true);
   const one = (sql) => env.DB.raw.prepare(sql).get();
-  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'published'`).c, 2);
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'published'`).c, 3);
   assert.equal(one(`SELECT value FROM radar_settings WHERE key = 'claude_seed_2'`).value, 'done');
-  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trends WHERE status = 'live'`).c, 15);
+  // The third edition (W50, three-agent cycle) is published by the engine itself, once.
+  assert.equal(one(`SELECT value FROM radar_settings WHERE key = 'claude_seed_4_published'`).value, 'done');
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trends WHERE status = 'live'`).c, 18);
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W50'`).c, 18);
+  assert.equal(one(`SELECT ring FROM radar_trends WHERE slug = 'us-apparel-sourcing-leaves-china'`).ring, 'watch');
+  assert.equal(one(`SELECT ring FROM radar_trends WHERE slug = 'polyester-keeps-taking-share'`).ring, 'watch');
+  assert.equal((await call(env, '/radar/edition/2026-w50')).status, 200);
+  assert.equal((await call(env, '/radar/airbag-textiles-move-to-asia')).status, 200);
   assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W49'`).c, 15);
   assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_weeks w JOIN radar_trends t ON t.id = w.trend_id WHERE w.week = '2026-W49'`).c, 15, 'every week row belongs to a trend');
   assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_items ti LEFT JOIN radar_items i ON i.id = ti.item_id WHERE i.id IS NULL`).c, 0, 'every link has its article');
@@ -406,6 +413,14 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
   for (let i = 0; i < 40; i++) await applySeed(env.DB);
   const set = async (k) => (await env.DB.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(k).first())?.value;
+  // The W50 cycle's company proposals (seed/edition-3.json) all pass the site's checks and are applied by the tick.
+  const cycle = async (st) => (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_proposals WHERE added_by = 'claude-cycle' AND status = ?`).bind(st).first()).c;
+  const waiting = await cycle('proposed');
+  if (waiting) {
+    for (let i = 0; i < 3; i++) await A.analysisTick(env);
+    assert.equal(await cycle('proposed'), 0, 'every cycle proposal applied');
+    assert.equal(await cycle('applied'), waiting);
+  }
 
   // The page, the brief the Claude task reads, and a prompt edit that reaches the brief.
   let html = await (await get('/admin/companies/analysis', auth)).text();
