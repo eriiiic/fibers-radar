@@ -52,7 +52,9 @@ export default {
   /** The Cron trigger in wrangler.jsonc runs one small pipeline step. */
   async scheduled(_event, env, ctx) {
     ctx.waitUntil((async () => {
-      await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));
+      // While the first edition is still being loaded, the agents wait: its rows carry their own ids.
+      const ready = await applySeed(env.DB).then(() => true, (e) => { console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })); return false; });
+      if (!ready) return;
       const r = await runRadar(env, 'cron');
       if (r.errors.length) console.error(JSON.stringify({ msg: 'radar run errors', run: r.runId, errors: r.errors.slice(0, 5) }));
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
