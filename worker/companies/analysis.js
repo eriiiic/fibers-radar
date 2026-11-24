@@ -137,6 +137,58 @@ export function taskDue(s, day, now = new Date()) {
   return s.co_ai_request === 'on' || (now.getUTCDate() >= day && s.co_ai_month !== now.toISOString().slice(0, 7));
 }
 
+const TASK_STAGES = ['reports', 'profiles', 'insights', 'done'];
+/** When the Claude task next starts: every day at 13:37 in Bangkok (06:37 UTC). */
+export function nextTaskStart(now = new Date()) {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 6, 37));
+  if (d <= now) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
+/**
+ * Where a run stands, as steps for the progress bar: each { label, state: done | now | todo, note }. With the Claude
+ * task as the writer the run starts when it is asked for (or due) and ends when the site has published what the task
+ * proposed; the task says where it is in co_ai_progress. With the site model, the steps are the open run's.
+ */
+export async function runProgress(db, o = {}) {
+  await ensureAnalysis(db);
+  const s = await analysisSettings(db);
+  const now = o.now ?? new Date();
+  const waiting = (await db.prepare(`SELECT COUNT(*) AS c FROM co_proposals WHERE status = 'proposed'`).first()).c;
+  const steps = [];
+  const add = (label, state, note = '') => steps.push({ label, state, note });
+  let active = false;
+  if (s.co_engine !== 'claude') {
+    const r = s.run;
+    active = Boolean(r);
+    if (r) {
+      add('Key moves refreshed from the radar', 'done');
+      add('Company profiles and SWOT', r.queue.length ? 'now' : 'done', `${r.total - r.queue.length} of ${r.total} read`);
+      add('"What it adds up to" rewritten', r.insights ? (r.queue.length ? 'todo' : 'now') : 'done');
+      add(s.co_ai_auto === 'on' ? 'Published' : 'Waiting for your approval', 'todo', waiting ? `${waiting} waiting` : '');
+    }
+  } else {
+    const asked = s.co_ai_request === 'on';
+    const since = Date.parse(s.co_ai_request_at ?? '') || 0;
+    const p = parse(s.co_ai_progress, null);
+    const fresh = p && (Date.parse(p.at ?? '') || 0) >= since && now - (Date.parse(p.at ?? '') || 0) < 6 * 36e5;
+    const at = fresh ? TASK_STAGES.indexOf(p.stage) : -1;
+    const working = fresh && at >= 0 && at < 3;
+    const publishing = fresh && at === 3 && waiting > 0;
+    active = s.co_ai_task !== 'off' && (asked || working || publishing);
+    if (active) {
+      const st = (i) => (at > i ? 'done' : at === i ? 'now' : 'todo');
+      add('Key moves refreshed from the radar', 'done');
+      add('Claude task starts', at >= 0 ? 'done' : 'now', at >= 0 ? '' : `next start ${nextTaskStart(now).toISOString().slice(0, 16).replace('T', ' ')} UTC (it starts once a day)`);
+      add('New reports found and read', s.co_ai_reports === 'off' ? 'done' : st(0), at === 0 ? String(p.note ?? '') : s.co_ai_reports === 'off' ? 'switched off' : '');
+      add('Company profiles and SWOT updated', s.co_ai_profiles === 'off' ? 'done' : st(1), at === 1 ? String(p.note ?? '') : s.co_ai_profiles === 'off' ? 'switched off' : '');
+      add('"What it adds up to" rewritten', s.co_ai_insights === 'off' ? 'done' : st(2), at === 2 ? String(p.note ?? '') : s.co_ai_insights === 'off' ? 'switched off' : '');
+      add(s.co_ai_auto === 'on' ? 'Checked and published by the site' : 'Waiting for your approval', at === 3 ? 'now' : 'todo', at === 3 ? `${waiting} left${s.co_ai_auto === 'on' ? ', published within 30 minutes' : ''}` : '');
+    }
+  }
+  const done = steps.filter((x) => x.state === 'done').length + (steps.some((x) => x.state === 'now') ? 0.5 : 0);
+  return { active, steps, pct: steps.length ? Math.round((done / steps.length) * 100) : 0 };
+}
+
 /** What a model call needs for one role: the system text, the models and the budget. */
 export async function modelSetup(db, role) {
   const rs = await radarSettings(db);

@@ -23,7 +23,9 @@ const NOINDEX = 'noindex, nofollow, noarchive';
 function closed(res) {
   const out = new Response(res.body, res);
   out.headers.set('x-robots-tag', NOINDEX);
-  out.headers.set('referrer-policy', 'no-referrer');
+  // same-origin, not no-referrer: with no-referrer a browser sends "Origin: null" with the admin's own forms, and the
+  // same-origin check then refuses every one of them.
+  out.headers.set('referrer-policy', 'same-origin');
   out.headers.set('x-content-type-options', 'nosniff');
   out.headers.set('x-frame-options', 'DENY');
   // An internal tool: nothing is kept by shared caches.

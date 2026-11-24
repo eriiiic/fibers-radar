@@ -3,7 +3,7 @@
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { setRadarSetting } from '../admin-kit/radar-db.js';
 import { page } from '../admin/ui.js';
-import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, openRun, promptFor, saveAnalysisPrompt, staleProfiles, taskDue, undoProposal } from './analysis.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, nextTaskStart, openRun, promptFor, runProgress, saveAnalysisPrompt, staleProfiles, taskDue, undoProposal } from './analysis.js';
 import { nextRefresh, refreshCompanies, refreshSettings } from './refresh.js';
 import { POSTURES, SIGNALS } from './strategy.js';
 
@@ -29,6 +29,18 @@ const act = (id, what, label, cls = '') => `<form method="post" action="${HERE}/
 const row = (p, buttons) => `<tr><td class="nowrap">${pill(esc(KIND[p.kind] ?? p.kind), 'info')}<div class="muted" style="font-size:12px">${esc(BY[p.added_by] ?? p.added_by ?? '')}<br>${when(p.created_at)}</div></td>
 <td>${p.company ? `<div><a href="/companies/${esc(p.company)}" target="_blank" rel="noopener">${esc(p.company)}</a></div>` : ''}${show(p)}${p.why ? `<div class="muted" style="font-size:12px;max-width:560px">Why: ${esc(p.why)}</div>` : ''}${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td class="nowrap">${buttons}</td></tr>`;
 
+const MARK = { done: '✓', now: '●', todo: '○' };
+function progressInner(p) {
+  if (!p.active) return '';
+  return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><strong>Run in progress</strong><progress max="100" value="${p.pct}" style="flex:1;height:10px;accent-color:var(--blue,#1f4fd8)"></progress><span class="muted">${p.pct}%</span></div>
+<ol style="list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13px">${p.steps.map((x) => `<li${x.state === 'todo' ? ' class="muted"' : ''}><span role="img" aria-label="${x.state === 'done' ? 'Done' : x.state === 'now' ? 'In progress' : 'Not started'}" style="display:inline-block;width:1.3em${x.state === 'now' ? ';color:var(--blue,#1f4fd8)' : ''}">${MARK[x.state]}</span>${x.state === 'now' ? `<strong>${esc(x.label)}</strong>` : esc(x.label)}${x.note ? ` <span class="muted">${esc(x.note)}</span>` : ''}</li>`).join('')}</ol>`;
+}
+// The address is in an href so that the dashboard, when it shows this admin, points it at itself like any other link.
+const progressBox = (p) => `<div id="co-progress" class="note" aria-live="polite" style="margin-bottom:12px${p.active ? '' : ';display:none'}">${progressInner(p)}</div><a id="co-progress-src" href="${HERE}/progress" hidden></a>
+<script>(function(){var box=document.getElementById('co-progress'),src=document.getElementById('co-progress-src');if(!box||!src)return;var was=${p.active ? 'true' : 'false'};
+function tick(){fetch(src.getAttribute('href'),{credentials:'same-origin',headers:{accept:'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.active){box.style.display='';box.innerHTML=d.html;was=true}else if(was){location.reload();return}setTimeout(tick,was?5000:30000)}).catch(function(){setTimeout(tick,30000)})}
+setTimeout(tick,was?5000:30000)})();</script>`;
+
 export async function analysisPage(env, url, v, badges) {
   const db = env.DB;
   await ensureAnalysis(db);
@@ -39,12 +51,12 @@ export async function analysisPage(env, url, v, badges) {
   const due = taskDue(s, rs.day);
   const tl = s.taskLast;
   const state = claude
-    ? `${s.co_ai_task === 'off' ? 'The Claude task is switched off.' : due ? `The Claude task has work waiting${s.co_ai_request === 'on' ? ' (asked for by hand)' : ''}: it does it at its next weekly start.` : `The Claude task has done ${esc(s.co_ai_month ?? 'no month yet')}. It starts every week and works once a month, from day ${rs.day}.`}${tl ? ` Last run ${when(tl.at)}: ${esc(String(tl.summary ?? '').slice(0, 300))}` : ''}`
+    ? `${s.co_ai_task === 'off' ? 'The Claude task is switched off.' : due ? `The Claude task has work waiting${s.co_ai_request === 'on' ? ' (asked for by hand)' : ''}: it does it at its next daily start, ${when(nextTaskStart().toISOString())}.` : `The Claude task has done ${esc(s.co_ai_month ?? 'no month yet')}. It starts once a day, and works once a month (from day ${rs.day}) or when you ask for a run.`}${tl ? ` Last run ${when(tl.at)}: ${esc(String(tl.summary ?? '').slice(0, 300))}` : ''}`
     : s.run ? `A run is open since ${when(s.run.at)}: ${s.run.queue.length} of ${s.run.total} profiles left${s.run.insights ? ', then the insights' : ''}. It goes on at every Cron tick.${(s.run.notes ?? []).length ? ` ${esc(s.run.notes.at(-1))}` : ''}`
       : s.last ? `Last run ended ${when(s.last.ended)}: ${s.last.done} profiles read, ${s.last.proposed} proposals, ${s.last.applied} applied.${(s.last.notes ?? []).length ? ` ${esc(s.last.notes.at(-1))}` : ''}` : 'No run yet.';
   const stale = claude ? [] : await staleProfiles(db);
   const next = nextRefresh(rs);
-  const settings = card('How it runs', `<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
+  const settings = card('How it runs', `${progressBox(await runProgress(db))}<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
 <form method="post" action="${HERE}/settings"><div class="form2">
 ${f('Who writes profiles, insights and reports', `<select name="co_engine">${opts({ claude: 'Claude task (on the Claude plan, reads the web)', site: 'The site\'s own free model (no web, no new reports)' }, s.co_engine)}</select>`, 'the key moves are always worded by the site')}
 ${sw('co_ai_task', 'Claude task', 'Off: the task starts, sees this and stops')}
@@ -73,6 +85,12 @@ ${f('Note on this change', `<input type="text" name="note" maxlength="200" style
   return page(v, { title: 'Automatic analysis', sub: 'Customers and competitors: who writes the analysis, when, and with which prompts.', body, badges, periodic: false });
 }
 
+/** GET /admin/companies/analysis/progress: the progress bar's markup, for the page to refresh it. JSON, never cached. */
+export async function analysisProgress(env) {
+  const p = await runProgress(env.DB);
+  return new Response(JSON.stringify({ active: p.active, html: progressInner(p) }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+}
+
 export async function analysisSave(req, env) {
   await ensureAnalysis(env.DB);
   const fd = await form(req);
@@ -96,7 +114,9 @@ export async function analysisRun(req, env) {
   const r = await refreshCompanies(env, { force: true, insights: true });
   if (s.co_engine === 'claude') {
     await setRadarSetting(env.DB, 'co_ai_request', 'on');
-    return back(`Key moves refreshed (${r.added} added). The Claude task is asked for a run: it does it at its next weekly start.`);
+    await setRadarSetting(env.DB, 'co_ai_request_at', new Date().toISOString());
+    await setRadarSetting(env.DB, 'co_ai_progress', null);
+    return back(`Key moves refreshed (${r.added} added). The Claude task is asked for a run: it does it at its next daily start. The bar below follows it.`);
   }
   await openRun(env.DB, { insights: true });
   const t = await analysisTick(env, { batch: 1 });
