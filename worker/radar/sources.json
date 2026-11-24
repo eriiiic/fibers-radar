@@ -1,1 +1,245 @@
-[]
+[
+  {
+    "name": "Resource Recycling",
+    "feed_url": "https://resource-recycling.com/feed/",
+    "site_url": "https://resource-recycling.com/",
+    "kind": "journal",
+    "region": "north america",
+    "weight": 3,
+    "lens": "recycling trade press: recycled PET, textile recycling plants"
+  },
+  {
+    "name": "Nonwovens Industry",
+    "feed_url": "https://www.nonwovens-industry.com/feed/",
+    "site_url": "https://www.nonwovens-industry.com/",
+    "kind": "journal",
+    "region": "global",
+    "weight": 4,
+    "lens": "nonwovens trade press: hygiene, wipes, producers, capacity"
+  },
+  {
+    "name": "Fibre2Fashion",
+    "feed_url": "https://www.fibre2fashion.com/rss/news.xml",
+    "site_url": "https://www.fibre2fashion.com/",
+    "kind": "news",
+    "region": "asia",
+    "weight": 3,
+    "lens": "textile trade press: weekly polyester raw material prices in Asia and India, trade measures"
+  },
+  {
+    "name": "Texadviser",
+    "feed_url": "https://www.texadviser.com/feed/",
+    "site_url": "https://www.texadviser.com/",
+    "kind": "news",
+    "region": "asia",
+    "weight": 2,
+    "lens": "polyester chain price notes"
+  },
+  {
+    "name": "Hertzman Global Intelligence",
+    "feed_url": "https://hgi.io/feed/",
+    "site_url": "https://hgi.io/",
+    "kind": "research",
+    "region": "global",
+    "weight": 4,
+    "lens": "fibre market analysis (with Wood Mackenzie): polyester, cotton, viscose trade and prices"
+  },
+  {
+    "name": "ResourceWise",
+    "feed_url": "https://www.resourcewise.com/blog/rss.xml",
+    "site_url": "https://www.resourcewise.com/",
+    "kind": "research",
+    "region": "global",
+    "weight": 4,
+    "lens": "polyester chain supply and demand: PTA, MEG, PIA, PET capacity"
+  },
+  {
+    "name": "Kaohoon International",
+    "feed_url": "https://www.kaohooninternational.com/feed",
+    "site_url": "https://www.kaohooninternational.com/",
+    "kind": "news",
+    "region": "asia",
+    "weight": 3,
+    "lens": "Thai business press: Indorama Ventures results and announcements"
+  },
+  {
+    "name": "Just Style",
+    "feed_url": "https://www.just-style.com/feed/",
+    "site_url": "https://www.just-style.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 3,
+    "lens": "apparel sourcing press: fibre demand, brand commitments"
+  },
+  {
+    "name": "Trellis",
+    "feed_url": "https://trellis.net/feed/",
+    "site_url": "https://trellis.net/",
+    "kind": "news",
+    "region": "north america",
+    "weight": 3,
+    "lens": "sustainability press: brand positions on polyester and recycling"
+  },
+  {
+    "name": "Textile World",
+    "feed_url": "https://www.textileworld.com/feed/",
+    "site_url": "https://www.textileworld.com/",
+    "kind": "journal",
+    "region": "global",
+    "weight": 4,
+    "lens": "textile and nonwovens trade press: EDANA statistics and trade cases"
+  },
+  {
+    "name": "Innovation in Textiles",
+    "feed_url": "https://www.innovationintextiles.com/rss/",
+    "site_url": "https://www.innovationintextiles.com/",
+    "kind": "journal",
+    "region": "global",
+    "weight": 3,
+    "lens": "technical textiles and nonwovens: producers, products, trade cases"
+  },
+  {
+    "name": "Recycling Today",
+    "feed_url": "https://www.recyclingtoday.com/rss/",
+    "site_url": "https://www.recyclingtoday.com/",
+    "kind": "journal",
+    "region": "north america",
+    "weight": 3,
+    "lens": "recycling trade press: PET and textile recycling plants"
+  },
+  {
+    "name": "Chemical & Engineering News",
+    "feed_url": "https://cen.acs.org/feeds/rss/latestnews.xml",
+    "site_url": "https://cen.acs.org/",
+    "kind": "journal",
+    "region": "global",
+    "weight": 3,
+    "lens": "chemical industry: plants, closures, policy"
+  },
+  {
+    "name": "Sourcing Journal",
+    "feed_url": "https://sourcingjournal.com/feed/",
+    "site_url": "https://sourcingjournal.com/",
+    "kind": "news",
+    "region": "north america",
+    "weight": 3,
+    "lens": "apparel sourcing: tariffs, fibre choices, brand commitments"
+  },
+  {
+    "name": "Tyrepress",
+    "feed_url": "https://www.tyrepress.com/feed/",
+    "site_url": "https://www.tyrepress.com/",
+    "kind": "journal",
+    "region": "europe",
+    "weight": 3,
+    "lens": "tyre industry: plant closures, imports, duties"
+  },
+  {
+    "name": "Just Auto",
+    "feed_url": "https://www.just-auto.com/feed/",
+    "site_url": "https://www.just-auto.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 3,
+    "lens": "automotive supply chain: production, interiors, regulation"
+  },
+  {
+    "name": "Textile Exchange",
+    "feed_url": "https://textileexchange.org/feed/",
+    "site_url": "https://textileexchange.org/",
+    "kind": "institution",
+    "region": "global",
+    "weight": 4,
+    "lens": "fibre production statistics and brand benchmarks"
+  },
+  {
+    "name": "Euratex",
+    "feed_url": "https://euratex.eu/feed/",
+    "site_url": "https://euratex.eu/",
+    "kind": "institution",
+    "region": "europe",
+    "weight": 4,
+    "lens": "European textile industry positions on trade and product rules"
+  },
+  {
+    "name": "Indian Textile Journal",
+    "feed_url": "https://indiantextilejournal.com/feed/",
+    "site_url": "https://indiantextilejournal.com/",
+    "kind": "journal",
+    "region": "asia",
+    "weight": 3,
+    "lens": "Indian fibre and textile industry: capacity, policy"
+  },
+  {
+    "name": "Google News: polyester staple fibre",
+    "feed_url": "https://news.google.com/rss/search?q=%22polyester%20staple%20fibre%22%20OR%20%22polyester%20staple%20fiber%22&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "prices, plants and trade cases on staple fibre"
+  },
+  {
+    "name": "Google News: PTA, paraxylene, MEG",
+    "feed_url": "https://news.google.com/rss/search?q=PTA%20paraxylene%20OR%20%22purified%20terephthalic%20acid%22%20OR%20%22monoethylene%20glycol%22%20price&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "raw material prices and plant news"
+  },
+  {
+    "name": "Google News: Indorama Ventures",
+    "feed_url": "https://news.google.com/rss/search?q=%22Indorama%20Ventures%22&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 3,
+    "lens": "the company’s own announcements and coverage"
+  },
+  {
+    "name": "Google News: anti-dumping on polyester and nonwovens",
+    "feed_url": "https://news.google.com/rss/search?q=%22anti-dumping%22%20polyester%20OR%20nonwoven%20OR%20%22terephthalic%20acid%22&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 3,
+    "lens": "trade defence measures along the polyester chain"
+  },
+  {
+    "name": "Google News: tyre cord",
+    "feed_url": "https://news.google.com/rss/search?q=%22tire%20cord%22%20OR%20%22tyre%20cord%22%20OR%20Kordsa%20OR%20%22Hyosung%20Advanced%20Materials%22&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "tyre reinforcement competitors and customers"
+  },
+  {
+    "name": "Google News: recycled PET",
+    "feed_url": "https://news.google.com/rss/search?q=%22recycled%20PET%22%20OR%20rPET%20flake%20OR%20%22textile-to-textile%22&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "recycled feedstock prices, plants and rules"
+  },
+  {
+    "name": "Google News: hygiene producers",
+    "feed_url": "https://news.google.com/rss/search?q=diaper%20OR%20%22adult%20incontinence%22%20Ontex%20OR%20Essity%20OR%20%22Kimberly-Clark%22%20OR%20Unicharm%20OR%20Drylock&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "hygiene customers: volumes, plants, sourcing"
+  },
+  {
+    "name": "Google News: fibre and nonwoven producers",
+    "feed_url": "https://news.google.com/rss/search?q=Magnera%20OR%20Fitesa%20OR%20Freudenberg%20OR%20Lenzing%20OR%20Toray%20OR%20%22Far%20Eastern%20New%20Century%22%20OR%20Reliance%20polyester%20nonwoven%20OR%20fibre&hl=en-US&gl=US&ceid=US:en",
+    "site_url": "https://news.google.com/",
+    "kind": "news",
+    "region": "global",
+    "weight": 2,
+    "lens": "competitors and nonwoven customers"
+  }
+]
