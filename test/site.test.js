@@ -386,3 +386,76 @@ test('companies dashboard script: draws every section from the embedded data wit
   }
   forgetCompanies(); forgetStrategy();
 });
+
+test('companies analysis: prompts are versioned, the Claude task writes proposals the site applies and can undo, and the site model is the fallback', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const { forgetStrategy } = await import('../worker/companies/strategy.js');
+  const A = await import('../worker/companies/analysis.js');
+  forgetSeed(); forgetCompanies(); forgetStrategy(); A.forgetAnalysis();
+  const env = mkEnv();
+  const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
+  const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  const set = async (k) => (await env.DB.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(k).first())?.value;
+
+  // The page, the brief the Claude task reads, and a prompt edit that reaches the brief.
+  let html = await (await get('/admin/companies/analysis', auth)).text();
+  for (const h of ['How it runs', 'Key moves', 'Company profile and SWOT', 'What it adds up to', 'New reports']) assert.ok(html.includes(h), h);
+  assert.match(await set('co_brief'), /added_by 'claude'[\s\S]*kind profile/);
+  await post('/admin/companies/analysis/prompt', { role: 'profile', text: 'Write the profile in plain words. MARK-7', note: 'shorter' });
+  assert.equal(await set('co_prompt_v:profile'), '1');
+  assert.match(await set('co_brief'), /MARK-7/);
+  assert.equal((await A.modelSetup(env.DB, 'profile')).system.includes('MARK-7'), true);
+  assert.equal((await env.DB.prepare(`SELECT note FROM radar_prompt_history WHERE role = 'co:profile'`).first()).note, 'shorter');
+  await post('/admin/companies/analysis/prompt', { role: 'profile', reset: '1' });
+  assert.equal(await set('co_prompt:profile'), undefined);
+
+  // The Claude task is due on the day, once a month, or when asked for.
+  const s0 = { co_engine: 'claude', co_ai_task: 'on', co_ai_month: '2026-11' };
+  assert.equal(A.taskDue(s0, 3, new Date('2026-11-20T00:00:00Z')), false);
+  assert.equal(A.taskDue(s0, 3, new Date('2026-12-04T00:00:00Z')), true);
+  assert.equal(A.taskDue({ ...s0, co_ai_request: 'on' }, 3, new Date('2026-11-20T00:00:00Z')), true);
+  assert.equal(A.taskDue({ ...s0, co_ai_task: 'off', co_ai_request: 'on' }, 3, new Date('2026-12-04T00:00:00Z')), false);
+  await post('/admin/companies/analysis/run', {});
+  assert.equal(await set('co_ai_request'), 'on');
+
+  // What the task writes: rows in co_proposals. The next tick applies them (publish at once is the default).
+  const ins = (kind, company, data) => env.DB.prepare(`INSERT INTO co_proposals (kind, company, data, why, added_by) VALUES (?, ?, ?, 'Q3 report', 'claude')`).bind(kind, company, JSON.stringify(data)).run();
+  const co = await env.DB.prepare(`SELECT c.id, c.slug, p.data FROM co_companies c JOIN co_profiles p ON p.company_id = c.id WHERE c.slug = 'michelin'`).first();
+  const was = JSON.parse(co.data);
+  await ins('report', 'michelin', { kind: 'quarterly', period: 'Q4 2031', published: '2032-02-10', url: 'https://example.com/q4', title: 'Q4', figures: [{ what: 'Revenue', value: 'EUR 6.5bn' }], takeaways: ['Volumes fall in Europe.'], confidence: 'high' });
+  await ins('profile', 'michelin', { headline: 'Michelin keeps closing Western plants and buys more cord in Asia.', posture: 'retrench', signal: 'threat', strengths: ['Premium mix'], weaknesses: [], opportunities: ['Asian sourcing'], threats: ['Fewer Western sites'], usd: 999, scores: { scale: 1 } });
+  await ins('profile', 'no-such-company', { headline: 'Nobody home, nothing to write about here.' });
+  await ins('insights', null, { insights: [1, 2, 3, 4].map((n) => ({ title: `Pattern ${n}`, text: `Text of pattern ${n}.`, unit: '', companies: ['michelin', 'goodyear'] })) });
+  await ins('move', 'michelin', { kind: 'closure', impact: 'threat', severity: 3, title: 'Michelin closes one more plant', means: 'Less cord.', url: 'https://example.com/q4', date: '2032-02-10' });
+  const t = await A.analysisTick(env);
+  assert.equal(t.applied, 4, t.note);
+  const now = JSON.parse((await env.DB.prepare(`SELECT data FROM co_profiles WHERE company_id = ?`).bind(co.id).first()).data);
+  assert.equal(now.posture, 'retrench');
+  assert.deepEqual([now.usd, now.scores], [was.usd, was.scores], 'figures and scores are not the writer\'s to change');
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports WHERE period = 'Q4 2031'`).first()).c, 1);
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_insights`).first()).c, 4);
+  assert.equal((await env.DB.prepare(`SELECT added_by FROM co_moves WHERE title = 'Michelin closes one more plant'`).first()).added_by, 'claude');
+  assert.equal((await env.DB.prepare(`SELECT status FROM co_proposals WHERE company = 'no-such-company'`).first()).status, 'dismissed');
+  html = await (await get('/admin/companies/analysis', auth)).text();
+  assert.match(html, /Michelin keeps closing Western plants/);
+  // Undo puts the old profile and the old insights back.
+  for (const r of (await env.DB.prepare(`SELECT id FROM co_proposals WHERE status = 'applied' AND kind IN ('profile', 'insights')`).all()).results) await post('/admin/companies/analysis/proposal', { id: String(r.id), do: 'undo' });
+  assert.equal(JSON.parse((await env.DB.prepare(`SELECT data FROM co_profiles WHERE company_id = ?`).bind(co.id).first()).data).headline, was.headline);
+  assert.ok((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_insights`).first()).c > 4);
+
+  // The site's own model as the writer, with approval: the stale profile is read once and waits.
+  await post('/admin/companies/analysis/settings', { co_engine: 'site', co_ai_task: 'on', co_ai_reports: 'on', co_ai_profiles: 'on', co_ai_insights: 'off', co_ai_auto: 'off' });
+  await env.DB.prepare(`UPDATE co_profiles SET updated_at = '2020-01-01 00:00:00'`).run();
+  assert.ok((await A.staleProfiles(env.DB)).some((c) => c.slug === 'michelin'));
+  let asked = '';
+  env.AI = { run: async (_m, o) => { asked = o.messages[1].content; return { response: JSON.stringify({ headline: 'A new headline written by the site model for this company.', posture: 'grow', signal: 'watch', strengths: ['a'], weaknesses: ['b'], opportunities: ['c'], threats: ['d'], why: 'New report.' }), usage: { prompt_tokens: 100, completion_tokens: 50 } }; } };
+  const run = await A.openRun(env.DB, {});
+  assert.ok(run.total >= 1);
+  const t2 = await A.analysisTick(env, { batch: 1 });
+  assert.deepEqual([t2.calls, t2.proposed, t2.applied], [1, 1, 0], t2.note);
+  assert.match(asked, /Profile as it stands/);
+  const wait = await env.DB.prepare(`SELECT id, company FROM co_proposals WHERE status = 'proposed'`).first();
+  await post('/admin/companies/analysis/proposal', { id: String(wait.id), do: 'apply' });
+  assert.equal(JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = ?`).bind(wait.company).first()).data).posture, 'grow');
+});

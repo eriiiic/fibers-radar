@@ -12,10 +12,10 @@
 // Settings live in radar_settings under co_refresh*. Nothing here throws on the Cron path: the outcome is kept in
 // co_refresh_last and shown in /admin/companies/strategy.
 import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
-import { num, parse, prompts, radarSettings, setRadarSetting, titleKey, urlKey } from '../admin-kit/radar-db.js';
+import { parse, setRadarSetting, titleKey, urlKey } from '../admin-kit/radar-db.js';
+import { modelSetup, openRun } from './analysis.js';
 import { listCompanies } from './db.js';
-import { MOVE_KINDS, SIGNALS, cleanMove, ensureStrategy, insertMove } from './strategy.js';
-import { UNITS } from '../radar/packs.js';
+import { cleanMove, ensureStrategy, insertMove } from './strategy.js';
 
 export const REFRESH_DEFAULTS = { co_refresh: 'on', co_refresh_day: '3', co_refresh_auto: 'on', co_refresh_feed: 'on' };
 const MAX_ITEMS = 12;
@@ -65,20 +65,6 @@ export function ruleMove(item) {
   return { kind, impact: 'watch', severity: 2, title: item.signal || item.title, means: a.board_implication || a.implication || a.our_angle || null };
 }
 
-const SCHEMA = { type: 'object', additionalProperties: false, required: ['moves'], properties: { moves: { type: 'array', items: { type: 'object', additionalProperties: false,
-  required: ['id', 'kind', 'impact', 'severity', 'unit', 'title', 'means'], properties: { id: { type: 'integer' }, kind: { type: 'string', enum: Object.keys(MOVE_KINDS) }, impact: { type: 'string', enum: Object.keys(SIGNALS) },
-    severity: { type: 'integer', enum: [1, 2, 3] }, unit: { type: 'string', enum: [...UNITS.map((u) => u.slug), ''] }, title: { type: 'string' }, means: { type: 'string' } } } } } };
-const SYSTEM = (charter) => `${charter}
-
-You keep the "key moves" list of a dashboard about the customers and competitors of a polyester fibres business with three units: automotive (tyre cord, airbag and seatbelt yarn), lifestyle (apparel and home textile fibre and yarn) and nonwovens (hygiene fibre and spunmelt). You are given signals the radar already kept, each tied to one company and its role (customer, competitor or both). For each, write one move.
-- title: what the company did, one plain sentence of at most 18 words, with the figure or place if the signal gives one. No adjectives. Never invent a figure.
-- means: what it means for the fibres business, one sentence of at most 25 words. Concrete: volume, price, an account, a region.
-- kind: ${Object.entries(MOVE_KINDS).map(([k, l]) => `${k} (${l.toLowerCase()})`).join(', ')}.
-- impact: threat (it takes volume, price or an account from us, or strengthens a competitor against us), opportunity (it opens volume, price or an account), watch (unclear yet). A customer closing a plant we could supply is a threat; a competitor closing capacity is an opportunity.
-- severity: 3 only for a move that changes a top account or a competitor's capacity in a material way, 1 for minor, otherwise 2.
-- unit: the business unit it bears on, or "" if several.
-Use only what the signal says. No advice on shares. Never suggest coordinating with competitors. Reply with JSON only.`;
-
 /**
  * One refresh. `force` runs it now whatever the calendar says (the admin's button). Returns what happened; never throws.
  */
@@ -107,11 +93,10 @@ export async function refreshCompanies(env, o = {}) {
     const worded = new Map();
     if (picked.length && env.AI && !o.noAi) {
       try {
-        const rs = await radarSettings(db);
-        const p = await prompts(db, rs);
+        const m = await modelSetup(db, 'moves');
         const user = picked.map(({ it, co }) => { const a = parse(it.analysis_json, {}); return `id ${it.id} | ${co.name} (${co.role}; units: ${co.units.join(', ') || 'n/a'})\nSignal: ${it.signal || it.title}\nWhat changed: ${a.what_changed ?? ''}\nImplication noted: ${a.board_implication ?? a.implication ?? ''}`; }).join('\n\n');
         const ids = new Set(picked.map((x) => x.it.id));
-        const r = await callModel(env.AI, db, { role: 'companies', models: p.models.analyst, system: SYSTEM(p.charter), user, schema: SCHEMA, maxTokens: 1800, budget: num(rs, 'daily_neurons'),
+        const r = await callModel(env.AI, db, { role: 'companies', ...m, user, maxTokens: 1800,
           validate: (d) => (Array.isArray(d?.moves) && d.moves.some((m) => ids.has(m.id)) ? null : 'no move for any of the given ids') });
         for (const m of r.data.moves) if (ids.has(m.id)) worded.set(m.id, m);
         out.ai = true;
@@ -132,7 +117,12 @@ export async function refreshCompanies(env, o = {}) {
   } catch (e) {
     out.note = `Refresh failed: ${String(e?.message ?? e).slice(0, 200)}`;
   }
-  if (out.ran) await setRadarSetting(db, 'co_refresh_last', JSON.stringify(out)).catch(() => {});
+  if (out.ran) {
+    // The refresh opens the month's analysis run: profiles gone stale are queued for the next Cron ticks.
+    const run = await openRun(db, { moves: out.added, insights: o.insights, now }).catch(() => null);
+    out.queued_profiles = run?.total ?? 0;
+    await setRadarSetting(db, 'co_refresh_last', JSON.stringify(out)).catch(() => {});
+  }
   return out;
 }
 

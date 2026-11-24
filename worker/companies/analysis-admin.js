@@ -1,0 +1,113 @@
+// /admin/companies/analysis: the automatic analysis of customers and competitors. Who writes it, when, with which
+// prompts, and what it proposed. The radar has the same three things under Prompts, Settings and Runs.
+import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
+import { setRadarSetting } from '../admin-kit/radar-db.js';
+import { page } from '../admin/ui.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, openRun, promptFor, saveAnalysisPrompt, staleProfiles, taskDue, undoProposal } from './analysis.js';
+import { nextRefresh, refreshCompanies, refreshSettings } from './refresh.js';
+import { POSTURES, SIGNALS } from './strategy.js';
+
+const HERE = '/admin/companies/analysis';
+const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
+const back = (m, hash = '') => redirect(`${HERE}?msg=${encodeURIComponent(m)}${hash}`);
+const f = (label, input, hint = '') => `<div class="field"><label>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label>${input}</div>`;
+const opts = (map, cur) => Object.entries(map).map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
+const when = (t) => (t ? `${esc(String(t).slice(0, 16).replace('T', ' '))} UTC` : '');
+const KIND = { profile: 'Profile and SWOT', insights: 'What it adds up to', report: 'New report', move: 'Key move' };
+const BY = { claude: 'Claude task', analysis: 'Site model' };
+
+function show(p) {
+  const d = p.data ?? {};
+  const li = (a) => (Array.isArray(a) && a.length ? `<ul style="margin:.2rem 0 .4rem 1.1rem;padding:0">${a.map((x) => `<li>${esc(typeof x === 'string' ? x : `${x.what}: ${x.value}`)}</li>`).join('')}</ul>` : '');
+  if (p.kind === 'profile') return `<div><strong>${esc(d.headline ?? '')}</strong></div><div class="muted" style="font-size:12px">${esc(POSTURES[d.posture] ?? '')}${d.signal ? `, ${esc(SIGNALS[d.signal])} for us` : ''}${p.before?.headline && p.before.headline !== d.headline ? `. Was: ${esc(p.before.headline)}` : ''}</div>
+<details style="font-size:12.5px"><summary>SWOT</summary>${['strengths', 'weaknesses', 'opportunities', 'threats'].map((k) => `<div><em>${k[0].toUpperCase()}${k.slice(1)}</em>${li(d[k]) || ' –'}</div>`).join('')}</details>`;
+  if (p.kind === 'insights') return `<details style="font-size:12.5px"><summary>${(d.insights ?? []).length} insights</summary>${(d.insights ?? []).map((i) => `<p style="margin:.3rem 0"><strong>${esc(i.title)}</strong>${i.unit ? ` (${esc(i.unit)})` : ''}<br>${esc(i.text)}</p>`).join('')}</details>`;
+  if (p.kind === 'report') return `<div><strong>${esc(d.kind === 'annual' ? 'Annual report' : 'Quarterly results')}, ${esc(d.period ?? '')}</strong>${d.url ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ''}</div><details style="font-size:12.5px"><summary>Figures and reading</summary>${li(d.figures)}${li(d.takeaways)}${d.outlook ? `<p>${esc(d.outlook)}</p>` : ''}</details>`;
+  return `<div><strong>${esc(d.title ?? '')}</strong></div><div class="muted" style="font-size:12px">${esc(d.means ?? '')}${d.url ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ''}</div>`;
+}
+const act = (id, what, label, cls = '') => `<form method="post" action="${HERE}/proposal" class="inline"><input type="hidden" name="id" value="${id}"><input type="hidden" name="do" value="${what}"><button class="sm ${cls}" type="submit">${label}</button></form> `;
+const row = (p, buttons) => `<tr><td class="nowrap">${pill(esc(KIND[p.kind] ?? p.kind), 'info')}<div class="muted" style="font-size:12px">${esc(BY[p.added_by] ?? p.added_by ?? '')}<br>${when(p.created_at)}</div></td>
+<td>${p.company ? `<div><a href="/companies/${esc(p.company)}" target="_blank" rel="noopener">${esc(p.company)}</a></div>` : ''}${show(p)}${p.why ? `<div class="muted" style="font-size:12px;max-width:560px">Why: ${esc(p.why)}</div>` : ''}${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td class="nowrap">${buttons}</td></tr>`;
+
+export async function analysisPage(env, url, v, badges) {
+  const db = env.DB;
+  await ensureAnalysis(db);
+  const s = await analysisSettings(db);
+  const rs = await refreshSettings(db);
+  const claude = s.co_engine === 'claude';
+  const sw = (name, label, hint) => f(label, `<select name="${name}">${opts({ on: 'On', off: 'Off' }, s[name] === 'off' ? 'off' : 'on')}</select>`, hint);
+  const due = taskDue(s, rs.day);
+  const tl = s.taskLast;
+  const state = claude
+    ? `${s.co_ai_task === 'off' ? 'The Claude task is switched off.' : due ? `The Claude task has work waiting${s.co_ai_request === 'on' ? ' (asked for by hand)' : ''}: it does it at its next weekly start.` : `The Claude task has done ${esc(s.co_ai_month ?? 'no month yet')}. It starts every week and works once a month, from day ${rs.day}.`}${tl ? ` Last run ${when(tl.at)}: ${esc(String(tl.summary ?? '').slice(0, 300))}` : ''}`
+    : s.run ? `A run is open since ${when(s.run.at)}: ${s.run.queue.length} of ${s.run.total} profiles left${s.run.insights ? ', then the insights' : ''}. It goes on at every Cron tick.${(s.run.notes ?? []).length ? ` ${esc(s.run.notes.at(-1))}` : ''}`
+      : s.last ? `Last run ended ${when(s.last.ended)}: ${s.last.done} profiles read, ${s.last.proposed} proposals, ${s.last.applied} applied.${(s.last.notes ?? []).length ? ` ${esc(s.last.notes.at(-1))}` : ''}` : 'No run yet.';
+  const stale = claude ? [] : await staleProfiles(db);
+  const next = nextRefresh(rs);
+  const settings = card('How it runs', `<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
+<form method="post" action="${HERE}/settings"><div class="form2">
+${f('Who writes profiles, insights and reports', `<select name="co_engine">${opts({ claude: 'Claude task (on the Claude plan, reads the web)', site: 'The site\'s own free model (no web, no new reports)' }, s.co_engine)}</select>`, 'the key moves are always worded by the site')}
+${sw('co_ai_task', 'Claude task', 'Off: the task starts, sees this and stops')}
+${sw('co_ai_reports', 'Find and read new reports', 'Claude task only')}
+${sw('co_ai_profiles', 'Update company profiles and SWOT')}
+${sw('co_ai_insights', 'Rewrite "What it adds up to"')}
+${f('Publish', `<select name="co_ai_auto">${opts({ on: 'At once (each change can be undone below)', off: 'After my approval' }, s.co_ai_auto === 'on' ? 'on' : 'off')}</select>`)}
+${f('Site models', `<input type="text" name="co_models" value="${esc(s.co_models ?? '')}" maxlength="300" placeholder="the radar analyst's models" style="width:100%">`, 'Workers AI names, separated by commas; empty uses the radar\'s')}
+</div><button type="submit" class="sm primary">Save</button></form>`, { sub: 'No paid service: the Claude task runs on the Claude plan, the site model on Cloudflare\'s free allowance.',
+    actions: `<form method="post" action="${HERE}/run" class="inline"><button class="sm" type="submit">${claude ? 'Ask for a run' : 'Run now'}</button></form> <a class="btn sm" href="/admin/radar/runs">Model calls</a>` });
+
+  const waiting = await listProposals(db, 'proposed');
+  const waitCard = waiting.length ? card(`Waiting for approval (${waiting.length})`, tbl('<th>What</th><th>Proposal</th><th></th>', waiting.map((p) => row(p, act(p.id, 'apply', 'Publish', 'primary') + act(p.id, 'dismiss', 'Dismiss', 'danger'))).join('')), { flush: true }) : '';
+  const done = [...await listProposals(db, 'applied', 15), ...await listProposals(db, 'dismissed', 6), ...await listProposals(db, 'undone', 4)].sort((a, b) => b.id - a.id);
+  const doneCard = card('What it wrote', tbl('<th>What</th><th>Proposal</th><th></th>', done.map((p) => row(p, p.status === 'applied' ? `${pill('Published', 'ok')} ${p.before ? act(p.id, 'undo', 'Undo') : ''}` : pill(p.status === 'undone' ? 'Undone' : 'Dismissed', 'mid'))).join('') || empty(3, 'Nothing written yet.')), { flush: true, sub: 'Newest first. Undo puts back what a profile or the insights said before.' });
+
+  const prompt = (role) => {
+    const p = promptFor(s, role);
+    const r = ANALYSIS_ROLES[role];
+    return card(r.label, `<form method="post" action="${HERE}/prompt"><input type="hidden" name="role" value="${role}"><textarea name="text" rows="11" style="width:100%;font-size:13px">${esc(p.text)}</textarea>
+${f('Note on this change', `<input type="text" name="note" maxlength="200" style="width:100%">`, 'optional, kept in the history')}
+<button type="submit" class="sm primary">Save as version ${p.version + 1}</button> ${p.custom ? `<button type="submit" name="reset" value="1" class="sm">Reset to the built-in prompt</button>` : ''}</form>`,
+      { id: `prompt-${role}`, sub: `${esc(r.what)} ${p.custom ? `Edited, version ${p.version}.` : 'Built-in prompt.'} The radar's charter is sent before it, and the list of fields after it.` });
+  };
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="/admin/companies">Back to the list</a> · <a href="/admin/companies/strategy">Dashboard: insights and our profile</a> · <a href="/admin/radar/prompts">The radar's charter</a></p>${settings}${waitCard}${doneCard}${Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS).map(prompt).join('')}`;
+  return page(v, { title: 'Automatic analysis', sub: 'Customers and competitors: who writes the analysis, when, and with which prompts.', body, badges, periodic: false });
+}
+
+export async function analysisSave(req, env) {
+  await ensureAnalysis(env.DB);
+  const fd = await form(req);
+  await setRadarSetting(env.DB, 'co_engine', fd.get('co_engine') === 'site' ? 'site' : 'claude');
+  for (const k of ['co_ai_task', 'co_ai_reports', 'co_ai_profiles', 'co_ai_insights', 'co_ai_auto']) await setRadarSetting(env.DB, k, fd.get(k) === 'off' ? 'off' : 'on');
+  const models = String(fd.get('co_models') ?? '').split(/[\s,]+/).filter((x) => x.startsWith('@cf/') || x.startsWith('@hf/')).slice(0, 4).join(', ');
+  await setRadarSetting(env.DB, 'co_models', models || null);
+  return back('Settings saved.');
+}
+export async function analysisPromptSave(req, env) {
+  const fd = await form(req);
+  const role = String(fd.get('role'));
+  if (!ANALYSIS_ROLES[role]) return back('Unknown prompt.');
+  const v = await saveAnalysisPrompt(env.DB, role, fd.get('reset') ? '' : String(fd.get('text') ?? ''), String(fd.get('note') ?? ''));
+  return back(`${ANALYSIS_ROLES[role].label}: saved as version ${v}.`, `#prompt-${role}`);
+}
+/** "Run now": the monthly refresh at once; then the site's own run starts, or the Claude task is asked for one. */
+export async function analysisRun(req, env) {
+  await ensureAnalysis(env.DB);
+  const s = await analysisSettings(env.DB);
+  const r = await refreshCompanies(env, { force: true, insights: true });
+  if (s.co_engine === 'claude') {
+    await setRadarSetting(env.DB, 'co_ai_request', 'on');
+    return back(`Key moves refreshed (${r.added} added). The Claude task is asked for a run: it does it at its next weekly start.`);
+  }
+  await openRun(env.DB, { insights: true });
+  const t = await analysisTick(env, { batch: 1 });
+  return back(`Key moves refreshed (${r.added} added). Run opened${t.note ? `: ${t.note}` : `, ${t.proposed} written so far; it goes on by itself.`}`);
+}
+export async function proposalDecide(req, env) {
+  const fd = await form(req);
+  const id = Number(fd.get('id'));
+  const what = String(fd.get('do'));
+  if (what === 'apply') { const why = await applyProposal(env.DB, id); return back(why || 'Published.'); }
+  if (what === 'undo') { const why = await undoProposal(env.DB, id); return back(why || 'Put back as it was.'); }
+  await dismissProposal(env.DB, id);
+  return back('Dismissed.');
+}
