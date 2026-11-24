@@ -1,0 +1,125 @@
+// The strategic layer over the customers and competitors list: what the dashboard at the top of /companies draws.
+//
+//   co_profiles   one row per company: size, growth, margin (each with the measure it is), posture, relevance to us,
+//                 the signal (threat, opportunity, watch), a one-line headline, scores 1-5 and a SWOT
+//   co_moves      the key moves: plant openings and closures, market exits, pivots, deals, pricing, cost squeezes
+//   co_insights   short insights, across the business or for one business unit
+//   co_strategy   single values, such as our own profile ("own")
+//
+// The first version was written by Claude from the reports already read (strategy.json) and is loaded once, under
+// its own key, after the companies themselves. After that everything is edited in /admin/companies.
+import strategy from './strategy.json' with { type: 'json' };
+import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
+
+const KEY = 'co_seed_2';
+let ready = false;
+
+export const POSTURES = { grow: 'Growing', defend: 'Defending', retrench: 'Retrenching', pivot: 'Pivoting', outsource: 'Outsourcing' };
+export const SIGNALS = { threat: 'Threat', opportunity: 'Opportunity', watch: 'Watch' };
+export const MOVE_KINDS = { capacity: 'Capacity added', closure: 'Plant closure', exit: 'Market exit', pivot: 'Pivot', deal: 'Deal', pricing: 'Pricing', cost: 'Cost squeeze', relocation: 'Moving production', demand: 'Demand shift' };
+export const AXES = strategy.axes; // [key, label, what it means]
+export const RATES = strategy.rates;
+const AXIS_KEYS = AXES.map((a) => a[0]);
+
+const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const num = (v, lo, hi) => { if (v === '' || v == null) return null; const n = Number(String(v).replace(/[^0-9.+-]/g, '')); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n * 100) / 100)) : null; };
+const list = (v, n = 4) => (Array.isArray(v) ? v : String(v ?? '').split(/\r?\n/)).map((x) => clip(x, 300)).filter(Boolean).slice(0, n);
+
+const DDL = [
+  `CREATE TABLE IF NOT EXISTS co_profiles (company_id INTEGER PRIMARY KEY, data TEXT NOT NULL DEFAULT '{}', updated_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS co_moves (id INTEGER PRIMARY KEY AUTOINCREMENT, company_id INTEGER NOT NULL, date TEXT, period TEXT, kind TEXT NOT NULL DEFAULT 'capacity', unit TEXT,
+     impact TEXT NOT NULL DEFAULT 'watch', severity INTEGER NOT NULL DEFAULT 2, title TEXT NOT NULL, means TEXT, url TEXT, added_by TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+  `CREATE TABLE IF NOT EXISTS co_insights (id INTEGER PRIMARY KEY AUTOINCREMENT, unit TEXT NOT NULL DEFAULT '', title TEXT NOT NULL, text TEXT, companies TEXT NOT NULL DEFAULT '[]', sort INTEGER NOT NULL DEFAULT 0, updated_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS co_strategy (key TEXT PRIMARY KEY, data TEXT, updated_at TEXT)`,
+];
+
+/** A profile as saved (from the seed or the admin form). Growth and margin are percentages; usd is USD bn. */
+export function cleanProfile(p = {}) {
+  const scores = {};
+  for (const k of AXIS_KEYS) { const s = num(p.scores?.[k] ?? p[`score_${k}`], 1, 5); if (s != null) scores[k] = Math.round(s); }
+  return {
+    usd: num(p.usd, 0, 1000), usd_label: clip(p.usd_label, 160) || null,
+    growth: num(p.growth, -100, 500), growth_label: clip(p.growth_label, 160) || null,
+    margin: num(p.margin, -100, 100), margin_label: clip(p.margin_label, 160) || null,
+    posture: POSTURES[p.posture] ? p.posture : null, relevance: num(p.relevance, 1, 5) == null ? null : Math.round(num(p.relevance, 1, 5)),
+    signal: SIGNALS[p.signal] ? p.signal : null, headline: clip(p.headline, 240) || null,
+    scores: Object.keys(scores).length ? scores : null,
+    strengths: list(p.strengths), weaknesses: list(p.weaknesses), opportunities: list(p.opportunities), threats: list(p.threats),
+  };
+}
+export function cleanMove(m = {}) {
+  return {
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(m.date ?? '')) ? m.date : null, period: clip(m.period, 30) || null,
+    kind: MOVE_KINDS[m.kind] ? m.kind : 'capacity', unit: UNIT_SLUGS.includes(m.unit) ? m.unit : null,
+    impact: SIGNALS[m.impact] ? m.impact : 'watch', severity: [1, 2, 3].includes(Number(m.severity)) ? Number(m.severity) : 2,
+    title: clip(m.title, 200), means: clip(m.means, 400) || null, url: /^https?:\/\//.test(String(m.url ?? '')) ? clip(m.url, 600) : null,
+  };
+}
+export function cleanInsight(i = {}) {
+  const cos = (Array.isArray(i.cos) ? i.cos : String(i.cos ?? i.companies ?? '').split(/[\s,]+/)).map(slugify).filter(Boolean).slice(0, 12);
+  return { unit: UNIT_SLUGS.includes(i.unit) ? i.unit : '', title: clip(i.title, 160), text: clip(i.text, 900) || null, companies: JSON.stringify(cos), sort: Number(i.sort) || 0 };
+}
+
+const MCOLS = ['date', 'period', 'kind', 'unit', 'impact', 'severity', 'title', 'means', 'url'];
+export const insertMove = (db, slug, m, by) => db.prepare(`INSERT INTO co_moves (company_id, ${MCOLS.join(', ')}, added_by) SELECT id, ${MCOLS.map(() => '?').join(', ')}, ? FROM co_companies WHERE slug = ?`).bind(...MCOLS.map((k) => m[k]), by, slug);
+export const updateMove = (db, id, m) => db.prepare(`UPDATE co_moves SET ${MCOLS.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`).bind(...MCOLS.map((k) => m[k]), id);
+export const saveProfile = (db, companyId, p) => db.prepare(`INSERT INTO co_profiles (company_id, data, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(company_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`).bind(companyId, JSON.stringify(p));
+const profileBySlug = (db, slug, p) => db.prepare(`INSERT INTO co_profiles (company_id, data, updated_at) SELECT id, ?, datetime('now') FROM co_companies WHERE slug = ? ON CONFLICT(company_id) DO NOTHING`).bind(JSON.stringify(p), slug);
+export const saveOwn = (db, own) => db.prepare(`INSERT INTO co_strategy (key, data, updated_at) VALUES ('own', ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`).bind(JSON.stringify(own));
+
+/** Our own profile, as saved: the profile fields plus a name, a note per business unit and a source address. */
+export function cleanOwn(o = {}) {
+  const p = cleanProfile(o);
+  const units = {};
+  for (const u of UNIT_SLUGS) { const t = clip(o.units?.[u] ?? o[`unit_${u}`], 300); if (t) units[u] = t; }
+  return { ...p, name: clip(o.name, 80) || 'IVL Fibers (us)', units, source: /^https:\/\//.test(String(o.source ?? '')) ? clip(o.source, 600) : null };
+}
+
+/** Creates the tables and, once, loads Claude's first version. Safe to call on every request. */
+export async function ensureStrategy(db) {
+  if (ready || !db) return;
+  await ensureCompanies(db);
+  await db.batch(DDL.map((s) => db.prepare(s)));
+  const done = await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(KEY).first().catch(() => null);
+  if (!done) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now'))`).bind(KEY), saveOwn(db, cleanOwn(strategy.own))];
+    for (const p of strategy.profiles) st.push(profileBySlug(db, p.slug, cleanProfile(p)));
+    for (const m of strategy.moves) { const x = cleanMove(m); if (x.title) st.push(insertMove(db, m.co, x, 'claude')); }
+    strategy.insights.forEach((i, n) => { const x = cleanInsight({ ...i, sort: n }); st.push(db.prepare(`INSERT INTO co_insights (unit, title, text, companies, sort, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`).bind(x.unit, x.title, x.text, x.companies, x.sort)); });
+    for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
+  }
+  ready = true;
+}
+/** Tests only. */
+export const forgetStrategy = () => { ready = false; };
+
+export async function getProfile(db, companyId) {
+  const r = await db.prepare(`SELECT data FROM co_profiles WHERE company_id = ?`).bind(companyId).first();
+  return r ? parse(r.data, {}) : null;
+}
+export async function getOwn(db) {
+  const r = await db.prepare(`SELECT data FROM co_strategy WHERE key = 'own'`).first();
+  return r ? parse(r.data, null) : null;
+}
+const moveRow = (m) => m;
+export async function movesFor(db, companyId) {
+  return (await db.prepare(`SELECT * FROM co_moves WHERE company_id = ? ORDER BY COALESCE(date, '') DESC, id DESC`).bind(companyId).all()).results.map(moveRow);
+}
+export async function allMoves(db) {
+  return (await db.prepare(`SELECT m.*, c.name AS company, c.slug AS company_slug, c.role, c.units AS company_units FROM co_moves m JOIN co_companies c ON c.id = m.company_id WHERE c.active = 1 ORDER BY COALESCE(m.date, '') DESC, m.id DESC`).all()).results;
+}
+export async function insights(db) {
+  return (await db.prepare(`SELECT * FROM co_insights ORDER BY sort, id`).all()).results.map((i) => ({ ...i, companies: parse(i.companies, []) }));
+}
+
+/** Everything the dashboard draws, for one business unit or all ('' ). Plain data, sent to the page as JSON. */
+export async function dashboardData(db, companies, bu) {
+  const profiles = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all()).results.map((r) => [r.company_id, parse(r.data, {})]));
+  const inScope = (units) => !bu || units.includes(bu);
+  const cos = companies.filter((c) => inScope(c.units)).map((c) => ({ slug: c.slug, name: c.name, role: c.role, units: c.units, country: c.country, p: profiles.get(c.id) ?? null }));
+  const moves = (await allMoves(db)).filter((m) => (bu ? m.unit === bu || (!m.unit && parse(m.company_units, []).includes(bu)) : true))
+    .map((m) => ({ id: m.id, co: m.company_slug, company: m.company, role: m.role, date: m.date, period: m.period, kind: m.kind, unit: m.unit, impact: m.impact, severity: m.severity, title: m.title, means: m.means, url: m.url }));
+  const ins = (await insights(db)).filter((i) => (bu ? i.unit === bu || i.unit === '' : true)).sort((a, b) => (bu ? (a.unit === bu ? 0 : 1) - (b.unit === bu ? 0 : 1) : 0) || a.sort - b.sort)
+    .map((i) => ({ unit: i.unit, title: i.title, text: i.text, cos: i.companies.filter((s) => companies.some((c) => c.slug === s)) }));
+  return { bu, own: await getOwn(db), companies: cos, names: Object.fromEntries(companies.map((c) => [c.slug, c.name])), moves, insights: ins, axes: AXES, rates: RATES };
+}

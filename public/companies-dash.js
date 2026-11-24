@@ -1,0 +1,358 @@
+// Fibers Radar: the strategic dashboard at the top of /companies. Reads the JSON the Worker embeds in the page
+// (#co-dash-data) and draws, with no library: the role filter, KPI tiles, key moves feed, insights, the positioning
+// matrix (growth x margin, bubble = revenue), the competitive position heatmap, the company panel and a table view.
+// Colours come from CSS custom properties in radar.css, so the light and dark themes switch without a redraw.
+(function () {
+  var el = document.getElementById('co-dash-data');
+  var root = document.getElementById('co-dash');
+  if (!el || !root) return;
+  var D;
+  try { D = JSON.parse(el.textContent); } catch (e) { return; }
+
+  var ROLE = { customer: 'Customer', competitor: 'Competitor', both: 'Customer and competitor' };
+  var POSTURE = { grow: 'Growing', defend: 'Defending', retrench: 'Retrenching', pivot: 'Pivoting', outsource: 'Outsourcing' };
+  var SIGNAL = { threat: 'Threat', opportunity: 'Opportunity', watch: 'Watch' };
+  var KIND = { capacity: 'Capacity added', closure: 'Plant closure', exit: 'Market exit', pivot: 'Pivot', deal: 'Deal', pricing: 'Pricing', cost: 'Cost squeeze', relocation: 'Moving production', demand: 'Demand shift' };
+  var UNIT = { automotive: 'Automotive', lifestyle: 'Lifestyle', nonwovens: 'Nonwovens and hygiene' };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  var state = { role: '', impact: '', showAll: false, sel: 'us', sort: 'avg' };
+  var bySlug = {};
+  D.companies.forEach(function (c) { bySlug[c.slug] = c; });
+  var names = D.names || {};
+
+  // Small DOM helpers: text always goes in through textContent.
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (attrs[k] == null || attrs[k] === false) continue; if (k === 'text') n.textContent = attrs[k]; else if (k === 'class') n.className = attrs[k]; else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function s(tag, attrs) { var n = document.createElementNS(SVGNS, tag); for (var k in attrs || {}) if (attrs[k] != null) n.setAttribute(k, attrs[k]); return n; }
+  function pct(v) { return v == null ? 'n/a' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-GB', { maximumFractionDigits: 1 }) + '%'; }
+  function pctPlain(v) { return v == null ? 'n/a' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-GB', { maximumFractionDigits: 1 }) + '%'; }
+  function usd(v) { return v == null ? 'n/a' : 'USD ' + (v < 1 ? v.toFixed(2) : v.toLocaleString('en-GB', { maximumFractionDigits: 1 })) + 'bn'; }
+  function day(d) { if (!d) return ''; var p = d.split('-'); return +p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; }
+  function median(a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+  function roleOk(role) { return !state.role || role === state.role || role === 'both'; }
+  function icon(kind) {
+    var g = s('svg', { width: 14, height: 14, viewBox: '0 0 14 14', 'aria-hidden': 'true', class: 'dash-ico' });
+    if (kind === 'threat') { g.appendChild(s('path', { d: 'M7 1.2 13 12.4H1Z', class: 'dash-ico__fill' })); g.appendChild(s('path', { d: 'M7 5v3.6M7 10.2v.2', class: 'dash-ico__mark' })); }
+    else if (kind === 'opportunity') { g.appendChild(s('circle', { cx: 7, cy: 7, r: 6, class: 'dash-ico__fill' })); g.appendChild(s('path', { d: 'M7 4v6M4 7h6', class: 'dash-ico__mark' })); }
+    else { g.appendChild(s('circle', { cx: 7, cy: 7, r: 6, class: 'dash-ico__fill' })); g.appendChild(s('circle', { cx: 7, cy: 7, r: 2, class: 'dash-ico__dot' })); }
+    return g;
+  }
+  function badge(kind) { return h('span', { class: 'dash-badge dash-badge--' + kind }, [icon(kind), SIGNAL[kind] || kind]); }
+
+  // Tooltip: one per dashboard, positioned next to the pointer or the focused mark.
+  var tip = h('div', { class: 'dash-tip', role: 'tooltip', hidden: '' });
+  document.body.appendChild(tip);
+  function showTip(lines, x, y) {
+    tip.textContent = '';
+    lines.forEach(function (l, i) { tip.appendChild(h(i === 0 ? 'strong' : 'span', { text: l })); });
+    tip.hidden = false;
+    var w = tip.offsetWidth, ht = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    var left = Math.min(Math.max(8, x + 14), vw - w - 8);
+    var top = y - ht - 12 < window.scrollY + 4 ? y + 18 : y - ht - 12;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  function tipAt(node, lines) {
+    node.addEventListener('mousemove', function (e) { showTip(lines(), e.pageX, e.pageY); });
+    node.addEventListener('mouseleave', hideTip);
+    node.addEventListener('focus', function () { var r = node.getBoundingClientRect(); showTip(lines(), r.left + window.scrollX + r.width / 2, r.top + window.scrollY); });
+    node.addEventListener('blur', hideTip);
+  }
+
+  // The companies on the matrix and in the table: those with a profile, in scope, role filter applied. Plus us.
+  function profiled() { return D.companies.filter(function (c) { return c.p && roleOk(c.role); }); }
+  function own() { return D.own ? { slug: 'us', name: D.own.name || 'IVL Fibers (us)', role: 'us', units: [], p: D.own } : null; }
+  function pick(slug) { return slug === 'us' ? own() : bySlug[slug]; }
+
+  // --- Layout --------------------------------------------------------------------------------------------------------
+  var scopeName = D.bu ? UNIT[D.bu] : 'all three business units';
+  root.textContent = '';
+  var head = h('div', { class: 'dash-head' }, [
+    h('div', null, [h('h2', { id: 'dash-h', text: 'Strategic dashboard' }), h('p', { class: 'rd-faint', text: 'How customers and competitors in ' + scopeName + ' are moving, and where the Fibers business stands against them. Built from the reports read; scores and readings are Claude\'s, editable in the admin.' })]),
+  ]);
+  var roleBar = h('div', { class: 'dash-seg', role: 'group', 'aria-label': 'Show' });
+  [['', 'Customers and competitors'], ['customer', 'Customers'], ['competitor', 'Competitors']].forEach(function (r) {
+    roleBar.appendChild(h('button', { type: 'button', 'data-role': r[0], 'aria-pressed': String(state.role === r[0]), text: r[1], onclick: function () { state.role = r[0]; state.showAll = false; draw(); } }));
+  });
+  var filters = h('div', { class: 'dash-filters' }, [h('span', { class: 'dash-filters__label', text: 'Show' }), roleBar]);
+  var kpis = h('div', { class: 'dash-kpis' });
+  var feedCard = h('section', { class: 'dash-card dash-feed', 'aria-labelledby': 'feed-h' });
+  var insCard = h('section', { class: 'dash-card dash-ins', 'aria-labelledby': 'ins-h' });
+  var mxCard = h('section', { class: 'dash-card dash-mx', 'aria-labelledby': 'mx-h' });
+  var panel = h('aside', { class: 'dash-card dash-panel', 'aria-live': 'polite', 'aria-label': 'Company profile' });
+  var hmCard = h('section', { class: 'dash-card dash-hm', 'aria-labelledby': 'hm-h' });
+  var tblCard = h('details', { class: 'dash-card dash-tbl' });
+  root.appendChild(head);
+  root.appendChild(filters);
+  root.appendChild(kpis);
+  root.appendChild(h('div', { class: 'dash-row dash-row--feed' }, [feedCard, insCard]));
+  root.appendChild(h('div', { class: 'dash-row dash-row--mx' }, [mxCard, panel]));
+  root.appendChild(hmCard);
+  root.appendChild(tblCard);
+
+  // --- KPI tiles -----------------------------------------------------------------------------------------------------
+  function tile(value, label, sub, tone) {
+    return h('div', { class: 'dash-kpi' + (tone ? ' dash-kpi--' + tone : '') }, [h('p', { class: 'dash-kpi__v', text: value }), h('p', { class: 'dash-kpi__l', text: label }), sub ? h('p', { class: 'dash-kpi__s', text: sub }) : null]);
+  }
+  function drawKpis() {
+    kpis.textContent = '';
+    var mv = D.moves.filter(function (m) { return roleOk(m.role); });
+    var count = function (k) { return mv.filter(function (m) { return m.impact === k; }).length; };
+    var cap = mv.filter(function (m) { return m.kind === 'capacity' && m.role !== 'customer'; }).length;
+    var comps = D.companies.filter(function (c) { return c.p && c.role !== 'customer' && c.p.margin != null; }).map(function (c) { return c.p.margin; });
+    var cust = D.companies.filter(function (c) { return c.p && c.role !== 'competitor'; });
+    var grow = cust.filter(function (c) { return c.p.posture === 'grow'; }).length;
+    var shrink = cust.filter(function (c) { return c.p.posture === 'retrench' || c.p.posture === 'outsource'; }).length;
+    var m = median(comps);
+    kpis.appendChild(tile(String(mv.length), 'Key moves tracked', count('threat') + ' threats, ' + count('opportunity') + ' opportunities, ' + count('watch') + ' to watch'));
+    kpis.appendChild(tile(String(count('threat')), 'Threats', mv.filter(function (x) { return x.impact === 'threat' && x.severity === 3; }).length + ' rated high', 'threat'));
+    kpis.appendChild(tile(String(count('opportunity')), 'Opportunities', 'Moves that open volume or price for us', 'opportunity'));
+    kpis.appendChild(tile(String(cap), 'Capacity added by competitors', 'New plants and lines announced'));
+    if (D.own && D.own.margin != null && m != null) kpis.appendChild(tile(pctPlain(D.own.margin), 'Our margin', 'Competitor median ' + pctPlain(Math.round(m * 10) / 10) + ' (' + comps.length + ' with a comparable margin)', D.own.margin < m ? 'threat' : 'opportunity'));
+    if (cust.length) kpis.appendChild(tile(grow + ' / ' + shrink, 'Customers growing / retrenching', 'Of ' + cust.length + ' customers profiled'));
+  }
+
+  // --- Key moves feed ------------------------------------------------------------------------------------------------
+  function drawFeed() {
+    feedCard.textContent = '';
+    var mv = D.moves.filter(function (m) { return roleOk(m.role); });
+    var seg = h('div', { class: 'dash-seg dash-seg--sm', role: 'group', 'aria-label': 'Filter the moves' });
+    [['', 'All'], ['threat', 'Threats'], ['opportunity', 'Opportunities'], ['watch', 'Watch']].forEach(function (r) {
+      var n = r[0] ? mv.filter(function (m) { return m.impact === r[0]; }).length : mv.length;
+      seg.appendChild(h('button', { type: 'button', 'aria-pressed': String(state.impact === r[0]), text: r[1] + ' ' + n, onclick: function () { state.impact = r[0]; state.showAll = false; drawFeed(); } }));
+    });
+    feedCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'feed-h', text: 'Key moves' }), seg]));
+    var list = mv.filter(function (m) { return !state.impact || m.impact === state.impact; });
+    list.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var shown = state.showAll ? list : list.slice(0, 7);
+    var ul = h('ul', { class: 'dash-moves' });
+    shown.forEach(function (m) {
+      var who = h('button', { type: 'button', class: 'dash-link', text: m.company, onclick: function () { select(m.co, true); } });
+      ul.appendChild(h('li', { class: 'dash-move dash-move--' + m.impact + (m.severity === 3 ? ' dash-move--key' : '') }, [
+        h('div', { class: 'dash-move__meta' }, [badge(m.impact), h('span', { class: 'dash-tag', text: KIND[m.kind] || m.kind }), m.severity === 3 ? h('span', { class: 'dash-tag dash-tag--key', text: 'High impact' }) : null, h('span', { class: 'rd-faint', text: m.date ? day(m.date) : (m.period || '') })]),
+        h('p', { class: 'dash-move__t' }, [who, h('span', { text: ': ' + m.title })]),
+        m.means ? h('p', { class: 'dash-move__m' }, [h('span', { class: 'dash-move__k', text: 'For us: ' }), m.means]) : null,
+        h('p', { class: 'dash-move__f rd-faint' }, [m.unit ? UNIT[m.unit] : '', m.url ? h('a', { href: m.url, target: '_blank', rel: 'nofollow noopener noreferrer', text: 'Source' }) : null]),
+      ]));
+    });
+    if (!shown.length) ul.appendChild(h('li', { class: 'rd-faint', text: 'No move matches.' }));
+    feedCard.appendChild(ul);
+    if (list.length > shown.length) feedCard.appendChild(h('button', { type: 'button', class: 'dash-more', text: 'Show all ' + list.length + ' moves', onclick: function () { state.showAll = true; drawFeed(); } }));
+  }
+
+  // --- Insights ------------------------------------------------------------------------------------------------------
+  function drawInsights() {
+    insCard.textContent = '';
+    insCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'ins-h', text: 'What it adds up to' })]));
+    var ol = h('ol', { class: 'dash-insights' });
+    var shown = state.allIns ? D.insights : D.insights.slice(0, 4);
+    shown.forEach(function (i) {
+      var chips = h('p', { class: 'dash-chips' });
+      i.cos.forEach(function (c) { if (names[c]) chips.appendChild(h('button', { type: 'button', class: 'dash-chip', text: names[c], onclick: function () { if (bySlug[c] && bySlug[c].p) select(c, true); else location.href = '/companies/' + c; } })); });
+      ol.appendChild(h('li', null, [h('p', { class: 'dash-ins__t' }, [i.title, i.unit && !D.bu ? h('span', { class: 'dash-tag', text: UNIT[i.unit] }) : null]), h('p', { class: 'dash-ins__x', text: i.text || '' }), i.cos.length ? chips : null]));
+    });
+    if (!D.insights.length) ol.appendChild(h('li', { class: 'rd-faint', text: 'No insight written yet.' }));
+    insCard.appendChild(ol);
+    if (shown.length < D.insights.length) insCard.appendChild(h('button', { type: 'button', class: 'dash-more', text: 'Show ' + (D.insights.length - shown.length) + ' more', onclick: function () { state.allIns = true; drawInsights(); } }));
+  }
+
+  // --- Positioning matrix --------------------------------------------------------------------------------------------
+  var GX = [-15, 35];
+  function drawMatrix() {
+    mxCard.textContent = '';
+    mxCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'mx-h', text: 'Positioning: growth against margin' })]));
+    mxCard.appendChild(h('p', { class: 'dash-note', text: 'Each bubble is a company: across, its latest reported growth; up, its latest operating, EBIT or EBITDA margin; size, revenue in USD. Click a bubble for its profile.' }));
+    var pts = profiled().filter(function (c) { return c.p.growth != null && c.p.margin != null; });
+    var us = own();
+    if (us && us.p.growth != null && us.p.margin != null) pts.push(us);
+    var off = profiled().filter(function (c) { return c.p.growth == null || c.p.margin == null; });
+    var legend = h('ul', { class: 'dash-legend', 'aria-label': 'Legend' });
+    [['customer', 'Customer'], ['competitor', 'Competitor'], ['both', 'Customer and competitor']].forEach(function (r) {
+      if (pts.some(function (p) { return p.role === r[0]; })) legend.appendChild(h('li', null, [h('span', { class: 'dash-sw dash-sw--' + r[0], 'aria-hidden': 'true' }), r[1]]));
+    });
+    if (us) legend.appendChild(h('li', null, [h('span', { class: 'dash-sw dash-sw--us', 'aria-hidden': 'true' }), 'Us (Fibers segment)']));
+    legend.appendChild(h('li', { class: 'rd-faint', text: 'Bubble size: revenue' }));
+    mxCard.appendChild(legend);
+    var wrap = h('div', { class: 'dash-plot' });
+    mxCard.appendChild(wrap);
+    var W = Math.max(280, wrap.clientWidth || mxCard.clientWidth - 32), H = W < 520 ? 320 : 420;
+    var M = { l: 44, r: 14, t: 14, b: 40 };
+    var xs = pts.map(function (p) { return p.p.growth; }), ys = pts.map(function (p) { return p.p.margin; });
+    var x0 = Math.max(GX[0], Math.min(-10, Math.floor(Math.min.apply(null, xs.concat([0])) / 5) * 5)), x1 = Math.min(GX[1], Math.max(10, Math.ceil(Math.max.apply(null, xs.concat([0])) / 5) * 5));
+    var y0 = Math.min(0, Math.floor(Math.min.apply(null, ys.concat([0])) / 5) * 5), y1 = Math.max(20, Math.ceil(Math.max.apply(null, ys.concat([0])) / 5) * 5);
+    var X = function (v) { return M.l + (Math.max(x0, Math.min(x1, v)) - x0) / (x1 - x0) * (W - M.l - M.r); };
+    var Y = function (v) { return H - M.b - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0) * (H - M.t - M.b); };
+    var maxUsd = Math.max.apply(null, pts.map(function (p) { return p.p.usd || 0; }).concat([1]));
+    var R = function (p) { return Math.max(5, Math.sqrt((p.p.usd || 0) / maxUsd) * (W < 520 ? 20 : 28)); };
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'dash-svg', role: 'img', 'aria-label': 'Scatter of ' + pts.length + ' companies by growth and margin. The table view below lists the same values.' });
+    var stepX = (x1 - x0) > 30 ? 10 : 5;
+    for (var gx = Math.ceil(x0 / stepX) * stepX; gx <= x1; gx += stepX) {
+      svg.appendChild(s('line', { x1: X(gx), x2: X(gx), y1: M.t, y2: H - M.b, class: gx === 0 ? 'dash-axis0' : 'dash-grid' }));
+      var tx = s('text', { x: X(gx), y: H - M.b + 16, class: 'dash-tick', 'text-anchor': 'middle' }); tx.textContent = pct(gx); svg.appendChild(tx);
+    }
+    for (var gy = y0; gy <= y1; gy += 5) {
+      svg.appendChild(s('line', { x1: M.l, x2: W - M.r, y1: Y(gy), y2: Y(gy), class: gy === 0 ? 'dash-axis0' : gy === 10 ? 'dash-ref' : 'dash-grid' }));
+      var ty = s('text', { x: M.l - 6, y: Y(gy) + 4, class: 'dash-tick', 'text-anchor': 'end' }); ty.textContent = gy + '%'; svg.appendChild(ty);
+    }
+    var at = s('text', { x: W - M.r, y: H - 6, class: 'dash-axt', 'text-anchor': 'end' }); at.textContent = 'Growth →'; svg.appendChild(at);
+    var ay = s('text', { x: M.l - 36, y: M.t + 2, class: 'dash-axt', transform: 'rotate(-90 ' + (M.l - 36) + ' ' + (M.t + 2) + ')', 'text-anchor': 'end' }); ay.textContent = 'Margin →'; svg.appendChild(ay);
+    var placed = [];
+    [['Shrinking, high margin', M.l + 6, M.t + 14, 'start'], ['Growing, high margin', W - M.r - 6, M.t + 14, 'end'], ['Shrinking, thin margin', M.l + 6, H - M.b - 8, 'start'], ['Growing, thin margin', W - M.r - 6, H - M.b - 8, 'end']].forEach(function (q) {
+      var t = s('text', { x: q[1], y: q[2], class: 'dash-quad', 'text-anchor': q[3] }); t.textContent = q[0]; svg.appendChild(t);
+      var qw = q[0].length * 5.6; placed.push({ x: q[3] === 'end' ? q[1] - qw : q[1], y: q[2] - 11, w: qw, h: 14 });
+    });
+    var marks = s('g');
+    svg.appendChild(marks);
+    var labels = [];
+    var fits = function (b) { return b.x >= M.l && b.x + b.w <= W - M.r && placed.every(function (o) { return b.x > o.x + o.w || b.x + b.w < o.x || b.y > o.y + o.h || b.y + b.h < o.y; }); };
+    pts.slice().sort(function (a, b) { return (b.p.usd || 0) - (a.p.usd || 0); }).forEach(function (p) {
+      var r = R(p), cx = Math.min(W - M.r - r, Math.max(M.l + r, X(p.p.growth))), cy = Math.max(M.t + r, Math.min(H - M.b - r, Y(p.p.margin))), clamped = p.p.growth > x1 || p.p.growth < x0 || p.p.margin > y1 || p.p.margin < y0;
+      var g = s('g', { class: 'dash-pt' + (state.sel === p.slug ? ' is-sel' : ''), tabindex: '0', role: 'button', 'aria-label': p.name + ': growth ' + pct(p.p.growth) + ', margin ' + pctPlain(p.p.margin) + ', revenue ' + usd(p.p.usd), 'data-slug': p.slug });
+      g.appendChild(s('circle', { cx: cx, cy: cy, r: Math.max(r, 12), class: 'dash-hit' }));
+      if (p.slug === 'us') g.appendChild(s('rect', { x: cx - 8, y: cy - 8, width: 16, height: 16, transform: 'rotate(45 ' + cx + ' ' + cy + ')', class: 'dash-dot dash-dot--us' }));
+      else g.appendChild(s('circle', { cx: cx, cy: cy, r: r, class: 'dash-dot dash-dot--' + p.role }));
+      if (clamped) { var ar = s('path', { d: 'M' + (cx + Math.min(r, 6) + 3) + ' ' + (cy - 4) + 'l6 4-6 4z', class: 'dash-off' }); g.appendChild(ar); }
+      tipAt(g, function () { return [p.name + (p.slug === 'us' ? '' : ' · ' + ROLE[p.role]), 'Growth ' + pct(p.p.growth) + (clamped && p.p.growth > x1 ? ' (off the scale)' : '') + ': ' + (p.p.growth_label || ''), 'Margin ' + pctPlain(p.p.margin) + ': ' + (p.p.margin_label || ''), 'Revenue ' + usd(p.p.usd) + (p.p.usd_label ? ': ' + p.p.usd_label : '')]; });
+      g.addEventListener('click', function () { select(p.slug, false); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.slug, false); } });
+      marks.appendChild(g);
+      if (p.slug === 'us' || state.sel === p.slug || (p.p.relevance >= 4) || (p.p.usd || 0) > maxUsd * 0.3) labels.push({ p: p, cx: cx, cy: cy, r: p.slug === 'us' ? 10 : r });
+    });
+    labels.sort(function (a, b) { return (b.p.slug === 'us') - (a.p.slug === 'us') || (b.p.slug === state.sel) - (a.p.slug === state.sel); });
+    labels.forEach(function (l) {
+      var txt = l.p.slug === 'us' ? 'Us' : l.p.name.replace(/ (Group|International|Industries|Tire and Technology|Group AB)$/,'');
+      var w = txt.length * 6.6 + 4, hgt = 14;
+      var tries = [{ x: l.cx + l.r + 4, y: l.cy - 7, a: 'start' }, { x: l.cx - l.r - 4 - w, y: l.cy - 7, a: 'end' }, { x: l.cx - w / 2, y: l.cy - l.r - 16, a: 'middle' }, { x: l.cx - w / 2, y: l.cy + l.r + 2, a: 'middle' }];
+      for (var i = 0; i < tries.length; i++) {
+        var b = { x: tries[i].x, y: tries[i].y, w: w, h: hgt };
+        if (!fits(b)) continue;
+        placed.push(b);
+        var tx = tries[i].a === 'start' ? b.x : tries[i].a === 'end' ? b.x + w : b.x + w / 2;
+        var t = s('text', { x: tx, y: b.y + 11, class: 'dash-lbl' + (l.p.slug === 'us' ? ' dash-lbl--us' : ''), 'text-anchor': tries[i].a }); t.textContent = txt; svg.appendChild(t);
+        break;
+      }
+    });
+    wrap.appendChild(svg);
+    var foot = h('p', { class: 'dash-note' }, ['Margins are as each company reports them, so EBITDA (us, Kordsa, SASA, Lenzing, Magnera, Fibertex, Reliance) sits higher than EBIT for the same business. Growth beyond ' + pct(x1) + ' is drawn at the edge with an arrow. ' + (D.rates || '')]);
+    mxCard.appendChild(foot);
+    if (off.length) {
+      var p = h('p', { class: 'dash-note' }, ['Not plotted, no comparable margin or growth: ']);
+      off.forEach(function (c, i) { p.appendChild(h('button', { type: 'button', class: 'dash-link', text: c.name, onclick: function () { select(c.slug, false); } })); if (i < off.length - 1) p.appendChild(document.createTextNode(', ')); });
+      mxCard.appendChild(p);
+    }
+  }
+
+  // --- Company panel -------------------------------------------------------------------------------------------------
+  function drawPanel() {
+    panel.textContent = '';
+    var c = pick(state.sel) || own();
+    if (!c || !c.p) { panel.appendChild(h('p', { class: 'rd-faint', text: 'Pick a company on the matrix, the heatmap or the feed to see its profile.' })); return; }
+    var p = c.p, isUs = c.slug === 'us';
+    panel.appendChild(h('p', { class: 'dash-panel__kicker', text: isUs ? 'Our position' : ROLE[c.role] + (c.country ? ', ' + c.country : '') }));
+    panel.appendChild(h('h3', { text: c.name }));
+    var tags = h('p', { class: 'dash-panel__tags' });
+    if (p.signal) tags.appendChild(badge(p.signal));
+    if (p.posture) tags.appendChild(h('span', { class: 'dash-tag dash-tag--posture', text: POSTURE[p.posture] }));
+    if (p.relevance) { var rel = h('span', { class: 'dash-rel', title: 'Relevance to us: ' + p.relevance + ' of 5', 'aria-label': 'Relevance to us: ' + p.relevance + ' of 5' }); for (var i = 1; i <= 5; i++) rel.appendChild(h('i', { class: i <= p.relevance ? 'on' : '' })); tags.appendChild(h('span', { class: 'dash-tag' }, ['Relevance ', rel])); }
+    if (tags.childNodes.length) panel.appendChild(tags);
+    if (p.headline) panel.appendChild(h('p', { class: 'dash-panel__head', text: p.headline }));
+    var dl = h('dl', { class: 'dash-facts' });
+    [['Revenue', usd(p.usd), p.usd_label], ['Growth', pct(p.growth), p.growth_label], ['Margin', pctPlain(p.margin), p.margin_label]].forEach(function (f) { dl.appendChild(h('div', null, [h('dt', { text: f[0] }), h('dd', null, [f[1], f[2] ? h('span', { text: f[2] }) : null])])); });
+    panel.appendChild(dl);
+    if (isUs && p.units) { var u = h('ul', { class: 'dash-own' }); Object.keys(p.units).forEach(function (k) { if (!D.bu || D.bu === k) u.appendChild(h('li', { text: p.units[k] })); }); panel.appendChild(u); }
+    var sw = h('div', { class: 'dash-swot' });
+    [['strengths', isUs ? 'Our strengths' : 'Their strengths'], ['weaknesses', isUs ? 'Our weaknesses' : 'Their weaknesses'], ['opportunities', 'Opportunities for us'], ['threats', 'Threats to us']].forEach(function (q) {
+      var items = p[q[0]] || [];
+      if (!items.length) return;
+      sw.appendChild(h('div', { class: 'dash-swot__q dash-swot__q--' + q[0] }, [h('p', { class: 'dash-swot__h', text: q[1] }), h('ul', null, items.map(function (t) { return h('li', { text: t }); }))]));
+    });
+    if (sw.childNodes.length) panel.appendChild(sw);
+    var mv = D.moves.filter(function (m) { return m.co === c.slug; });
+    if (mv.length) {
+      panel.appendChild(h('p', { class: 'dash-swot__h', text: 'Recent moves' }));
+      panel.appendChild(h('ul', { class: 'dash-pmoves' }, mv.slice(0, 4).map(function (m) { return h('li', null, [badge(m.impact), ' ', m.title, ' ', h('span', { class: 'rd-faint', text: m.date ? day(m.date) : m.period || '' })]); })));
+    }
+    panel.appendChild(h('p', { class: 'dash-panel__foot' }, [isUs ? (p.source ? h('a', { href: p.source, target: '_blank', rel: 'noopener noreferrer', text: 'IVL 2025 annual report' }) : null) : h('a', { href: '/companies/' + c.slug, text: 'Reports and figures for ' + c.name }), isUs ? null : h('button', { type: 'button', class: 'dash-link', text: 'Back to our position', onclick: function () { select('us', false); } })]));
+  }
+
+  // --- Competitive position heatmap ----------------------------------------------------------------------------------
+  function drawHeatmap() {
+    hmCard.textContent = '';
+    if (state.role === 'customer') { hmCard.hidden = true; return; }
+    hmCard.hidden = false;
+    var rows = D.companies.filter(function (c) { return c.p && c.p.scores && c.role !== 'customer'; });
+    var us = own();
+    var avg = function (sc) { var v = D.axes.map(function (a) { return sc[a[0]]; }).filter(function (x) { return x != null; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : 0; };
+    var key = state.sort;
+    rows.sort(function (a, b) { return (key === 'avg' ? avg(b.p.scores) - avg(a.p.scores) : (b.p.scores[key] || 0) - (a.p.scores[key] || 0)) || a.name.localeCompare(b.name); });
+    if (us && us.p.scores) rows.unshift(us);
+    hmCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'hm-h', text: 'Competitive position' })]));
+    hmCard.appendChild(h('p', { class: 'dash-note', text: 'Claude\'s reading of each competitor\'s latest reports, 1 (weak) to 5 (strong), with our own row on top for comparison. Click a column to sort, a row for the profile.' }));
+    if (rows.length < 2) { hmCard.appendChild(h('p', { class: 'rd-faint', text: 'No competitor scored in this view yet.' })); return; }
+    var t = h('table', { class: 'dash-heat' });
+    var hr = h('tr', null, [h('th', { scope: 'col', text: 'Company' })]);
+    D.axes.concat([['avg', 'Average', 'Mean of the six scores']]).forEach(function (a) {
+      var b = h('button', { type: 'button', class: 'dash-sort', 'aria-pressed': String(key === a[0]), title: a[2], text: a[1], onclick: function () { state.sort = a[0]; drawHeatmap(); } });
+      hr.appendChild(h('th', { scope: 'col', 'aria-sort': key === a[0] ? 'descending' : null }, [b]));
+    });
+    t.appendChild(h('thead', null, [hr]));
+    var tb = h('tbody');
+    rows.forEach(function (c) {
+      var isUs = c.slug === 'us';
+      var name = h('button', { type: 'button', class: 'dash-link', text: isUs ? 'Us: ' + c.name.replace(/ \(us\)$/, '') : c.name, onclick: function () { select(c.slug, false); } });
+      var tr = h('tr', { class: (isUs ? 'is-us' : '') + (state.sel === c.slug ? ' is-sel' : '') }, [h('th', { scope: 'row' }, [name])]);
+      D.axes.forEach(function (a) {
+        var v = c.p.scores[a[0]], ref = us && us.p.scores ? us.p.scores[a[0]] : null;
+        var td = h('td', { class: 'dash-cell' + (v ? ' dash-q' + v : ''), tabindex: '0', text: v ? String(v) : '–' });
+        tipAt(td, function () { return [c.name + ' · ' + a[1] + ': ' + (v || 'n/a') + ' of 5', a[2], isUs || ref == null || !v ? '' : v > ref ? 'Stronger than us (' + ref + ')' : v < ref ? 'Weaker than us (' + ref + ')' : 'Level with us (' + ref + ')'].filter(Boolean); });
+        tr.appendChild(td);
+      });
+      tr.appendChild(h('td', { class: 'dash-avg', text: avg(c.p.scores).toFixed(1) }));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    hmCard.appendChild(h('div', { class: 'dash-scroll' }, [t]));
+    var leg = h('p', { class: 'dash-scale', 'aria-hidden': 'true' }, ['Weak ']);
+    for (var i = 1; i <= 5; i++) leg.appendChild(h('span', { class: 'dash-q' + i, text: String(i) }));
+    leg.appendChild(document.createTextNode(' Strong'));
+    hmCard.appendChild(leg);
+  }
+
+  // --- Table view ----------------------------------------------------------------------------------------------------
+  function drawTable() {
+    var open = tblCard.open;
+    tblCard.textContent = '';
+    tblCard.appendChild(h('summary', { text: 'Table view of the profiles' }));
+    var rows = profiled().slice().sort(function (a, b) { return (b.p.usd || 0) - (a.p.usd || 0); });
+    var us = own(); if (us) rows.unshift(us);
+    var t = h('table', { class: 'co-table dash-table' });
+    t.appendChild(h('thead', null, [h('tr', null, ['Company', 'Role', 'Revenue', 'Growth', 'Margin', 'Posture', 'Signal', 'Relevance'].map(function (x, i) { return h('th', { scope: 'col', class: i > 1 && i < 5 ? 'num' : null, text: x }); }))]));
+    t.appendChild(h('tbody', null, rows.map(function (c) {
+      return h('tr', null, [h('th', { scope: 'row' }, [c.slug === 'us' ? c.name : h('a', { href: '/companies/' + c.slug, text: c.name })]), h('td', { text: c.slug === 'us' ? 'Us' : ROLE[c.role] }), h('td', { class: 'num', text: usd(c.p.usd) }), h('td', { class: 'num', title: c.p.growth_label || '', text: pct(c.p.growth) }), h('td', { class: 'num', title: c.p.margin_label || '', text: pctPlain(c.p.margin) }), h('td', { text: POSTURE[c.p.posture] || '' }), h('td', { text: SIGNAL[c.p.signal] || '' }), h('td', { text: c.p.relevance ? c.p.relevance + ' of 5' : '' })]);
+    })));
+    tblCard.appendChild(h('div', { class: 'dash-scroll' }, [t]));
+    tblCard.open = open;
+  }
+
+  function select(slug, scroll) {
+    state.sel = slug;
+    drawMatrix(); drawPanel(); drawHeatmap();
+    if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function draw() {
+    roleBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-role') === state.role)); });
+    var c = pick(state.sel);
+    if (state.sel !== 'us' && (!c || !roleOk(c.role))) state.sel = 'us';
+    drawKpis(); drawFeed(); drawInsights(); drawMatrix(); drawPanel(); drawHeatmap(); drawTable();
+  }
+  draw();
+  var rw = 0, timer;
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { if (Math.abs(root.clientWidth - rw) > 20) { rw = root.clientWidth; drawMatrix(); } }, 150); });
+  rw = root.clientWidth;
+})();

@@ -169,7 +169,7 @@ test('seed: applied once, in one transaction, and the pages then show the editio
 test('companies: the list is seeded once, shown per business unit, and editable in the admin', async () => {
   const { forgetCompanies } = await import('../worker/companies/db.js');
   const co = (await import('../worker/companies/seed.json', { with: { type: 'json' } })).default;
-  forgetSeed(); forgetCompanies();
+  forgetSeed(); forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
   const env = mkEnv();
   const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
   const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
@@ -208,13 +208,13 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   await post('/admin/companies/delete', { id: String(c.id) });
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports WHERE company_id = ?`).bind(c.id).first()).c, 0);
   // A second start does not load the list again.
-  forgetCompanies();
+  forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
   await get('/companies');
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c, n);
 });
 
 test('seed: company reports become evidence on the trends, with no orphan link', async () => {
-  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies();
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
   const env = mkEnv();
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
   const one = (sql) => env.DB.prepare(sql).first();
@@ -224,4 +224,45 @@ test('seed: company reports become evidence on the trends, with no orphan link',
   assert.equal((await one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W49'`)).c, 15);
   const r = await worker.fetch(new Request(B + '/radar/tyre-demand-moves-east'), env, ctx);
   assert.match(await r.text(), /What customers and competitors reported/);
+});
+
+test('companies dashboard: profiles, moves and insights are seeded once, drawn from embedded data, and editable', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const { forgetStrategy } = await import('../worker/companies/strategy.js');
+  const st = (await import('../worker/companies/strategy.json', { with: { type: 'json' } })).default;
+  forgetSeed(); forgetCompanies(); forgetStrategy();
+  const env = mkEnv();
+  const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
+  const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  const html = await (await get('/companies')).text();
+  const m = /<script type="application\/json" id="co-dash-data">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(m, 'dashboard data embedded');
+  assert.match(html, /\/companies-dash\.js/);
+  const d = JSON.parse(m[1]);
+  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length);
+  assert.equal(d.moves.length, st.moves.length);
+  assert.ok(d.moves.every((x) => /^https?:/.test(x.url)), 'every move has a source');
+  assert.equal(d.own.margin, 4.7);
+  const auto = JSON.parse(/id="co-dash-data">([\s\S]*?)<\/script>/.exec(await (await get('/companies?bu=automotive')).text())[1]);
+  assert.ok(auto.moves.length && auto.moves.every((x) => x.unit === 'automotive'));
+  // Admin: profile, move, insight, own profile.
+  const c = await env.DB.prepare(`SELECT id FROM co_companies WHERE slug = 'michelin'`).first();
+  assert.equal((await get(`/admin/companies/edit?id=${c.id}`, auth)).status, 200);
+  assert.equal((await get('/admin/companies/strategy', auth)).status, 200);
+  await post('/admin/companies/profile', { company: String(c.id), usd: '30', growth: '-2', margin: '11', posture: 'retrench', signal: 'threat', relevance: '5', strengths: 'One\nTwo' });
+  await post('/admin/companies/move/save', { company: String(c.id), title: 'Test move closes a plant', kind: 'closure', impact: 'threat', severity: '3', unit: 'automotive', date: '2026-11-20' });
+  await post('/admin/companies/insight/save', { title: 'Test insight', text: 'Words.', unit: '', companies: 'michelin', sort: '0' });
+  await post('/admin/companies/own', { name: 'IVL Fibers (us)', usd: '2.9', growth: '-11.7', margin: '5.1' });
+  const d2 = JSON.parse(/id="co-dash-data">([\s\S]*?)<\/script>/.exec(await (await get('/companies')).text())[1]);
+  assert.equal(d2.companies.find((x) => x.slug === 'michelin').p.usd, 30);
+  assert.deepEqual(d2.companies.find((x) => x.slug === 'michelin').p.strengths, ['One', 'Two']);
+  assert.ok(d2.moves.some((x) => x.title === 'Test move closes a plant'));
+  assert.ok(d2.insights.some((x) => x.title === 'Test insight'));
+  assert.equal(d2.own.margin, 5.1);
+  // A second start does not load the seed again.
+  forgetStrategy();
+  await get('/companies');
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_moves`).first()).c, st.moves.length + 1);
+  forgetCompanies(); forgetStrategy();
 });
