@@ -1,0 +1,18 @@
+{
+  "name": "fibers-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fibers Radar: an internal radar of the lasting shifts in polyester fibres, nonwovens and their raw materials.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node worker/admin-kit/check.mjs && node --test 'test/*.test.js'"
+  },
+  "devDependencies": {
+    "wrangler": "^4.164.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
