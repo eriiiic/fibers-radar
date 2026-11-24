@@ -108,3 +108,10 @@ export function trendReports(rows) {
   if (!rows.length) return '';
   return `<section aria-labelledby="co-h"><h2 id="co-h">What customers and competitors reported</h2><ul class="rd-evidence">${rows.map((r) => `<li${r.stance === 'challenges' ? ' class="rd-evidence--against"' : ''}><p class="rd-faint">${esc(ROLES[r.role] ?? '')}, ${esc(KINDS[r.kind] ?? r.kind)} ${esc(r.period)}${r.stance === 'challenges' ? ', cuts against the trend' : ''}</p><p><a href="/companies/${esc(r.company_slug)}">${esc(r.company)}</a>${figure(r) ? `: ${figure(r)}` : ''}</p>${r.takeaways[0] ? `<p class="rd-evidence__what">${esc(r.takeaways[0])}</p>` : ''}</li>`).join('')}</ul></section>`;
 }
+
+const IMPACT = { threat: 'Threat', opportunity: 'Opportunity', watch: 'To watch' };
+/** The block on a trend page: the key moves of customers and competitors that bear on it. */
+export function trendMoves(rows) {
+  if (!rows.length) return '';
+  return `<section aria-labelledby="mv-h"><h2 id="mv-h">Customer and competitor moves on this trend</h2><ul class="rd-evidence">${rows.map((m) => `<li><p class="rd-faint">${esc(IMPACT[m.impact] ?? '')} for us${m.date ? `, ${esc(fmtDay(m.date))}` : m.period ? `, ${esc(m.period)}` : ''}</p><p><a href="/companies/${esc(m.company_slug)}">${esc(m.company)}</a>: ${esc(m.title)}${m.url ? ` ${ext(m.url, 'Source')}` : ''}</p>${m.means ? `<p class="rd-evidence__what">${esc(m.means)}</p>` : ''}</li>`).join('')}</ul><p class="rd-more"><a href="/companies">All moves on the strategic dashboard</a></p></section>`;
+}

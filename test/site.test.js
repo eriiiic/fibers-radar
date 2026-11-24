@@ -266,3 +266,123 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_moves`).first()).c, st.moves.length + 1);
   forgetCompanies(); forgetStrategy();
 });
+
+test('companies refresh: names match as whole words, plain rules word a move, and the calendar gates the run', async () => {
+  const { matcher, matchCompany, ruleMove, refreshDue } = await import('../worker/companies/refresh.js');
+  const cos = [{ name: 'Goodyear' }, { name: 'SRF' }, { name: 'Shenzhou International' }, { name: 'Hankook Tire and Technology' }, { name: 'Lear' }];
+  assert.equal(matchCompany('Goodyear to close Danville plant', cos)?.name, 'Goodyear');
+  assert.equal(matchCompany('shenzhou builds in Vietnam', cos)?.name, 'Shenzhou International');
+  assert.equal(matchCompany('Hankook posts record sales', cos)?.name, 'Hankook Tire and Technology');
+  assert.equal(matchCompany('Tyre makers learn from surfboards', cos), null, 'no match inside another word, short names keep their case');
+  assert.equal(matchCompany('SRF expands belting fabric', cos)?.name, 'SRF');
+  assert.equal(matcher('AB'), null);
+  assert.equal(ruleMove({ title: 'Goodyear to close its plant', signal: null }).kind, 'closure');
+  assert.equal(ruleMove({ title: 'X', signal: 'Kolon builds a new plant in Vietnam' }).kind, 'capacity');
+  assert.equal(ruleMove({ title: 'Brand reports sales', analysis_json: '{"board_implication":"Less yarn."}' }).means, 'Less yarn.');
+  const s = { co_refresh: 'on', day: 3, co_refresh_month: '2026-11' };
+  assert.equal(refreshDue(s, new Date('2026-11-20T00:00:00Z')), false, 'done this month');
+  assert.equal(refreshDue(s, new Date('2026-12-02T00:00:00Z')), false, 'before the day');
+  assert.equal(refreshDue(s, new Date('2026-12-03T00:00:00Z')), true);
+  assert.equal(refreshDue({ ...s, co_refresh: 'off' }, new Date('2026-12-03T00:00:00Z')), false);
+});
+
+test('companies refresh: radar signals become moves once, by the model or by rules, and moves can feed the radar', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const { forgetStrategy } = await import('../worker/companies/strategy.js');
+  const { refreshCompanies } = await import('../worker/companies/refresh.js');
+  forgetSeed(); forgetCompanies(); forgetStrategy();
+  const env = mkEnv();
+  const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
+  const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+  const data = async (p = '/companies') => JSON.parse(/id="co-dash-data">([\s\S]*?)<\/script>/.exec(await (await get(p)).text())[1]);
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  const before = (await data()).moves.length;
+  const item = (id, url, title, signal) => env.DB.prepare(`INSERT INTO radar_items (id, url, url_key, title, title_key, status, signal, analysis_json, published_at, collected_at) VALUES (?, ?, ?, ?, ?, 'kept', ?, ?, '2026-11-22', datetime('now'))`).bind(id, url, url, title, title.toLowerCase(), signal, JSON.stringify({ what_changed: signal, board_implication: 'Cord volume moves.' })).run();
+  await item(90001, 'https://news.example/goodyear-danville', 'Goodyear to close Danville tyre plant', 'Goodyear closes its Danville plant in 2027');
+  await item(90002, 'https://news.example/nothing', 'Oil prices rise again', 'Brent up 4%');
+  const trend = await env.DB.prepare(`SELECT id, slug FROM radar_trends WHERE status = 'live' LIMIT 1`).first();
+  await env.DB.prepare(`INSERT INTO radar_trend_items (trend_id, item_id, stance) VALUES (?, 90001, 'supports')`).bind(trend.id).run();
+  // Not due: the month is marked as done.
+  await env.DB.prepare(`INSERT INTO radar_settings (key, value) VALUES ('co_refresh_month', ?)`).bind(new Date().toISOString().slice(0, 7)).run();
+  assert.equal((await refreshCompanies(env)).ran, false);
+  // Forced, with a model that words the move.
+  let asked = '';
+  env.AI = { run: async (_m, o) => { asked = o.messages[1].content; return { response: JSON.stringify({ moves: [{ id: 90001, kind: 'closure', impact: 'threat', severity: 3, unit: 'automotive', title: 'Goodyear closes its Danville tyre plant in 2027', means: 'One fewer US cord customer site.' }, { id: 5, kind: 'deal', impact: 'watch', severity: 1, unit: '', title: 'Invented', means: 'x' }] }), usage: { prompt_tokens: 100, completion_tokens: 50 } }; } };
+  let r = await refreshCompanies(env, { force: true });
+  assert.deepEqual([r.ran, r.found, r.added, r.ai], [true, 1, 1, true], r.note);
+  assert.match(asked, /id 90001 \| Goodyear \(customer/);
+  let d = await data();
+  assert.equal(d.moves.length, before + 1);
+  const mv = d.moves.find((m) => m.title === 'Goodyear closes its Danville tyre plant in 2027');
+  assert.deepEqual([mv.impact, mv.severity, mv.unit, mv.auto, mv.date], ['threat', 3, 'automotive', true, '2026-11-22']);
+  assert.ok(mv.trends.includes(trend.slug), 'the move carries the trend the radar tied to the same signal');
+  assert.ok(d.trends[trend.slug].name);
+  assert.match(await (await get(`/radar/${trend.slug}`)).text(), /Goodyear closes its Danville tyre plant in 2027/);
+  // Again: nothing new, no duplicate.
+  r = await refreshCompanies(env, { force: true });
+  assert.equal(r.added, 0);
+  // Dismissed in the admin: gone from the dashboard, and the next refresh does not bring it back.
+  const row = await env.DB.prepare(`SELECT id, company_id FROM co_moves WHERE item_id = 90001`).first();
+  await post('/admin/companies/move/delete', { id: String(row.id), company: String(row.company_id) });
+  assert.equal((await data()).moves.length, before);
+  assert.equal((await refreshCompanies(env, { force: true })).added, 0);
+  // No model, and new moves wait for approval.
+  delete env.AI;
+  await post('/admin/companies/refresh/settings', { co_refresh: 'on', co_refresh_auto: 'off', co_refresh_feed: 'off', co_refresh_day: '31' });
+  assert.equal((await env.DB.prepare(`SELECT value FROM radar_settings WHERE key = 'co_refresh_day'`).first()).value, '28');
+  await item(90003, 'https://news.example/kordsa', 'Kordsa to build a new plant in Indonesia', null);
+  r = await post('/admin/companies/refresh', {});
+  assert.equal(r.status, 303);
+  const p = await env.DB.prepare(`SELECT id, status, kind, impact, added_by FROM co_moves WHERE item_id = 90003`).first();
+  assert.deepEqual([p.status, p.kind, p.impact, p.added_by], ['proposed', 'capacity', 'watch', 'refresh']);
+  assert.equal((await data()).moves.length, before, 'a proposed move is not shown');
+  assert.match(await (await get('/admin/companies/strategy', auth)).text(), /Waiting for approval \(1\)/);
+  await post('/admin/companies/move/approve', { id: String(p.id) });
+  assert.equal((await data()).moves.length, before + 1);
+  // Dashboard to radar: a move's source joins the radar's reading queue once.
+  const src = await env.DB.prepare(`SELECT m.id, m.url FROM co_moves m WHERE m.url IS NOT NULL AND m.item_id IS NULL AND NOT EXISTS (SELECT 1 FROM radar_items i WHERE i.url = m.url) LIMIT 1`).first();
+  await post('/admin/companies/move/radar', { id: String(src.id) });
+  const q = await env.DB.prepare(`SELECT status, manual, reason FROM radar_items WHERE url = ?`).bind(src.url).first();
+  assert.deepEqual([q.status, q.manual], ['shortlisted', 1]);
+  const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM radar_items`).first()).c;
+  await post('/admin/companies/move/radar', { id: String(src.id) });
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM radar_items`).first()).c, n);
+  forgetCompanies(); forgetStrategy();
+});
+
+test('companies dashboard script: draws every section from the embedded data without a browser', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const { forgetStrategy } = await import('../worker/companies/strategy.js');
+  const { readFileSync } = await import('node:fs');
+  const vm = await import('node:vm');
+  forgetSeed(); forgetCompanies(); forgetStrategy();
+  const env = mkEnv();
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  const src = readFileSync(new URL('../public/companies-dash.js', import.meta.url), 'utf8');
+  // A DOM just large enough for the script: elements keep children, attributes, text and listeners.
+  const mk = (tag) => {
+    const e = { tag, children: [], attrs: {}, listeners: {}, style: {}, className: '', hidden: false, open: false, clientWidth: 900, offsetWidth: 100, offsetHeight: 40, _t: '',
+      appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k] ?? null; },
+      addEventListener(k, f) { (this.listeners[k] ??= []).push(f); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 10, height: 10 }), scrollIntoView() {},
+      querySelectorAll(sel) { const out = []; const walk = (n) => { for (const c of n.children ?? []) { if (c.tag === sel) out.push(c); walk(c); } }; walk(this); return out; },
+      get childNodes() { return this.children; }, get textContent() { return this._t + this.children.map((c) => c.textContent ?? '').join(''); }, set textContent(v) { this._t = String(v); this.children = []; } };
+    return e;
+  };
+  for (const path of ['/companies', '/companies?bu=automotive', '/companies?bu=lifestyle', '/companies?bu=nonwovens']) {
+    const html = await (await worker.fetch(new Request(B + path), env, ctx)).text();
+    const json = /id="co-dash-data">([\s\S]*?)<\/script>/.exec(html)[1];
+    const root = mk('section'), dataEl = mk('script'); dataEl._t = json;
+    const document = { getElementById: (id) => (id === 'co-dash' ? root : id === 'co-dash-data' ? dataEl : null), createElement: mk, createElementNS: (_n, t) => mk(t), createTextNode: (t) => ({ textContent: String(t) }), body: mk('body'), documentElement: { clientWidth: 1200 } };
+    vm.runInNewContext(src, { document, window: { addEventListener() {}, scrollX: 0, scrollY: 0 }, location: {}, setTimeout, clearTimeout, console });
+    const text = root.textContent;
+    for (const h of ['Strategic dashboard', 'What changed that matters most', 'Key moves', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Table view of the profiles']) assert.ok(text.includes(h), `${path}: ${h}`);
+    assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: no stray value`);
+    // Every control answers a click without throwing.
+    const walk = (n, f) => { for (const c of n.children ?? []) { f(c); walk(c, f); } };
+    const clicks = []; walk(root, (c) => { if (c.listeners?.click) clicks.push(c); });
+    assert.ok(clicks.length > 30);
+    for (const c of clicks.slice(0, 60)) for (const f of c.listeners.click) f({ preventDefault() {} });
+    assert.ok(!/undefined|NaN/.test(root.textContent), `${path}: still clean after clicks`);
+  }
+  forgetCompanies(); forgetStrategy();
+});
