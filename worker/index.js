@@ -2,6 +2,7 @@
 //
 //   GET  /                      -> /radar
 //   GET  /radar, /radar/<trend>, /radar/edition/<week>, /radar/feed.xml   the radar's pages (worker/radar/public.js)
+//   GET  /companies, /companies/<slug>   customers and competitors: what their reports say (worker/companies/)
 //   *    /admin, /admin/*       the radar's back office (password: secret ADMIN_PASSWORD, user name "admin")
 //   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition)
 //
@@ -10,6 +11,7 @@
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
 import { adminRoute, isAdmin } from './admin/index.js';
 import { radarRoute } from './radar/public.js';
+import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
 import { applySeed } from './seed.js';
 
@@ -37,6 +39,7 @@ async function route(request, env, ctx) {
     const r = await radarRoute(request, env, url, url.searchParams.has('preview') && (await isAdmin(request, env)));
     if (r) return r;
   }
+  if (p === '/companies' || p.startsWith('/companies/')) return companiesRoute(request, env, url);
   return env.ASSETS.fetch(request);
 }
 
