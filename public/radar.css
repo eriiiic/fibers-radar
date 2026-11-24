@@ -268,3 +268,15 @@ h1 + .rd-move { margin: 0.6rem 0 0; }
 .rd-prose p { font-size: 1.04rem; }
 .rd-cadence { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--rd-ink-faint); }
 @media print { .top nav, .theme, .rd-hero__mark { display: none; } }
+
+/* Business-unit filter on the radar, and the unit chips on a trend page. */
+.rd-bu{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem}
+.rd-bu a{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border:1px solid var(--rd-rule);border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;color:inherit;background:transparent}
+.rd-bu a span{font-weight:500;font-size:.8rem;opacity:.7}
+.rd-bu a:hover{border-color:var(--color-primary)}
+.rd-bu a.on{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-primary-content)}
+.rd-bu a:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.rd-bu__about{max-width:70ch;margin:0 0 1.25rem;font-size:.95rem}
+.rd-buview[hidden]{display:none}
+.rd-chip{display:inline-block;padding:.15rem .6rem;border:1px solid var(--rd-rule);border-radius:999px;font-size:.85rem;text-decoration:none;color:inherit;margin:.15rem .15rem 0 0}
+.rd-chip:hover{border-color:var(--color-primary)}

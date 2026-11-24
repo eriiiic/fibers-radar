@@ -11,6 +11,7 @@
  * An internal tool: never indexed (noindex on every page, X-Robots-Tag on every answer, robots.txt closed).
  */
 import { GROUPS, LENS, RINGS, SITE as PROFILE } from './defaults.js';
+import { UNITS, packHref } from './packs.js';
 import { parse } from '../admin-kit/radar-db.js';
 import { LEVEL_LABEL } from '../admin-kit/radar-confidence.js';
 import {
@@ -19,6 +20,8 @@ import {
 } from '../admin-kit/radar-public.js';
 
 const NAME = PROFILE.public.name;
+/** The business units a trend is tagged for (the engine's "packs"). */
+const unitsOf = (t) => arr(t.packs).map(String);
 const long = (s) => (String(s ?? '').length > 34 ? ' class="rd-h1--long"' : '');
 
 function radarHome(latest, trends, past, big) {
@@ -27,13 +30,24 @@ function radarHome(latest, trends, past, big) {
     ? `<section class="rd-view" aria-labelledby="view-h"><p class="rd-kicker">In preparation</p><h2 id="view-h">The first edition is being written</h2><div class="rd-prose"><p>The sources are being read and the first signals weighed. The radar, its trends and the first edition appear here once it is published.</p></div></section>`
     : `<section class="rd-view" aria-labelledby="view-h"><p class="rd-kicker">Latest edition, ${esc(fmtDay(latest.published_at))}</p><h2 id="view-h">${esc(latest.title)}</h2><div class="rd-prose">${paras(latest.view)}</div>
 <p class="rd-more"><a href="${weekUrl(esc(latest.week))}">Read the full edition: patterns and what moved</a></p></section>`;
+  // The radar through each business unit: the same trends, narrowed to those tagged for it. All variants are in the
+  // page; the buttons (and ?bu=automotive in the address) choose which one shows.
+  const views = [{ slug: '', title: 'All business units', list: trends }, ...UNITS.map((u) => ({ slug: u.slug, title: u.title, about: u.about, list: trends.filter((t) => unitsOf(t).includes(u.slug)) }))];
+  const filter = trends.length ? `<nav class="rd-bu" aria-label="Business unit">${views.map((v, i) => `<a href="${v.slug ? packHref(v.slug) : '/radar'}" data-bu="${v.slug}"${i ? '' : ' class="on" aria-current="true"'}>${esc(v.slug ? UNITS.find((u) => u.slug === v.slug).short : 'All')} <span>${v.list.length}</span></a>`).join('')}</nav>` : '';
   const bars = weightBars(trends, numbers);
   const side = `<aside class="rd-side">${big && latest ? bigStoryCard(latest.week, big.focus) : ''}${bars ? `<section class="rd-weight" aria-labelledby="weight-h"><h2 id="weight-h">Where the weight is</h2><p class="rd-weight__intro">Evidence behind each trend over recent weeks, strongest first, and which way it is heading.</p>${bars}</section>` : ''}</aside>`;
+  const map = (v, i) => {
+    const n = numbered(v.list);
+    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}
+${v.list.length ? `<div class="rd-map__grid"><div class="rd-map__chart">${radarSvg(n.sorted, n.numbers)}${legend('rd-legend')}</div><div class="rd-map__lists">${ringLists(n.sorted, n.numbers)}</div></div>` : ''}</div>`;
+  };
+  const maps = views.map(map).join('\n');
+  const script = `<script>(function(){var q=new URLSearchParams(location.search).get("bu")||"";function show(b){var ok=false;document.querySelectorAll(".rd-buview").forEach(function(v){var on=v.dataset.bu===b;v.hidden=!on;ok=ok||on});if(!ok)return show("");document.querySelectorAll(".rd-bu a").forEach(function(a){var on=a.dataset.bu===b;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}document.querySelectorAll(".rd-bu a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.bu);history.replaceState(null,"",a.getAttribute("href"))})});if(q)show(q)})()</script>`;
   const archive = past.length ? `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><ul>${past.map((e) => `<li><a href="${weekUrl(esc(e.week))}">${esc(e.title)}</a> <span class="rd-faint">${esc(fmtDay(e.published_at))}</span></li>`).join('')}</ul></section>`
     : `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><p>Earlier editions are listed here once there is more than one.</p></section>`;
   const body = `<div class="rd-top">${view}${side}</div>
 ${trends.length ? `<section class="rd-map" aria-labelledby="map-h"><div class="rd-map__head"><h2 id="map-h">The radar</h2><p class="rd-map__intro">Each point is a lasting shift we track. The closer to the centre, the sooner it needs a decision; the larger the dot, the more evidence behind it.${momentumNote(trends)}</p></div>
-<div class="rd-map__grid"><div class="rd-map__chart">${radarSvg(sorted, numbers)}${legend('rd-legend')}</div><div class="rd-map__lists">${ringLists(sorted, numbers)}</div></div></section>
+${filter}${maps}${script}</section>
 ` : ''}<div class="rd-foot">${archive}<section class="rd-how" aria-labelledby="how-h"><h2 id="how-h">How it is built</h2><p>Every day the radar reads trade press for fibres, nonwovens, textiles, chemicals and recycling, price reporters, regulators, trade authorities, industry associations and company newsrooms. It sets aside market-size reports, product launches and single-day price moves, keeps only what points to lasting change, tests it against the common view, and updates the trends. A trend’s weight grows with evidence and fades without it, so the radar changes by degrees. Every source is linked and none is reproduced. Public sources only.</p></section>
 <section aria-labelledby="read-h"><h2 id="read-h">How to read the rings</h2><p>${['act', 'prepare', 'watch'].map((k) => `<strong>${esc(ringLabel(k))}.</strong> ${esc(RINGS[k].text)}`).join(' ')}</p></section></div>`;
   return {
@@ -52,7 +66,7 @@ async function trendPage(db, t) {
     return `<li${e.stance === 'challenges' ? ' class="rd-evidence--against"' : ''}><p class="rd-faint">${esc(fmtDay(e.published_at || e.collected_at))}, ${esc(e.source ?? '')}${e.stance === 'challenges' ? ', cuts against the trend' : ''}</p><p><a href="${esc(e.url)}" rel="nofollow noopener noreferrer" target="_blank">${esc(e.signal || e.title)}</a></p>${a.what_changed ? `<p class="rd-evidence__what">${esc(a.what_changed)}</p>` : ''}</li>`;
   }).join('')}</ul></section>` : '';
   const sec = (id, h, inner) => (inner ? `<section aria-labelledby="${id}"><h2 id="${id}">${h}</h2>${inner}</section>` : '');
-  const facts = `<dl class="rd-facts"><div><dt>Ring</dt><dd><span class="rd-key rd-key--${esc(t.ring)}"></span>${esc(ringLabel(t.ring))}</dd></div><div><dt>Area</dt><dd>${esc(GROUPS[t.grp] ?? '')}</dd></div>${t.horizon ? `<div><dt>Horizon</dt><dd>${esc(t.horizon)}</dd></div>` : ''}<div><dt>Momentum</dt><dd>${momentumTag(t)}</dd></div>${conf ? `<div style="grid-column:1/-1"><dt>Confidence</dt><dd style="display:block">${esc(LEVEL_LABEL[conf.level])}<span class="meta-faint" style="display:block;font-size:.85em">${esc(conf.why)}</span></dd></div>` : ''}</dl>`;
+  const facts = `<dl class="rd-facts"><div><dt>Ring</dt><dd><span class="rd-key rd-key--${esc(t.ring)}"></span>${esc(ringLabel(t.ring))}</dd></div><div><dt>Area</dt><dd>${esc(GROUPS[t.grp] ?? '')}</dd></div>${t.horizon ? `<div><dt>Horizon</dt><dd>${esc(t.horizon)}</dd></div>` : ''}<div><dt>Momentum</dt><dd>${momentumTag(t)}</dd></div>${unitsOf(t).length ? `<div style="grid-column:1/-1"><dt>Business units</dt><dd style="display:block">${UNITS.filter((u) => unitsOf(t).includes(u.slug)).map((u) => `<a class="rd-chip" href="${packHref(u.slug)}">${esc(u.title)}</a>`).join(' ')}</dd></div>` : ''}${conf ? `<div style="grid-column:1/-1"><dt>Confidence</dt><dd style="display:block">${esc(LEVEL_LABEL[conf.level])}<span class="meta-faint" style="display:block;font-size:.85em">${esc(conf.why)}</span></dd></div>` : ''}</dl>`;
   const chart = w ? weightChart(w.history) : '';
   const body = `<div class="rd-two">
 <div class="rd-main rd-prose">
