@@ -46,7 +46,8 @@ test('profile: everything the engine reads is there and consistent', () => {
   assert.deepEqual(Object.keys(P.RINGS), ['act', 'prepare', 'watch']);
   for (const r of P.ROLES) { assert.ok(P.PROMPTS[r]?.length > 200, `prompt ${r}`); assert.ok(P.MODELS[r]?.length, `models ${r}`); assert.ok(P.ROLE_INFO[r], `info ${r}`); }
   assert.ok(P.GROUPS[P.SITE.defaultGroup]);
-  assert.equal(P.RADAR_PACKS.length, 0, 'no packs, no premium, no payments');
+  assert.deepEqual(P.RADAR_PACKS.map((p) => p.slug), ['automotive', 'lifestyle', 'nonwovens'], 'the three business units, not products');
+  assert.equal(P.packHref('automotive'), '/radar?bu=automotive');
   assert.match(P.SITE.public.indexMeta, /noindex/);
   for (const g of Object.keys(P.GROUPS)) { assert.ok(P.PROMPTS.scout.includes(g)); assert.ok(P.PROMPTS.strategist.includes(g)); assert.ok(P.SITE.public.svg.labels[g]); }
 });
@@ -128,6 +129,8 @@ test('seed: applied once, in one transaction, and the pages then show the editio
   assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /<svg class="rd-svg"/);
+  for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.match(html, new RegExp(`class="rd-buview" data-bu="${u}" hidden`), `view for ${u}`);
+  assert.match(html, /<nav class="rd-bu"/);
   assert.match(html, /noindex/);
   assert.doesNotMatch(html, /__RADAR_/);
   const t = env.DB.raw.prepare(`SELECT slug FROM radar_trends WHERE status = 'live' LIMIT 1`).get();

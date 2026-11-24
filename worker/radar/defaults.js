@@ -168,7 +168,7 @@ FOR EACH TREND RETURN
 - horizon: "0-1 years" for act, "1-3 years" for prepare, "3-10 years" for watch.
 - movement: "new" for a created trend, "in" if it moves to a nearer ring, "out" if it moves to a further ring or is retired, "steady" otherwise.
 - signal_ids and challenge_ids: every created, updated or moved trend needs evidence.
-- packs: always an empty list.
+- packs: the business units the trend (or story) matters to, from: automotive, lifestyle, nonwovens. Give one or two when it clearly belongs there (tyre plants: automotive; diapers and wipes: nonwovens; apparel brands: lifestyle); give all three only for a shift along the whole chain (a raw material, an energy cost, a duty on PTA). Never leave it empty.
 - rationale: one or two sentences on why this action, in this edition, naming the evidence.
 For a created, updated or moved trend also write:
 - shift: what is changing, two or three sentences. The first sentence must stand alone, under 25 words.
@@ -214,7 +214,7 @@ Return:
 - signposts: two or three observable developments that will show which way this goes.
 - our_view: two or three sentences: our judgement, grounded in the material, where it differs from the common reading.
 - related_trends: slugs of radar trends this touches (from TRENDS), if any.
-- packs: always an empty list.
+- packs: the business units the trend (or story) matters to, from: automotive, lifestyle, nonwovens. Give one or two when it clearly belongs there (tyre plants: automotive; diapers and wipes: nonwovens; apparel brands: lifestyle); give all three only for a shift along the whole chain (a raw material, an energy cost, a duty on PTA). Never leave it empty.
 Between 450 and 800 words in all. No legal advice, no investment advice, nothing about the Indorama Ventures share, and nothing that suggests contact or alignment with a competitor.`,
 
   reviewer: `ROLE: REVIEWER. You are an independent editor checking a draft before a human approves it: usually the strategist's edition, sometimes the big story. Read it as a sceptical commercial director and a careful compliance officer would.
@@ -326,8 +326,8 @@ export const SITE = {
   /** Checked in code in every edition (styleCheck). */
   banned: /\b(revolutionary|game[- ]changer|unprecedented|seismic|transformative|paradigm|landscape|navigate|leverage|robust|holistic|rapidly evolving|in today's world|it remains to be seen|double-edged|wake-up call|seamless|headwinds?|tailwinds?)\b/gi,
   advice: { re: /\b(agree|align|coordinate|co-ordinate) (with|on) .{0,40}\b(competitors?|rivals?)\b|\b(buy|sell|hold) (the |ivl |indorama ventures )?(shares?|stock)\b/i, problem: 'Suggests alignment with a competitor, or reads as investment advice', fix: 'Say what the business should check, model or prepare on its own; say nothing about the share.' },
-  packsIntro: 'PACKS (none: this radar links to no product; return an empty packs list for every trend)',
-  storyPacksIntro: 'PACKS (none: return an empty packs list)',
+  packsIntro: 'BUSINESS UNITS (use these slugs in "packs" to say which business units a trend matters to; these are not products)',
+  storyPacksIntro: 'BUSINESS UNITS (use these slugs in "packs" to say which business units the story matters to)',
   technologyTest: false,
   monthly: { decisions: 'For the business', owner: 'Owner' },
   /** The pages (admin-kit radar-public.js): addresses, names and the diagram. Internal: never indexed. */
@@ -344,7 +344,7 @@ export const SITE = {
     site: 'Fibers Radar', name: NAME, publicUrl: '/radar',
     why: 'Why it matters to the Fibers business', implication: 'What it affects', lens: 'For the business', lensFallback: 'strategy',
     questions: 'Questions for the leadership team',
-    packs: 'Packs (not used on this radar)', packsHint: 'This radar links to no product: leave empty',
+    packs: 'Business units', packsHint: 'Who should read this trend: Automotive, Lifestyle, Nonwovens and hygiene. Hold Ctrl or Cmd to pick more than one',
     deskAngle: 'What should the Fibers business take from this, beyond the headlines?', storyExample: 'e.g. A large Chinese PTA producer delays its new line',
     sourceLens: 'Why it helps the Fibers business', sourceLensExample: 'e.g. weekly PX, PTA and MEG price notes',
     feedbackExample: 'For example: a market-size report, not a real signal; the quote does not support the claim',
