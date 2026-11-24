@@ -74,7 +74,14 @@ export function cleanOwn(o = {}) {
   const p = cleanProfile(o);
   const units = {};
   for (const u of UNIT_SLUGS) { const t = clip(o.units?.[u] ?? o[`unit_${u}`], 300); if (t) units[u] = t; }
-  return { ...p, name: clip(o.name, 80) || 'IVL Fibers (us)', units, source: /^https:\/\//.test(String(o.source ?? '')) ? clip(o.source, 600) : null };
+  // Our figures per business unit, for the matrix when a unit is selected: same fields as a company's profile.
+  const bu = {};
+  for (const u of UNIT_SLUGS) {
+    const src = o.bu?.[u] ?? { usd: o[`bu_${u}_usd`], usd_label: o[`bu_${u}_usd_label`], growth: o[`bu_${u}_growth`], growth_label: o[`bu_${u}_growth_label`], margin: o[`bu_${u}_margin`], margin_label: o[`bu_${u}_margin_label`] };
+    const c = cleanProfile(src);
+    if (c.usd != null || c.growth != null || c.margin != null) bu[u] = { usd: c.usd, usd_label: c.usd_label, growth: c.growth, growth_label: c.growth_label, margin: c.margin, margin_label: c.margin_label };
+  }
+  return { ...p, name: clip(o.name, 80) || 'IVL Fibers (us)', units, bu, source: /^https:\/\//.test(String(o.source ?? '')) ? clip(o.source, 600) : null };
 }
 
 /** Creates the tables and, once, loads Claude's first version. Safe to call on every request. */
@@ -93,6 +100,9 @@ export async function ensureStrategy(db) {
     strategy.insights.forEach((i, n) => { const x = cleanInsight({ ...i, sort: n }); st.push(db.prepare(`INSERT INTO co_insights (unit, title, text, companies, sort, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`).bind(x.unit, x.title, x.text, x.companies, x.sort)); });
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
+  // Our per-unit figures came after the first version: added once to our saved profile if it has none.
+  const own = await getOwn(db);
+  if (own && !own.bu && strategy.own.bu) await saveOwn(db, cleanOwn({ ...own, bu: strategy.own.bu })).run();
   // The monthly refresh only reads radar signals newer than this mark: what the radar held when the dashboard was
   // first written is already in it.
   await db.prepare(`INSERT INTO radar_settings (key, value, updated_at) SELECT 'co_refresh_since', CAST(COALESCE(MAX(id), 0) AS TEXT), datetime('now') FROM radar_items WHERE true ON CONFLICT(key) DO NOTHING`).run();

@@ -61,7 +61,33 @@
    "Fibers EBITDA margin of 4.7% is below every competitor with a comparable margin except Kolon (3.2%, group operating).",
    "Mobility EBITDA almost halved in 2025; the Q3 2026 report blames Chinese tyre-cord overcapacity."
   ],
-  "source": "https://hub.optiwise.io/storage/5/annual-report/2025/ivl-or2025-en.pdf"
+  "source": "https://hub.optiwise.io/storage/5/annual-report/2025/ivl-or2025-en.pdf",
+  "bu": {
+   "automotive": {
+    "usd": 0.8,
+    "usd_label": "Mobility revenue FY2025, THB 27,731m (IVL fact sheet, 1Q26 edition)",
+    "growth": -11.9,
+    "growth_label": "Mobility revenue FY2025 against 2024 (THB 31,486m)",
+    "margin": 5.7,
+    "margin_label": "Mobility EBITDA margin FY2025 (1,581 on 27,731 THB m)"
+   },
+   "lifestyle": {
+    "usd": 1.19,
+    "usd_label": "Lifestyle revenue FY2025, THB 41,086m (IVL fact sheet, 1Q26 edition)",
+    "growth": -26.8,
+    "growth_label": "Lifestyle revenue FY2025 against 2024 (THB 56,119m)",
+    "margin": 4.6,
+    "margin_label": "Lifestyle EBITDA margin FY2025 (1,891 on 41,086 THB m)"
+   },
+   "nonwovens": {
+    "usd": 0.95,
+    "usd_label": "Hygiene revenue FY2025, THB 32,684m (IVL fact sheet, 1Q26 edition)",
+    "growth": 26.2,
+    "growth_label": "Hygiene revenue FY2025 against 2024 (THB 25,898m)",
+    "margin": 3.1,
+    "margin_label": "Hygiene EBITDA margin FY2025 (1,011 on 32,684 THB m)"
+   }
+  }
  },
  "profiles": [
   {

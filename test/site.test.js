@@ -244,6 +244,8 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   assert.equal(d.moves.length, st.moves.length);
   assert.ok(d.moves.every((x) => /^https?:/.test(x.url)), 'every move has a source');
   assert.equal(d.own.margin, 4.7);
+  assert.deepEqual(['automotive', 'lifestyle', 'nonwovens'].map((u) => d.own.bu[u].margin), [5.7, 4.6, 3.1], 'our figures per business unit');
+  assert.equal(d.own.bu.nonwovens.growth, 26.2);
   const auto = JSON.parse(/id="co-dash-data">([\s\S]*?)<\/script>/.exec(await (await get('/companies?bu=automotive')).text())[1]);
   assert.ok(auto.moves.length && auto.moves.every((x) => x.unit === 'automotive'));
   // Admin: profile, move, insight, own profile.
@@ -377,6 +379,8 @@ test('companies dashboard script: draws every section from the embedded data wit
     const text = root.textContent;
     for (const h of ['Strategic dashboard', 'Our position at a glance', 'Strengths', 'Weaknesses', 'Opportunities', 'Threats', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Table view of the profiles']) assert.ok(text.includes(h), `${path}: ${h}`);
     assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: no stray value`);
+    if (path.includes('automotive')) assert.ok(text.includes('Our Mobility unit rank'), 'us placed with the unit figures');
+    if (path === '/companies') assert.ok(text.includes('Our three units') && text.includes('Fibers, all units'));
     // Every control answers a click without throwing.
     const walk = (n, f) => { for (const c of n.children ?? []) { f(c); walk(c, f); } };
     const clicks = []; walk(root, (c) => { if (c.listeners?.click) clicks.push(c); });

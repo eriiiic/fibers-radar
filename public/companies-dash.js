@@ -17,7 +17,8 @@
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SVGNS = 'http://www.w3.org/2000/svg';
 
-  var state = { role: '', impact: '', trend: '', showAll: false, sel: 'us', sort: 'avg', tsort: 'usd', tdir: -1 };
+  var state = { role: '', impact: '', trend: '', showAll: false, sel: 'us', sort: 'avg', tsort: 'usd', tdir: -1, mx: 'competitor', zoom: null, hide: {}, units: true };
+  var BU_NAME = { automotive: 'Mobility', lifestyle: 'Lifestyle', nonwovens: 'Hygiene' };
   var TR = D.trends || {};
   var bySlug = {};
   D.companies.forEach(function (c) { bySlug[c.slug] = c; });
@@ -68,8 +69,11 @@
 
   // The companies on the matrix and in the table: those with a profile, in scope, role filter applied. Plus us.
   function profiled() { return D.companies.filter(function (c) { return c.p && roleOk(c.role); }); }
-  function own() { return D.own ? { slug: 'us', name: D.own.name || 'IVL Fibers (us)', role: 'us', units: [], p: D.own } : null; }
-  function pick(slug) { return slug === 'us' ? own() : bySlug[slug]; }
+  // Us: the whole Fibers segment, or, when the page is for one business unit, that unit's own figures.
+  function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) if (b[k] != null) o[k] = b[k]; return o; }
+  function ownUnit(u) { var b = D.own && D.own.bu && D.own.bu[u]; return b ? { slug: 'us-' + u, name: 'IVL Fibers: ' + BU_NAME[u], short: BU_NAME[u], unit: u, role: 'us', units: [u], p: merge(D.own, b) } : null; }
+  function own() { if (!D.own) return null; var u = D.bu && ownUnit(D.bu); return u ? merge(u, { slug: 'us', name: 'IVL Fibers: ' + BU_NAME[D.bu] }) : { slug: 'us', name: D.own.name || 'IVL Fibers (us)', role: 'us', units: [], p: D.own }; }
+  function pick(slug) { return slug === 'us' ? own() : /^us-/.test(slug) ? ownUnit(slug.slice(3)) : bySlug[slug]; }
 
   // --- Layout --------------------------------------------------------------------------------------------------------
   var scopeName = D.bu ? UNIT[D.bu] : 'all three business units';
@@ -207,45 +211,85 @@
     return scoped().filter(function (m) { return m.impact === impact && (!state.trend || (m.trends || []).indexOf(state.trend) >= 0); })
       .sort(function (a, b) { return b.severity - a.severity || String(b.date || '').localeCompare(String(a.date || '')); });
   }
-  function drill(d, scroll) { state.drill = d; drawSwot(); drawDrill(); if (scroll && root.clientWidth < 1000) drillCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  function drill(d, scroll) { state.drill = d; drawSwot(); drawDrill(); if (scroll) drillCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   function isOn(d) { var c = state.drill || {}; return c.type === d.type && c.impact === d.impact && c.kind === d.kind && c.id === d.id && c.own === d.own; }
   function moveBox(impact, title, sub) {
     var mv = movesOf(impact), box = h('section', { class: 'dash-sw4 dash-sw4--' + impact });
     box.appendChild(h('button', { type: 'button', class: 'dash-sw4__h', 'aria-pressed': String(isOn({ type: 'moves', impact: impact })), onclick: function () { drill({ type: 'moves', impact: impact }, true); } }, [icon(impact), h('span', { class: 'dash-sw4__t', text: title }), h('span', { class: 'dash-sw4__n', text: String(mv.length) })]));
-    box.appendChild(h('p', { class: 'dash-sw4__sub', text: sub }));
-    if (!mv.length) { box.appendChild(h('p', { class: 'rd-faint', text: 'None in this view.' })); return box; }
+    if (!mv.length) { box.appendChild(h('p', { class: 'dash-sw4__sub', text: sub })); box.appendChild(h('p', { class: 'rd-faint', text: 'None in this view.' })); return box; }
+    // Who and where: from competitors or customers, high-impact count, business units.
+    var fromC = mv.filter(function (m) { return m.role !== 'customer'; }).length, fromK = mv.filter(function (m) { return m.role === 'customer'; }).length, hi = mv.filter(function (m) { return m.severity === 3; }).length;
+    var bu = {}; mv.forEach(function (m) { if (m.unit) bu[m.unit] = (bu[m.unit] || 0) + 1; });
+    var meta = [sub + '.', hi ? hi + ' rated high.' : '', (fromC && fromK ? fromC + ' from competitors, ' + fromK + ' from customers.' : '')].filter(Boolean).join(' ');
+    box.appendChild(h('p', { class: 'dash-sw4__sub', text: meta }));
+    if (!D.bu && Object.keys(bu).length) box.appendChild(h('p', { class: 'dash-sw4__bu' }, Object.keys(bu).sort(function (a, b) { return bu[b] - bu[a]; }).map(function (u) { return h('a', { class: 'dash-tag', href: '?bu=' + u + '#co-dash', title: 'Open the ' + BU_NAME[u] + ' view', text: BU_NAME[u] + ' ' + bu[u] }); })));
     var by = {}; mv.forEach(function (m) { by[m.kind] = (by[m.kind] || 0) + 1; });
     var kinds = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), max = by[kinds[0]];
     var bars = h('ul', { class: 'dash-kbars' });
-    kinds.slice(0, 5).forEach(function (k) {
+    kinds.slice(0, 6).forEach(function (k) {
       bars.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-kbar', 'aria-pressed': String(isOn({ type: 'moves', impact: impact, kind: k })), 'aria-label': KIND[k] + ': ' + by[k] + '. Show them.', onclick: function () { drill({ type: 'moves', impact: impact, kind: k }, true); } },
         [h('span', { class: 'dash-kbar__l', text: KIND[k] }), h('span', { class: 'dash-kbar__track' }, [h('span', { class: 'dash-kbar__fill', style: 'width:' + Math.round(by[k] / max * 100) + '%' })]), h('span', { class: 'dash-kbar__n', text: String(by[k]) })])]));
     });
-    box.appendChild(bars);
     var top = h('ul', { class: 'dash-sw4__top' });
-    mv.slice(0, 3).forEach(function (m) {
-      top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item', 'aria-pressed': String(isOn({ type: 'moves', impact: impact, id: m.id })), title: m.title, onclick: function () { drill({ type: 'moves', impact: impact, id: m.id }, true); } }, [h('strong', { text: m.company }), h('span', { text: ' ' + m.title.replace(new RegExp('^' + m.company.split(' ')[0] + '\\S*\\s+', 'i'), '') })])]));
+    mv.slice(0, 4).forEach(function (m) {
+      top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item dash-sw4__item--move', 'aria-pressed': String(isOn({ type: 'moves', impact: impact, id: m.id })), onclick: function () { drill({ type: 'moves', impact: impact, id: m.id }, true); } }, [
+        h('span', { class: 'dash-sw4__line' }, [h('strong', { text: m.company }), ' ' + m.title.replace(new RegExp('^' + m.company.split(' ')[0] + '\\S*\\s+', 'i'), '')]),
+        m.means ? h('span', { class: 'dash-sw4__means', text: 'For us: ' + m.means }) : null,
+        h('span', { class: 'dash-sw4__meta' }, [m.date ? day(m.date) : (m.period || ''), m.severity === 3 ? h('span', { class: 'dash-tag dash-tag--key', text: 'High' }) : null]),
+      ])]));
     });
-    box.appendChild(top);
+    box.appendChild(h('div', { class: 'dash-sw4__body' }, [bars, top]));
+    if (mv.length > 4) box.appendChild(h('button', { type: 'button', class: 'dash-link dash-sw4__all', text: 'All ' + mv.length + ' ' + title.toLowerCase(), onclick: function () { drill({ type: 'moves', impact: impact }, true); } }));
     return box;
+  }
+  // Rank of our score among the competitors scored (1 = strongest), for the score lines.
+  function scoreRank(axis, v) {
+    var peers = D.companies.filter(function (c) { return c.p && c.p.scores && c.role !== 'customer' && c.p.scores[axis] != null; });
+    return { rank: peers.filter(function (c) { return c.p.scores[axis] > v; }).length + 1, of: peers.length + 1 };
   }
   function ownBox(key, title, sub) {
     var o = D.own || {}, items = o[key] || [], sc = o.scores || {}, strong = key === 'strengths';
     var box = h('section', { class: 'dash-sw4 dash-sw4--' + key });
     box.appendChild(h('button', { type: 'button', class: 'dash-sw4__h', 'aria-pressed': String(isOn({ type: 'own', own: key })), onclick: function () { drill({ type: 'own', own: key }, true); } }, [h('span', { class: 'dash-sw4__t', text: title }), h('span', { class: 'dash-sw4__n', text: String(items.length) })]));
     box.appendChild(h('p', { class: 'dash-sw4__sub', text: sub }));
-    var chips = h('p', { class: 'dash-scores' });
-    D.axes.forEach(function (a) { var v = sc[a[0]]; if (v == null || (strong ? v < 4 : v > 2)) return; chips.appendChild(h('span', { class: 'dash-score dash-q' + v, title: a[2], text: a[1] + ' ' + v + '/5' })); });
+    var chips = h('ul', { class: 'dash-scorel' });
+    D.axes.forEach(function (a) {
+      var v = sc[a[0]]; if (v == null || (strong ? v < 4 : v > 2)) return;
+      var rk = scoreRank(a[0], v);
+      chips.appendChild(h('li', null, [h('span', { class: 'dash-score dash-q' + v, text: v + '/5' }), h('span', null, [h('strong', { text: a[1] + '. ' }), a[2] + '. ', h('span', { class: 'rd-faint', text: 'Rank ' + rk.rank + ' of ' + rk.of + ' with the competitors scored.' })])]));
+    });
     if (chips.childNodes.length) box.appendChild(chips);
     var top = h('ul', { class: 'dash-sw4__top' });
-    items.slice(0, 3).forEach(function (t) { top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item', title: t, text: t, onclick: function () { drill({ type: 'own', own: key }, true); } })])); });
+    items.forEach(function (t) { top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item dash-sw4__item--wrap', text: t, onclick: function () { drill({ type: 'own', own: key }, true); } })])); });
     box.appendChild(top);
     return box;
+  }
+  // Our numbers: the segment and each unit, against the competitor median margin. A unit opens its own view.
+  function ownStrip() {
+    if (!D.own) return null;
+    var comps = D.companies.filter(function (c) { return c.p && c.role !== 'customer' && c.p.margin != null; }).map(function (c) { return c.p.margin; });
+    var med = median(comps);
+    var wrapS = h('div', { class: 'dash-ownwrap' });
+    var strip = h('ul', { class: 'dash-ownstrip', 'aria-label': 'Our numbers, FY2025' });
+    var cell = function (label, p, href, on) {
+      var d = med == null ? null : Math.round((p.margin - med) * 10) / 10;
+      return h('li', null, [h('a', { class: 'dash-ownstrip__c' + (on ? ' is-on' : ''), href: href, 'aria-current': on ? 'page' : null, title: [p.usd_label, p.growth_label, p.margin_label].filter(Boolean).join('. ') }, [
+        h('span', { class: 'dash-ownstrip__l', text: label }), h('span', { class: 'dash-ownstrip__v', text: usd(p.usd) }),
+        h('span', { class: 'dash-ownstrip__k' }, [h('span', { class: p.growth < 0 ? 'is-down' : 'is-up', text: (p.growth < 0 ? '▼ ' : '▲ ') + pct(p.growth) }), ' revenue']),
+        h('span', { class: 'dash-ownstrip__k' }, [h('strong', { text: pctPlain(p.margin) }), ' margin', d != null ? h('span', { class: d < 0 ? 'is-down' : 'is-up', text: ', ' + (d >= 0 ? '+' : '−') + Math.abs(d) + ' pts vs median' }) : null]),
+      ])]);
+    };
+    strip.appendChild(cell('Fibers, all units', D.own, '?#co-dash', !D.bu));
+    Object.keys(BU_NAME).forEach(function (u) { var x = ownUnit(u); if (x) strip.appendChild(cell(BU_NAME[u], x.p, '?bu=' + u + '#co-dash', D.bu === u)); });
+    wrapS.appendChild(strip);
+    if (med != null) wrapS.appendChild(h('p', { class: 'dash-note', text: 'Our numbers, FY2025 (EBITDA margin). Median of the ' + comps.length + ' competitors with a comparable margin: ' + pctPlain(Math.round(med * 10) / 10) + '. A unit opens its own view.' }));
+    return wrapS;
   }
   function drawSwot() {
     swotCard.textContent = '';
     swotCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'swot-h', text: 'Our position at a glance' }), h('span', { class: 'rd-faint dash-hint', text: 'Click any box, bar or line for the detail' })]));
     if (state.trend && TR[state.trend]) swotCard.appendChild(h('p', { class: 'dash-filterline' }, ['Only moves on the radar trend “' + TR[state.trend].name + '”. ', h('button', { type: 'button', class: 'dash-link', text: 'Show all', onclick: function () { state.trend = ''; drawTrends(); drawSwot(); drawDrill(); } })]));
+    var strip = ownStrip(); if (strip) swotCard.appendChild(strip);
     swotCard.appendChild(h('div', { class: 'dash-swot4' }, [ownBox('strengths', 'Strengths', 'What we have, from our own numbers'), ownBox('weaknesses', 'Weaknesses', 'Where we trail competitors'), moveBox('opportunity', 'Opportunities', 'Moves that open volume, price or an account'), moveBox('threat', 'Threats', 'Moves that take volume, price or an account')]));
     var w = movesOf('watch');
     if (w.length) {
@@ -300,70 +344,173 @@
   }
 
   // --- Positioning matrix --------------------------------------------------------------------------------------------
-  var GX = [-15, 35];
-  function drawMatrix() {
-    mxCard.textContent = '';
-    mxCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'mx-h', text: 'Positioning: growth against margin' })]));
-    mxCard.appendChild(h('p', { class: 'dash-note', text: 'Each bubble is a company: across, its latest reported growth; up, its latest operating, EBIT or EBITDA margin; size, revenue in USD. Click a bubble for its profile.' }));
-    var pts = profiled().filter(function (c) { return c.p.growth != null && c.p.margin != null; });
-    var us = own();
-    if (us && us.p.growth != null && us.p.margin != null) pts.push(us);
-    var off = profiled().filter(function (c) { return c.p.growth == null || c.p.margin == null; });
-    var legend = h('ul', { class: 'dash-legend', 'aria-label': 'Legend' });
-    [['customer', 'Customer'], ['competitor', 'Competitor'], ['both', 'Customer and competitor']].forEach(function (r) {
-      if (pts.some(function (p) { return p.role === r[0]; })) legend.appendChild(h('li', null, [h('span', { class: 'dash-sw dash-sw--' + r[0], 'aria-hidden': 'true' }), r[1]]));
-    });
-    if (us) legend.appendChild(h('li', null, [h('span', { class: 'dash-sw dash-sw--us', 'aria-hidden': 'true' }), 'Us (Fibers segment)']));
-    legend.appendChild(h('li', { class: 'rd-faint', text: 'Bubble size: revenue' }));
-    mxCard.appendChild(legend);
-    var wrap = h('div', { class: 'dash-plot' });
-    mxCard.appendChild(wrap);
-    var W = Math.max(280, wrap.clientWidth || mxCard.clientWidth - 32), H = W < 520 ? 320 : 420;
-    var M = { l: 44, r: 14, t: 14, b: 40 };
-    var xs = pts.map(function (p) { return p.p.growth; }), ys = pts.map(function (p) { return p.p.margin; });
+  // Competitors or customers, one view at a time (a company that is both shows in each). Us only among competitors:
+  // the whole segment, or the business unit the page is for; on the all-units page our three units can be shown too.
+  // Zoom: drag a box over the chart (mouse or pen), double-click a spot, or use the buttons; a tap or click on a
+  // bubble opens its profile beside the chart.
+  var GX = [-30, 35];
+  var mxBox = null; // the plot's size and scales of the last draw, for the brush
+  function mxPoints() {
+    var role = state.mx;
+    var cos = D.companies.filter(function (c) { return c.p && (c.role === role || c.role === 'both'); });
+    var pts = cos.filter(function (c) { return c.p.growth != null && c.p.margin != null && !state.hide[c.role]; });
+    var off = cos.filter(function (c) { return c.p.growth == null || c.p.margin == null; });
+    var us = [];
+    if (role === 'competitor' && !state.hide.us) {
+      var o = own();
+      if (o && o.p.growth != null && o.p.margin != null) us.push(o);
+      if (!D.bu && state.units) Object.keys(BU_NAME).forEach(function (u) { var x = ownUnit(u); if (x && x.p.growth != null && x.p.margin != null) us.push(x); });
+    }
+    return { pts: pts, us: us, off: off, all: cos };
+  }
+  function mxDomain(all) {
+    var xs = all.map(function (p) { return p.p.growth; }), ys = all.map(function (p) { return p.p.margin; });
     var x0 = Math.max(GX[0], Math.min(-10, Math.floor(Math.min.apply(null, xs.concat([0])) / 5) * 5)), x1 = Math.min(GX[1], Math.max(10, Math.ceil(Math.max.apply(null, xs.concat([0])) / 5) * 5));
     var y0 = Math.min(0, Math.floor(Math.min.apply(null, ys.concat([0])) / 5) * 5), y1 = Math.max(20, Math.ceil(Math.max.apply(null, ys.concat([0])) / 5) * 5);
-    var X = function (v) { return M.l + (Math.max(x0, Math.min(x1, v)) - x0) / (x1 - x0) * (W - M.l - M.r); };
-    var Y = function (v) { return H - M.b - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0) * (H - M.t - M.b); };
-    var maxUsd = Math.max.apply(null, pts.map(function (p) { return p.p.usd || 0; }).concat([1]));
-    var R = function (p) { return Math.max(5, Math.sqrt((p.p.usd || 0) / maxUsd) * (W < 520 ? 20 : 28)); };
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'dash-svg', role: 'img', 'aria-label': 'Scatter of ' + pts.length + ' companies by growth and margin. The table view below lists the same values.' });
-    var stepX = (x1 - x0) > 30 ? 10 : 5;
-    for (var gx = Math.ceil(x0 / stepX) * stepX; gx <= x1; gx += stepX) {
-      svg.appendChild(s('line', { x1: X(gx), x2: X(gx), y1: M.t, y2: H - M.b, class: gx === 0 ? 'dash-axis0' : 'dash-grid' }));
-      var tx = s('text', { x: X(gx), y: H - M.b + 16, class: 'dash-tick', 'text-anchor': 'middle' }); tx.textContent = pct(gx); svg.appendChild(tx);
+    return { x0: x0, x1: x1, y0: y0, y1: y1 };
+  }
+  function niceStep(span) { var raw = span / 6, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+  function zoomTo(z) {
+    var d = mxBox && mxBox.base;
+    if (!d || !z) { state.zoom = null; drawMatrix(); return; }
+    // Never closer than 2 points of growth by 1 of margin, never wider than the full view.
+    var cx = (z.x0 + z.x1) / 2, cy = (z.y0 + z.y1) / 2, w = Math.max(2, Math.min(d.x1 - d.x0, z.x1 - z.x0)), hh = Math.max(1, Math.min(d.y1 - d.y0, z.y1 - z.y0));
+    var n = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - hh / 2, y1: cy + hh / 2 };
+    var full = w >= d.x1 - d.x0 - 1e-9 && hh >= d.y1 - d.y0 - 1e-9;
+    state.zoom = full ? null : n;
+    drawMatrix();
+  }
+  function zoomBy(f, at) {
+    var z = state.zoom || (mxBox && mxBox.base);
+    if (!z) return;
+    var c = at || { x: (z.x0 + z.x1) / 2, y: (z.y0 + z.y1) / 2 };
+    zoomTo({ x0: c.x - (z.x1 - z.x0) * f / 2, x1: c.x + (z.x1 - z.x0) * f / 2, y0: c.y - (z.y1 - z.y0) * f / 2, y1: c.y + (z.y1 - z.y0) * f / 2 });
+  }
+  function shortName(n) { return n.replace(/ (Group|International|Industries|Tire and Technology|Group AB|Corporation|Holdings)$/, ''); }
+  function gapLine(p, ref) {
+    if (!ref || p.role === 'us') return '';
+    var dg = Math.round((p.p.growth - ref.p.growth) * 10) / 10, dm = Math.round((p.p.margin - ref.p.margin) * 10) / 10;
+    return 'Against ' + (ref.short ? 'our ' + ref.short : 'us') + ': margin ' + (dm >= 0 ? '+' : '−') + Math.abs(dm) + ' pts, growth ' + (dg >= 0 ? '+' : '−') + Math.abs(dg) + ' pts';
+  }
+  function drawMatrix() {
+    mxCard.textContent = '';
+    var P = mxPoints(), base = mxDomain(P.pts.concat(P.us)), z = state.zoom || base, zoomed = !!state.zoom;
+    var ref = P.us[0] || null;
+    var headRow = h('div', { class: 'dash-card__head' }, [h('h3', { id: 'mx-h', text: 'Positioning: growth against margin' })]);
+    var tog = h('div', { class: 'dash-seg dash-seg--sm', role: 'group', 'aria-label': 'Companies on the chart' });
+    [['competitor', 'Competitors'], ['customer', 'Customers']].forEach(function (r) {
+      tog.appendChild(h('button', { type: 'button', 'aria-pressed': String(state.mx === r[0]), text: r[1], onclick: function () { if (state.mx === r[0]) return; state.mx = r[0]; state.zoom = null; state.hide = {}; drawMatrix(); } }));
+    });
+    headRow.appendChild(tog);
+    mxCard.appendChild(headRow);
+    mxCard.appendChild(h('p', { class: 'dash-note', text: (state.mx === 'competitor'
+      ? 'Competitors against us' + (D.bu ? ' (our ' + BU_NAME[D.bu] + ' unit)' : '') + ': across, latest reported growth; up, latest operating, EBIT or EBITDA margin; size, revenue in USD.'
+      : 'Customers: across, latest reported growth; up, latest margin; size, revenue in USD. A growing, profitable customer can pay for quality; a squeezed one pushes on price.') + ' Drag a box or double-click to zoom; click a bubble for its profile.' }));
+
+    // Controls: legend items switch a group on and off; zoom buttons.
+    var bar = h('div', { class: 'dash-mxbar' });
+    var legend = h('ul', { class: 'dash-legend', 'aria-label': 'Legend: click to show or hide' });
+    var groups = state.mx === 'competitor' ? [['competitor', 'Competitor'], ['both', 'Also a customer']] : [['customer', 'Customer'], ['both', 'Also a competitor']];
+    groups.forEach(function (r) {
+      if (!P.all.some(function (c) { return c.role === r[0]; })) return;
+      legend.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-legbtn', 'aria-pressed': String(!state.hide[r[0]]), onclick: function () { state.hide[r[0]] = !state.hide[r[0]]; drawMatrix(); } }, [h('span', { class: 'dash-sw dash-sw--' + r[0], 'aria-hidden': 'true' }), r[1]])]));
+    });
+    if (state.mx === 'competitor' && D.own) {
+      legend.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-legbtn', 'aria-pressed': String(!state.hide.us), onclick: function () { state.hide.us = !state.hide.us; drawMatrix(); } }, [h('span', { class: 'dash-sw dash-sw--us', 'aria-hidden': 'true' }), D.bu ? 'Us: ' + BU_NAME[D.bu] : 'Us (Fibers segment)'])]));
+      if (!D.bu && D.own.bu && !state.hide.us) legend.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-legbtn', 'aria-pressed': String(state.units), onclick: function () { state.units = !state.units; drawMatrix(); } }, [h('span', { class: 'dash-sw dash-sw--usu', 'aria-hidden': 'true' }), 'Our three units'])]));
     }
-    for (var gy = y0; gy <= y1; gy += 5) {
-      svg.appendChild(s('line', { x1: M.l, x2: W - M.r, y1: Y(gy), y2: Y(gy), class: gy === 0 ? 'dash-axis0' : gy === 10 ? 'dash-ref' : 'dash-grid' }));
-      var ty = s('text', { x: M.l - 6, y: Y(gy) + 4, class: 'dash-tick', 'text-anchor': 'end' }); ty.textContent = gy + '%'; svg.appendChild(ty);
+    legend.appendChild(h('li', null, [h('span', { class: 'dash-sw dash-sw--med', 'aria-hidden': 'true' }), 'Median of those shown']));
+    bar.appendChild(legend);
+    var zb = h('div', { class: 'dash-zoom', role: 'group', 'aria-label': 'Zoom' }, [
+      h('button', { type: 'button', 'aria-label': 'Zoom in', title: 'Zoom in', text: '+', onclick: function () { zoomBy(0.6); } }),
+      h('button', { type: 'button', 'aria-label': 'Zoom out', title: 'Zoom out', text: '−', disabled: zoomed ? null : 'disabled', onclick: function () { zoomBy(1 / 0.6); } }),
+      h('button', { type: 'button', text: 'Show all', disabled: zoomed ? null : 'disabled', onclick: function () { zoomTo(null); } }),
+    ]);
+    bar.appendChild(zb);
+    mxCard.appendChild(bar);
+
+    var wrap = h('div', { class: 'dash-plot' });
+    mxCard.appendChild(wrap);
+    var W = Math.max(280, wrap.clientWidth || mxCard.clientWidth - 32), H = W < 520 ? 340 : 460;
+    var M = { l: 44, r: 14, t: 14, b: 40 };
+    var X = function (v) { return M.l + (v - z.x0) / (z.x1 - z.x0) * (W - M.l - M.r); };
+    var Y = function (v) { return H - M.b - (v - z.y0) / (z.y1 - z.y0) * (H - M.t - M.b); };
+    var inv = function (px, py) { return { x: z.x0 + (px - M.l) / (W - M.l - M.r) * (z.x1 - z.x0), y: z.y0 + (H - M.b - py) / (H - M.t - M.b) * (z.y1 - z.y0) }; };
+    mxBox = { base: base, inv: inv, M: M, W: W, H: H };
+    var all = P.pts.concat(P.us);
+    var maxUsd = Math.max.apply(null, P.all.filter(function (c) { return c.p.usd; }).map(function (c) { return c.p.usd; }).concat(D.own && D.own.usd ? [D.own.usd] : []).concat([1]));
+    var zf = Math.min(2.2, Math.sqrt((base.x1 - base.x0) / (z.x1 - z.x0))); // bubbles grow a little as you zoom in
+    var R = function (p) { return Math.max(5, Math.sqrt((p.p.usd || 0) / maxUsd) * (W < 520 ? 20 : 28) * zf); };
+    var inView = function (p) { return p.p.growth >= z.x0 && p.p.growth <= z.x1 && p.p.margin >= z.y0 && p.p.margin <= z.y1; };
+    var shown = zoomed ? all.filter(inView) : all;
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'dash-svg dash-mxsvg', role: 'img', 'aria-label': 'Scatter of ' + shown.length + ' ' + (state.mx === 'competitor' ? 'competitors' : 'customers') + ' by growth and margin. The table view below lists the same values.' });
+    var clip = s('clipPath', { id: 'mx-clip' }); clip.appendChild(s('rect', { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b })); svg.appendChild(clip);
+    var bg = s('rect', { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, class: 'dash-mxbg' });
+    svg.appendChild(bg);
+    var stepX = niceStep(z.x1 - z.x0), stepY = niceStep(z.y1 - z.y0) / (zoomed ? 1 : 1);
+    var fmt = function (v, st) { return st < 1 ? v.toFixed(st < 0.5 ? 2 : 1) : String(Math.round(v)); };
+    for (var gx = Math.ceil(z.x0 / stepX) * stepX; gx <= z.x1 + 1e-9; gx += stepX) {
+      svg.appendChild(s('line', { x1: X(gx), x2: X(gx), y1: M.t, y2: H - M.b, class: Math.abs(gx) < 1e-9 ? 'dash-axis0' : 'dash-grid' }));
+      var tx = s('text', { x: X(gx), y: H - M.b + 16, class: 'dash-tick', 'text-anchor': 'middle' }); tx.textContent = (gx > 1e-9 ? '+' : gx < -1e-9 ? '−' : '') + fmt(Math.abs(gx), stepX) + '%'; svg.appendChild(tx);
+    }
+    for (var gy = Math.ceil(z.y0 / stepY) * stepY; gy <= z.y1 + 1e-9; gy += stepY) {
+      svg.appendChild(s('line', { x1: M.l, x2: W - M.r, y1: Y(gy), y2: Y(gy), class: Math.abs(gy) < 1e-9 ? 'dash-axis0' : 'dash-grid' }));
+      var ty = s('text', { x: M.l - 6, y: Y(gy) + 4, class: 'dash-tick', 'text-anchor': 'end' }); ty.textContent = fmt(gy, stepY) + '%'; svg.appendChild(ty);
     }
     var at = s('text', { x: W - M.r, y: H - 6, class: 'dash-axt', 'text-anchor': 'end' }); at.textContent = 'Growth →'; svg.appendChild(at);
     var ay = s('text', { x: M.l - 36, y: M.t + 2, class: 'dash-axt', transform: 'rotate(-90 ' + (M.l - 36) + ' ' + (M.t + 2) + ')', 'text-anchor': 'end' }); ay.textContent = 'Margin →'; svg.appendChild(ay);
     var placed = [];
-    [['Shrinking, high margin', M.l + 6, M.t + 14, 'start'], ['Growing, high margin', W - M.r - 6, M.t + 14, 'end'], ['Shrinking, thin margin', M.l + 6, H - M.b - 8, 'start'], ['Growing, thin margin', W - M.r - 6, H - M.b - 8, 'end']].forEach(function (q) {
+    // The medians of the companies shown (not us): where the peer group sits.
+    var mg = median(P.pts.map(function (p) { return p.p.growth; })), mm = median(P.pts.map(function (p) { return p.p.margin; }));
+    var plot = s('g', { 'clip-path': 'url(#mx-clip)' });
+    svg.appendChild(plot);
+    if (mg != null && P.pts.length > 2) {
+      if (mg >= z.x0 && mg <= z.x1) plot.appendChild(s('line', { x1: X(mg), x2: X(mg), y1: M.t, y2: H - M.b, class: 'dash-med' }));
+      if (mm >= z.y0 && mm <= z.y1) {
+        plot.appendChild(s('line', { x1: M.l, x2: W - M.r, y1: Y(mm), y2: Y(mm), class: 'dash-med' }));
+        var mt = s('text', { x: W - M.r - 4, y: Y(mm) - 4, class: 'dash-medt', 'text-anchor': 'end' }); mt.textContent = 'Median ' + pctPlain(Math.round(mm * 10) / 10) + ' margin, ' + pct(Math.round(mg * 10) / 10) + ' growth'; plot.appendChild(mt);
+        placed.push({ x: W - M.r - 4 - mt.textContent.length * 5.4, y: Y(mm) - 15, w: mt.textContent.length * 5.4, h: 13 });
+      }
+    }
+    if (!zoomed) [['Shrinking, high margin', M.l + 6, M.t + 14, 'start'], ['Growing, high margin', W - M.r - 6, M.t + 14, 'end'], ['Shrinking, thin margin', M.l + 6, H - M.b - 8, 'start'], ['Growing, thin margin', W - M.r - 6, H - M.b - 8, 'end']].forEach(function (q) {
       var t = s('text', { x: q[1], y: q[2], class: 'dash-quad', 'text-anchor': q[3] }); t.textContent = q[0]; svg.appendChild(t);
       var qw = q[0].length * 5.6; placed.push({ x: q[3] === 'end' ? q[1] - qw : q[1], y: q[2] - 11, w: qw, h: 14 });
     });
+    // The gap from us to the company picked, as a dashed line.
+    var selP = all.filter(function (p) { return p.slug === state.sel; })[0];
+    if (ref && selP && selP !== ref && selP.role !== 'us') plot.appendChild(s('line', { x1: X(ref.p.growth), y1: Y(ref.p.margin), x2: X(selP.p.growth), y2: Y(selP.p.margin), class: 'dash-gap' }));
     var marks = s('g');
-    svg.appendChild(marks);
+    plot.appendChild(marks);
     var labels = [];
-    var fits = function (b) { return b.x >= M.l && b.x + b.w <= W - M.r && placed.every(function (o) { return b.x > o.x + o.w || b.x + b.w < o.x || b.y > o.y + o.h || b.y + b.h < o.y; }); };
-    pts.slice().sort(function (a, b) { return (b.p.usd || 0) - (a.p.usd || 0); }).forEach(function (p) {
-      var r = R(p), cx = Math.min(W - M.r - r, Math.max(M.l + r, X(p.p.growth))), cy = Math.max(M.t + r, Math.min(H - M.b - r, Y(p.p.margin))), clamped = p.p.growth > x1 || p.p.growth < x0 || p.p.margin > y1 || p.p.margin < y0;
-      var g = s('g', { class: 'dash-pt' + (state.sel === p.slug ? ' is-sel' : ''), tabindex: '0', role: 'button', 'aria-label': p.name + ': growth ' + pct(p.p.growth) + ', margin ' + pctPlain(p.p.margin) + ', revenue ' + usd(p.p.usd), 'data-slug': p.slug });
+    var fits = function (b) { return b.x >= M.l && b.x + b.w <= W - M.r && b.y >= M.t - 2 && b.y + b.h <= H - M.b + 2 && placed.every(function (o) { return b.x > o.x + o.w || b.x + b.w < o.x || b.y > o.y + o.h || b.y + b.h < o.y; }); };
+    shown.slice().sort(function (a, b) { return (a.role === 'us') - (b.role === 'us') || (b.p.usd || 0) - (a.p.usd || 0); }).forEach(function (p) {
+      var isUs = p.role === 'us', unitMark = isUs && p.slug !== 'us';
+      var r = isUs ? (unitMark ? 7 : 9) : R(p);
+      var outX = p.p.growth > z.x1 || p.p.growth < z.x0, outY = p.p.margin > z.y1 || p.p.margin < z.y0;
+      var cx = Math.min(W - M.r - r, Math.max(M.l + r, X(Math.max(z.x0, Math.min(z.x1, p.p.growth))))), cy = Math.max(M.t + r, Math.min(H - M.b - r, Y(Math.max(z.y0, Math.min(z.y1, p.p.margin)))));
+      var g = s('g', { class: 'dash-pt' + (state.sel === p.slug ? ' is-sel' : '') + (unitMark ? ' dash-pt--unit' : ''), tabindex: '0', role: 'button', 'aria-label': p.name + ': growth ' + pct(p.p.growth) + ', margin ' + pctPlain(p.p.margin) + ', revenue ' + usd(p.p.usd) + '. Open the profile.', 'data-slug': p.slug });
       g.appendChild(s('circle', { cx: cx, cy: cy, r: Math.max(r, 12), class: 'dash-hit' }));
-      if (p.slug === 'us') g.appendChild(s('rect', { x: cx - 8, y: cy - 8, width: 16, height: 16, transform: 'rotate(45 ' + cx + ' ' + cy + ')', class: 'dash-dot dash-dot--us' }));
+      if (isUs) g.appendChild(s('rect', { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, transform: 'rotate(45 ' + cx + ' ' + cy + ')', class: 'dash-dot ' + (unitMark ? 'dash-dot--usu' : 'dash-dot--us') }));
       else g.appendChild(s('circle', { cx: cx, cy: cy, r: r, class: 'dash-dot dash-dot--' + p.role }));
-      if (clamped) { var ar = s('path', { d: 'M' + (cx + Math.min(r, 6) + 3) + ' ' + (cy - 4) + 'l6 4-6 4z', class: 'dash-off' }); g.appendChild(ar); }
-      tipAt(g, function () { return [p.name + (p.slug === 'us' ? '' : ' · ' + ROLE[p.role]), 'Growth ' + pct(p.p.growth) + (clamped && p.p.growth > x1 ? ' (off the scale)' : '') + ': ' + (p.p.growth_label || ''), 'Margin ' + pctPlain(p.p.margin) + ': ' + (p.p.margin_label || ''), 'Revenue ' + usd(p.p.usd) + (p.p.usd_label ? ': ' + p.p.usd_label : '')]; });
-      g.addEventListener('click', function () { select(p.slug, false); });
-      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.slug, false); } });
+      if (outX || outY) g.appendChild(s('path', { d: 'M' + (cx + Math.min(r, 6) + 3) + ' ' + (cy - 4) + 'l6 4-6 4z', class: 'dash-off' }));
+      tipAt(g, function () {
+        return [p.name + (isUs ? '' : ' · ' + ROLE[p.role]) + (p.p.posture && !isUs ? ' · ' + POSTURE[p.p.posture] : ''),
+          'Growth ' + pct(p.p.growth) + (outX ? ' (beyond the scale)' : '') + (p.p.growth_label ? ': ' + p.p.growth_label : ''),
+          'Margin ' + pctPlain(p.p.margin) + (p.p.margin_label ? ': ' + p.p.margin_label : ''),
+          'Revenue ' + usd(p.p.usd) + (p.p.usd_label ? ': ' + p.p.usd_label : ''),
+          state.mx === 'competitor' ? gapLine(p, ref) : '',
+          !isUs && p.p.signal ? SIGNAL[p.p.signal] + ' for us' + (p.p.headline ? ': ' + p.p.headline : '') : '',
+          'Click for the profile'];
+      });
+      g.addEventListener('click', function () { select(p.slug, root.clientWidth < 1000); });
+      g.addEventListener('dblclick', function (e) { e.stopPropagation(); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.slug, root.clientWidth < 1000); } });
       marks.appendChild(g);
-      if (p.slug === 'us' || state.sel === p.slug || (p.p.relevance >= 4) || (p.p.usd || 0) > maxUsd * 0.3) labels.push({ p: p, cx: cx, cy: cy, r: p.slug === 'us' ? 10 : r });
+      labels.push({ p: p, cx: cx, cy: cy, r: r });
     });
-    labels.sort(function (a, b) { return (b.p.slug === 'us') - (a.p.slug === 'us') || (b.p.slug === state.sel) - (a.p.slug === state.sel); });
+    labels.sort(function (a, b) { return (b.p.slug === 'us') - (a.p.slug === 'us') || (b.p.role === 'us') - (a.p.role === 'us') || (b.p.slug === state.sel) - (a.p.slug === state.sel) || (b.p.usd || 0) - (a.p.usd || 0); });
     labels.forEach(function (l) {
-      var txt = l.p.slug === 'us' ? 'Us' : l.p.name.replace(/ (Group|International|Industries|Tire and Technology|Group AB)$/,'');
+      var txt = l.p.slug === 'us' ? (D.bu ? 'Us: ' + BU_NAME[D.bu] : 'Us') : l.p.role === 'us' ? 'Us: ' + l.p.short : shortName(l.p.name);
       var w = txt.length * 6.6 + 4, hgt = 14;
       var tries = [{ x: l.cx + l.r + 4, y: l.cy - 7, a: 'start' }, { x: l.cx - l.r - 4 - w, y: l.cy - 7, a: 'end' }, { x: l.cx - w / 2, y: l.cy - l.r - 16, a: 'middle' }, { x: l.cx - w / 2, y: l.cy + l.r + 2, a: 'middle' }];
       for (var i = 0; i < tries.length; i++) {
@@ -371,17 +518,56 @@
         if (!fits(b)) continue;
         placed.push(b);
         var tx = tries[i].a === 'start' ? b.x : tries[i].a === 'end' ? b.x + w : b.x + w / 2;
-        var t = s('text', { x: tx, y: b.y + 11, class: 'dash-lbl' + (l.p.slug === 'us' ? ' dash-lbl--us' : ''), 'text-anchor': tries[i].a }); t.textContent = txt; svg.appendChild(t);
+        var t = s('text', { x: tx, y: b.y + 11, class: 'dash-lbl' + (l.p.role === 'us' ? ' dash-lbl--us' : ''), 'text-anchor': tries[i].a }); t.textContent = txt; svg.appendChild(t);
         break;
       }
     });
+    // Brush: drag a box on the background (mouse or pen; on a touch screen the page scrolls and the buttons zoom).
+    var brush = s('rect', { class: 'dash-brush', x: 0, y: 0, width: 0, height: 0, visibility: 'hidden' });
+    svg.appendChild(brush);
+    var start = null;
+    var local = function (e) { var r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0 || (e.target.closest && e.target.closest('.dash-pt'))) return;
+      start = local(e); svg.setPointerCapture && svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      var q = local(e);
+      brush.setAttribute('x', Math.min(start.x, q.x)); brush.setAttribute('y', Math.min(start.y, q.y)); brush.setAttribute('width', Math.abs(q.x - start.x)); brush.setAttribute('height', Math.abs(q.y - start.y)); brush.setAttribute('visibility', 'visible');
+    });
+    svg.addEventListener('pointerup', function (e) {
+      if (!start) return;
+      var q = local(e), a = start; start = null; brush.setAttribute('visibility', 'hidden');
+      if (Math.abs(q.x - a.x) < 14 || Math.abs(q.y - a.y) < 14) return;
+      var p1 = inv(Math.min(a.x, q.x), Math.max(a.y, q.y)), p2 = inv(Math.max(a.x, q.x), Math.min(a.y, q.y));
+      zoomTo({ x0: p1.x, x1: p2.x, y0: p1.y, y1: p2.y });
+    });
+    svg.addEventListener('dblclick', function (e) { var q = local(e); zoomBy(0.5, inv(q.x, q.y)); });
     wrap.appendChild(svg);
-    var foot = h('p', { class: 'dash-note' }, ['Margins are as each company reports them, so EBITDA (us, Kordsa, SASA, Lenzing, Magnera, Fibertex, Reliance) sits higher than EBIT for the same business. Growth beyond ' + pct(x1) + ' is drawn at the edge with an arrow. ' + (D.rates || '')]);
-    mxCard.appendChild(foot);
+
+    // What the chart says, in words: where we rank, and what is outside the view.
+    var notes = h('div', { class: 'dash-mxnotes' });
+    if (state.mx === 'competitor' && ref && P.pts.length) {
+      var byM = P.pts.filter(function (p) { return p.p.margin > ref.p.margin; }).length, byG = P.pts.filter(function (p) { return p.p.growth > ref.p.growth; }).length;
+      var near = P.pts.slice().sort(function (a, b) { return Math.hypot(a.p.growth - ref.p.growth, a.p.margin - ref.p.margin) - Math.hypot(b.p.growth - ref.p.growth, b.p.margin - ref.p.margin); }).slice(0, 3);
+      var line = h('p', { class: 'dash-mxrank' }, [h('strong', { text: (ref.short ? 'Our ' + ref.short + ' unit' : 'We') + ' rank ' + (byM + 1) + ' of ' + (P.pts.length + 1) + ' on margin and ' + (byG + 1) + ' of ' + (P.pts.length + 1) + ' on growth. ' }), 'Closest to us: ']);
+      near.forEach(function (c, i) { line.appendChild(h('button', { type: 'button', class: 'dash-link', text: shortName(c.name), onclick: function () { select(c.slug, root.clientWidth < 1000); } })); if (i < near.length - 1) line.appendChild(document.createTextNode(', ')); });
+      line.appendChild(document.createTextNode('.'));
+      notes.appendChild(line);
+    } else if (state.mx === 'customer' && P.pts.length) {
+      var q = { gh: 0, gl: 0, sh: 0, sl: 0 };
+      P.pts.forEach(function (p) { q[(p.p.growth >= 0 ? 'g' : 's') + (p.p.margin >= (mm || 0) ? 'h' : 'l')]++; });
+      notes.appendChild(h('p', { class: 'dash-mxrank' }, [h('strong', { text: q.gh + ' of ' + P.pts.length + ' customers grow with a margin above the median; ' + q.sl + ' shrink with a thin margin. ' }), 'Those are the accounts most likely to push on price.']));
+    }
+    if (zoomed && shown.length < all.length) notes.appendChild(h('p', { class: 'dash-note', text: (all.length - shown.length) + ' outside this view. ' }, null));
+    mxCard.appendChild(notes);
+    mxCard.appendChild(h('p', { class: 'dash-note', text: 'Margins are as each company reports them, so EBITDA (us, Kordsa, SASA, Lenzing, Magnera, Fibertex, Reliance) sits higher than EBIT for the same business. ' + (zoomed ? '' : 'Growth beyond ' + pct(base.x1) + ' is drawn at the edge with an arrow. ') + (D.rates || '') }));
+    var off = P.off;
     if (off.length) {
-      var p = h('p', { class: 'dash-note' }, ['Not plotted, no comparable margin or growth: ']);
-      off.forEach(function (c, i) { p.appendChild(h('button', { type: 'button', class: 'dash-link', text: c.name, onclick: function () { select(c.slug, false); } })); if (i < off.length - 1) p.appendChild(document.createTextNode(', ')); });
-      mxCard.appendChild(p);
+      var op = h('p', { class: 'dash-note' }, ['Not plotted, no comparable margin or growth: ']);
+      off.forEach(function (c, i) { op.appendChild(h('button', { type: 'button', class: 'dash-link', text: c.name, onclick: function () { select(c.slug, false); } })); if (i < off.length - 1) op.appendChild(document.createTextNode(', ')); });
+      mxCard.appendChild(op);
     }
   }
 
@@ -390,7 +576,7 @@
     panel.textContent = '';
     var c = pick(state.sel) || own();
     if (!c || !c.p) { panel.appendChild(h('p', { class: 'rd-faint', text: 'Pick a company on the matrix, the heatmap or the feed to see its profile.' })); return; }
-    var p = c.p, isUs = c.slug === 'us';
+    var p = c.p, isUs = c.role === 'us';
     panel.appendChild(h('p', { class: 'dash-panel__kicker', text: isUs ? 'Our position' : ROLE[c.role] + (c.country ? ', ' + c.country : '') }));
     panel.appendChild(h('h3', { text: c.name }));
     var tags = h('p', { class: 'dash-panel__tags' });
@@ -498,7 +684,8 @@
   function draw() {
     roleBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-role') === state.role)); });
     var c = pick(state.sel);
-    if (state.sel !== 'us' && (!c || !roleOk(c.role))) state.sel = 'us';
+    if (state.role) state.mx = state.role;
+    if (state.sel !== 'us' && (!c || (c.role !== 'us' && !roleOk(c.role)))) state.sel = 'us';
     drawKpis(); drawSwot(); drawDrill(); drawTrends(); drawTimeline(); drawMatrix(); drawPanel(); drawHeatmap(); drawTable(); drawFoot();
   }
   draw();
