@@ -7,13 +7,17 @@
 //
 // The second edition (seed/edition-2.json) was written the same way from six research cycles that benchmarked the
 // first one. It is applied after the first, under its own progress key, and only its statements: no reading list.
+//
+// Third, the annual and quarterly reports of customers and competitors (worker/companies/) were added as evidence.
 import { ensureRadar } from './admin-kit/radar-db.js';
 import statements from './seed/edition-1.json' with { type: 'json' };
 import second from './seed/edition-2.json' with { type: 'json' };
+import reports from './seed/reports-1.json' with { type: 'json' };
 import { SOURCES } from './radar/profile.js';
 
 const KEY = 'claude_seed_1';
 const KEY2 = 'claude_seed_2';
+const KEY3 = 'claude_seed_3';
 const STEP = 40;
 let done = false; // only "done" is remembered across requests, never a promise
 
@@ -31,6 +35,9 @@ export async function applySeed(db, given, step = STEP) {
   let changed = await run(db, KEY, all, step);
   // Later editions follow only on the Worker's own list (a list handed in, as the tests do, is applied alone).
   if (given === undefined && second.length) changed = (await run(db, KEY2, second, step)) || changed;
+  // The company reports read for /companies that bear on a trend: kept signals under the second edition, and that
+  // week's weights recomputed with them (seed/reports-1.json).
+  if (given === undefined && reports.length) changed = (await run(db, KEY3, reports, step)) || changed;
   done = true;
   return changed;
 }

@@ -212,3 +212,16 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   await get('/companies');
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c, n);
 });
+
+test('seed: company reports become evidence on the trends, with no orphan link', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const one = (sql) => env.DB.prepare(sql).first();
+  assert.equal((await one(`SELECT value FROM radar_settings WHERE key = 'claude_seed_3'`)).value, 'done');
+  assert.ok((await one(`SELECT COUNT(*) AS c FROM radar_items WHERE id >= 6001 AND status = 'kept' AND edition_id = 2`)).c >= 40);
+  assert.equal((await one(`SELECT COUNT(*) AS c FROM radar_trend_items x LEFT JOIN radar_items i ON i.id = x.item_id WHERE i.id IS NULL`)).c, 0);
+  assert.equal((await one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W49'`)).c, 15);
+  const r = await worker.fetch(new Request(B + '/radar/tyre-demand-moves-east'), env, ctx);
+  assert.match(await r.text(), /What customers and competitors reported/);
+});
