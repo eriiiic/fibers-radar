@@ -10,7 +10,8 @@
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
-import { adminRoute, isAdmin } from './admin/index.js';
+import { REALM, adminRoute, isAdmin } from './admin/index.js';
+import { adminGate } from './admin-kit/index.js';
 import { radarRoute } from './radar/public.js';
 import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
@@ -38,6 +39,12 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
   const p = url.pathname;
   if (p === '/admin' || p.startsWith('/admin/')) return adminRoute(request, env, url);
+  // The whole site sits behind the admin password (Eric's choice, 2026-11-24): same sign-in as /admin, so the
+  // browser asks once. The dashboard still gets in with its secret header; only robots.txt and the icon stay open.
+  if (p !== '/robots.txt' && p !== '/favicon.svg') {
+    const stop = await adminGate(request, env, { realm: REALM, needsDb: false });
+    if (stop) return stop;
+  }
   if (p === '/') return new Response(null, { status: 302, headers: { location: '/radar' } });
   if (p === '/radar' || p.startsWith('/radar/') || p.startsWith('/radar-shell')) {
     await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));

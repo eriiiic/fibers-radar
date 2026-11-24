@@ -4,7 +4,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import worker from '../worker/index.js';
+import site from '../worker/index.js';
+// The whole site needs the password: every request below signs in unless it says x-test-anon (the gate tests do).
+const worker = { ...site, fetch: (req, env, ctx) => {
+  if (!req.headers.has('authorization') && !req.headers.has('x-test-anon')) { const r = new Request(req); r.headers.set('authorization', `Basic ${btoa('admin:pw')}`); return site.fetch(r, env, ctx); }
+  return site.fetch(req, env, ctx);
+} };
 import * as P from '../worker/radar/profile.js';
 import { applySeed, forgetSeed } from '../worker/seed.js';
 import { NOISE, styleCheck } from '../worker/admin-kit/radar-pipeline.js';
@@ -98,7 +103,7 @@ test('pages: an empty radar says so, is never indexed, and / leads to it', async
 
 test('admin: closed without the password, open with it, radar pages and JSON answer', async () => {
   const env = mkEnv();
-  assert.equal((await call(env, '/admin/radar')).status, 401);
+  assert.equal((await call(env, '/admin/radar', { headers: { 'x-test-anon': '1' } })).status, 401);
   assert.equal((await call(mkEnv({ ADMIN_PASSWORD: '' }), '/admin/radar')).status, 503);
   assert.equal((await call(env, '/admin', { headers: auth })).headers.get('location'), '/admin/radar');
   for (const p of ['/admin/radar', '/admin/radar/editions', '/admin/radar/trends', '/admin/radar/signals', '/admin/radar/sources', '/admin/radar/prompts', '/admin/radar/settings', '/admin/radar/runs']) {
@@ -190,7 +195,7 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   }
   assert.equal((await get('/companies/no-such-company')).status, 404);
   // Admin: gated, then add, add a report tied to a trend, hide, delete.
-  assert.equal((await get('/admin/companies')).status, 401);
+  assert.equal((await get('/admin/companies', { 'x-test-anon': '1' })).status, 401);
   assert.equal((await get('/admin/companies', auth)).status, 200);
   r = await post('/admin/companies/save', { name: 'Test Tyres & Co', role: 'customer', tier: 'direct', units: 'automotive', country: 'Nowhere', listed: '1' });
   assert.equal(r.status, 303);
@@ -475,4 +480,23 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   const wait = await env.DB.prepare(`SELECT id, company FROM co_proposals WHERE status = 'proposed'`).first();
   await post('/admin/companies/analysis/proposal', { id: String(wait.id), do: 'apply' });
   assert.equal(JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = ?`).bind(wait.company).first()).data).posture, 'grow');
+});
+
+test('gate: every page needs the admin password, except robots.txt; the dashboard gets in with its secret', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  const SECRET = 'x'.repeat(40);
+  const env = mkEnv({ ADMIN_PROXY_SECRET: SECRET });
+  const anon = (p, h = {}) => worker.fetch(new Request(B + p, { headers: { 'x-test-anon': '1', ...h } }), env, ctx);
+  for (const p of ['/', '/radar', '/companies', '/companies?bu=automotive', '/radar-shell/', '/companies-dash.js', '/admin/radar']) {
+    const r = await anon(p);
+    assert.equal(r.status, 401, p);
+    assert.match(r.headers.get('www-authenticate') ?? '', /realm="Fibers Radar"/, `${p}: one realm for the whole site`);
+  }
+  assert.equal((await anon('/companies', { authorization: `Basic ${btoa('admin:wrong')}` })).status, 401);
+  assert.equal((await anon('/robots.txt')).status, 200);
+  assert.equal((await anon('/companies', { authorization: `Basic ${btoa('admin:pw')}` })).status, 200);
+  assert.equal((await anon('/admin/status.json', { 'x-dashboard-auth': SECRET })).status, 200);
+  assert.equal((await anon('/companies', { 'x-dashboard-auth': SECRET })).status, 200);
+  // No password set: closed, never open.
+  assert.equal((await worker.fetch(new Request(B + '/radar', { headers: { 'x-test-anon': '1' } }), mkEnv({ ADMIN_PASSWORD: '' }), ctx)).status, 503);
 });

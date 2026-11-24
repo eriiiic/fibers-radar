@@ -11,6 +11,9 @@ import { companiesPage, companyDelete, companyEditPage, companySave, companyTogg
 import { analysisPage, analysisProgress, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
+/** One sign-in for the whole site, admin and public pages alike: the browser asks for the password once. */
+export const REALM = 'Fibers Radar';
+
 /** True when the request carries admin:ADMIN_PASSWORD. */
 export const isAdmin = (request, env) => kitIsAdmin(request, env.ADMIN_PASSWORD);
 
@@ -34,7 +37,7 @@ const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-
 
 /** Handles every /admin request. */
 export async function adminRoute(request, env, url) {
-  const stop = await adminGate(request, env, { realm: 'Fibers Radar admin' });
+  const stop = await adminGate(request, env, { realm: REALM });
   if (stop) return stop;
   const p = url.pathname.replace(/\/+$/, '') || '/admin';
   const v = viewOf(url);
