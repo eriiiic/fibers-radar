@@ -165,3 +165,63 @@ test('seed: applied once, in one transaction, and the pages then show the editio
   assert.equal(env2.DB.raw.prepare(`SELECT COUNT(*) AS c FROM radar_settings WHERE key = 'claude_seed_1'`).get().c, 0);
   forgetSeed();
 });
+
+test('companies: the list is seeded once, shown per business unit, and editable in the admin', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const co = (await import('../worker/companies/seed.json', { with: { type: 'json' } })).default;
+  forgetSeed(); forgetCompanies();
+  const env = mkEnv();
+  const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
+  const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  let r = await get('/companies');
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('x-robots-tag'), /noindex/);
+  let html = await r.text();
+  assert.match(html, /Customers and competitors/);
+  const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c;
+  assert.equal(n, co.companies.length);
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports`).first()).c, co.reports.length);
+  for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.equal((await get(`/companies?bu=${u}`)).status, 200);
+  if (co.companies.length) {
+    r = await get(`/companies/${co.companies[0].slug}`);
+    assert.equal(r.status, 200);
+    assert.match(await r.text(), new RegExp(co.companies[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&amp;')));
+  }
+  assert.equal((await get('/companies/no-such-company')).status, 404);
+  // Admin: gated, then add, add a report tied to a trend, hide, delete.
+  assert.equal((await get('/admin/companies')).status, 401);
+  assert.equal((await get('/admin/companies', auth)).status, 200);
+  r = await post('/admin/companies/save', { name: 'Test Tyres & Co', role: 'customer', tier: 'direct', units: 'automotive', country: 'Nowhere', listed: '1' });
+  assert.equal(r.status, 303);
+  const c = await env.DB.prepare(`SELECT * FROM co_companies WHERE slug = 'test-tyres-and-co'`).first();
+  assert.equal(c.units, '["automotive"]');
+  assert.equal((await get(`/admin/companies/edit?id=${c.id}`, auth)).status, 200);
+  r = await post('/admin/companies/report/save', { company: String(c.id), kind: 'annual', period: 'FY2025', figures: 'Revenue: EUR 1bn, +2% | reported\nVolume: 10m tyres', takeaways: 'Volumes flat.', supports: 'tyre-demand-moves-east' });
+  assert.equal(r.status, 303);
+  html = await (await get('/companies/test-tyres-and-co')).text();
+  assert.match(html, /EUR 1bn, \+2%/);
+  assert.match(html, /Volumes flat\./);
+  assert.match(await (await get('/radar/tyre-demand-moves-east')).text(), /Test Tyres &amp; Co/);
+  await post('/admin/companies/toggle', { id: String(c.id) });
+  assert.equal((await get('/companies/test-tyres-and-co')).status, 404);
+  await post('/admin/companies/delete', { id: String(c.id) });
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports WHERE company_id = ?`).bind(c.id).first()).c, 0);
+  // A second start does not load the list again.
+  forgetCompanies();
+  await get('/companies');
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c, n);
+});
+
+test('seed: company reports become evidence on the trends, with no orphan link', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const one = (sql) => env.DB.prepare(sql).first();
+  assert.equal((await one(`SELECT value FROM radar_settings WHERE key = 'claude_seed_3'`)).value, 'done');
+  assert.ok((await one(`SELECT COUNT(*) AS c FROM radar_items WHERE id >= 6001 AND status = 'kept' AND edition_id = 2`)).c >= 40);
+  assert.equal((await one(`SELECT COUNT(*) AS c FROM radar_trend_items x LEFT JOIN radar_items i ON i.id = x.item_id WHERE i.id IS NULL`)).c, 0);
+  assert.equal((await one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W49'`)).c, 15);
+  const r = await worker.fetch(new Request(B + '/radar/tyre-demand-moves-east'), env, ctx);
+  assert.match(await r.text(), /What customers and competitors reported/);
+});

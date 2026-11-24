@@ -1,0 +1,5187 @@
+{
+ "companies": [
+  {
+   "slug": "michelin",
+   "name": "Michelin",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "France",
+   "listed": true,
+   "ticker": "EPA:ML",
+   "ir_url": "https://www.michelin.com/en/finance/regulated-information/",
+   "what": "Tyre maker; buys polyester, nylon, rayon and aramid tyre cord for car, truck and specialty tyres.",
+   "size": "Sales EUR 26.0bn (FY2025)",
+   "note": "Size read on Michelin's FY2025 release. Named by Korean press as an overseas tyre-cord customer of HS Hyosung Advanced Materials."
+  },
+  {
+   "slug": "continental",
+   "name": "Continental",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Germany",
+   "listed": true,
+   "ticker": "ETR:CON",
+   "ir_url": "https://www.continental.com/en/investors/events/results/results-q3-2026/",
+   "what": "Tyre maker (now a pure tyre company after the Aumovio spin-off; ContiTech held as discontinued); buys textile tyre cord.",
+   "size": "Tires sales EUR 13.8bn (FY2025)",
+   "note": "Size read in Continental's 2025 annual report, Tires chapter."
+  },
+  {
+   "slug": "pirelli",
+   "name": "Pirelli",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Italy",
+   "listed": true,
+   "ticker": "BIT:PIRC",
+   "ir_url": "https://press.pirelli.com/",
+   "what": "Premium car and motorcycle tyre maker; buys rayon, polyester, nylon and aramid cord for high-value tyres.",
+   "size": "Revenue EUR 5,278m (9M 2026)",
+   "note": "Size read in a trade-press extract of the 9M 2026 release."
+  },
+  {
+   "slug": "bridgestone",
+   "name": "Bridgestone",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:5108",
+   "ir_url": "https://www.bridgestone.com/ir/library/",
+   "what": "World's largest tyre maker by sales alongside Michelin; buys polyester and nylon tyre cord.",
+   "size": null,
+   "note": "Revenue not read on an opened page in this run (see report entry)."
+  },
+  {
+   "slug": "goodyear",
+   "name": "Goodyear",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NASDAQ:GT",
+   "ir_url": "https://news.goodyear.com/",
+   "what": "Tyre maker; buys polyester and nylon tyre cord; closing Western capacity under restructuring.",
+   "size": "Net sales USD 18.3bn, 158.7m tyres (FY2025)",
+   "note": "Size read on Goodyear's FY2025 release. Named by Korean press as a Hyosung tyre-cord customer."
+  },
+  {
+   "slug": "hankook-tire-and-technology",
+   "name": "Hankook Tire & Technology",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:161390",
+   "ir_url": "https://www.hankooktire.com/global/en/investors/financial-information-results/key-figures.html",
+   "what": "Tyre maker with plants in Korea, China, Hungary, Indonesia, US; buys polyester and nylon tyre cord.",
+   "size": "Tyre sales KRW 10.3tn (FY2025)",
+   "note": "Size read in European Rubber Journal summary. Named as a Hyosung customer in Korean press."
+  },
+  {
+   "slug": "sumitomo-rubber-industries",
+   "name": "Sumitomo Rubber Industries",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:5110",
+   "ir_url": null,
+   "what": "Tyre maker (Dunlop, Falken); buys textile tyre cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "yokohama-rubber",
+   "name": "Yokohama Rubber",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:5101",
+   "ir_url": null,
+   "what": "Tyre maker (passenger, truck and off-highway after Trelleborg Wheel Systems and Goodyear OTR purchases); buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "toyo-tire",
+   "name": "Toyo Tire",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:5105",
+   "ir_url": null,
+   "what": "Tyre maker focused on large-diameter light-truck and SUV tyres for North America; buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "kumho-tire",
+   "name": "Kumho Tire",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:073240",
+   "ir_url": null,
+   "what": "Tyre maker (majority-owned by China's Doublestar); buys polyester and nylon cord.",
+   "size": null,
+   "note": "Named as a Hyosung customer in Korean press. Ticker from general knowledge."
+  },
+  {
+   "slug": "nexen-tire",
+   "name": "Nexen Tire",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:002350",
+   "ir_url": null,
+   "what": "Tyre maker with plants in Korea, China and Czechia; buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "apollo-tyres",
+   "name": "Apollo Tyres",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:APOLLOTYRE",
+   "ir_url": null,
+   "what": "Tyre maker in India and Europe (Vredestein); buys nylon and polyester tyre cord fabric.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "mrf",
+   "name": "MRF",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:MRF",
+   "ir_url": null,
+   "what": "India's largest tyre maker; large buyer of nylon tyre cord fabric for truck and two-wheeler tyres.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "jk-tyre-and-industries",
+   "name": "JK Tyre & Industries",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:JKTYRE",
+   "ir_url": null,
+   "what": "Indian truck and car tyre maker; buys nylon and polyester cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "ceat",
+   "name": "CEAT",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:CEATLTD",
+   "ir_url": null,
+   "what": "Indian tyre maker (bought Michelin's Camso compact off-highway business); buys nylon and polyester cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "zhongce-rubber",
+   "name": "Zhongce Rubber",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:603049",
+   "ir_url": null,
+   "what": "China's largest tyre maker (Westlake, Chaoyang), with plants in Thailand and Indonesia; buys polyester and nylon cord, mostly from Chinese suppliers.",
+   "size": null,
+   "note": "Low confidence. Listing in Shanghai in 2025 and ticker are from memory and were not re-checked on a page."
+  },
+  {
+   "slug": "sailun-group",
+   "name": "Sailun Group",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:601058",
+   "ir_url": null,
+   "what": "Chinese tyre maker building plants in Vietnam, Cambodia, Mexico and Indonesia; buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "shandong-linglong-tyre",
+   "name": "Shandong Linglong Tyre",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:601966",
+   "ir_url": null,
+   "what": "Chinese tyre maker with plants in Thailand and Serbia; buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "cheng-shin-rubber",
+   "name": "Cheng Shin Rubber",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TPE:2105",
+   "ir_url": null,
+   "what": "Tyre maker for cars, motorcycles and bicycles; buys nylon and polyester cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "giti-tire",
+   "name": "Giti Tire",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Singapore",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Tyre maker with plants in China, Indonesia and the US; buys textile cord.",
+   "size": null,
+   "note": "Parent unlisted; Indonesian arm Gajah Tunggal is listed in Jakarta. From general knowledge."
+  },
+  {
+   "slug": "nokian-tyres",
+   "name": "Nokian Tyres",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Finland",
+   "listed": true,
+   "ticker": "HEL:TYRES",
+   "ir_url": null,
+   "what": "Winter and all-season tyre maker with a new plant in Romania and one in the US; buys textile cord.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "brisa-bridgestone-sabanci",
+   "name": "Brisa Bridgestone Sabanci",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Turkey",
+   "listed": true,
+   "ticker": "IST:BRISA",
+   "ir_url": null,
+   "what": "Turkish tyre maker (Bridgestone/Sabanci venture); buys tyre cord, traditionally from sister company Kordsa.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "autoliv",
+   "name": "Autoliv",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Sweden / United States",
+   "listed": true,
+   "ticker": "NYSE:ALV",
+   "ir_url": "https://www.autoliv.com/investors",
+   "what": "World's largest airbag and seatbelt maker; buys nylon 6.6 and polyester airbag yarn and fabric and polyester seatbelt yarn.",
+   "size": "Net sales USD 10.8bn (FY2025)",
+   "note": "Size read on Autoliv's Q4 2025 report."
+  },
+  {
+   "slug": "zf-lifetec",
+   "name": "ZF Lifetec",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "ZF's passive-safety division (airbags, seatbelts, steering wheels); buys airbag fabric and seatbelt yarn.",
+   "size": null,
+   "note": "ZF is foundation-owned, unlisted; publishes results because of its bonds. From general knowledge."
+  },
+  {
+   "slug": "joyson-safety-systems",
+   "name": "Joyson Safety Systems",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China / United States",
+   "listed": true,
+   "ticker": "SHA:600699",
+   "ir_url": null,
+   "what": "Second-largest airbag and seatbelt maker (former Takata and Key Safety); buys airbag fabric and seatbelt yarn.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "toyoda-gosei",
+   "name": "Toyoda Gosei",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:7282",
+   "ir_url": null,
+   "what": "Toyota-group airbag and interior parts maker; buys airbag fabric.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "hyundai-mobis",
+   "name": "Hyundai Mobis",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:012330",
+   "ir_url": null,
+   "what": "Hyundai-group parts maker with its own airbag modules; buys airbag fabric, largely from Korean suppliers.",
+   "size": null,
+   "note": "Low confidence. Overlap with IVL not verified; from general knowledge."
+  },
+  {
+   "slug": "autoneum",
+   "name": "Autoneum",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Switzerland",
+   "listed": true,
+   "ticker": "SWX:AUTN",
+   "ir_url": null,
+   "what": "Car acoustic and thermal insulation, carpets and wheel-arch liners; buys polyester staple fibre and bicomponent fibre.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "forvia",
+   "name": "Forvia",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "France",
+   "listed": true,
+   "ticker": "EPA:FRVIA",
+   "ir_url": null,
+   "what": "Seats and interiors supplier; buys polyester fibre and yarn for trim and seat fabrics through its textile suppliers.",
+   "size": null,
+   "note": "Low confidence. Whether it buys directly from IVL was not verified."
+  },
+  {
+   "slug": "lear",
+   "name": "Lear",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:LEA",
+   "ir_url": null,
+   "what": "Car seat maker with its own seat-fabric arm (Guilford); buys polyester filament yarn.",
+   "size": null,
+   "note": "Low confidence. From general knowledge; relation to IVL not verified."
+  },
+  {
+   "slug": "hyosung-advanced-materials",
+   "name": "HS Hyosung Advanced Materials",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:298050",
+   "ir_url": null,
+   "what": "World's largest polyester tyre cord maker; also nylon cord, steel cord, airbag yarn and fabric (GST), aramid and carbon fibre; big plants in Vietnam.",
+   "size": "Industrial materials plants ran at 89.43% in Jan-Sep 2026",
+   "note": "Utilisation read in CEO Score Daily (17 Nov 2026), which also says industrial materials are about 85% of sales and names Hankook, Kumho, Goodyear and Michelin as customers. Ticker from general knowledge."
+  },
+  {
+   "slug": "kordsa",
+   "name": "Kordsa",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Turkey",
+   "listed": true,
+   "ticker": "IST:KORDS",
+   "ir_url": "https://kap.org.tr/",
+   "what": "Nylon 6.6 and polyester tyre cord yarn and fabric; plants in Turkey, Indonesia, Thailand, Brazil, US; composites.",
+   "size": "Rubber reinforcement sales USD 136m in Q3 2026",
+   "note": "Size read on Foreks summary of Q3 2026 results. Sabanci group company."
+  },
+  {
+   "slug": "kolon-industries",
+   "name": "Kolon Industries",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:120110",
+   "ir_url": null,
+   "what": "Polyester tyre cord (Korea, Vietnam), aramid (Heracron), airbag fabric and cushions.",
+   "size": "Group sales KRW 1.27tn in Q3 2026",
+   "note": "Size read in Korea Herald. Ticker from general knowledge."
+  },
+  {
+   "slug": "srf",
+   "name": "SRF",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:SRF",
+   "ir_url": "https://www.srf.com/",
+   "what": "Nylon tyre cord fabric, belting fabric and polyester industrial yarn in India (Technical Textiles Business).",
+   "size": "Technical Textiles revenue INR 595 crore in Q2 FY27",
+   "note": "Size read in an Indian news summary of the Q2 FY27 release."
+  },
+  {
+   "slug": "shenma-industrial",
+   "name": "Shenma Industrial",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:600810",
+   "ir_url": null,
+   "what": "China's largest nylon 6.6 tyre cord and industrial yarn maker (Pingmei Shenma group); integrated to nylon 6.6 salt.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run. No English-language results page opened."
+  },
+  {
+   "slug": "toray",
+   "name": "Toray Industries",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive",
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:3402",
+   "ir_url": "https://www.toray.com/ir/pdf/fin/fin_a121.pdf",
+   "what": "Nylon 6.6 and polyester airbag yarn and fabric (Japan, Thailand, China, India, Mexico, Czechia), tyre cord, seatbelt yarn. Lifestyle: Polyester and nylon filament, staple and finished textiles for apparel and industrial use. Nonwovens: Polypropylene spunbond for diapers from Korea, China, Indonesia and India, plus polyester staple fibre.",
+   "size": "Fibers & Textiles revenue JPY 1,051.1bn in year to March 2026 (group JPY 2,585.1bn)",
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "teijin",
+   "name": "Teijin",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive",
+    "lifestyle"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:3401",
+   "ir_url": null,
+   "what": "Para-aramid (Twaron, Technora) for tyres and hoses; polyester tyre cord and car interior fibres through Teijin Frontier. Lifestyle: Polyester fibre and textiles incl. recycled, with fibre plants in Thailand.",
+   "size": "Group revenue JPY 439.6bn in Apr-Sep 2026; fibres not split out in what was read",
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "asahi-kasei",
+   "name": "Asahi Kasei",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:3407",
+   "ir_url": null,
+   "what": "Nylon 6.6 filament (Leona) for airbags and tyre cord; integrated nylon 6.6 chain.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "far-eastern-new-century",
+   "name": "Far Eastern New Century",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "automotive",
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TPE:1402",
+   "ir_url": null,
+   "what": "Polyester industrial yarn and tyre cord fabric (Taiwan, China, Vietnam), seatbelt and airbag yarn. Lifestyle: Polyester staple, filament, recycled PET and textiles; also a fabric maker selling to sports brands. Nonwovens: Polyester staple fibre, including hygiene and nonwoven grades, and its own nonwovens.",
+   "size": "Group revenue NT$ 254.1bn in 2025",
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "zhejiang-hailide-new-material",
+   "name": "Zhejiang Hailide New Material",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:002206",
+   "ir_url": null,
+   "what": "Polyester industrial yarn for tyre cord, seatbelts and airbags; tyre cord fabric; plant in Vietnam.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "zhejiang-guxiandao-polyester-dope-dyed-yarn",
+   "name": "Zhejiang Guxiandao Polyester Dope Dyed Yarn",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "World's largest polyester industrial yarn maker by capacity; HMLS tyre yarn, seatbelt yarn.",
+   "size": null,
+   "note": "Unlisted as far as known; from general knowledge."
+  },
+  {
+   "slug": "zhejiang-unifull-industrial-fibre",
+   "name": "Zhejiang Unifull Industrial Fibre",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Polyester industrial yarn and HMLS tyre cord yarn and fabric.",
+   "size": null,
+   "note": "Listing status not checked; from general knowledge."
+  },
+  {
+   "slug": "jiangsu-junma-junma-tyre-cord",
+   "name": "Jiangsu Junma / Junma Tyre Cord",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Nylon and polyester tyre cord fabric, large supplier to Chinese tyre makers.",
+   "size": null,
+   "note": "Low confidence. From general knowledge; ownership and capacity not checked."
+  },
+  {
+   "slug": "haiyang-technology",
+   "name": "Haiyang Technology",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:603382",
+   "ir_url": null,
+   "what": "Nylon 6 chips, industrial yarn and tyre cord fabric.",
+   "size": null,
+   "note": "Low confidence. Listing year and ticker from memory, not re-checked."
+  },
+  {
+   "slug": "formosa-taffeta",
+   "name": "Formosa Taffeta",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TPE:1434",
+   "ir_url": null,
+   "what": "Polyester and nylon tyre cord fabric (Taiwan, Vietnam, China).",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "century-enka",
+   "name": "Century Enka",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:CENTENKA",
+   "ir_url": null,
+   "what": "Nylon tyre cord fabric for Indian truck, bus and two-wheeler tyres.",
+   "size": null,
+   "note": "Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "cordenka",
+   "name": "Cordenka",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Rayon tyre cord for high-speed and run-flat tyres; main rival to IVL's Glanzstoff rayon.",
+   "size": null,
+   "note": "Privately owned; from general knowledge."
+  },
+  {
+   "slug": "kordarna-plus",
+   "name": "Kordarna Plus",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Czechia",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Tyre cord fabric converter (polyester, nylon, rayon) for European tyre plants.",
+   "size": null,
+   "note": "Privately owned; from general knowledge."
+  },
+  {
+   "slug": "ascend-performance-materials",
+   "name": "Ascend Performance Materials",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Integrated nylon 6.6 resin and fibre for airbags and tyre cord; also a raw material source for nylon 6.6 yarn.",
+   "size": null,
+   "note": "Private. Went through US Chapter 11 in 2025 (from memory, not re-checked)."
+  },
+  {
+   "slug": "invista",
+   "name": "Invista",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Nylon 6.6 polymer and airbag fibre; also a nylon 6.6 raw material supplier.",
+   "size": null,
+   "note": "Private; from general knowledge."
+  },
+  {
+   "slug": "yantai-tayho-advanced-materials",
+   "name": "Yantai Tayho Advanced Materials",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:002254",
+   "ir_url": null,
+   "what": "China's largest aramid maker; para-aramid for tyres and hoses.",
+   "size": null,
+   "note": "Low confidence. Ticker and description from general knowledge, not re-checked on a page in this run."
+  },
+  {
+   "slug": "bekaert",
+   "name": "Bekaert",
+   "role": "competitor",
+   "tier": "indirect",
+   "units": [
+    "automotive"
+   ],
+   "country": "Belgium",
+   "listed": true,
+   "ticker": "EBR:BEKB",
+   "ir_url": null,
+   "what": "Steel tyre cord, the other tyre reinforcement; not the same product but a read on the same tyre plants.",
+   "size": null,
+   "note": "Included as a comparator only. Its FY2025 release was seen in search results, not opened."
+  },
+  {
+   "slug": "reliance-industries",
+   "name": "Reliance Industries",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:RELIANCE",
+   "ir_url": null,
+   "what": "India's largest polyester staple fibre and filament yarn maker, integrated back to PX, PTA and MEG; also sells recycled fibre. Nonwovens: India's largest polyester staple fibre maker, including fibre for nonwovens.",
+   "size": "O2C segment revenue Rs 662,401 crore in year to March 2026; polyester not split out",
+   "note": "Size is the whole oil-to-chemicals segment, not polyester alone."
+  },
+  {
+   "slug": "tongkun-group",
+   "name": "Tongkun Group",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SSE:601233",
+   "ir_url": null,
+   "what": "World's largest polyester filament yarn maker (POY, FDY, DTY), with own PTA.",
+   "size": "Revenue RMB 93.891bn in 2025; 9.336 Mt of filament sold in first nine months of 2026",
+   "note": "Figures from broker notes summarising the company reports."
+  },
+  {
+   "slug": "xin-fengming-group",
+   "name": "Xin Fengming Group",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SSE:603225",
+   "ir_url": null,
+   "what": "Second-largest Chinese polyester filament maker, also polyester staple fibre and PTA.",
+   "size": "Revenue RMB 64.927bn in first nine months of 2026",
+   "note": "Figure from a broker note summarising the Q3 2026 report."
+  },
+  {
+   "slug": "hengyi-petrochemical",
+   "name": "Hengyi Petrochemical",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SZSE:000703",
+   "ir_url": null,
+   "what": "PTA, polyester filament, staple fibre and chips; refinery in Brunei.",
+   "size": "Revenue RMB 108.306bn in first nine months of 2026; polyester capacity 14.68 Mt/yr (controlled plus equity share)",
+   "note": "From a press article on the Q3 2026 report."
+  },
+  {
+   "slug": "hengli-petrochemical",
+   "name": "Hengli Petrochemical",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SSE:600346",
+   "ir_url": null,
+   "what": "Refinery-to-polyester group: PTA, filament yarn, industrial yarn.",
+   "size": "Revenue about RMB 151.07bn in first nine months of 2026",
+   "note": "Size from an AI-generated third-party summary."
+  },
+  {
+   "slug": "jiangsu-eastern-shenghong",
+   "name": "Jiangsu Eastern Shenghong",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SZSE:000301",
+   "ir_url": null,
+   "what": "Refining and polyester group; differentiated and recycled polyester filament.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "rongsheng-petrochemical",
+   "name": "Rongsheng Petrochemical",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SZSE:002493",
+   "ir_url": null,
+   "what": "Refining, PTA and polyester filament and chips; parent of Zhejiang Petrochemical.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "sinopec-yizheng-chemical-fibre",
+   "name": "Sinopec Yizheng Chemical Fibre",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Sinopec's polyester staple fibre and chip unit, large in spinning-grade staple.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run. Subsidiary of listed Sinopec Corp."
+  },
+  {
+   "slug": "jiangsu-sanfame",
+   "name": "Jiangsu Sanfame",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SSE:600370",
+   "ir_url": null,
+   "what": "Polyester staple fibre, bottle chip and PTA.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run. Ticker from memory."
+  },
+  {
+   "slug": "billion-industrial-holdings",
+   "name": "Billion Industrial Holdings",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "HKEX:2299",
+   "ir_url": null,
+   "what": "Polyester filament yarn (DTY, FDY) and polyester film in Fujian and Vietnam.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run. Ticker from memory."
+  },
+  {
+   "slug": "nan-ya-plastics",
+   "name": "Nan Ya Plastics",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TWSE:1303",
+   "ir_url": null,
+   "what": "Polyester staple and filament in Taiwan, China and the US (South Carolina).",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "shinkong-synthetic-fibers",
+   "name": "Shinkong Synthetic Fibers",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TWSE:1409",
+   "ir_url": null,
+   "what": "Polyester filament, staple and chips in Taiwan and Thailand.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "huvis",
+   "name": "Huvis",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:079980",
+   "ir_url": "https://www.huvis.com/eng/company/NewsList.asp",
+   "what": "Polyester staple fibre incl. low-melt bicomponent, and filament. Nonwovens: Polyester staple fibre and low-melt bicomponent fibre, the closest Asian competitor to the unit's bicomponent and polyester hygiene fibre.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "hyosung-tnc",
+   "name": "Hyosung TNC",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:298020",
+   "ir_url": null,
+   "what": "Polyester and nylon filament yarn incl. recycled; spandex leader.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "unifi",
+   "name": "Unifi",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:UFI",
+   "ir_url": "https://investor.unifi.com/",
+   "what": "Textured polyester and nylon yarn and recycled REPREVE fibre in the US, Brazil, Central America and Asia.",
+   "size": "Net sales USD 531.3m in fiscal 2026 (year to June 2026)",
+   "note": ""
+  },
+  {
+   "slug": "alpek",
+   "name": "Alpek",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Mexico",
+   "listed": true,
+   "ticker": "BMV:ALPEKA",
+   "ir_url": null,
+   "what": "Polyester staple fibre and filament in the Americas alongside PTA and PET.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "filatex-india",
+   "name": "Filatex India",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:FILATEX",
+   "ir_url": null,
+   "what": "Polyester filament yarn (POY, DTY, FDY).",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "ganesha-ecosphere",
+   "name": "Ganesha Ecosphere",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:GANECOS",
+   "ir_url": null,
+   "what": "Recycled polyester staple fibre and filament from PET bottles.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "bombay-dyeing",
+   "name": "Bombay Dyeing",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:BOMDYEING",
+   "ir_url": null,
+   "what": "Polyester staple fibre.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "sasa-polyester",
+   "name": "SASA Polyester",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Turkey",
+   "listed": true,
+   "ticker": "BIST:SASA",
+   "ir_url": null,
+   "what": "Turkey's largest polyester staple, filament and chip maker.",
+   "size": "Revenue TRY 66.339bn and 1,086,736 t sold in first nine months of 2026 (fibre 276,646 t, yarn 92,021 t)",
+   "note": "From a Turkish press summary of the Q3 2026 results."
+  },
+  {
+   "slug": "korteks",
+   "name": "Korteks",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Turkey",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Polyester filament yarn in Bursa.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "asia-pacific-fibers",
+   "name": "Asia Pacific Fibers",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Indonesia",
+   "listed": true,
+   "ticker": "IDX:POLY",
+   "ir_url": null,
+   "what": "Polyester staple and filament.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "thai-polyester",
+   "name": "Thai Polyester",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Thailand",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Polyester filament and staple in Thailand.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "radicigroup",
+   "name": "RadiciGroup",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Italy",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Polyester and nylon filament yarn in Europe (competes with Sinterama and Trevira).",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "antex",
+   "name": "Antex",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Spain",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Polyester filament yarn incl. recycled and dope-dyed, for automotive and home textiles.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "greenfiber-international",
+   "name": "Greenfiber International",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Romania",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Recycled polyester staple fibre from PET bottles.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "shenzhou-international",
+   "name": "Shenzhou International",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "HKEX:2313",
+   "ir_url": null,
+   "what": "Largest knitwear maker for global sports and casual brands; knits its own fabric so buys yarn.",
+   "size": "Revenue RMB 30.994bn in 2025; capacity 280,000 t of fabric a year",
+   "note": "Report does not name its yarn suppliers or its customers."
+  },
+  {
+   "slug": "eclat-textile",
+   "name": "Eclat Textile",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Taiwan",
+   "listed": true,
+   "ticker": "TWSE:1476",
+   "ir_url": null,
+   "what": "Stretch knit fabric and garments for sports brands; buys polyester and nylon yarn.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "pacific-textiles",
+   "name": "Pacific Textiles",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Hong Kong",
+   "listed": true,
+   "ticker": "HKEX:1382",
+   "ir_url": null,
+   "what": "Knitted fabric maker in China and Vietnam.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "crystal-international",
+   "name": "Crystal International",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Hong Kong",
+   "listed": true,
+   "ticker": "HKEX:2232",
+   "ir_url": null,
+   "what": "Large garment maker; buys fabric made from polyester yarn.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "youngone",
+   "name": "Youngone",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "South Korea",
+   "listed": true,
+   "ticker": "KRX:111770",
+   "ir_url": null,
+   "what": "Outdoor apparel maker with own synthetic fabric mills in Bangladesh and Vietnam.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "texhong-international",
+   "name": "Texhong International",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "HKEX:2678",
+   "ir_url": null,
+   "what": "Large spinner of core-spun and blended yarns in China and Vietnam; buys staple fibre.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "huafu-fashion",
+   "name": "Huafu Fashion",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SZSE:002042",
+   "ir_url": null,
+   "what": "Large coloured-yarn spinner.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "shandong-weiqiao",
+   "name": "Shandong Weiqiao",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "One of the world's largest cotton and blended spinners and weavers.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run. Textile arm was taken private."
+  },
+  {
+   "slug": "vardhman-textiles",
+   "name": "Vardhman Textiles",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:VTL",
+   "ir_url": null,
+   "what": "Large Indian spinner and fabric maker; buys polyester staple for blends.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "trident",
+   "name": "Trident",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:TRIDENT",
+   "ir_url": null,
+   "what": "Yarn, towels and bed linen; buys polyester staple.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "welspun-living",
+   "name": "Welspun Living",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:WELSPUNLIV",
+   "ir_url": null,
+   "what": "Home textiles (towels, sheets, filled bedding) for US and European retailers.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "arvind",
+   "name": "Arvind",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:ARVIND",
+   "ir_url": null,
+   "what": "Woven and denim fabric maker.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "sanko-kipas",
+   "name": "Sanko / Kipas",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Turkey",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Large Turkish spinners and weavers (two separate unlisted groups).",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "parkdale-mills",
+   "name": "Parkdale Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Largest US spinner of cotton and polyester-blend yarn.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "gildan-activewear",
+   "name": "Gildan Activewear",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Canada",
+   "listed": true,
+   "ticker": "NYSE:GIL",
+   "ir_url": null,
+   "what": "Basics maker that spins its own yarn in the US; buys polyester staple.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "milliken-and-company",
+   "name": "Milliken & Company",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Performance, workwear and interior fabrics.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "freudenberg-performance-materials",
+   "name": "Freudenberg Performance Materials",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Interlinings and technical nonwovens made from polyester staple. Nonwovens: Private nonwovens group (staple-fibre and spunbond) serving hygiene, medical and technical uses; buys staple fibre.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "kvadrat",
+   "name": "Kvadrat",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Denmark",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Contract upholstery and curtain fabrics, a typical user of flame-retardant polyester such as Trevira CS.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "inditex",
+   "name": "Inditex",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Spain",
+   "listed": true,
+   "ticker": "BME:ITX",
+   "ir_url": null,
+   "what": "Largest fashion retailer (Zara); polyester is a main fibre in its ranges.",
+   "size": "Sales EUR 39.86bn in FY2025 (year to January 2026)",
+   "note": ""
+  },
+  {
+   "slug": "h-and-m-group",
+   "name": "H&M Group",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Sweden",
+   "listed": true,
+   "ticker": "STO:HM-B",
+   "ir_url": "https://hmgroup.com/news/h-m-hennes-mauritz-ab-full-year-report-2025/",
+   "what": "Fashion retailer with recycled-material targets.",
+   "size": "Net sales SEK 228,285m in FY2025 (year to November 2025)",
+   "note": ""
+  },
+  {
+   "slug": "nike",
+   "name": "Nike",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:NKE",
+   "ir_url": null,
+   "what": "Largest sportswear brand; polyester is its main apparel fibre.",
+   "size": "Revenue USD 46.4bn in year to May 2026, of which NIKE Brand apparel USD 13.4bn",
+   "note": ""
+  },
+  {
+   "slug": "adidas",
+   "name": "adidas",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": true,
+   "ticker": "ETR:ADS",
+   "ir_url": null,
+   "what": "Sportswear brand; apparel mostly polyester.",
+   "size": "Revenue EUR 24.8bn in 2025",
+   "note": ""
+  },
+  {
+   "slug": "puma",
+   "name": "Puma",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": true,
+   "ticker": "ETR:PUM",
+   "ir_url": null,
+   "what": "Sportswear brand.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "fast-retailing",
+   "name": "Fast Retailing",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TSE:9983",
+   "ir_url": null,
+   "what": "Apparel retailer with large synthetic ranges developed with Toray.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "lululemon",
+   "name": "Lululemon",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Canada",
+   "listed": true,
+   "ticker": "NASDAQ:LULU",
+   "ir_url": null,
+   "what": "Athletic apparel in polyester and nylon knits.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "vf-corporation",
+   "name": "VF Corporation",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:VFC",
+   "ir_url": null,
+   "what": "The North Face, Vans, Timberland; outdoor apparel in polyester.",
+   "size": null,
+   "note": "Low confidence. From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "decathlon",
+   "name": "Decathlon",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "France",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Sports retailer with own brands, very large polyester user.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "ikea",
+   "name": "IKEA",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Sweden / Netherlands",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Home furnishing retailer: curtains, bedding fill, upholstery.",
+   "size": null,
+   "note": "From sector knowledge, not re-verified on a page opened in this run."
+  },
+  {
+   "slug": "p-and-g",
+   "name": "Procter & Gamble",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:PG",
+   "ir_url": "https://www.pginvestor.com/news/news-details/2026/PG-Announces-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx",
+   "what": "Makes Pampers diapers, Always and Tampax feminine care and wipes; buys spunmelt nonwovens directly and bicomponent fibre through its roll-goods suppliers.",
+   "size": "Net sales USD 87.0bn in fiscal 2026 (year to June 2026); Baby, Feminine & Family Care Q4 sales USD 5.05bn",
+   "note": "Brands buy spunmelt (Avgol) directly and fibre indirectly; marked direct for that reason. Supplier relationship with IVL itself is not confirmed on a page read here."
+  },
+  {
+   "slug": "kimberly-clark",
+   "name": "Kimberly-Clark",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NASDAQ:KMB",
+   "ir_url": "https://www.investor.kimberly-clark.com/node/38576",
+   "what": "Makes Huggies diapers, Kotex, Depend and Poise adult care; a large buyer of spunmelt nonwovens and of through-air nonwovens made from bicomponent fibre.",
+   "size": "Net sales USD 16.4bn in 2025 (continuing operations)",
+   "note": "Completed the Kenvue acquisition on 2 November 2026 and exited US private-label diapers. Exchange code given from memory (listing moved to Nasdaq); check before use."
+  },
+  {
+   "slug": "essity",
+   "name": "Essity",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Sweden",
+   "listed": true,
+   "ticker": "STO:ESSITY-B",
+   "ir_url": "https://www.essity.com/media/press-release/report-for-quarter-4-and-full-year-2025/f23dee4bf1245b24/",
+   "what": "Makes TENA incontinence products, Libero diapers and Libresse/Bodyform feminine care; buys nonwoven topsheets, backsheets and acquisition layers.",
+   "size": "Net sales SEK 138,494m in 2025",
+   "note": "Agreed to buy Edgewell's North American feminine care and Kenvue's Brazilian feminine care business, so its femcare nonwoven buying grows."
+  },
+  {
+   "slug": "ontex-group",
+   "name": "Ontex Group",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Belgium",
+   "listed": true,
+   "ticker": "EBR:ONTEX",
+   "ir_url": "https://ontex.com/news/financial/ontex-2025-full-year-and-quarter-4-results/",
+   "what": "Makes retailer-brand baby diapers, adult incontinence and feminine care in Europe and North America; buys nonwovens, the cost of which it names in its results.",
+   "size": "Revenue EUR 1,762m in 2025",
+   "note": "Under financial strain in 2026: guidance cut, covenant waiver sought, Russian unit to be deconsolidated."
+  },
+  {
+   "slug": "unicharm",
+   "name": "Unicharm",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:8113",
+   "ir_url": null,
+   "what": "Makes MamyPoko and Moony diapers, Sofy feminine care and Lifree adult care across Japan, China, India and South-East Asia; buys spunbond and through-air nonwovens and bicomponent fibre.",
+   "size": "Net sales JPY 945.3bn in 2025",
+   "note": "Figures read on secondary summaries of company filings, not on the filings themselves."
+  },
+  {
+   "slug": "kao",
+   "name": "Kao",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:4452",
+   "ir_url": "https://www.kao.com/global/en/investor-relations/library/business-strategy-presentations",
+   "what": "Makes Merries diapers, Laurier feminine care and Relief adult care; also makes part of its own nonwovens.",
+   "size": "Net sales JPY 1,688.6bn in 2025 (whole group, hygiene is one part)",
+   "note": "Sanitary products detail was not on the pages read."
+  },
+  {
+   "slug": "hengan-international",
+   "name": "Hengan International",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "HKG:1044",
+   "ir_url": "https://irasia.com/listco/hk/hengan/press/index.htm",
+   "what": "China's large domestic maker of sanitary napkins, diapers and tissue; buys through-air and spunbond nonwovens from local suppliers such as Yanjan.",
+   "size": "Revenue RMB 23.07bn in 2025; hygiene products RMB 3.21bn in H1 2026",
+   "note": "Named as a Yanjan customer in the Fastmarkets article read."
+  },
+  {
+   "slug": "daio-paper",
+   "name": "Daio Paper",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:3880",
+   "ir_url": null,
+   "what": "Makes GOO.N baby diapers and Attento adult diapers in Japan and Asia.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "kenvue",
+   "name": "Kenvue",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Owner of Stayfree, Carefree and o.b. feminine care and baby wipes; its hygiene buying now sits inside Kimberly-Clark, with Brazilian feminine care being sold to Essity.",
+   "size": null,
+   "note": "Kimberly-Clark's Q3 2026 release states the acquisition completed on 2 November 2026; no longer separately listed."
+  },
+  {
+   "slug": "edgewell-personal-care",
+   "name": "Edgewell Personal Care",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:EPC",
+   "ir_url": null,
+   "what": "Sold its North American feminine care brands (Carefree, Stayfree, Playtex) to Essity, so it is leaving the hygiene nonwoven buyer list.",
+   "size": null,
+   "note": "Sale read in Essity's full-year 2025 report (closing expected Q1 2026); completion not verified."
+  },
+  {
+   "slug": "first-quality-enterprises",
+   "name": "First Quality Enterprises",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private maker of retailer-brand diapers, adult incontinence and feminine care in North America; sold its own nonwovens unit to PFNonwovens in 2018.",
+   "size": null,
+   "note": "The 2018 sale of First Quality Nonwovens to PFNonwovens was read; the rest is general knowledge."
+  },
+  {
+   "slug": "drylock-technologies",
+   "name": "Drylock Technologies",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Belgium",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private maker of retailer-brand diapers, adult incontinence and feminine care in Europe and the Americas.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "hayat-kimya",
+   "name": "Hayat Kimya",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Turkey",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private Turkish maker of Molfix diapers and Molped feminine care with plants in Turkey, the Middle East, Africa and Asia; also makes part of its own nonwovens.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "attindas-hygiene-partners",
+   "name": "Attindas Hygiene Partners",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private maker of adult incontinence and baby products (Attends, Indas, Comfees); has been buying smaller European producers.",
+   "size": null,
+   "note": "Low confidence. Acquisitions seen only as headlines in search results (Italian producer, Activ Medical Disposable); not opened."
+  },
+  {
+   "slug": "hangzhou-haoyue-personal-care",
+   "name": "Hangzhou Haoyue Personal Care",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:605009",
+   "ir_url": null,
+   "what": "Contract manufacturer of diapers and sanitary products for brands including Kao and Unicharm; building its own nonwoven plant in Hefei.",
+   "size": "Revenue RMB 2.937bn in January-September 2026 (+8.03%)",
+   "note": "Figures from the Fastmarkets article; ticker from memory. Its own nonwoven plant means less bought-in material."
+  },
+  {
+   "slug": "chongqing-baiya-sanitary-products",
+   "name": "Chongqing Baiya Sanitary Products",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:003006",
+   "ir_url": null,
+   "what": "Chinese maker of Free Point sanitary napkins and diapers.",
+   "size": "Revenue RMB 2.689bn in January-September 2026 (+2.54%); net profit -43.92%",
+   "note": "Figures from the Fastmarkets article; ticker from memory."
+  },
+  {
+   "slug": "vinda-international",
+   "name": "Vinda International",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Tissue and personal care maker (Libresse, TENA, Dr.P in Asia); buys nonwovens for feminine and adult care.",
+   "size": null,
+   "note": "Low confidence. Named as a Yanjan customer in the Fastmarkets article. Taken private in 2024 as far as known; not verified here."
+  },
+  {
+   "slug": "yuhan-kimberly",
+   "name": "Yuhan-Kimberly",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "South Korea",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Kimberly-Clark's Korean joint venture making Huggies and White feminine care.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "softys",
+   "name": "Softys",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Chile",
+   "listed": true,
+   "ticker": "SCL:CMPC",
+   "ir_url": null,
+   "what": "CMPC's tissue and personal care arm making Babysec diapers and Ladysoft feminine care across Latin America.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "nice-pak-rockline-industries",
+   "name": "Nice-Pak / Rockline Industries",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "The two large private wet-wipe converters in North America and Europe; they buy spunlace and other wipes nonwovens made from polyester, polypropylene and cellulosic fibre.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given. Indirect: they buy from the unit's roll-goods customers."
+  },
+  {
+   "slug": "tongling-jieya",
+   "name": "Tongling Jieya",
+   "role": "customer",
+   "tier": "indirect",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Chinese wet-wipe contract maker building a plant in South Carolina and one in Egypt.",
+   "size": "Revenue about RMB 668m in January-September 2026 (+18.29%)",
+   "note": "From the Fastmarkets article; ticker not seen."
+  },
+  {
+   "slug": "magnera",
+   "name": "Magnera",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:MAGN",
+   "ir_url": "https://magnera.com/news/magnera-reports-fourth-quarter-and-fiscal-year-results/",
+   "what": "World's largest nonwovens maker (Berry's nonwovens merged with Glatfelter): spunmelt for hygiene, competing with Avgol, and carded, airlaid and spunlace lines that buy staple fibre.",
+   "size": "Net sales USD 3,296m in fiscal 2026 (year to 26 September 2026); 40-plus plants",
+   "note": "Competitor to Avgol in spunmelt and customer for FiberVisions fibre."
+  },
+  {
+   "slug": "fitesa",
+   "name": "Fitesa",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Brazil",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private spunmelt, carded and airlaid nonwovens maker for hygiene with plants in the Americas, Europe and Asia; competes with Avgol and buys bicomponent fibre for carded and through-air lines.",
+   "size": null,
+   "note": "Profile page could not be opened (site refused). No size read."
+  },
+  {
+   "slug": "pfnonwovens",
+   "name": "PFNonwovens",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Czechia",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Spunmelt nonwovens for diapers, adult care and feminine care from Czechia, Egypt, South Africa and the US; a direct competitor to Avgol.",
+   "size": "Nonwovens sales about USD 600m in 2024",
+   "note": "Owned by Czech private equity group R2G. Has added no line since 2022 and cites oversupply."
+  },
+  {
+   "slug": "schouw-and-co",
+   "name": "Schouw & Co",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Denmark",
+   "listed": true,
+   "ticker": "CPH:SCHO",
+   "ir_url": null,
+   "what": "Fibertex Personal Care makes spunbond/spunmelt for hygiene in Denmark and Malaysia (competitor to Avgol); Fibertex Nonwovens makes needlepunch and spunlace and buys staple fibre.",
+   "size": "Fibertex Personal Care revenue DKK 1,720m and EBITDA DKK 203m in 2025",
+   "note": null
+  },
+  {
+   "slug": "suominen",
+   "name": "Suominen",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Finland",
+   "listed": true,
+   "ticker": "HEL:SUY1V",
+   "ir_url": "https://www.suominen.fi/newsroom/2026/suominen-has-published-its-annual-report-2025/",
+   "what": "Spunlace nonwovens for wipes in Europe and the Americas; buys polyester, polypropylene and cellulosic staple fibre.",
+   "size": "Net sales EUR 412.4m in 2025",
+   "note": "Shifting mix toward non-plastic wipes, which replaces synthetic fibre."
+  },
+  {
+   "slug": "sandler",
+   "name": "Sandler",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private maker of carded, through-air and spunlace nonwovens for hygiene and wipes; a classic buyer of bicomponent and polyester staple fibre.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "gulsan-holding",
+   "name": "Gulsan Holding",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Turkey",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private Turkish spunmelt nonwovens maker for hygiene with plants in Turkey and abroad.",
+   "size": null,
+   "note": "Low confidence. Profile seen only as a search result title; not opened."
+  },
+  {
+   "slug": "global-nonwovens",
+   "name": "Global Nonwovens",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "India",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private Indian spunmelt nonwovens maker for hygiene.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "mitsui-chemicals-asahi-life-materials",
+   "name": "Mitsui Chemicals Asahi Life Materials",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Japanese spunbond nonwovens joint venture of Mitsui Chemicals and Asahi Kasei, with plants in Japan and Thailand.",
+   "size": null,
+   "note": "Low confidence. Seen as a profile title in search results; not opened. Parent companies are listed, the venture is not."
+  },
+  {
+   "slug": "xiamen-yanjan-new-material",
+   "name": "Xiamen Yanjan New Material",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:300658",
+   "ir_url": null,
+   "what": "Through-air nonwovens and perforated films for topsheets; supplies P&G, Kimberly-Clark, Hengan and Vinda, so it competes with the unit's customers and buys bicomponent fibre.",
+   "size": "Revenue RMB 1.355bn in January-September 2026 (+4.63%); net profit +41.7%",
+   "note": "Figures and customer names from the Fastmarkets article; ticker from memory."
+  },
+  {
+   "slug": "nbond-nonwovens",
+   "name": "Nbond Nonwovens",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:603238",
+   "ir_url": null,
+   "what": "Chinese spunlace nonwovens maker for wipes; buys polyester and viscose staple fibre and exports roll goods.",
+   "size": "Revenue RMB 2.466bn in January-September 2026 (+21.95%); Q3 net profit -51.61%",
+   "note": "From the Fastmarkets article; ticker from memory."
+  },
+  {
+   "slug": "anhui-jinchun-nonwoven",
+   "name": "Anhui Jinchun Nonwoven",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:300877",
+   "ir_url": null,
+   "what": "Chinese spunlace and through-air nonwovens maker.",
+   "size": "Revenue RMB 1.003bn in January-September 2026 (+38.21%); Q3 net loss RMB 10.09m",
+   "note": "From the Fastmarkets article; ticker from memory."
+  },
+  {
+   "slug": "jofo-nonwovens",
+   "name": "Jofo Nonwovens",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Chinese spunmelt nonwovens maker; bought PFNonwovens' Wuxi plant in 2020.",
+   "size": null,
+   "note": "Low confidence. Only the 2020 plant purchase was read. Listing status not checked."
+  },
+  {
+   "slug": "thrace-group",
+   "name": "Thrace Group",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Greece",
+   "listed": true,
+   "ticker": "ATH:PLAT",
+   "ir_url": "https://www.thracegroup.com/",
+   "what": "Polypropylene technical fabrics and spunbond nonwovens, plus packaging; overlaps the unit at the edge (polypropylene nonwovens, not core hygiene).",
+   "size": "Turnover EUR 100.3m in Q1 2026",
+   "note": "Ticker from memory. Hygiene share not stated on the page read."
+  },
+  {
+   "slug": "beaulieu-fibres-international",
+   "name": "Beaulieu Fibres International",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Belgium",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Private maker of polypropylene and bicomponent staple fibre for hygiene nonwovens in Europe; the nearest European competitor to FiberVisions.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "jnc-corporation",
+   "name": "JNC Corporation",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": false,
+   "ticker": null,
+   "ir_url": null,
+   "what": "Japanese maker of polyolefin bicomponent fibre and partner of FiberVisions in the ES FiberVisions venture; competes in Japan and Asia.",
+   "size": null,
+   "note": "Low confidence. Not read on a page in this run: listed from general industry knowledge, so no size figure is given."
+  },
+  {
+   "slug": "lenzing",
+   "name": "Lenzing",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Austria",
+   "listed": true,
+   "ticker": "VIE:LNZ",
+   "ir_url": null,
+   "what": "Viscose and lyocell fibre; competes with polyester and polypropylene fibre in wipes, where plastic-free rules favour it.",
+   "size": "Revenue EUR 1.93bn in January-September 2026",
+   "note": "Closing the Heiligenkreuz and Grimsby sites and scaling back standard fibre."
+  }
+ ],
+ "reports": [
+  {
+   "company": "michelin",
+   "kind": "quarterly",
+   "period": "Q3 2026 (nine months)",
+   "published": "2026-10-20",
+   "url": "https://www.michelin.com/en/publications/group/financial-information-at-september-30-2026",
+   "title": "Financial information for the nine months ended September 30, 2026",
+   "figures": [
+    {
+     "what": "Revenue (9 months)",
+     "value": "EUR 19.2bn, +1.0% at constant exchange rates",
+     "note": ""
+    },
+    {
+     "what": "Tyre volumes (9 months)",
+     "value": "-0.8%",
+     "note": "mainly lower original equipment sales"
+    },
+    {
+     "what": "Price-mix (9 months)",
+     "value": "+1.1%",
+     "note": "price effect turned positive in Q3"
+    },
+    {
+     "what": "Consumer segment sales",
+     "value": "EUR 10.4bn, -1.0%; Q3 +2.2%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Tyre volumes are still slightly down in 2026 after -4.7% in 2025: cord demand from Michelin is flat at best.",
+    "Original equipment is weak in Europe and North America while Michelin grows in China: the cord goes where the tyres are built.",
+    "Michelin raised tyre prices in Q3 because input costs rose, so a supplier's own price increases have a hearing.",
+    "Truck original equipment in North America improved in Q3 (Class 8 orders), a small plus for nylon and polyester truck cord."
+   ],
+   "quote": "Tire volumes declined by 0.8%, primarily reflecting lower Original Equipment sales.",
+   "outlook": "Michelin confirms 2026 guidance: growth in segment operating income at constant currency and scope, free cash flow above EUR 1.6bn.",
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Company page. Q3 revenue in euros not given on the page.",
+   "unit": "automotive"
+  },
+  {
+   "company": "michelin",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-11",
+   "url": "https://www.michelin.com/en/publications/group/financial-information-december-31-2025",
+   "title": "Financial information at December 31, 2025",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 26.0bn, -4.4% (-1.4% at constant exchange rates)",
+     "note": ""
+    },
+    {
+     "what": "Tyre volumes",
+     "value": "-4.7%",
+     "note": "over 80% of the fall from original equipment, mainly truck and agricultural in North America"
+    },
+    {
+     "what": "Segment operating margin",
+     "value": "10.9% of sales, -1.5 points",
+     "note": ""
+    },
+    {
+     "what": "Road transportation margin",
+     "value": "4.7%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "2025 was a volume year to forget: -4.7% tyres means roughly that much less reinforcement bought.",
+    "Low plant utilisation cut Michelin's profit and it says it adjusted capacity; more footprint cuts in truck tyres are planned.",
+    "Michelin's second brands lost out to distributors stocking low-priced imported tyres, the same Asian pressure cord makers feel."
+   ],
+   "quote": "Tire sales volumes decreased by 4.7%, with over 80% of the decline deriving from Original Equipment markets",
+   "outlook": "Tyre markets expected stable in 2026, slightly down in the first half, with some recovery in truck and other business original equipment in the second half.",
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Annual results release, not the full registration document. Page names no specific plants.",
+   "unit": "automotive"
+  },
+  {
+   "company": "continental",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-04",
+   "url": "https://www.continental.com/en/press/press-releases/results-nine-months-2026/",
+   "title": "Continental Raises Outlook After Good Third Quarter",
+   "figures": [
+    {
+     "what": "Group sales (continuing operations)",
+     "value": "EUR 3.5bn, -1.5% organic",
+     "note": ""
+    },
+    {
+     "what": "Adjusted EBIT margin",
+     "value": "14.9% (13.9% a year earlier)",
+     "note": ""
+    },
+    {
+     "what": "Tires EMEA",
+     "value": "sales EUR 1.9bn, +0.4%; margin 18.7%",
+     "note": ""
+    },
+    {
+     "what": "Tires Americas",
+     "value": "sales EUR 1.1bn, -5.0%; margin 8.7%",
+     "note": ""
+    },
+    {
+     "what": "Tires APAC",
+     "value": "sales EUR 476m, +4.7%; margin 18.6%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Asia-Pacific is the only region growing (+4.7%), on original equipment; the Americas shrink.",
+    "Profit comes from ultra-high-performance and winter tyres, which use more demanding cord (rayon, aramid hybrids, HMLS).",
+    "Continental warns raw material prices will hit harder in Q4: it will push back on supplier price rises.",
+    "A linked headline on the page (20 Nov 2026) says Continental is considering ending tyre production at Gqeberha, South Africa; not opened."
+   ],
+   "quote": "higher raw-material prices are increasingly affecting our earnings and will impact us even more in the fourth quarter",
+   "outlook": "2026 outlook raised: sales EUR 13.5-13.9bn, adjusted EBIT margin 13.4-14.0%.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Company press release.",
+   "unit": "automotive"
+  },
+  {
+   "company": "continental",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": null,
+   "url": "https://annualreport.continental.com/2025/en/report/economic-report/development-group-sectors/tires.php",
+   "title": "Annual Report 2025: Development of the Tires group sector",
+   "figures": [
+    {
+     "what": "Tires sales",
+     "value": "EUR 13,798m, -0.5% (+2.4% organic)",
+     "note": ""
+    },
+    {
+     "what": "Tires adjusted EBIT margin",
+     "value": "13.6% (13.7%)",
+     "note": ""
+    },
+    {
+     "what": "Tires capital expenditure",
+     "value": "EUR 1,035m, 7.5% of sales",
+     "note": ""
+    },
+    {
+     "what": "Tires employees",
+     "value": "56,187, down 882",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Footprint moved in 2025: Alor Setar (Malaysia) closed, truck tyres ended at Modipuram (India), agricultural tyres ended at Lousado (Portugal).",
+    "Capacity was added at Rayong (Thailand), Mount Vernon (US) and Hefei (China): cord volumes shift to these three sites.",
+    "Continental says textile prices fell on average in 2025: reinforcement suppliers gave ground on price.",
+    "US import tariffs were a noticeable cost, which explains more US production."
+   ],
+   "quote": "The import tariffs imposed in the USA placed a noticeable strain on costs over the course of the year.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Publication date not shown on the page opened (the related press release slug in search results reads 20260304); left null. Outlook is on another chapter, not opened.",
+   "unit": "automotive"
+  },
+  {
+   "company": "goodyear",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-04",
+   "url": "https://finviz.com/news/415941/goodyear-announces-third-quarter-2026-results",
+   "title": "Goodyear Announces Third Quarter 2026 Results",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "USD 4.5bn, -2.3%",
+     "note": ""
+    },
+    {
+     "what": "Tyre unit volume",
+     "value": "38.6m, -3.3%",
+     "note": "replacement weak"
+    },
+    {
+     "what": "EMEA units",
+     "value": "11.1m, -6.7% (replacement -11.3%, OE +5.5%)",
+     "note": ""
+    },
+    {
+     "what": "Segment operating margin",
+     "value": "3.8% (6.2%)",
+     "note": ""
+    },
+    {
+     "what": "Rationalisation charges",
+     "value": "USD 148m",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Goodyear keeps shrinking: fewer tyres, under-used Americas factories and USD 148m of new closure and restructuring charges.",
+    "EMEA replacement volume -11.3% shows European tyre output still falling at the weakest Western maker.",
+    "A customer with a 3.8% margin and a net loss will press hard on prices and payment terms.",
+    "No guidance given; the chief executive says incremental improvement is not enough, so more footprint cuts are likely."
+   ],
+   "quote": "Tire unit volume of 38.6 million units, decreasing 3.3% YoY, driven by replacement market weakness",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Press release as republished by Finviz/PR Newswire. Later sidebar headlines (chief executive change) not verified.",
+   "unit": "automotive"
+  },
+  {
+   "company": "goodyear",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-09",
+   "url": "https://news.goodyear.com/2026-02-09-Goodyear-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+   "title": "Goodyear Announces Fourth Quarter and Full-Year 2025 Financial Results",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "USD 18.3bn (USD 18.9bn in 2024)",
+     "note": ""
+    },
+    {
+     "what": "Tyre units",
+     "value": "158.7m",
+     "note": ""
+    },
+    {
+     "what": "Segment operating margin",
+     "value": "5.8% (6.9%)",
+     "note": ""
+    },
+    {
+     "what": "Rationalisation charges",
+     "value": "USD 194m",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "158.7m tyres a year makes Goodyear one of the largest cord buyers, but the trend is down.",
+    "Goodyear blames high channel inventories of imported tyres in the US: low-cost Asian tyres displace the Western plants a Western cord maker supplies.",
+    "Inflation, tariffs and other costs took USD 543m from 2025 profit."
+   ],
+   "quote": "Similar to prior quarters, the Commercial business experienced a sharp contraction in industry demand.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Company release; last 8% of the page text not read. No formal 2026 guidance on the page.",
+   "unit": "automotive"
+  },
+  {
+   "company": "pirelli",
+   "kind": "quarterly",
+   "period": "9M 2026",
+   "published": "2026-11-05",
+   "url": "https://www.tyrepress.com/2026/11/pirelli-reports-7-4-net-profit-growth-rebalances-ownership-of-hixih-joint-ventures/",
+   "title": "Pirelli reports 7.4% net profit growth, rebalances ownership of Hixih joint ventures",
+   "figures": [
+    {
+     "what": "Revenue (9 months)",
+     "value": "EUR 5,278.0m, +1.6%",
+     "note": ""
+    },
+    {
+     "what": "High Value share of sales",
+     "value": "82% (79%)",
+     "note": ""
+    },
+    {
+     "what": "Net profit (9 months)",
+     "value": "EUR 430.2m, +7.4%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Pirelli keeps moving to large-rim, high-value tyres (82% of sales), the segment that uses rayon, aramid and high-grade polyester.",
+    "Growth comes from mix, not volume: more value per tyre, not more tonnes of cord."
+   ],
+   "quote": "At the same time, sales of so-called High Value tyres amounted to 82 per cent of sales",
+   "outlook": null,
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Trade-press extract (Tyrepress, published 6 Nov 2026) behind a login; volumes, margin and guidance not visible. Published date is Pirelli's release date as stated in the article.",
+   "unit": "automotive"
+  },
+  {
+   "company": "pirelli",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-25",
+   "url": "https://www.european-rubber-journal.com/article/2098839/pirelli-hits-2025-targets-as-sales-exceed-6-7bn",
+   "title": "Pirelli hits 2025 targets as sales exceed EUR 6.7bn",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 6.77bn, broadly unchanged; +4.2% organic",
+     "note": ""
+    },
+    {
+     "what": "Volumes",
+     "value": "+0.4% (18 inch and above +7%, 17 inch and below -11%)",
+     "note": ""
+    },
+    {
+     "what": "Adjusted EBIT margin",
+     "value": "16.0% (15.7%)",
+     "note": ""
+    },
+    {
+     "what": "Raw material cost impact",
+     "value": "EUR -55.9m on adjusted EBIT",
+     "note": ""
+    },
+    {
+     "what": "US tariff cost",
+     "value": "EUR 55m",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Standard-size tyres fell 11% while large sizes rose 7%: demand shifts to premium cord constructions.",
+    "Raw materials cost Pirelli EUR 56m in 2025, so it watches input prices closely.",
+    "US tariffs cost EUR 55m, a reason to build more in North America."
+   ],
+   "quote": "The group said this translated into overall stable car volumes versus slight growth of around 1% in the global market.",
+   "outlook": "2026 targets: revenue EUR 6.7-6.9bn, adjusted EBIT margin around 16%.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "European Rubber Journal article of 26 Feb 2026 (paywalled after the visible part); it says Pirelli reported on 25 Feb.",
+   "unit": "automotive"
+  },
+  {
+   "company": "bridgestone",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-17",
+   "url": "https://www.moderntiredealer.com/suppliers/article/55358178/bridgestone-posts-2025-results",
+   "title": "Bridgestone Posts 2025 Results",
+   "figures": [
+    {
+     "what": "Group sales",
+     "value": "USD 28.8bn",
+     "note": "dollar figures as converted by the trade magazine"
+    },
+    {
+     "what": "Tyre sales",
+     "value": "USD 19.3bn",
+     "note": ""
+    },
+    {
+     "what": "Adjusted operating profit",
+     "value": "USD 3.2bn",
+     "note": ""
+    },
+    {
+     "what": "North America revenue",
+     "value": "about USD 11.8bn, 97% of 2024",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "North America is 40% of Bridgestone's sales and shrank 3% in 2025.",
+    "Bridgestone targets USD 29.3bn sales for 2026, modest growth: stable cord demand, no rebound."
+   ],
+   "quote": "Bridgestone also posted total adjusted operating profit of $3.2 billion during 2025.",
+   "outlook": "Bridgestone targets USD 29.3bn group sales in 2026, with North America revenue and profit expected to grow.",
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Modern Tire Dealer summary in US dollars, not Bridgestone's yen release. Published date is the article's. No plant closures mentioned on the page.",
+   "unit": "automotive"
+  },
+  {
+   "company": "hankook-tire-and-technology",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "url": "https://www.tyrepress.com/2026/11/hankook-reports-solid-third-quarter-performance-driven-by-high-value-tyre-sales/",
+   "title": "Hankook reports solid third-quarter performance driven by high-value tyre sales",
+   "figures": [
+    {
+     "what": "Consolidated revenue",
+     "value": "KRW 5.465tn",
+     "note": "includes thermal management (Hanon)"
+    },
+    {
+     "what": "Consolidated operating profit",
+     "value": "KRW 598.8bn",
+     "note": ""
+    },
+    {
+     "what": "Tyre division sales",
+     "value": "KRW 2.808tn, +3.7%, a quarterly record",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "A Korea-based maker posts record tyre sales while Goodyear shrinks: tyre output is shifting to Asian-owned makers.",
+    "Hankook's cord is largely bought from Hyosung and Kolon; growth here helps those competitors first."
+   ],
+   "quote": "The core tyre division achieved record quarterly sales,",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Short Tyrepress extract; regional detail, raw materials and outlook not visible.",
+   "unit": "automotive"
+  },
+  {
+   "company": "hankook-tire-and-technology",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-04",
+   "url": "https://www.european-rubber-journal.com/article/2098728/hankook-earnings-growth-driven-by-thermal-management-segment",
+   "title": "Hankook earnings buoyed by thermal management segment",
+   "figures": [
+    {
+     "what": "Tyre segment sales",
+     "value": "KRW 10.3tn, +9.6%",
+     "note": ""
+    },
+    {
+     "what": "Tyre operating profit",
+     "value": "KRW 1.6843tn, -4.5%",
+     "note": ""
+    },
+    {
+     "what": "18 inch and larger share",
+     "value": "47.8% of car and light truck tyre sales",
+     "note": ""
+    },
+    {
+     "what": "EV tyre share",
+     "value": "27% of car and light truck sales",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Tyre sales grew 9.6% in 2025 when Western peers fell.",
+    "Almost half of sales are 18 inch or larger: more high-modulus polyester and hybrid cord per tyre."
+   ],
+   "quote": "Operating profit reached KRW1.6843 trillion, down 4.5% compared to the year before.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "European Rubber Journal article of 9 Feb 2026, paywalled after the visible part; it says Hankook reported on 4 Feb.",
+   "unit": "automotive"
+  },
+  {
+   "company": "autoliv",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001034670/000119312526429404/alv-ex99_1.htm",
+   "title": "Financial Report July - September 2026",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "USD 2,693m, -0.5%; organic -1.1%",
+     "note": ""
+    },
+    {
+     "what": "Airbags, steering wheels and other",
+     "value": "USD 1,847m, +0.2% organic",
+     "note": ""
+    },
+    {
+     "what": "Seatbelt products",
+     "value": "USD 845m, -3.9% organic",
+     "note": ""
+    },
+    {
+     "what": "Adjusted operating margin",
+     "value": "9.7%, -0.3 points",
+     "note": ""
+    },
+    {
+     "what": "Raw material headwind",
+     "value": "about USD 42m in Q3; about USD 120m for 2026",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Airbag sales are flat and seatbelts down 3.9%: no volume growth for airbag and seatbelt yarn in 2026.",
+    "Sales in India rose 29% and Chinese car makers are now 58% of Autoliv's China sales: yarn demand follows to India and to Chinese programmes.",
+    "Autoliv says it will absorb USD 120m of higher raw material prices through cost cuts, material mix and negotiation: yarn and fabric suppliers are on that list.",
+    "Restructuring in Turkey and about 1,000 fewer direct production staff show capacity leaving high-cost sites."
+   ],
+   "quote": "For the full year 2026, we currently estimate a gross impact of around $120 million from higher raw material prices.",
+   "outlook": "2026 guidance: organic sales around 0%, adjusted operating margin around 10.5%, global light vehicle production about 2% lower.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Company report as filed with the US SEC.",
+   "unit": "automotive"
+  },
+  {
+   "company": "autoliv",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-01-30",
+   "url": "https://news.cision.com/autoliv/r/financial-report-october---december-2025,c4300311",
+   "title": "Financial Report October - December 2025",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "USD 10,815m, +4.1%",
+     "note": ""
+    },
+    {
+     "what": "Adjusted operating margin",
+     "value": "10.3% (9.7%)",
+     "note": ""
+    },
+    {
+     "what": "Sales to Chinese car makers",
+     "value": "+23% organic in 2025",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Autoliv recovered more than 80% of tariff costs from car makers in 2025; it expects suppliers to carry their own.",
+    "Growth is with Chinese car makers (+23%): airbag fabric supply in China matters more each year."
+   ],
+   "quote": "We recovered close to 100% of the tariff costs in Q4 and more than 80% for the full year.",
+   "outlook": "Initial 2026 guidance was organic sales around 0% and adjusted operating margin of 10.5-11.0%, assuming light vehicle production down 1%.",
+   "trends": [],
+   "confidence": "high",
+   "note": "Q4 and full-year report; the annual report (Form 10-K) itself was not opened.",
+   "unit": "automotive"
+  },
+  {
+   "company": "hyosung-advanced-materials",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "url": "https://sateconomy.co.kr/news/view/1065611188668626",
+   "title": "HS Hyosung Advanced Materials passes last year's operating profit in nine months (title translated from Korean)",
+   "figures": [
+    {
+     "what": "Sales, Q3",
+     "value": "KRW 899.78bn, +12.3%",
+     "note": ""
+    },
+    {
+     "what": "Operating profit, Q3",
+     "value": "KRW 51.61bn, +167.2%; margin 5.7% (2.4%)",
+     "note": "down 33.5% from Q2's KRW 77.6bn"
+    },
+    {
+     "what": "Operating profit, Jan-Sep",
+     "value": "KRW 163.61bn, +28.7%",
+     "note": "above full-year 2025 (KRW 157.4bn)"
+    },
+    {
+     "what": "Tyre reinforcement share, first half 2026",
+     "value": "58% of sales, 90% of operating profit",
+     "note": "from CEO Score Daily, 24 Oct 2026"
+    }
+   ],
+   "takeaways": [
+    "The largest polyester tyre cord maker is earning more in 2026, not less: tyre cord pricing has held for the leader.",
+    "Profit fell a third from Q2 to Q3, so the recovery is not steady.",
+    "Tyre reinforcement is 90% of profit; Hyosung will defend share and price in tyre cord to fund carbon fibre.",
+    "The attempted sale of its steel cord business to Bain Capital fell through (per Korean press)."
+   ],
+   "quote": "올해 1~9월 연결 영업이익은 1636억1100만원으로 전년 동기보다 28.7% 증가했다.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Korean business press summary of the preliminary filing, read through translation; the filing gives no segment profit. Second source: https://ceoscoredaily.com/page/view/2026102314383055738",
+   "unit": "automotive"
+  },
+  {
+   "company": "hyosung-advanced-materials",
+   "kind": "quarterly",
+   "period": "Jan-Sep 2026 (capacity utilisation)",
+   "published": "2026-11-17",
+   "url": "https://ceoscoredaily.com/page/view/2026111613013087882",
+   "title": "Industrial materials utilisation 89.43%, rising for three years (title translated from Korean)",
+   "figures": [
+    {
+     "what": "Industrial materials capacity utilisation, Jan-Sep 2026",
+     "value": "89.43%",
+     "note": "82.47% in 2023, 86.79% in 2024, 87.19% in 2025"
+    },
+    {
+     "what": "Industrial materials share of sales",
+     "value": "about 85%",
+     "note": ""
+    },
+    {
+     "what": "Carbon fibre capacity",
+     "value": "14,000 t now, 24,000 t planned by 2028",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Hyosung's plants are filling up (82% to 89% in three years): no sign that Chinese supply is taking its volume.",
+    "It seeks long-term supply contracts with global tyre makers and pushes nylon-aramid hybrid cord, said to sell at five times the price of standard nylon cord.",
+    "Named customers: Hankook and Kumho in Korea, Goodyear and Michelin abroad, all also IVL accounts."
+   ],
+   "quote": "올 1~9월 산업자재 부문 가동률은 89.43%로 집계됐다.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Korean press article based on the quarterly report, read through translation. Stands in for an annual report, which was not opened.",
+   "unit": "automotive"
+  },
+  {
+   "company": "kordsa",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "url": "https://www.foreks.com/haber/detay/6ae0e260422c786f3f7ab0ec/PICNEWS/tr/kordsa-bilancosu-aciklandi-satis-gelirleri-yuzde-22-7-artti-27-10-26/",
+   "title": "Kordsa results announced; sales revenue up 22.7% (title translated from Turkish)",
+   "figures": [
+    {
+     "what": "Sales",
+     "value": "TRY 9.859bn, +22.7%; USD 207m, +4.5%",
+     "note": ""
+    },
+    {
+     "what": "Rubber reinforcement sales",
+     "value": "USD 136m, -6%",
+     "note": ""
+    },
+    {
+     "what": "Composites sales",
+     "value": "USD 67m, +33%",
+     "note": ""
+    },
+    {
+     "what": "Adjusted EBITDA margin",
+     "value": "11.3% (8.4%); USD 23.3m",
+     "note": "includes Indonesian flood insurance income of USD 25m booked in the quarter, treatment not checked"
+    }
+   ],
+   "takeaways": [
+    "Kordsa's tyre cord sales fell 6% and it names the causes: tyre plant cuts in Europe and North America, and Asia-Pacific competitors.",
+    "Its growth is in composites, not tyre cord.",
+    "Net debt is 3.5 times EBITDA and it has filed for a rights issue: a financially stretched competitor, likely to chase volume."
+   ],
+   "quote": "Kompozit teknolojileri segmentinin gelirleri ise yüzde 33 artarak 67 milyon dolara ulaştı.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Turkish market-news summary of the filing, read through translation. For Q2 2026 European Rubber Journal (10 Sep 2026, https://www.european-rubber-journal.com/article/2099688/kordsa-flags-growing-asian-competition-in-tire-reinforcement-export-markets) reported tyre reinforcement sales of USD 145m, lower production volumes, price increases to offset higher oil-linked raw material and energy costs, and pressure from Asia-Pacific suppliers in export markets.",
+   "unit": "automotive"
+  },
+  {
+   "company": "kordsa",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-27",
+   "url": "https://cdn.gedik.com/media/media/qkih4vrj/4c25_finansal-degerlendirme_kords_20260227.pdf",
+   "title": "4Q25 financial results (broker note, title translated from Turkish)",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "TRY 31,043m, +2.0%",
+     "note": ""
+    },
+    {
+     "what": "EBITDA",
+     "value": "TRY 1,586m, -5.8%; margin 5.1%",
+     "note": ""
+    },
+    {
+     "what": "Q4 2025 EBITDA",
+     "value": "TRY -21m",
+     "note": ""
+    },
+    {
+     "what": "Net loss",
+     "value": "TRY 1,491m",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Kordsa made almost no operating cash profit on tyre cord in 2025 (5.1% EBITDA margin, negative in Q4): prices were at or below cost for a mid-size producer.",
+    "The note blames intense volume and price competition in tyre reinforcement.",
+    "The Indonesian plant was restarting after the March 2025 flood and winning back customers."
+   ],
+   "quote": "Lastik güçlendirme segmentindeki yoğun hacim ve fiyat rekabeti, finansal performansı baskı altında tutmaya devam etmektedir.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Broker research note (Gedik), not the company's annual report; only its operating figures are used here. Figures are inflation-accounted Turkish lira.",
+   "unit": "automotive"
+  },
+  {
+   "company": "kolon-industries",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-11",
+   "url": "https://biz.heraldcorp.com/article/10934183",
+   "title": "Kolon Industries posts 66% jump in Q3 operating profit on CPI film supply expansion",
+   "figures": [
+    {
+     "what": "Sales",
+     "value": "KRW 1.27tn, +9.8%",
+     "note": ""
+    },
+    {
+     "what": "Operating profit",
+     "value": "KRW 40.2bn, +66%",
+     "note": ""
+    },
+    {
+     "what": "Aramid",
+     "value": "full production and sales",
+     "note": "no figure given"
+    }
+   ],
+   "takeaways": [
+    "Tyre cord sales to major customers rose and aramid plants ran full: Korean capacity is busy.",
+    "The profit jump came from display film, not from tyre cord or aramid."
+   ],
+   "quote": "Aramid maintained full production and sales capacity, while tire cord sales to major customers also increased.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Korea Herald article; no segment figures.",
+   "unit": "automotive"
+  },
+  {
+   "company": "kolon-industries",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-01-30",
+   "url": "https://view.asiae.co.kr/en/article/2026013016384956683",
+   "title": "Kolon Industries Reports 115.1 Billion Won Operating Profit Last Year, Down 27.5% Year-on-Year",
+   "figures": [
+    {
+     "what": "Sales",
+     "value": "KRW 4.8796tn, +0.8%",
+     "note": ""
+    },
+    {
+     "what": "Operating profit",
+     "value": "KRW 115.1bn, -27.5%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Profit fell 27.5% in 2025 because of global price competition in aramid: new Chinese and Korean aramid capacity has cut prices.",
+    "Sales of car-part materials (tyre cord, airbag) grew, so volume held while margin did not."
+   ],
+   "quote": "Since last year, our main businesses, including aramid, have been exploring new markets.",
+   "outlook": "Kolon expects improvement in 2026 from efficiency in fashion, overseas expansion and tighter operations from raw material buying to shipment.",
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Machine-translated Asia Economy article on the provisional results filing; no segment figures.",
+   "unit": "automotive"
+  },
+  {
+   "company": "srf",
+   "kind": "quarterly",
+   "period": "Q2 FY27 (July-September 2026)",
+   "published": "2026-10-21",
+   "url": "https://www.investywise.com/srf-limited-reports-strong-q2-h1-fy27-growth/",
+   "title": "SRF: Q2 FY27 Revenue Surges 35% to INR 4,904 Crore, Approves Battery Foil Facility",
+   "figures": [
+    {
+     "what": "Group revenue",
+     "value": "INR 4,904 crore, +35%",
+     "note": ""
+    },
+    {
+     "what": "Technical Textiles revenue",
+     "value": "INR 595 crore, +25%",
+     "note": ""
+    },
+    {
+     "what": "Technical Textiles operating profit",
+     "value": "INR 72 crore, +71%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "India's nylon tyre cord and belting fabric business is growing fast (+25% sales, +71% profit): Indian tyre output is rising.",
+    "SRF's new capital goes to chemicals and battery foil, not tyre cord: no big Indian cord expansion from SRF."
+   ],
+   "quote": "The Technical Textiles Business also saw a 25% revenue increase to ₹595 crore",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "News-site summary of the release; no management comment on tyre cord or imports on the page.",
+   "unit": "automotive"
+  },
+  {
+   "company": "srf",
+   "kind": "annual",
+   "period": "FY26 (year to March 2026)",
+   "published": "2026-05-06",
+   "url": "https://www.indianchemicalnews.com/chemical/srf-posts-strong-q4-fy26-with-7-revenue-growth-and-sharp-profit-gains-30301",
+   "title": "SRF posts strong Q4 FY26 with 7% revenue growth and sharp profit gains",
+   "figures": [
+    {
+     "what": "Group revenue, FY26",
+     "value": "INR 15,787 crore, +7%",
+     "note": ""
+    },
+    {
+     "what": "Group EBIT, FY26",
+     "value": "INR 3,008 crore, +29%",
+     "note": ""
+    },
+    {
+     "what": "Technical Textiles revenue",
+     "value": "INR 483 crore, +5%; operating profit INR 65 crore, +63%",
+     "note": "the article does not say whether this is the quarter or the year; the size matches the March quarter"
+    }
+   ],
+   "takeaways": [
+    "Technical textiles is about a tenth of SRF and its profit is recovering from a low base.",
+    "SRF describes the technical textiles market as a tough environment even as its own profit rises."
+   ],
+   "quote": "The Technical Textiles segment posted 5% revenue growth to Rs. 483 crore, while operating profit surged 63% to Rs. 65 crore",
+   "outlook": null,
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Indian trade-news summary of the annual results release; the annual report itself was not opened.",
+   "unit": "automotive"
+  },
+  {
+   "company": "unifi",
+   "kind": "quarterly",
+   "period": "Q1 FY2027 (Jul-Sep 2026)",
+   "published": "2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000100726/000010072626000018/ufi-ex99_2.htm",
+   "title": "Unifi first quarter fiscal 2027 earnings release (Form 8-K exhibit 99.2)",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "USD 127.9m, -5.7%",
+     "note": ""
+    },
+    {
+     "what": "Net sales by segment",
+     "value": "Americas USD 77.0m (about -9.7%), Brazil USD 32.9m (about +14.4%), Asia USD 18.0m (about -16.9%)",
+     "note": "Percent changes as computed by the reading tool."
+    },
+    {
+     "what": "Gross margin",
+     "value": "9.8% (2.5% a year earlier)",
+     "note": ""
+    },
+    {
+     "what": "REPREVE Fiber share of net sales",
+     "value": "29% (USD 36.4m), unchanged from 29%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "The main Western textured-yarn competitor is shrinking in sales but restoring margin through cost cuts, not volume.",
+    "Tariff uncertainty is holding back customer orders in the Americas and Asia.",
+    "Recycled REPREVE is stuck at 28-29% of sales: recycled yarn is not gaining share.",
+    "Unifi expects raw material inflation to tie up working capital next quarter."
+   ],
+   "quote": "The Asia Segment will remain pressured due to regional softness and geopolitical volatility",
+   "outlook": "Expects fiscal 2027 sales and profitability to improve on fiscal 2026 through portfolio actions and cost containment; Asia stays under pressure.",
+   "trends": [
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports"
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Volumes not disclosed.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "unifi",
+   "kind": "annual",
+   "period": "FY2026 (year to June 2026)",
+   "published": "2026-08-19",
+   "url": "https://www.businesswire.com/news/home/20260819328676/en/UNIFI-Makers-of-REPREVE-Reports-Fourth-Quarter-Revenue-Growth-Higher-Margins-and-Cash-Generation",
+   "title": "UNIFI, Makers of REPREVE, Reports Fourth Quarter Revenue Growth, Higher Margins and Cash Generation",
+   "figures": [
+    {
+     "what": "Net sales, full year",
+     "value": "USD 531.3m (USD 571.3m in fiscal 2025)",
+     "note": ""
+    },
+    {
+     "what": "Gross margin, full year",
+     "value": "5.7% (1.5%)",
+     "note": ""
+    },
+    {
+     "what": "Net sales by segment, full year",
+     "value": "Americas USD 325.2m, Brazil USD 115.1m, Asia USD 90.9m",
+     "note": ""
+    },
+    {
+     "what": "REPREVE Fiber share, Q4",
+     "value": "28% of net sales (USD 40.2m)",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "A US yarn maker of this size earns under 6% gross margin even after consolidating its yarn plants: Western standard yarn remains barely viable.",
+    "Brazil is the profitable part; the Americas segment is flat to down.",
+    "Tariff uncertainty is cited as the reason for softer orders."
+   ],
+   "quote": "Revenues from REPREVE Fiber products were $40.2 million and represented 28% of net sales.",
+   "outlook": "Management expects fiscal 2027 sales and profitability to improve as cost actions take full-year effect.",
+   "trends": [
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports"
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Publication date taken from the release URL and call date; the page has no dateline. Annual results release, not the 10-K.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "tongkun-group",
+   "kind": "quarterly",
+   "period": "Q3 2026 and first nine months",
+   "published": "2026-11-09",
+   "url": "https://m.gelonghui.com/news/5348148",
+   "title": "桐昆股份(601233)三季报点评:Q3单季盈利创新高 长丝销量同环比提升 (Guotai Haitong note)",
+   "figures": [
+    {
+     "what": "Revenue, nine months",
+     "value": "RMB 85.4bn, +26.8%",
+     "note": ""
+    },
+    {
+     "what": "Revenue, Q3",
+     "value": "RMB 32.7bn, +40.8% year on year",
+     "note": ""
+    },
+    {
+     "what": "Filament sales volume",
+     "value": "9.336 Mt in nine months (+2.1%); Q3 3.389 Mt (+6.1%)",
+     "note": ""
+    },
+    {
+     "what": "Filament output",
+     "value": "9.381 Mt in nine months (-4.4%); Q3 3.015 Mt (-7.9%)",
+     "note": ""
+    },
+    {
+     "what": "Industry filament operating rate, Q3",
+     "value": "73.9%, down 17.7 points year on year",
+     "note": "Broker's industry figure."
+    }
+   ],
+   "takeaways": [
+    "The largest filament maker cut output while selling more, running down stock: Chinese producers are holding supply back together.",
+    "Industry operating rate near 74% means large idle capacity can return if discipline breaks.",
+    "Selling prices rose with oil; the POY industry margin quoted is still thin (RMB 278 per tonne)."
+   ],
+   "quote": "海外成品油行情向好叠加炼化一体化装置全产业链优势，浙石化产品毛利明显改善。",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Faithful summary via a broker note, not the company report itself. Profit is lifted by income from a 20% refinery stake; rating and target price ignored. Published year inferred (page shows 11-09). Quote concerns the refinery stake (Zhejiang Petrochemical), the only full sentence the reading tool returned.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "tongkun-group",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-05-06",
+   "url": "https://data.eastmoney.com/report/info/AP202605061821983821.html",
+   "title": "桐昆股份 2025 annual and Q1 2026 results review (China Post Securities note)",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "RMB 93.891bn, -7.32%",
+     "note": "Page gives 938.91 亿元."
+    },
+    {
+     "what": "Sales volume by product",
+     "value": "POY 9.464 Mt, FDY 2.211 Mt, DTY 1.178 Mt, PTA 1.722 Mt",
+     "note": ""
+    },
+    {
+     "what": "Revenue, Q1 2026",
+     "value": "RMB 23.361bn, +20.30% year on year",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "About 12.9 Mt of filament sold in one year by a single company: the scale gap with any non-Chinese producer.",
+    "The note says new filament capacity growth is slowing and old capacity is leaving, so concentration rises.",
+    "Q1 2026 volumes fell on coordinated output cuts while prices rose across products."
+   ],
+   "quote": "受一季度春节假期、协同减产等因素影响，长丝端销量环比有所回落，但产品价格上行，盈利中枢保持。",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Broker summary of the annual report released 28 April 2026; exact publication date not on the page (early May 2026 inferred from the document id). The 12.9 Mt total is my sum of POY, FDY and DTY.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "xin-fengming-group",
+   "kind": "quarterly",
+   "period": "Q3 2026 and first nine months",
+   "published": "2026-11-15",
+   "url": "https://m.gelonghui.com/news/5353336",
+   "title": "新凤鸣(603225):涤纶长丝景气延续 Q3业绩同环比提升 (Guotou Securities note)",
+   "figures": [
+    {
+     "what": "Revenue, nine months",
+     "value": "RMB 64.927bn, +25.97%",
+     "note": ""
+    },
+    {
+     "what": "Revenue, Q3",
+     "value": "RMB 24.236bn, +34.26%",
+     "note": ""
+    },
+    {
+     "what": "Filament output and sales, Q3",
+     "value": "1.86 Mt produced (-10.1%), 1.99 Mt sold (-1.2%)",
+     "note": ""
+    },
+    {
+     "what": "Average prices, Q3",
+     "value": "POY 7,753, FDY 7,914, DTY 8,621 yuan per tonne; +30.1%, +27.7%, +22.5% year on year",
+     "note": ""
+    },
+    {
+     "what": "Gross margin, Q3",
+     "value": "8.3%, +3.3 points year on year",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Chinese filament prices are 22-30% higher than a year ago, which lifts the import price floor that IVL's filament units compete against.",
+    "Output down 10% with sales flat: the same coordinated restraint as Tongkun.",
+    "Downstream weavers hold 8 days of raw material, near five-year lows, so a restocking wave is possible.",
+    "Xin Fengming plans a 360,000 t/yr filament plant in Egypt's Suez zone, close to European and Turkish customers."
+   ],
+   "quote": "涤纶长丝景气延续 Q3业绩同环比提升",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges"
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Broker summary. Quote is the note's title; the reading tool returned no sentence-level quotes. Egypt project is at approval and planning stage.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "hengyi-petrochemical",
+   "kind": "quarterly",
+   "period": "Q3 2026 and first nine months",
+   "published": "2026-10-25",
+   "url": "https://wap.stockstar.com/detail/IG2026102500006765",
+   "title": "Securities Times article on Hengyi Petrochemical's Q3 2026 report (via Stockstar)",
+   "figures": [
+    {
+     "what": "Revenue, nine months",
+     "value": "RMB 108.306bn, +29.11%",
+     "note": ""
+    },
+    {
+     "what": "Capacity (controlled plus equity share)",
+     "value": "PTA 21.5 Mt/yr, polyester 14.68 Mt/yr",
+     "note": "As stated in the article."
+    },
+    {
+     "what": "Brunei refinery phase II",
+     "value": "12 Mt/yr under construction, taking refining to 20 Mt/yr",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Profit comes from the Brunei refinery in a tight fuel market, not from polyester.",
+    "The article says the build-out of PTA, bottle chip and filament capacity is over and supply-demand has improved.",
+    "Projects listed include two 300,000 t/yr textile recycling plants and a 2.4 Mt/yr coal-based glycol plant in Xinjiang."
+   ],
+   "quote": "PTA、瓶片及聚酯长丝产品的产能投放周期已经结束，下游需求稳中向好，行业供需格局大幅改善。",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges"
+    },
+    {
+     "slug": "textile-recycling-scales-slowly",
+     "stance": "challenges"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Press article on the quarterly report; the 'cycle is over' claim is the article's view. Recycling plants are projects, status not verified.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "reliance-industries",
+   "kind": "quarterly",
+   "period": "Q2 FY2027 (Jul-Sep 2026)",
+   "published": "2026-10-31",
+   "url": "https://www.multibagg.ai/market-pulse/articles/reliance-o2c-ebitda-fuel-cracks-announcement-cmvvmh59m00od2klz5saxdy5u",
+   "title": "Reliance O2C EBITDA rises 67.9% as fuel cracks hit highs",
+   "figures": [
+    {
+     "what": "O2C revenue",
+     "value": "Rs 231,601 crore, +44.2%",
+     "note": ""
+    },
+    {
+     "what": "O2C EBITDA",
+     "value": "Rs 25,203 crore, +67.9%; margin 10.9%",
+     "note": ""
+    },
+    {
+     "what": "Polyester chain delta",
+     "value": "USD 573 per tonne, +33%, highest in three years",
+     "note": "Margin over feedstock across the polyester chain."
+    },
+    {
+     "what": "Domestic polyester demand, India",
+     "value": "-6.1% year on year (PET +5.3%)",
+     "note": ""
+    },
+    {
+     "what": "Dated Brent",
+     "value": "USD 97 per barrel, +40.6%",
+     "note": "From the Outlook Business article of 30 October 2026."
+    }
+   ],
+   "takeaways": [
+    "Integrated polyester margin is at a three-year high because of PX and PTA, so integrated producers gain and fibre makers that buy PTA pay.",
+    "Indian polyester demand fell 6.1% in the quarter: high prices are cutting volume downstream.",
+    "Naphtha cost up 43%: the 2026 Gulf shock passes straight into polyester feedstock."
+   ],
+   "quote": "The polyester chain produced the largest margin improvement among the disclosed chemical measures.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "challenges"
+    },
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Press summaries of the results; the company media release was not opened.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "toray",
+   "kind": "quarterly",
+   "period": "H1 FY2026 (Apr-Sep 2026)",
+   "published": "2026-11-10",
+   "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261110/20261109570079.pdf",
+   "title": "Consolidated Financial Results for the Six Months Ended September 30, 2026 (IFRS)",
+   "figures": [
+    {
+     "what": "Group revenue",
+     "value": "JPY 1,399.7bn, +13.4%",
+     "note": ""
+    },
+    {
+     "what": "Fibers & Textiles revenue",
+     "value": "JPY 549.5bn, +9.0%",
+     "note": ""
+    },
+    {
+     "what": "Fibers & Textiles core operating income",
+     "value": "JPY 40.3bn, +15.0%",
+     "note": ""
+    },
+    {
+     "what": "Full-year revenue forecast",
+     "value": "JPY 2,850bn (raised from JPY 2,830bn)",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Toray passed higher raw material costs from the Middle East situation into prices and still grew fibre profit.",
+    "It names stronger competition from overseas products in apparel.",
+    "Industrial uses recovered, led by automotive.",
+    "Toray passed on the 2026 raw material rise and grew fibre profit 15%: the price increases stuck for a large Asian competitor.",
+    "Full-year group forecast raised (core operating income JPY 180bn from JPY 160bn)."
+   ],
+   "quote": "In the apparel applications, the Group focused on capturing demand despite intensified competition from overseas products.",
+   "outlook": "Raised its forecast for the year to March 2027: revenue JPY 2,850bn, core operating income JPY 180bn.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "toray",
+   "kind": "annual",
+   "period": "FY2025 (year to March 2026)",
+   "published": "2026-05-14",
+   "url": "https://www.indianchemicalnews.com/general/toray-reports-modest-revenue-growth-as-profits-diverge-across-businesses-in-fy-2026-30413",
+   "title": "Toray reports modest revenue growth as profits diverge across businesses in FY 2026",
+   "figures": [
+    {
+     "what": "Group revenue",
+     "value": "JPY 2,585.1bn, +0.9%",
+     "note": ""
+    },
+    {
+     "what": "Fibers & Textiles revenue",
+     "value": "JPY 1,051.1bn, +4.0%",
+     "note": ""
+    },
+    {
+     "what": "Fibers & Textiles core operating income",
+     "value": "JPY 68.0bn, +6.0%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Fibres are Toray's largest segment and earn about a 6.5% core margin.",
+    "Europe was the weak apparel market.",
+    "Industrial fibre demand was weaker, mainly automotive.",
+    "Toray's fibre business is earning more, not less, helped by cost control; overseas competition is named as intensifying.",
+    "Nonwovens and hygiene spunbond are not broken out, so the state of its diaper spunbond plants cannot be read from this."
+   ],
+   "quote": "Apparel demand stayed solid overall, even as Europe remained sluggish and competition from overseas producers intensified.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Trade-press summary of the annual results; quote is the article's wording, not Toray's. The 6.5% margin is my division.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "sasa-polyester",
+   "kind": "quarterly",
+   "period": "Q3 2026 and first nine months",
+   "published": "2026-11-06",
+   "url": "https://www.cnbce.com/sirket-bilancolari/sasa-bilancosunu-acikladi-9-aylik-zarar-geriledi-ucuncu-ceyrekte-yukseldi-h41159",
+   "title": "SASA bilançosunu açıkladı: 9 aylık zarar geriledi, üçüncü çeyrekte yükseldi",
+   "figures": [
+    {
+     "what": "Revenue, nine months",
+     "value": "TRY 66.339bn, +32.2%",
+     "note": ""
+    },
+    {
+     "what": "Sales volume, nine months",
+     "value": "1,086,736 t (799,588 t): chips 536,341 t, fibre 276,646 t, yarn 92,021 t",
+     "note": ""
+    },
+    {
+     "what": "EBITDA, nine months",
+     "value": "about TRY 12.9bn, +85.8%",
+     "note": ""
+    },
+    {
+     "what": "Net result, Q3",
+     "value": "loss of TRY 1.910bn (loss of TRY 798m a year earlier)",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "SASA sold 36% more tonnes in nine months: new Turkish capacity is filling up on Europe's doorstep.",
+    "It still makes a net loss, so it has reason to push volume.",
+    "Fibre (277 kt) and yarn (92 kt) are the lines that meet Trevira and Sinterama in Europe and Turkey."
+   ],
+   "quote": "Dokuz aylık hasılatı da yüzde 32,2 artarak 66 milyar 339 milyon TL'ye ulaştı.",
+   "outlook": null,
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Turkish press summary; figures are inflation-adjusted lira. The 36% volume rise is my arithmetic from the two tonnages.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "shenzhou-international",
+   "kind": "quarterly",
+   "period": "H1 2026",
+   "published": "2026-08-25",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500356.pdf",
+   "title": "Announcement of Interim Results for the six months ended 30 June 2026",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "RMB 14.18bn, -5.3%",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "22.6%, -4.5 points",
+     "note": ""
+    },
+    {
+     "what": "Sportswear sales",
+     "value": "RMB 9.04bn, -10.7% (63.8% of sales)",
+     "note": ""
+    },
+    {
+     "what": "Sales by market",
+     "value": "US RMB 2.26bn (-11.7%), Europe RMB 2.76bn (-8.9%), Japan RMB 2.57bn (+2.6%), China RMB 3.46bn (-5.2%)",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "The biggest sportswear knitter saw sportswear sales fall about 11%: less polyester yarn bought in 2026.",
+    "It says synthetic fibre costs rose with oil and polyester prices were volatile because of the Middle East.",
+    "New capacity goes to Vietnam (second fabric mill) and Indonesia (operations from Q4 2027): yarn demand moves to South-East Asia.",
+    "One of its three main customers fell from RMB 3.44bn to RMB 2.64bn."
+   ],
+   "quote": "The Group will continue to expand its overseas production capacity to meet customers demand.",
+   "outlook": "Expects short-term pressure from weak demand, high costs and trade uncertainty; no numbers given.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Customers are not named in the report.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "shenzhou-international",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-04-23",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300646.pdf",
+   "title": "Shenzhou International Annual Report 2025",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "RMB 30.994bn, +8.1%",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "26.3%, -1.8 points",
+     "note": ""
+    },
+    {
+     "what": "Capacity",
+     "value": "280,000 t of fabric and 600 million garments a year; 108,680 employees",
+     "note": ""
+    },
+    {
+     "what": "Sales mix",
+     "value": "Sportswear 67.7%, casual wear 27.1%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "280,000 t of knit fabric a year shows the yarn volume one customer of this kind represents.",
+    "Margin fell partly because customers made it share US tariff costs; that pressure is passed on to yarn suppliers.",
+    "The report describes the industry as oversupplied with weak demand."
+   ],
+   "quote": "The industry as a whole is characterised by a pattern of “strong supply and weak demand”.",
+   "outlook": "Plans a new garment base in Indonesia and keeps investing in automation and overseas sites.",
+   "trends": [
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Last 19,000 characters of the report not read.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "inditex",
+   "kind": "quarterly",
+   "period": "H1 2026 (Feb-Jul)",
+   "published": "2026-09-09",
+   "url": "https://www.modaes.com/global/companies/inditex-picks-up-the-pace-sales-rise-76-and-profits-increase-68-in-the-first-half-of-the-year",
+   "title": "Inditex picks up the pace: sales rise 7.6% and profits increase 6.8% in the first half of the year",
+   "figures": [
+    {
+     "what": "Sales",
+     "value": "EUR 19.755bn, +7.6% (+9.2% at constant currency)",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "58.7%, about +40 basis points",
+     "note": ""
+    },
+    {
+     "what": "EBIT",
+     "value": "EUR 3.843bn, +7.6%",
+     "note": ""
+    },
+    {
+     "what": "Sales 1 Aug to 7 Sep 2026",
+     "value": "+9% at constant currency",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "The largest fashion buyer is growing 9% in constant currency, so demand for fashion fabrics is healthy at the top of the chain.",
+    "Gross margin rose again: higher fibre costs have not been absorbed by the retailer."
+   ],
+   "quote": "Sales at constant exchange rates grew by 9.2%.",
+   "outlook": null,
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Trade-press summary; date is the day the results were released, not shown on the page. Nine-month results are due in December 2026.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "inditex",
+   "kind": "annual",
+   "period": "FY2025 (Feb 2025-Jan 2026)",
+   "published": "2026-03-11",
+   "url": "https://fashionunited.com/news/business/inditex-posts-6-22-billion-euro-profit-in-2025-and-3-19-percent-sales-growth/2026031171084",
+   "title": "Inditex posts 6.22 billion euro profit in 2025 and 3.19 percent sales growth",
+   "figures": [
+    {
+     "what": "Sales",
+     "value": "EUR 39.86bn, +3.19% (+7% at constant currency)",
+     "note": ""
+    },
+    {
+     "what": "Net profit",
+     "value": "EUR 6.22bn, +5.84%",
+     "note": ""
+    },
+    {
+     "what": "Ordinary capital spending planned for 2026",
+     "value": "about EUR 2.3bn",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Steady high-single-digit growth in constant currency.",
+    "Expects a stable gross margin in 2026, so no room given to suppliers.",
+    "Nothing in the summary on fibre choices or recycled targets."
+   ],
+   "quote": "Management noted that growth was positive across all formats and all geographical areas at constant exchange rates.",
+   "outlook": "Expects a stable gross margin in 2026; sales from 1 February to 8 March 2026 were up 9% at constant currency.",
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Trade-press summary of the annual results; quote is the article's wording.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "h-and-m-group",
+   "kind": "quarterly",
+   "period": "Q3 FY2026 (Jun-Aug 2026)",
+   "published": "2026-09-24",
+   "url": "https://www.inderes.fi/en/releases/h-and-m-hennes-and-mauritz-ab-nine-month-report-2026",
+   "title": "H & M Hennes & Mauritz AB Nine-month report 2026",
+   "figures": [
+    {
+     "what": "Net sales, Q3",
+     "value": "SEK 57,189m, +1% in local currencies",
+     "note": ""
+    },
+    {
+     "what": "Gross margin, Q3",
+     "value": "54.0% (52.9%)",
+     "note": ""
+    },
+    {
+     "what": "Operating margin, Q3",
+     "value": "10.6% (8.6%)",
+     "note": ""
+    },
+    {
+     "what": "Stock-in-trade",
+     "value": "SEK 39,355m (37,938m)",
+     "note": ""
+    },
+    {
+     "what": "Net sales, nine months",
+     "value": "SEK 161,624m, flat in local currencies",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Flat sales with about 2% fewer stores: H&M earns more by buying cheaper and cutting cost, not by selling more garments.",
+    "Margin gain comes partly from purchasing, so price pressure on the supply chain continues.",
+    "More stock is in transit because of supply chain disruption."
+   ],
+   "quote": "Stock-in-trade amounted to SEK 39,355 m (37,938) and the composition of the stock-in-trade is good.",
+   "outlook": "Expected September 2026 sales to rise about 1% in local currencies.",
+   "trends": [],
+   "confidence": "high",
+   "note": "About 1.6 points of the Q3 margin came from one-time tariff and import effects.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "h-and-m-group",
+   "kind": "annual",
+   "period": "FY2025 (Dec 2024-Nov 2025)",
+   "published": "2026-01-29",
+   "url": "https://hmgroup.com/news/h-m-hennes-mauritz-ab-full-year-report-2025/",
+   "title": "H & M Hennes & Mauritz AB Full-year report 2025",
+   "figures": [
+    {
+     "what": "Net sales",
+     "value": "SEK 228,285m, +2% in local currencies",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "53.4%, unchanged",
+     "note": ""
+    },
+    {
+     "what": "Operating margin",
+     "value": "8.1% (7.4%)",
+     "note": ""
+    },
+    {
+     "what": "Stock-in-trade at year end",
+     "value": "SEK 35,427m, -12%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Volume growth is close to zero and the store base shrank about 4%.",
+    "Lower purchasing costs helped the fourth quarter."
+   ],
+   "quote": "the composition of the stock-in-trade is good.",
+   "outlook": "Says store optimisation should have a slightly positive effect on sales in 2026.",
+   "trends": [],
+   "confidence": "moderate",
+   "note": "Quote is a clause, not a full sentence. No materials figures in the report text read.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "adidas",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-29",
+   "url": "https://fashionunited.com/news/business/adidas-raises-full-year-profit-outlook-to-2-5-billion-euros-after-record-q3/2026102975440",
+   "title": "Adidas raises full-year profit outlook to 2.5 billion euros after record Q3",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 7.25bn, +9% (+7% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "Apparel revenue",
+     "value": "+19% currency-neutral; footwear flat",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "54.3%, +2.5 points",
+     "note": "Includes a EUR 200m tariff refund."
+    },
+    {
+     "what": "Operating profit",
+     "value": "EUR 1.01bn, +37%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Apparel is growing 19% while footwear is flat: good for polyester yarn and knit suppliers.",
+    "Europe is the only region not growing at double-digit rates."
+   ],
+   "quote": "Apparel revenues grew 19 percent on a currency-neutral basis, led by Originals and Football collections.",
+   "outlook": "Full-year 2026 operating profit now expected at about EUR 2.5bn; currency-neutral sales growth of 9% to 10%.",
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Trade-press summary; the company release found by search was the 2025 one.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "nike",
+   "kind": "quarterly",
+   "period": "Q1 FY2027 (Jun-Aug 2026)",
+   "published": "2026-10-01",
+   "url": "https://about.nike.com/en/newsroom/releases/nike-inc-reports-fiscal-2027-first-quarter-results",
+   "title": "NIKE, Inc. Reports Fiscal 2027 First Quarter Results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 11.2bn, -4% (-5% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "42.8%, +60 basis points",
+     "note": ""
+    },
+    {
+     "what": "Inventories",
+     "value": "USD 7.8bn, -3%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "The largest sportswear buyer is shrinking and guides to a further fall, which cuts orders at its knitters.",
+    "Inventories are down, so no restocking help."
+   ],
+   "quote": "Revenues are expected to decline high-single digits in fiscal 2027.",
+   "outlook": "Revenues expected to decline by high single digits in fiscal 2027.",
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "high",
+   "note": "Apparel not split out in the release.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "reliance-industries",
+   "kind": "annual",
+   "period": "FY2026 (year to March 2026)",
+   "published": null,
+   "url": "https://www.ril.com/ar2025-26/oil-to-chemicals.html",
+   "title": "Reliance Integrated Annual Report 2025-26: Oil to Chemicals",
+   "figures": [
+    {
+     "what": "O2C revenue",
+     "value": "Rs 662,401 crore, +5.7%",
+     "note": ""
+    },
+    {
+     "what": "O2C EBITDA",
+     "value": "Rs 60,546 crore, +10.1%; margin 9.1%",
+     "note": ""
+    },
+    {
+     "what": "Polyester chain delta",
+     "value": "-1.2% year on year",
+     "note": "No USD figure on the page. PTA-PX delta -9.8%, PX-naphtha +3.3%, MEG-naphtha -0.6%."
+    },
+    {
+     "what": "Domestic demand, India",
+     "value": "Polyester staple fibre +4.7%, filament yarn +1.3%, PET -6.5%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Before the 2026 shock, Reliance blamed China's PTA expansion for a 9.8% fall in the PTA margin: the surplus was real up to March 2026.",
+    "Indian staple fibre demand grew 4.7% and filament 1.3% in the year, then turned to -6.1% for polyester in Jul-Sep 2026.",
+    "India's rule requiring recycled PET content is cited as cutting virgin PET demand.",
+    "Reliance flags rising Chinese exports and global overcapacity as pressure on downstream margins."
+   ],
+   "quote": "PTA-PX delta decreased by 9.8% due to significant capacity expansion of PTA in China.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "supports"
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    },
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Annual report web page; publication date not shown on the page. Nothing on Reliance's own polyester capacity.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "nike",
+   "kind": "annual",
+   "period": "FY2026 (year to May 2026)",
+   "published": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000076/q4fy26exhibit991er.htm",
+   "title": "NIKE, Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results (Form 8-K exhibit 99.1)",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 46.4bn, flat (-2% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "NIKE Brand apparel revenue",
+     "value": "USD 13.4bn, +4% (+2% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "NIKE Brand footwear revenue",
+     "value": "USD 29.5bn, flat (-2% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "Greater China revenue",
+     "value": "USD 5.8bn, -11%",
+     "note": ""
+    },
+    {
+     "what": "Inventories",
+     "value": "USD 7.5bn, flat",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Nike's apparel held up better than footwear in the year to May 2026 (+4%), but the company then guided to a high-single-digit revenue fall for the following year.",
+    "Greater China down 11% matches Shenzhou's comment on weaker orders from sports brands in mainland China.",
+    "Tariff costs were largely offset by a tariff recovery, so Nike's margin was not the source of supplier pressure this year."
+   ],
+   "quote": "Gross margin increased 20 basis points to 42.9 percent.",
+   "outlook": "No numbers in this release; management cites continued top-line headwinds.",
+   "trends": [
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Annual results release, not the 10-K.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "adidas",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-03-11",
+   "url": "https://www.worldfootwear.com/news/adidas-posts-record-2025-revenue/11313.html",
+   "title": "adidas posts record 2025 revenue (World Footwear)",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 24.8bn, +5% (+13% currency-neutral)",
+     "note": ""
+    },
+    {
+     "what": "Apparel revenue",
+     "value": "+15% currency-neutral (footwear +12%)",
+     "note": ""
+    },
+    {
+     "what": "Gross margin",
+     "value": "51.6%, +0.8 points",
+     "note": ""
+    },
+    {
+     "what": "Operating profit",
+     "value": "EUR 2.06bn, +54%",
+     "note": ""
+    }
+   ],
+   "takeaways": [
+    "Apparel outgrew footwear in 2025 and again in Q3 2026 (+19%): adidas is the growing sportswear buyer of polyester fabric.",
+    "Growth was double-digit in every market in 2025; by Q3 2026 Europe had dropped out."
+   ],
+   "quote": "Reported revenue increased by 5% to a record 24.8 billion euros, despite a headwind of more than 1 billion euros.",
+   "outlook": "For 2026: high-single-digit currency-neutral revenue growth and operating profit of about EUR 2.3bn (since raised to about EUR 2.5bn).",
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Trade-press summary of the annual results; quote is the article's wording.",
+   "unit": "lifestyle"
+  },
+  {
+   "company": "p-and-g",
+   "kind": "annual",
+   "period": "FY2026 (year to June 2026)",
+   "published": "2026-07-29",
+   "url": "https://us.pg.com/newsroom/news-releases/PG-Announces-Fourth-Quarter-and-Fiscal-Year-2026-Results/",
+   "title": "P&G Announces Fourth Quarter and Fiscal Year 2026 Results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 87.0bn, +3%; organic +1%",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "unchanged for the group; Baby, Feminine & Family Care -1%",
+     "note": "full year"
+    },
+    {
+     "what": "Baby, Feminine & Family Care Q4 sales",
+     "value": "USD 5.05bn, -1%; organic -2%",
+     "note": "price -1%, volume -1%"
+    },
+    {
+     "what": "Commodity cost outlook",
+     "value": "about USD 1bn after-tax headwind for fiscal 2027",
+     "note": "raised to about USD 1.4bn in October"
+    }
+   ],
+   "takeaways": [
+    "The largest diaper buyer sold no more units in the year: segment volume fell 1%, so nonwoven demand from P&G was flat to down.",
+    "Baby Care grew only on China volume and richer mix, while pricing fell: premium, softer materials gain, basic grades do not.",
+    "A two-year restructuring with brand and market exits (30 to 50 basis points of sales) removes some product lines and their material demand."
+   ],
+   "quote": "Baby Care organic sales increased low single digits driven by volume growth, led by Greater China",
+   "outlook": "Fiscal 2027 sales growth of 1% to 3% with about USD 1bn of higher raw material, energy and transport costs.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": null,
+   "unit": "nonwovens"
+  },
+  {
+   "company": "p-and-g",
+   "kind": "quarterly",
+   "period": "Q1 FY2027 (July-September 2026)",
+   "published": "2026-10-22",
+   "url": "https://us.pg.com/newsroom/news-releases/PG-Announces-Fiscal-Year-2027-First-Quarter-Results/",
+   "title": "P&G Announces Fiscal Year 2027 First Quarter Results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 23.3bn, +4.0%; organic +4.0%",
+     "note": "volume +2.4%"
+    },
+    {
+     "what": "Baby, Feminine & Family Care",
+     "value": "sales +3%; volume +2.3%, price -1.2%, mix +1.8%",
+     "note": null
+    },
+    {
+     "what": "Commodity costs",
+     "value": "140 basis point hit to gross margin; fiscal 2027 headwind now about USD 1.4bn after tax",
+     "note": "up from about USD 1bn in July"
+    },
+    {
+     "what": "Productivity savings",
+     "value": "120 basis points of gross margin",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Diaper volume turned up (North America and China), which is positive for spunmelt and topsheet demand into 2027.",
+    "Price in the segment fell 1.2% while commodity costs rose: P&G is absorbing cost and will press suppliers through its productivity programme.",
+    "Feminine care units fell in Europe."
+   ],
+   "quote": "P&G now expects a commodity cost headwind of approximately $1.4 billion after tax",
+   "outlook": "Organic sales growth of 1% to 3% maintained for fiscal 2027; commodity headwind raised to about USD 1.4bn after tax.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    },
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "challenges"
+    }
+   ],
+   "confidence": "high",
+   "note": "The Fastmarkets article read separately says Pampers sales in China rose nearly 50% in the quarter after a competitor quality controversy.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "kimberly-clark",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-01-27",
+   "url": "https://www.news.kimberly-clark.com/2026-01-27-Kimberly-Clark-Reports-Strong-Finish-to-Second-Year-of-Transformation",
+   "title": "Kimberly-Clark Reports Strong Finish to Second Year of Transformation",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 16.4bn, -2.1%; organic +1.7%",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "+2.5%; net price -0.9%",
+     "note": null
+    },
+    {
+     "what": "Adjusted gross margin",
+     "value": "37.3%, -100 basis points",
+     "note": null
+    },
+    {
+     "what": "Capital spending",
+     "value": "USD 1.1bn, up from USD 721m",
+     "note": "partly supply chain investment"
+    }
+   ],
+   "takeaways": [
+    "Volume grew 2.5% while price fell: Kimberly-Clark is buying growth with price, which it funds with productivity, including on bought materials.",
+    "Leaving US private-label diapers took about 3.9% off North American sales: that volume moved to other diaper makers and their nonwoven suppliers.",
+    "Capital spending rose by half, pointing to new converting lines and footprint change in North America."
+   ],
+   "quote": "our second consecutive year of broad-based, share gain-led volume-plus-mix growth",
+   "outlook": "2026: organic growth in line with or ahead of categories (about 2%), adjusted operating profit up mid-to-high single digits.",
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": null,
+   "unit": "nonwovens"
+  },
+  {
+   "company": "kimberly-clark",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm",
+   "title": "Kimberly-Clark Announces Third Quarter Results, Reaffirms 2026 Standalone Outlook",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 4.1bn, -0.4%; organic -1.3%",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "-0.3% (North America +2.0%, International Personal Care -4.6%)",
+     "note": null
+    },
+    {
+     "what": "Net price",
+     "value": "-1.1% (North America -1.8%)",
+     "note": null
+    },
+    {
+     "what": "Adjusted gross margin",
+     "value": "35.5%, -130 basis points",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "North American diaper and adult care volume is growing (+2.0%) but at lower prices; international volume fell 4.6%, mostly a China social-media disruption.",
+    "Margin fell 130 basis points on price below cost inflation: expect harder supplier negotiations for 2027.",
+    "The Kenvue deal closed on 2 November 2026, creating a larger single buyer of feminine care and wipes materials."
+   ],
+   "quote": "Organic sales benefitted from strong volume-led growth of 2.0 percent",
+   "outlook": "2026 outlook reaffirmed: organic growth about 1 point below category growth, adjusted operating profit up mid-single digits.",
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "The quote refers to North America.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "essity",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-01-22",
+   "url": "https://www.essity.com/media/press-release/report-for-quarter-4-and-full-year-2025/f23dee4bf1245b24/",
+   "title": "Report for quarter 4 and full-year 2025",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "SEK 138,494m, -4.8%; organic +0.9%",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "0.0%; price/mix +0.9%",
+     "note": null
+    },
+    {
+     "what": "EBITA margin excl. items",
+     "value": "14.1%, +0.1 points",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Flat volume in 2025: Europe's largest hygiene buyer offered suppliers no growth.",
+    "Buying Edgewell's North American feminine care adds a new region of nonwoven demand under Essity's purchasing.",
+    "A cost-savings programme in sales and administration and a decentralised organisation from January 2026 change who buys."
+   ],
+   "quote": "The volume and product mix remained relatively stable in a continued challenging market environment.",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "No formal outlook is given. Baby care is not discussed in the release.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "essity",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-22",
+   "url": "https://www.inderes.fi/en/releases/essity-interim-report-quarter-3-2026",
+   "title": "Essity: Interim Report Quarter 3, 2026",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "SEK 36,060m, +4.1%; organic -0.3%",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "-0.1%; price/mix -0.2%",
+     "note": null
+    },
+    {
+     "what": "EBITA margin excl. items",
+     "value": "13.1% (14.6%)",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Volume is flat and margin fell 1.5 points on what Essity calls intensifying cost headwinds: it will look to recover cost through price and efficiency.",
+    "Incontinence products keep growing and gaining share; feminine care is strong: adult and feminine nonwovens are where Essity's demand grows.",
+    "Essity is adding Kenvue's Brazilian feminine care (closing expected Q2 2027)."
+   ],
+   "quote": "Profitability remained good despite intensifying cost headwinds",
+   "outlook": null,
+   "trends": [
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Read on a release mirror (Inderes). Baby care not mentioned.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "ontex-group",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-12",
+   "url": "https://www.globenewswire.com/news-release/2026/02/12/3236841/0/en/Ontex-2025-results.html",
+   "title": "Ontex 2025 results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 1,762m, -4.9% like-for-like",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "-5.0%; baby care -12%, feminine care -2.4%, adult care +1.1%",
+     "note": null
+    },
+    {
+     "what": "Adjusted EBITDA margin",
+     "value": "10.0%, -2.0 points",
+     "note": "EUR 176m vs EUR 223m"
+    },
+    {
+     "what": "Raw material cost",
+     "value": "up about 4%, a EUR 38m impact",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "European baby diaper demand fell mid-single digits and retailer brands fell more, as branded makers promoted hard: a direct loss of nonwoven tonnage in Europe.",
+    "Adult care was the only category to grow (+1.1%).",
+    "Belgian footprint transformation continued; a plant outage in Segovia limited supply."
+   ],
+   "quote": "Consumer demand in Europe was down by mid single digits, caused by declining birth rate and lower consumer confidence",
+   "outlook": "2026 guidance at the time: adjusted EBITDA up about 10% on largely stable revenue (since cut).",
+   "trends": [
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports"
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": null,
+   "unit": "nonwovens"
+  },
+  {
+   "company": "ontex-group",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-10-28",
+   "url": "https://www.ideal-investisseur.fr/en/stock-news/ontex-lowers-ebitda-forecast-to-eur143-148m-third-quarter-ebitda-down-49/28017.html",
+   "title": "Ontex lowers 2026 adjusted EBITDA forecast to EUR 143-148M, third-quarter adjusted EBITDA down 49% year on year",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 427.9m, -4.4% like-for-like",
+     "note": null
+    },
+    {
+     "what": "Volume",
+     "value": "-5.1%; baby hygiene -9%, feminine hygiene -12%, adult broadly stable",
+     "note": null
+    },
+    {
+     "what": "Adjusted EBITDA margin",
+     "value": "6.1% (11.4%)",
+     "note": "EUR 25.9m vs EUR 50.6m"
+    },
+    {
+     "what": "Raw material and transport cost",
+     "value": "about 10% above the start of the year",
+     "note": "nonwovens named among the inputs"
+    }
+   ],
+   "takeaways": [
+    "Ontex names nonwovens among inputs that rose about 10% in 2026 and could not pass it on quickly: suppliers got their increases, the converter did not.",
+    "Baby and feminine volumes are still falling fast; a customer this weak (covenant waiver sought, leverage 3.75x) is a credit and volume risk for suppliers.",
+    "Focus to Value targets EUR 240m of savings by end-2028, which will include purchasing."
+   ],
+   "quote": "raw material and transportation costs reached a level approximately 10% higher during the quarter",
+   "outlook": "2026 adjusted EBITDA guidance cut to EUR 143-148m from EUR 165-180m.",
+   "trends": [
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Read on a news summary of the company release, not the release itself; quote is from that article.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "unicharm",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-02-12",
+   "url": "https://quartr.com/events/unicharm-corporation-8113-q4-2025_FLJWzvMD",
+   "title": "Unicharm (8113) Q4 2025 earnings summary",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "JPY 945.3bn, -4.4%",
+     "note": null
+    },
+    {
+     "what": "Core operating income",
+     "value": "JPY 108.9bn, -21.4%",
+     "note": null
+    },
+    {
+     "what": "Raw material cost forecast for 2026",
+     "value": "JPY 13.0bn lower",
+     "note": "made in February, before the Gulf shock"
+    }
+   ],
+   "takeaways": [
+    "Profit fell a fifth on competition in China and Asia: local brands and local materials are taking share from the Japanese leader.",
+    "In February it planned on JPY 13bn of cheaper raw materials in 2026; that assumption has since reversed."
+   ],
+   "quote": "mainly due to intensified competition in Asia and China",
+   "outlook": "2026 forecast at the time: sales JPY 1,010bn, core operating income JPY 136.0bn (since cut).",
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Third-party summary of the company's results, not the filing.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "unicharm",
+   "kind": "quarterly",
+   "period": "Q3 2026 (January-September 2026)",
+   "published": "2026-11-10",
+   "url": "https://kabu.tagu-blog.com/unicharm-8113-q3-2026-raw-materials-dividend-22/",
+   "title": "Unicharm Q3 2026 results commentary (Japanese-language investor blog; results announced 6 November 2026)",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "JPY 729.3bn, +5.1%",
+     "note": "nine months"
+    },
+    {
+     "what": "Core operating income",
+     "value": "JPY 89.5bn, +3.3% for nine months; the page title says -17.5% for the third quarter alone",
+     "note": null
+    },
+    {
+     "what": "Full-year core operating income forecast",
+     "value": "JPY 113.0bn, cut in August from JPY 136.0bn",
+     "note": null
+    },
+    {
+     "what": "China sales",
+     "value": "-17% excluding currency, nine months",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Raw materials swung from a help in the first half to a cost of about JPY 8.5bn in the third quarter (the blog's calculation), with about JPY 9bn more planned for the fourth.",
+    "Unicharm paid premium prices to secure superabsorbent supply: availability, not only price, mattered in the 2026 shock.",
+    "China sales are down 17% and Asian margin is 4.1%: weak demand from this customer in the region."
+   ],
+   "quote": "風評被害からの回復が想定より緩やか",
+   "outlook": "Full-year core operating income forecast held at JPY 113.0bn; the company expects costs to normalise in 2027.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Source is a private Japanese investor blog summarising the company's release; figures cross-checked only against the RTTNews half-year report (forecast cut, Middle East reason). The quote is the company's wording on China as given on that page: recovery from reputational damage is slower than expected.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "magnera",
+   "kind": "annual",
+   "period": "FY2026 (year to 26 September 2026)",
+   "published": "2026-11-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm",
+   "title": "Magnera Reports Fourth Quarter and Fiscal Year Results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 3,296m, +3% reported, -4% comparable",
+     "note": null
+    },
+    {
+     "what": "Adjusted EBITDA",
+     "value": "USD 378m, +7% (+4% comparable)",
+     "note": null
+    },
+    {
+     "what": "Segment sales",
+     "value": "Americas USD 1,835m; Rest of World USD 1,461m",
+     "note": null
+    },
+    {
+     "what": "Impairment",
+     "value": "USD 106m goodwill and other in Q4",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "The largest nonwovens maker shrank 4% on a comparable basis and still raised profit through merger synergies and cost cuts (Project CORE): scale is paying.",
+    "It wrote down USD 106m of goodwill, most in the Americas: asset values in the industry are being reset.",
+    "Guides to more profit in fiscal 2027 with capital spending of about USD 85m, which is maintenance level rather than new capacity."
+   ],
+   "quote": "softer healthcare demand in Americas and continued general market softness in Europe",
+   "outlook": "Fiscal 2027 adjusted EBITDA of USD 390-410m (USD 378m in fiscal 2026).",
+   "trends": [
+    {
+     "slug": "nonwovens-producers-consolidate",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Publication date inferred: the release says the call is 'tomorrow, November 19, 2026'.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "magnera",
+   "kind": "quarterly",
+   "period": "Q4 FY2026 (July-September 2026)",
+   "published": "2026-11-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm",
+   "title": "Magnera Reports Fourth Quarter and Fiscal Year Results",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "USD 851m, +1%",
+     "note": null
+    },
+    {
+     "what": "Organic volume",
+     "value": "-4% (Americas -2%, Rest of World -6%)",
+     "note": null
+    },
+    {
+     "what": "Selling prices",
+     "value": "+USD 43m, mainly raw material pass-through",
+     "note": null
+    },
+    {
+     "what": "Adjusted EBITDA",
+     "value": "USD 97m, +8%",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Volume fell 4% in the quarter, 6% outside the Americas: roll-goods demand is still shrinking, and with it the fibre Magnera buys.",
+    "Higher resin cost was passed through in full (USD 43m) with a positive price-cost spread of USD 9m: the pass-through mechanism held in the 2026 shock.",
+    "Europe remains the soft region."
+   ],
+   "quote": "a $43 million increase in selling prices primarily due to the pass-through of higher raw material costs",
+   "outlook": "Fiscal 2027 adjusted EBITDA of USD 390-410m.",
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    },
+    {
+     "slug": "nonwovens-producers-consolidate",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Same release as the annual entry. The Nonwovens Industry profile read separately adds: Pilar (Argentina) site being wound down, Caerphilly (UK) metallised paper operation sold.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "schouw-and-co",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-03-05",
+   "url": "https://ml-eu.globenewswire.com/Resource/Download/050b2336-250b-4ec1-ab3e-c7122c57fece",
+   "title": "Schouw & Co. Annual Report 2025",
+   "figures": [
+    {
+     "what": "Fibertex Personal Care revenue",
+     "value": "DKK 1,720m, -9%",
+     "note": "fall mainly from lower raw material prices"
+    },
+    {
+     "what": "Fibertex Personal Care EBITDA",
+     "value": "DKK 203m, +9%",
+     "note": null
+    },
+    {
+     "what": "2026 guidance at the time",
+     "value": "revenue DKK 1,500-1,700m; EBITDA DKK 140-160m",
+     "note": "since raised"
+    }
+   ],
+   "takeaways": [
+    "A pure spunmelt competitor of Avgol: revenue moves with polypropylene price, profit held up in 2025.",
+    "It describes competition in Asia as fierce; its Malaysian plant is where that shows."
+   ],
+   "quote": "Despite fierce competition in the Asian market, full-year EBITDA was up by 9%,",
+   "outlook": "2026: revenue somewhat below 2025 and softer EBITDA as raw material prices turn less favourable.",
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Only the first part of the report was readable; the detailed Fibertex section (volumes, capacity) was cut off.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "schouw-and-co",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "url": "https://via.ritzau.dk/files/90446/15273417/601657/en",
+   "title": "Interim report - third quarter of 2026",
+   "figures": [
+    {
+     "what": "Fibertex Personal Care revenue",
+     "value": "DKK 507m, +21%",
+     "note": "driven by higher raw material and sales prices; volumes lower"
+    },
+    {
+     "what": "Fibertex Personal Care EBITDA",
+     "value": "DKK 53m (54)",
+     "note": "nine months DKK 160m, +5%"
+    },
+    {
+     "what": "2026 EBITDA guidance",
+     "value": "raised to DKK 170-190m from DKK 160-180m",
+     "note": null
+    },
+    {
+     "what": "Fibertex Nonwovens",
+     "value": "revenue DKK 678m, +22%; volume +5%",
+     "note": "wipes and US and European hygiene among the drivers"
+    }
+   ],
+   "takeaways": [
+    "Spunmelt volume was lower in both Denmark and Malaysia, and production was adjusted in Malaysia: Asian commodity spunbond is oversupplied.",
+    "Revenue rose 21% on price alone: polypropylene moved sharply in 2026 and was passed on.",
+    "The staple-fibre side (Fibertex Nonwovens) grew volume 5% and is adding a spunlace line in Czechia: a fibre customer that is growing."
+   ],
+   "quote": "Asian markets continue to face overcapacity and pricing pressure.",
+   "outlook": "2026 revenue DKK 1.7-1.9bn and EBITDA DKK 170-190m for Fibertex Personal Care; European demand expected stable.",
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": null,
+   "unit": "nonwovens"
+  },
+  {
+   "company": "suominen",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-01-29",
+   "url": "https://www.inderes.dk/releases/suominen-corporations-financial-statements-release-unaudited-for-january-1-december-31-2025-unsatisfactory-performance-in-a-challenging-environment",
+   "title": "Suominen Corporation's Financial Statements Release for January 1 - December 31, 2025: Unsatisfactory performance in a challenging environment",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 412.4m, -10.8%",
+     "note": "Americas EUR 252.6m, EMEA EUR 159.9m"
+    },
+    {
+     "what": "Comparable EBITDA",
+     "value": "EUR 12.6m, 3.1% margin",
+     "note": null
+    },
+    {
+     "what": "New products",
+     "value": "27% of net sales",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "A wipes roll-goods customer earning 3%: it has no room to absorb fibre price increases.",
+    "Names excess capacity and imports from low-cost producers as the pressure in Europe.",
+    "Raw material changes reach its prices with a lag of two to five months; one line was closed and impaired."
+   ],
+   "quote": "Imports from low-cost producers intensified, creating additional price and supply disruption.",
+   "outlook": "Comparable EBITDA in 2026 expected to improve from EUR 12.6m.",
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports"
+    },
+    {
+     "slug": "plastic-free-wipes-rules-spread",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": "Last 17,000 characters of the page were not read.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "suominen",
+   "kind": "quarterly",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "url": "https://www.inderes.dk/en/releases/suominen-corporations-interim-report-for-january-1-september-30-2026-continued-performance-improvement-in-the-third-quarter",
+   "title": "Suominen Corporation's Interim Report for January 1 - September 30, 2026: Continued performance improvement in the third quarter",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 101.1m, +1.3% in Q3; EUR 302.3m, -4.7% for nine months",
+     "note": null
+    },
+    {
+     "what": "Comparable EBITDA",
+     "value": "EUR 5.1m, 5.0% margin in Q3",
+     "note": null
+    },
+    {
+     "what": "Target",
+     "value": "10% EBITDA margin under the Full Potential Program",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Wipes nonwoven demand is stable, not growing.",
+    "A new line in Alicante for sustainable nonwovens started deliveries in September and non-plastic products keep gaining: synthetic fibre share in wipes is falling.",
+    "It built raw material stock because supply was volatile in 2026."
+   ],
+   "quote": "The nonwoven demand remained stable during the third quarter of 2026, and in line with the first half of the year.",
+   "outlook": "Comparable EBITDA in 2026 to improve from 2025 (unchanged).",
+   "trends": [
+    {
+     "slug": "plastic-free-wipes-rules-spread",
+     "stance": "supports"
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "high",
+   "note": null,
+   "unit": "nonwovens"
+  },
+  {
+   "company": "hengan-international",
+   "kind": "annual",
+   "period": "FY2025",
+   "published": "2026-03-17",
+   "url": "https://www.thestandard.com.hk/finance/article/326914/Hengan-reports-103pc-increase-in-net-profit",
+   "title": "Hengan reports 10.3pc increase in net profit",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "RMB 23.07bn, +1.8%",
+     "note": null
+    },
+    {
+     "what": "Gross margin",
+     "value": "33.8% (32.3%)",
+     "note": null
+    },
+    {
+     "what": "Net profit",
+     "value": "RMB 2.54bn, +10.3%",
+     "note": null
+    }
+   ],
+   "takeaways": [
+    "Hygiene product sales declined while tissue grew: China's leading domestic napkin and diaper maker is buying less nonwoven.",
+    "Higher promotion spend shows price competition at the shelf."
+   ],
+   "quote": "operating pressures will persist in 2026",
+   "outlook": "Expects operating pressure to persist in 2026 and aims to keep revenue stable.",
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Newspaper report of the results, not the filing; hygiene sub-categories not given.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "hengan-international",
+   "kind": "quarterly",
+   "period": "H1 2026",
+   "published": "2026-08-19",
+   "url": "https://www.thestandard.com.hk/finance/article/340408/Hengan-to-prioritize-brand-power-and-product-upgrades-over-market-share-as-H1-profit-falls",
+   "title": "Hengan to prioritize brand power and product upgrades over market share as H1 profit falls",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "RMB 11.09bn, -6.1%",
+     "note": null
+    },
+    {
+     "what": "Hygiene products revenue",
+     "value": "RMB 3.21bn, -2.8%",
+     "note": null
+    },
+    {
+     "what": "Gross margin",
+     "value": "35.3%, higher than a year earlier",
+     "note": "helped by lower wood pulp prices"
+    }
+   ],
+   "takeaways": [
+    "Hygiene sales fell again and the company chose to hold scale rather than chase share: no volume growth for its suppliers.",
+    "Supermarket own-label products are named as a new competitor in China."
+   ],
+   "quote": "The full-year revenue is expected to stay stable",
+   "outlook": "Full-year revenue expected to stay stable.",
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Half-year, the latest interim available; newspaper report.",
+   "unit": "nonwovens"
+  },
+  {
+   "company": "lenzing",
+   "kind": "quarterly",
+   "period": "Q3 2026 (January-September 2026)",
+   "published": "2026-11-05",
+   "url": "https://fashionunited.com/news/business/lenzing-reports-revenue-decline-and-higher-loss/2026110575566",
+   "title": "Lenzing reports revenue decline and higher loss",
+   "figures": [
+    {
+     "what": "Revenue",
+     "value": "EUR 1.93bn, -2.3%",
+     "note": null
+    },
+    {
+     "what": "EBITDA",
+     "value": "EUR 316.4m, -7%; adjusted EUR 353m",
+     "note": null
+    },
+    {
+     "what": "Net result",
+     "value": "loss of EUR 130.3m",
+     "note": "impairments at Heiligenkreuz and Grimsby"
+    }
+   ],
+   "takeaways": [
+    "Lenzing is deliberately making less standard fibre and closing two European sites: less European cellulosic supply for wipes.",
+    "That tightens the fibre that would replace polyester and polypropylene in plastic-free wipes."
+   ],
+   "quote": "lower sales volumes resulting from the targeted scaling back of standard fibre production, as well as lower pulp prices",
+   "outlook": "Full-year adjusted EBITDA of EUR 430-460m.",
+   "trends": [
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports"
+    },
+    {
+     "slug": "european-cost-gap",
+     "stance": "supports"
+    }
+   ],
+   "confidence": "moderate",
+   "note": "Trade press report; nonwovens not discussed separately.",
+   "unit": "nonwovens"
+  }
+ ],
+ "readings": {
+  "automotive": "Customers: Western tyre makers are not growing. Michelin's tyre volumes fell 4.7% in 2025 and another 0.8% in the first nine months of 2026; Goodyear's units fell 3.3% in Q3 2026 with a 3.8% margin and new closure charges; European car makers took 14% fewer tyres in Q3. Growth sits in Asia: Continental's Asia-Pacific sales rose 4.7%, Hankook posted record tyre sales, SRF's Indian technical textiles grew 25%, and Autoliv's India sales rose 29% while its global sales were flat. Autoliv guides 2026 organic growth of about 0% and expects fewer cars built.\n\nFor 2027 this points to flat to slightly lower cord and airbag yarn volumes in Europe and North America, some growth in Asia, and richer mix: Pirelli's high-value share is 82% and Hankook's large-rim share 48%.\n\nCompetitors: results diverge. Hyosung runs its plants at 89% and its nine-month profit already exceeds all of 2025. Kordsa's tyre cord sales fell 6% in Q3 after a 5.1% EBITDA margin in 2025, and it blames Western tyre plant cuts and Asia-Pacific rivals. Kolon's 2025 profit fell 27.5% on aramid price competition. Scale and Asian cost positions win; mid-size Western-exposed producers are squeezed, and customers (Continental, Autoliv) say they will resist raw material pass-through.\n\nNumbers to watch: Michelin tyre volumes (-0.8%), Hyosung utilisation (89.43%), Kordsa rubber reinforcement sales (USD 136m, -6%).",
+  "lifestyle": "Customers are split. Inditex (+9% in constant currency) and adidas (apparel +19%) are growing, while Nike guides to a high-single-digit revenue fall in its year to May 2027 and H&M is flat with fewer stores. Shenzhou, the main sportswear knitter, already shows what that means upstream: sportswear sales down 10.7% in the first half of 2026 and gross margin down 4.5 points, with new mills going to Vietnam and Indonesia.\n\nFor 2027 this points to flat yarn demand overall, shifting to South-East Asia and to fashion and football ranges.\n\nIn India, Reliance reports polyester demand down 6.1% in July-September as prices rose, after growth in the year to March.\n\nCompetitors tell a different story on price. After the Gulf shock, Chinese filament prices are 22-30% above last year (Xin Fengming), Tongkun cut output 4.4% yet sold more, and the industry ran at only 73.9% in the third quarter. Margins are held up by agreed restraint and by integration: Reliance's polyester chain margin reached USD 573 per tonne, a three-year high. Toray passed costs through. Unifi (5.7% gross margin) and SASA (36% more tonnes, still loss-making) show that non-integrated producers do not share the gain.\n\nNumbers to watch: China's filament operating rate (73.9%), the polyester chain margin (USD 573 per tonne), and Shenzhou's sportswear sales (-10.7%).",
+  "nonwovens": "Customers' results point to flat or lower demand for the unit in 2027. Units are not growing: P&G's baby, feminine and family volume fell 1% in fiscal 2026 before a 2.3% rebound last quarter; Essity is flat; Ontex's volume fell 5.1% in the third quarter, with baby down 9%; Hengan's hygiene sales fell 2.8%. Only adult incontinence and North American diapers grow. Brands are also short of margin: Kimberly-Clark's net price fell 1.1% and its gross margin 130 basis points, P&G faces a commodity headwind of about USD 1.4bn, Unicharm cut its profit forecast from JPY 136bn to JPY 113bn, and Ontex names nonwovens among inputs that rose 10%. They will ask suppliers for money back in 2027.\n\nCompetitors show that pass-through held in the 2026 shock: Magnera passed on USD 43m in a quarter, Fibertex Personal Care grew revenue 21% on price, Toray's fibre profit rose 15%. But volume is weak: Magnera's organic volume fell 4%, 6% outside the Americas. Nobody is adding spunmelt in the West (PFNonwovens has added no line since 2022; Magnera's capital spending is about USD 85m), while Asia is oversupplied and Chinese spunlace makers sell more for less profit.\n\nThe numbers to watch: Ontex volume (-5.1%), Magnera organic volume (-4%), and P&G's USD 1.4bn commodity bill."
+ },
+ "own": {
+  "period": "FY2025",
+  "cols": [
+   "Revenue, THB m",
+   "EBITDA, THB m",
+   "EBITDA 2024",
+   "Sales volume, Mt",
+   "Capacity, Mt"
+  ],
+  "rows": [
+   {
+    "name": "Fibers",
+    "values": [
+     "100,159",
+     "4,686",
+     "5,747",
+     "1.71",
+     "2.41"
+    ]
+   },
+   {
+    "name": "Mobility",
+    "values": [
+     "27,731",
+     "1,581",
+     "3,037",
+     "0.20",
+     "0.29"
+    ]
+   },
+   {
+    "name": "Lifestyle",
+    "values": [
+     "41,086",
+     "1,891",
+     "1,236",
+     "1.08",
+     "1.40"
+    ]
+   },
+   {
+    "name": "Hygiene",
+    "values": [
+     "32,684",
+     "1,011",
+     "1,474",
+     "0.44",
+     "0.72"
+    ]
+   }
+  ],
+  "note": "Indorama Ventures Fibers segment, from the 2025 annual report (segment total) and the company fact sheet (verticals; the fact sheet’s tables were matched by order, so treat the split as indicative). Third quarter 2026: Fibers EBITDA THB 924m, flat on a year earlier, with Chinese tyre-cord overcapacity given as the reason for weak Mobility margins.",
+  "url": "https://hub.optiwise.io/storage/5/annual-report/2025/ivl-or2025-en.pdf"
+ }
+}

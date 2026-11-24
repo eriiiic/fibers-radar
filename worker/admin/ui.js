@@ -7,7 +7,7 @@ export { HEADERS, card, esc, href, needsYou, notice, redirect, sameOrigin, viewO
 export const { page } = createAdmin({
   brand: 'Fibers Radar',
   envToggle: false,
-  footer: '<a href="/radar" target="_blank" rel="noopener"><span>Open the radar</span></a>',
+  footer: '<a href="/radar" target="_blank" rel="noopener"><span>Open the radar</span></a> <a href="/companies" target="_blank" rel="noopener"><span>Customers and competitors</span></a>',
   menu: (v, o) => {
     const b = o.badges ?? {};
     return [
@@ -19,6 +19,9 @@ export const { page } = createAdmin({
         { path: '/admin/radar/sources', label: 'Sources', icon: 'external' },
         { path: '/admin/radar/prompts', label: 'Prompts and models', icon: 'assessment' },
         { path: '/admin/radar/settings', label: 'Radar settings', icon: 'settings' },
+      ] },
+      { title: 'Economic analysis', items: [
+        { path: '/admin/companies', label: 'Customers and competitors', icon: 'contacts' },
       ] },
     ];
   },
