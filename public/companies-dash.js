@@ -79,25 +79,23 @@
   ]);
   var roleBar = h('div', { class: 'dash-seg', role: 'group', 'aria-label': 'Show' });
   [['', 'Customers and competitors'], ['customer', 'Customers'], ['competitor', 'Competitors']].forEach(function (r) {
-    roleBar.appendChild(h('button', { type: 'button', 'data-role': r[0], 'aria-pressed': String(state.role === r[0]), text: r[1], onclick: function () { state.role = r[0]; state.showAll = false; draw(); } }));
+    roleBar.appendChild(h('button', { type: 'button', 'data-role': r[0], 'aria-pressed': String(state.role === r[0]), text: r[1], onclick: function () { state.role = r[0]; draw(); } }));
   });
   var filters = h('div', { class: 'dash-filters' }, [h('span', { class: 'dash-filters__label', text: 'Show' }), roleBar]);
-  var lead = h('section', { class: 'dash-lead', 'aria-label': 'What changed that matters most' });
   var kpis = h('div', { class: 'dash-kpis' });
   var trCard = h('section', { class: 'dash-card dash-tr', 'aria-labelledby': 'tr-h' });
   var tlCard = h('section', { class: 'dash-card dash-tl', 'aria-labelledby': 'tl-h' });
   var foot = h('p', { class: 'dash-foot rd-faint' });
-  var feedCard = h('section', { class: 'dash-card dash-feed', 'aria-labelledby': 'feed-h' });
-  var insCard = h('section', { class: 'dash-card dash-ins', 'aria-labelledby': 'ins-h' });
+  var swotCard = h('section', { class: 'dash-card dash-swotc', 'aria-labelledby': 'swot-h' });
+  var drillCard = h('section', { class: 'dash-card dash-drill', 'aria-labelledby': 'drill-h', 'aria-live': 'polite' });
   var mxCard = h('section', { class: 'dash-card dash-mx', 'aria-labelledby': 'mx-h' });
   var panel = h('aside', { class: 'dash-card dash-panel', 'aria-live': 'polite', 'aria-label': 'Company profile' });
   var hmCard = h('section', { class: 'dash-card dash-hm', 'aria-labelledby': 'hm-h' });
   var tblCard = h('details', { class: 'dash-card dash-tbl' });
   root.appendChild(head);
   root.appendChild(filters);
-  root.appendChild(lead);
   root.appendChild(kpis);
-  root.appendChild(h('div', { class: 'dash-row dash-row--feed' }, [feedCard, insCard]));
+  root.appendChild(h('div', { class: 'dash-row dash-row--feed' }, [swotCard, drillCard]));
   root.appendChild(h('div', { class: 'dash-row dash-row--radar' }, [trCard, tlCard]));
   root.appendChild(h('div', { class: 'dash-row dash-row--mx' }, [mxCard, panel]));
   root.appendChild(hmCard);
@@ -112,25 +110,6 @@
     return p.childNodes.length > 1 ? p : null;
   }
 
-  // --- Lead: the few moves that matter most ---------------------------------------------------------------------------
-  function drawLead() {
-    lead.textContent = '';
-    var top = scoped().filter(function (m) { return m.severity === 3; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }).slice(0, 3);
-    if (!top.length) { lead.hidden = true; return; }
-    lead.hidden = false;
-    lead.appendChild(h('h3', { class: 'dash-lead__h', text: 'What changed that matters most' }));
-    var row = h('div', { class: 'dash-lead__row' });
-    top.forEach(function (m) {
-      row.appendChild(h('article', { class: 'dash-lead__item dash-lead__item--' + m.impact }, [
-        h('p', { class: 'dash-lead__meta' }, [badge(m.impact), h('span', { class: 'rd-faint', text: (KIND[m.kind] || '') + (m.date ? ', ' + day(m.date) : '') })]),
-        h('p', { class: 'dash-lead__t', text: m.title }),
-        m.means ? h('p', { class: 'dash-lead__m', text: m.means }) : null,
-        h('p', { class: 'dash-lead__f' }, [h('button', { type: 'button', class: 'dash-link', text: m.company, onclick: function () { select(m.co, true); } }), m.url ? h('a', { href: m.url, target: '_blank', rel: 'nofollow noopener noreferrer', text: 'Source' }) : null]),
-      ]));
-    });
-    lead.appendChild(row);
-  }
-
   // --- Radar trends under pressure: moves per trend, stacked by impact -------------------------------------------------
   var IMPACTS = ['threat', 'opportunity', 'watch'];
   function drawTrends() {
@@ -140,14 +119,14 @@
     scoped().forEach(function (m) { (m.trends || []).forEach(function (t) { if (!TR[t]) return; by[t] = by[t] || { threat: 0, opportunity: 0, watch: 0, n: 0 }; by[t][m.impact]++; by[t].n++; }); });
     var rows = Object.keys(by).sort(function (a, b) { return by[b].n - by[a].n || by[b].threat - by[a].threat; }).slice(0, 8);
     if (!rows.length) { trCard.appendChild(h('p', { class: 'rd-faint', text: 'No move in this view is tied to a radar trend yet.' })); return; }
-    trCard.appendChild(h('p', { class: 'dash-note', text: 'Each bar counts the moves tied to one trend of the radar. Click a bar to see only those moves; the name opens the trend.' }));
+    trCard.appendChild(h('p', { class: 'dash-note', text: 'Each bar counts the moves tied to one trend of the radar. Click a bar to narrow the board above to those moves; the name opens the trend.' }));
     var leg = h('ul', { class: 'dash-legend' });
     IMPACTS.forEach(function (k) { leg.appendChild(h('li', null, [badge(k)])); });
     trCard.appendChild(leg);
     var max = Math.max.apply(null, rows.map(function (t) { return by[t].n; }));
     var list = h('ul', { class: 'dash-bars' });
     rows.forEach(function (t) {
-      var bar = h('button', { type: 'button', class: 'dash-bar' + (state.trend === t ? ' is-on' : ''), 'aria-pressed': String(state.trend === t), 'aria-label': TR[t].name + ': ' + by[t].threat + ' threats, ' + by[t].opportunity + ' opportunities, ' + by[t].watch + ' to watch. Show these moves.', onclick: function () { state.trend = state.trend === t ? '' : t; state.showAll = false; drawTrends(); drawFeed(); if (state.trend) feedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
+      var bar = h('button', { type: 'button', class: 'dash-bar' + (state.trend === t ? ' is-on' : ''), 'aria-pressed': String(state.trend === t), 'aria-label': TR[t].name + ': ' + by[t].threat + ' threats, ' + by[t].opportunity + ' opportunities, ' + by[t].watch + ' to watch. Show these moves.', onclick: function () { state.trend = state.trend === t ? '' : t; drawTrends(); drawSwot(); drawDrill(); if (state.trend) swotCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
       IMPACTS.forEach(function (k) { if (by[t][k]) bar.appendChild(h('span', { class: 'dash-seg-b dash-seg-b--' + k, style: 'flex:' + by[t][k], text: String(by[t][k]) })); });
       var track = h('div', { class: 'dash-bar__track' }, [h('div', { style: 'width:' + Math.round(by[t].n / max * 100) + '%' }, [bar])]);
       tipAt(bar, function () { return [TR[t].name, by[t].threat + ' threats, ' + by[t].opportunity + ' opportunities, ' + by[t].watch + ' to watch', 'Radar ring: ' + (TR[t].ring || 'n/a')]; });
@@ -162,7 +141,7 @@
     tlCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'tl-h', text: 'When it happened' })]));
     var mv = scoped().filter(function (m) { return m.date; });
     if (!mv.length) { tlCard.appendChild(h('p', { class: 'rd-faint', text: 'No dated move in this view.' })); return; }
-    tlCard.appendChild(h('p', { class: 'dash-note', text: 'One mark per move, by month. Larger marks are high impact. Click a mark for the company.' }));
+    tlCard.appendChild(h('p', { class: 'dash-note', text: 'One mark per move, by month. Larger marks are high impact. Click a mark for the detail.' }));
     var months = [], last = mv.map(function (m) { return m.date.slice(0, 7); }).sort().pop(), y = +last.slice(0, 4), mo = +last.slice(5, 7);
     for (var i = 12; i >= 0; i--) { var d = new Date(Date.UTC(y, mo - 1 - i, 1)); months.push(d.toISOString().slice(0, 7)); }
     var wrap = h('div', { class: 'dash-plot' }); tlCard.appendChild(wrap);
@@ -189,8 +168,9 @@
           else if (k === 'opportunity') g.appendChild(s('circle', { cx: cx, cy: cy, r: r, class: 'dash-mk dash-mk--opportunity' }));
           else g.appendChild(s('rect', { x: cx - r + 0.5, y: cy - r + 0.5, width: 2 * r - 1, height: 2 * r - 1, rx: 1.5, class: 'dash-mk dash-mk--watch' }));
           tipAt(g, function () { return [m.company + ' · ' + day(m.date), m.title, m.means ? 'For us: ' + m.means : '']; });
-          g.addEventListener('click', function () { select(m.co, true); });
-          g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(m.co, true); } });
+          var openMove = function () { state.trend = ''; drill({ type: 'moves', impact: m.impact, id: m.id }); drawTrends(); drillCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+          g.addEventListener('click', openMove);
+          g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMove(); } });
           svg.appendChild(g);
         });
       });
@@ -220,50 +200,103 @@
     if (cust.length) kpis.appendChild(tile(grow + ' / ' + shrink, 'Customers growing / retrenching', 'Of ' + cust.length + ' customers profiled'));
   }
 
-  // --- Key moves feed ------------------------------------------------------------------------------------------------
-  function drawFeed() {
-    feedCard.textContent = '';
-    var mv = D.moves.filter(function (m) { return roleOk(m.role); });
-    var seg = h('div', { class: 'dash-seg dash-seg--sm', role: 'group', 'aria-label': 'Filter the moves' });
-    [['', 'All'], ['threat', 'Threats'], ['opportunity', 'Opportunities'], ['watch', 'Watch']].forEach(function (r) {
-      var n = r[0] ? mv.filter(function (m) { return m.impact === r[0]; }).length : mv.length;
-      seg.appendChild(h('button', { type: 'button', 'aria-pressed': String(state.impact === r[0]), text: r[1] + ' ' + n, onclick: function () { state.impact = r[0]; state.showAll = false; drawFeed(); } }));
+  // --- SWOT board: our position in four boxes, each a count, a small chart by kind and the top items ------------------
+  // Strengths and weaknesses are ours (our profile and our scores); opportunities and threats are the moves of
+  // customers and competitors, rated for us. Everything is a button: a click fills the drill-down beside the board.
+  function movesOf(impact) {
+    return scoped().filter(function (m) { return m.impact === impact && (!state.trend || (m.trends || []).indexOf(state.trend) >= 0); })
+      .sort(function (a, b) { return b.severity - a.severity || String(b.date || '').localeCompare(String(a.date || '')); });
+  }
+  function drill(d, scroll) { state.drill = d; drawSwot(); drawDrill(); if (scroll && root.clientWidth < 1000) drillCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  function isOn(d) { var c = state.drill || {}; return c.type === d.type && c.impact === d.impact && c.kind === d.kind && c.id === d.id && c.own === d.own; }
+  function moveBox(impact, title, sub) {
+    var mv = movesOf(impact), box = h('section', { class: 'dash-sw4 dash-sw4--' + impact });
+    box.appendChild(h('button', { type: 'button', class: 'dash-sw4__h', 'aria-pressed': String(isOn({ type: 'moves', impact: impact })), onclick: function () { drill({ type: 'moves', impact: impact }, true); } }, [icon(impact), h('span', { class: 'dash-sw4__t', text: title }), h('span', { class: 'dash-sw4__n', text: String(mv.length) })]));
+    box.appendChild(h('p', { class: 'dash-sw4__sub', text: sub }));
+    if (!mv.length) { box.appendChild(h('p', { class: 'rd-faint', text: 'None in this view.' })); return box; }
+    var by = {}; mv.forEach(function (m) { by[m.kind] = (by[m.kind] || 0) + 1; });
+    var kinds = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), max = by[kinds[0]];
+    var bars = h('ul', { class: 'dash-kbars' });
+    kinds.slice(0, 5).forEach(function (k) {
+      bars.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-kbar', 'aria-pressed': String(isOn({ type: 'moves', impact: impact, kind: k })), 'aria-label': KIND[k] + ': ' + by[k] + '. Show them.', onclick: function () { drill({ type: 'moves', impact: impact, kind: k }, true); } },
+        [h('span', { class: 'dash-kbar__l', text: KIND[k] }), h('span', { class: 'dash-kbar__track' }, [h('span', { class: 'dash-kbar__fill', style: 'width:' + Math.round(by[k] / max * 100) + '%' })]), h('span', { class: 'dash-kbar__n', text: String(by[k]) })])]));
     });
-    feedCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'feed-h', text: 'Key moves' }), seg]));
-    if (state.trend && TR[state.trend]) feedCard.appendChild(h('p', { class: 'dash-filterline' }, ['Only moves on the trend “' + TR[state.trend].name + '”. ', h('button', { type: 'button', class: 'dash-link', text: 'Show all moves', onclick: function () { state.trend = ''; drawTrends(); drawFeed(); } })]));
-    var list = mv.filter(function (m) { return (!state.impact || m.impact === state.impact) && (!state.trend || (m.trends || []).indexOf(state.trend) >= 0); });
-    list.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-    var shown = state.showAll ? list : list.slice(0, 7);
-    var ul = h('ul', { class: 'dash-moves' });
-    shown.forEach(function (m) {
-      var who = h('button', { type: 'button', class: 'dash-link', text: m.company, onclick: function () { select(m.co, true); } });
-      ul.appendChild(h('li', { class: 'dash-move dash-move--' + m.impact + (m.severity === 3 ? ' dash-move--key' : '') }, [
-        h('div', { class: 'dash-move__meta' }, [badge(m.impact), h('span', { class: 'dash-tag', text: KIND[m.kind] || m.kind }), m.severity === 3 ? h('span', { class: 'dash-tag dash-tag--key', text: 'High impact' }) : null, h('span', { class: 'rd-faint', text: m.date ? day(m.date) : (m.period || '') })]),
-        h('p', { class: 'dash-move__t' }, [who, h('span', { text: ': ' + m.title })]),
-        m.means ? h('p', { class: 'dash-move__m' }, [h('span', { class: 'dash-move__k', text: 'For us: ' }), m.means]) : null,
-        trendChips(m),
-        h('p', { class: 'dash-move__f rd-faint' }, [m.unit ? UNIT[m.unit] : '', m.auto ? 'Found by the monthly refresh' : null, m.url ? h('a', { href: m.url, target: '_blank', rel: 'nofollow noopener noreferrer', text: 'Source' }) : null]),
-      ]));
+    box.appendChild(bars);
+    var top = h('ul', { class: 'dash-sw4__top' });
+    mv.slice(0, 3).forEach(function (m) {
+      top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item', 'aria-pressed': String(isOn({ type: 'moves', impact: impact, id: m.id })), title: m.title, onclick: function () { drill({ type: 'moves', impact: impact, id: m.id }, true); } }, [h('strong', { text: m.company }), h('span', { text: ' ' + m.title.replace(new RegExp('^' + m.company.split(' ')[0] + '\\S*\\s+', 'i'), '') })])]));
     });
-    if (!shown.length) ul.appendChild(h('li', { class: 'rd-faint', text: 'No move matches.' }));
-    feedCard.appendChild(ul);
-    if (list.length > shown.length) feedCard.appendChild(h('button', { type: 'button', class: 'dash-more', text: 'Show all ' + list.length + ' moves', onclick: function () { state.showAll = true; drawFeed(); } }));
+    box.appendChild(top);
+    return box;
+  }
+  function ownBox(key, title, sub) {
+    var o = D.own || {}, items = o[key] || [], sc = o.scores || {}, strong = key === 'strengths';
+    var box = h('section', { class: 'dash-sw4 dash-sw4--' + key });
+    box.appendChild(h('button', { type: 'button', class: 'dash-sw4__h', 'aria-pressed': String(isOn({ type: 'own', own: key })), onclick: function () { drill({ type: 'own', own: key }, true); } }, [h('span', { class: 'dash-sw4__t', text: title }), h('span', { class: 'dash-sw4__n', text: String(items.length) })]));
+    box.appendChild(h('p', { class: 'dash-sw4__sub', text: sub }));
+    var chips = h('p', { class: 'dash-scores' });
+    D.axes.forEach(function (a) { var v = sc[a[0]]; if (v == null || (strong ? v < 4 : v > 2)) return; chips.appendChild(h('span', { class: 'dash-score dash-q' + v, title: a[2], text: a[1] + ' ' + v + '/5' })); });
+    if (chips.childNodes.length) box.appendChild(chips);
+    var top = h('ul', { class: 'dash-sw4__top' });
+    items.slice(0, 3).forEach(function (t) { top.appendChild(h('li', null, [h('button', { type: 'button', class: 'dash-sw4__item', title: t, text: t, onclick: function () { drill({ type: 'own', own: key }, true); } })])); });
+    box.appendChild(top);
+    return box;
+  }
+  function drawSwot() {
+    swotCard.textContent = '';
+    swotCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'swot-h', text: 'Our position at a glance' }), h('span', { class: 'rd-faint dash-hint', text: 'Click any box, bar or line for the detail' })]));
+    if (state.trend && TR[state.trend]) swotCard.appendChild(h('p', { class: 'dash-filterline' }, ['Only moves on the radar trend “' + TR[state.trend].name + '”. ', h('button', { type: 'button', class: 'dash-link', text: 'Show all', onclick: function () { state.trend = ''; drawTrends(); drawSwot(); drawDrill(); } })]));
+    swotCard.appendChild(h('div', { class: 'dash-swot4' }, [ownBox('strengths', 'Strengths', 'What we have, from our own numbers'), ownBox('weaknesses', 'Weaknesses', 'Where we trail competitors'), moveBox('opportunity', 'Opportunities', 'Moves that open volume, price or an account'), moveBox('threat', 'Threats', 'Moves that take volume, price or an account')]));
+    var w = movesOf('watch');
+    if (w.length) {
+      var by = {}; w.forEach(function (m) { by[m.kind] = (by[m.kind] || 0) + 1; });
+      var row = h('p', { class: 'dash-watch' }, [h('button', { type: 'button', class: 'dash-watch__h', 'aria-pressed': String(isOn({ type: 'moves', impact: 'watch' })), onclick: function () { drill({ type: 'moves', impact: 'watch' }, true); } }, [icon('watch'), 'To watch ' + w.length])]);
+      Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).forEach(function (k) { row.appendChild(h('button', { type: 'button', class: 'dash-chip', 'aria-pressed': String(isOn({ type: 'moves', impact: 'watch', kind: k })), text: KIND[k] + ' ' + by[k], onclick: function () { drill({ type: 'moves', impact: 'watch', kind: k }, true); } })); });
+      swotCard.appendChild(row);
+    }
   }
 
-  // --- Insights ------------------------------------------------------------------------------------------------------
-  function drawInsights() {
-    insCard.textContent = '';
-    insCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'ins-h', text: 'What it adds up to' })]));
-    var ol = h('ol', { class: 'dash-insights' });
-    var shown = state.allIns ? D.insights : D.insights.slice(0, 4);
-    shown.forEach(function (i) {
+  // --- Drill-down: one compact list, each line opens --------------------------------------------------------------------
+  function fold(summary, body, open) { var d = h('details', { class: 'dash-fold' }, [h('summary', null, summary)].concat(body)); if (open) d.open = true; return d; }
+  function moveFold(m, open) {
+    return fold([h('span', { class: 'dash-fold__d', text: m.date ? day(m.date).replace(/ \d{4}$/, '') : (m.period || '') }), h('strong', { text: m.company }), h('span', { class: 'dash-fold__t', text: m.title }), m.severity === 3 ? h('span', { class: 'dash-tag dash-tag--key', text: 'High' }) : null], [
+      m.means ? h('p', null, [h('span', { class: 'dash-move__k', text: 'For us: ' }), m.means]) : null, trendChips(m),
+      h('p', { class: 'dash-fold__f' }, [h('span', { class: 'dash-tag', text: KIND[m.kind] || m.kind }), m.unit ? h('span', { class: 'rd-faint', text: UNIT[m.unit] }) : null, m.date ? h('span', { class: 'rd-faint', text: day(m.date) }) : null, h('button', { type: 'button', class: 'dash-link', text: 'Company profile', onclick: function () { select(m.co, true); } }), m.url ? h('a', { href: m.url, target: '_blank', rel: 'nofollow noopener noreferrer', text: 'Source' }) : null, m.auto ? h('span', { class: 'rd-faint', text: 'Found by the monthly refresh' }) : null]),
+    ], open);
+  }
+  function drawDrill() {
+    drillCard.textContent = '';
+    var d = state.drill || { type: 'insights' };
+    var backBtn = d.type === 'insights' ? null : h('button', { type: 'button', class: 'dash-link', text: 'Back to the summary', onclick: function () { drill({ type: 'insights' }); } });
+    if (d.type === 'moves') {
+      var mv = movesOf(d.impact).filter(function (m) { return !d.kind || m.kind === d.kind; });
+      var label = { threat: 'Threats', opportunity: 'Opportunities', watch: 'To watch' }[d.impact] + (d.kind ? ': ' + KIND[d.kind].toLowerCase() : '');
+      drillCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'drill-h' }, [icon(d.impact), ' ' + label + ' (' + mv.length + ')']), backBtn]));
+      var box = h('div', { class: 'dash-folds' });
+      mv.forEach(function (m) { box.appendChild(moveFold(m, d.id === m.id || mv.length === 1)); });
+      if (!mv.length) box.appendChild(h('p', { class: 'rd-faint', text: 'None in this view.' }));
+      drillCard.appendChild(box);
+      return;
+    }
+    if (d.type === 'own') {
+      var o = D.own || {};
+      drillCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'drill-h', text: d.own === 'strengths' ? 'Our strengths' : 'Our weaknesses' }), backBtn]));
+      drillCard.appendChild(h('ul', { class: 'dash-plain' }, (o[d.own] || []).map(function (t) { return h('li', { text: t }); })));
+      var sc = h('ul', { class: 'dash-plain' });
+      D.axes.forEach(function (a) { var v = (o.scores || {})[a[0]]; if (v != null && (d.own === 'strengths' ? v >= 4 : v <= 2)) sc.appendChild(h('li', null, [h('strong', { text: a[1] + ' ' + v + ' of 5. ' }), a[2] + '.'])); });
+      if (sc.childNodes.length) { drillCard.appendChild(h('p', { class: 'dash-note', text: 'From the competitive position scores (Claude\'s reading):' })); drillCard.appendChild(sc); }
+      drillCard.appendChild(h('p', { class: 'dash-fold__f' }, [h('button', { type: 'button', class: 'dash-link', text: 'Our full profile', onclick: function () { select('us', true); } })]));
+      return;
+    }
+    drillCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'drill-h', text: 'What it adds up to' })]));
+    var list = h('div', { class: 'dash-folds' });
+    D.insights.forEach(function (i, n) {
       var chips = h('p', { class: 'dash-chips' });
       i.cos.forEach(function (c) { if (names[c]) chips.appendChild(h('button', { type: 'button', class: 'dash-chip', text: names[c], onclick: function () { if (bySlug[c] && bySlug[c].p) select(c, true); else location.href = '/companies/' + c; } })); });
-      ol.appendChild(h('li', null, [h('p', { class: 'dash-ins__t' }, [i.title, i.unit && !D.bu ? h('span', { class: 'dash-tag', text: UNIT[i.unit] }) : null]), h('p', { class: 'dash-ins__x', text: i.text || '' }), i.cos.length ? chips : null]));
+      list.appendChild(fold([h('span', { class: 'dash-fold__num', text: String(n + 1) }), h('span', { class: 'dash-fold__t dash-fold__t--wrap', text: i.title }), i.unit && !D.bu ? h('span', { class: 'dash-tag', text: UNIT[i.unit] }) : null], [h('p', { text: i.text || '' }), i.cos.length ? chips : null], n === 0));
     });
-    if (!D.insights.length) ol.appendChild(h('li', { class: 'rd-faint', text: 'No insight written yet.' }));
-    insCard.appendChild(ol);
-    if (shown.length < D.insights.length) insCard.appendChild(h('button', { type: 'button', class: 'dash-more', text: 'Show ' + (D.insights.length - shown.length) + ' more', onclick: function () { state.allIns = true; drawInsights(); } }));
+    if (!D.insights.length) list.appendChild(h('p', { class: 'rd-faint', text: 'No insight written yet.' }));
+    drillCard.appendChild(list);
   }
 
   // --- Positioning matrix --------------------------------------------------------------------------------------------
@@ -466,7 +499,7 @@
     roleBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-role') === state.role)); });
     var c = pick(state.sel);
     if (state.sel !== 'us' && (!c || !roleOk(c.role))) state.sel = 'us';
-    drawLead(); drawKpis(); drawFeed(); drawInsights(); drawTrends(); drawTimeline(); drawMatrix(); drawPanel(); drawHeatmap(); drawTable(); drawFoot();
+    drawKpis(); drawSwot(); drawDrill(); drawTrends(); drawTimeline(); drawMatrix(); drawPanel(); drawHeatmap(); drawTable(); drawFoot();
   }
   draw();
   var rw = 0, timer;

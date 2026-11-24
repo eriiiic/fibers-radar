@@ -375,7 +375,7 @@ test('companies dashboard script: draws every section from the embedded data wit
     const document = { getElementById: (id) => (id === 'co-dash' ? root : id === 'co-dash-data' ? dataEl : null), createElement: mk, createElementNS: (_n, t) => mk(t), createTextNode: (t) => ({ textContent: String(t) }), body: mk('body'), documentElement: { clientWidth: 1200 } };
     vm.runInNewContext(src, { document, window: { addEventListener() {}, scrollX: 0, scrollY: 0 }, location: {}, setTimeout, clearTimeout, console });
     const text = root.textContent;
-    for (const h of ['Strategic dashboard', 'What changed that matters most', 'Key moves', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Table view of the profiles']) assert.ok(text.includes(h), `${path}: ${h}`);
+    for (const h of ['Strategic dashboard', 'Our position at a glance', 'Strengths', 'Weaknesses', 'Opportunities', 'Threats', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Table view of the profiles']) assert.ok(text.includes(h), `${path}: ${h}`);
     assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: no stray value`);
     // Every control answers a click without throwing.
     const walk = (n, f) => { for (const c of n.children ?? []) { f(c); walk(c, f); } };
