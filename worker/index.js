@@ -4,7 +4,8 @@
 //   GET  /radar, /radar/<trend>, /radar/edition/<week>, /radar/feed.xml   the radar's pages (worker/radar/public.js)
 //   GET  /companies, /companies/<slug>   customers and competitors: what their reports say (worker/companies/)
 //   *    /admin, /admin/*       the radar's back office (password: secret ADMIN_PASSWORD, user name "admin")
-//   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition)
+//   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition),
+//                               and once a month the refresh of the companies dashboard (worker/companies/refresh.js)
 //
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
@@ -14,6 +15,7 @@ import { radarRoute } from './radar/public.js';
 import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
 import { applySeed } from './seed.js';
+import { refreshCompanies } from './companies/refresh.js';
 
 const NOINDEX = 'noindex, nofollow, noarchive';
 
@@ -60,6 +62,9 @@ export default {
       if (!ready) return;
       const r = await runRadar(env, 'cron');
       if (r.errors.length) console.error(JSON.stringify({ msg: 'radar run errors', run: r.runId, errors: r.errors.slice(0, 5) }));
+      // Once a month: the radar's kept signals about the listed companies become key moves on the companies dashboard.
+      const c = await refreshCompanies(env);
+      if (c.ran) console.log(JSON.stringify({ msg: 'companies refresh', ...c }));
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
   },
 };

@@ -53,6 +53,8 @@ export function cleanMove(m = {}) {
     kind: MOVE_KINDS[m.kind] ? m.kind : 'capacity', unit: UNIT_SLUGS.includes(m.unit) ? m.unit : null,
     impact: SIGNALS[m.impact] ? m.impact : 'watch', severity: [1, 2, 3].includes(Number(m.severity)) ? Number(m.severity) : 2,
     title: clip(m.title, 200), means: clip(m.means, 400) || null, url: /^https?:\/\//.test(String(m.url ?? '')) ? clip(m.url, 600) : null,
+    trends: JSON.stringify([...new Set((Array.isArray(m.trends) ? m.trends : []).map(slugify).filter(Boolean))].slice(0, 6)),
+    status: m.status === 'proposed' ? 'proposed' : 'live', item_id: Number(m.item_id) || null,
   };
 }
 export function cleanInsight(i = {}) {
@@ -60,7 +62,7 @@ export function cleanInsight(i = {}) {
   return { unit: UNIT_SLUGS.includes(i.unit) ? i.unit : '', title: clip(i.title, 160), text: clip(i.text, 900) || null, companies: JSON.stringify(cos), sort: Number(i.sort) || 0 };
 }
 
-const MCOLS = ['date', 'period', 'kind', 'unit', 'impact', 'severity', 'title', 'means', 'url'];
+const MCOLS = ['date', 'period', 'kind', 'unit', 'impact', 'severity', 'title', 'means', 'url', 'trends', 'status', 'item_id'];
 export const insertMove = (db, slug, m, by) => db.prepare(`INSERT INTO co_moves (company_id, ${MCOLS.join(', ')}, added_by) SELECT id, ${MCOLS.map(() => '?').join(', ')}, ? FROM co_companies WHERE slug = ?`).bind(...MCOLS.map((k) => m[k]), by, slug);
 export const updateMove = (db, id, m) => db.prepare(`UPDATE co_moves SET ${MCOLS.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`).bind(...MCOLS.map((k) => m[k]), id);
 export const saveProfile = (db, companyId, p) => db.prepare(`INSERT INTO co_profiles (company_id, data, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(company_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`).bind(companyId, JSON.stringify(p));
@@ -80,6 +82,9 @@ export async function ensureStrategy(db) {
   if (ready || !db) return;
   await ensureCompanies(db);
   await db.batch(DDL.map((s) => db.prepare(s)));
+  // Columns added after the first version: a move can come from a radar signal, wait for approval, and name trends.
+  const cols = new Set((await db.prepare(`SELECT name FROM pragma_table_info('co_moves')`).all()).results.map((r) => r.name));
+  for (const [c, def] of [['item_id', 'INTEGER'], ['status', `TEXT NOT NULL DEFAULT 'live'`], ['trends', `TEXT NOT NULL DEFAULT '[]'`]]) if (!cols.has(c)) await db.prepare(`ALTER TABLE co_moves ADD COLUMN ${c} ${def}`).run();
   const done = await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(KEY).first().catch(() => null);
   if (!done) {
     const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now'))`).bind(KEY), saveOwn(db, cleanOwn(strategy.own))];
@@ -88,6 +93,9 @@ export async function ensureStrategy(db) {
     strategy.insights.forEach((i, n) => { const x = cleanInsight({ ...i, sort: n }); st.push(db.prepare(`INSERT INTO co_insights (unit, title, text, companies, sort, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`).bind(x.unit, x.title, x.text, x.companies, x.sort)); });
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
+  // The monthly refresh only reads radar signals newer than this mark: what the radar held when the dashboard was
+  // first written is already in it.
+  await db.prepare(`INSERT INTO radar_settings (key, value, updated_at) SELECT 'co_refresh_since', CAST(COALESCE(MAX(id), 0) AS TEXT), datetime('now') FROM radar_items WHERE true ON CONFLICT(key) DO NOTHING`).run();
   ready = true;
 }
 /** Tests only. */
@@ -103,23 +111,55 @@ export async function getOwn(db) {
 }
 const moveRow = (m) => m;
 export async function movesFor(db, companyId) {
-  return (await db.prepare(`SELECT * FROM co_moves WHERE company_id = ? ORDER BY COALESCE(date, '') DESC, id DESC`).bind(companyId).all()).results.map(moveRow);
+  return (await db.prepare(`SELECT * FROM co_moves WHERE company_id = ? AND status != 'dismissed' ORDER BY COALESCE(date, '') DESC, id DESC`).bind(companyId).all()).results.map(moveRow);
 }
 export async function allMoves(db) {
-  return (await db.prepare(`SELECT m.*, c.name AS company, c.slug AS company_slug, c.role, c.units AS company_units FROM co_moves m JOIN co_companies c ON c.id = m.company_id WHERE c.active = 1 ORDER BY COALESCE(m.date, '') DESC, m.id DESC`).all()).results;
+  return (await db.prepare(`SELECT m.*, c.name AS company, c.slug AS company_slug, c.role, c.units AS company_units FROM co_moves m JOIN co_companies c ON c.id = m.company_id WHERE c.active = 1 AND m.status = 'live' ORDER BY COALESCE(m.date, '') DESC, m.id DESC`).all()).results;
 }
 export async function insights(db) {
   return (await db.prepare(`SELECT * FROM co_insights ORDER BY sort, id`).all()).results.map((i) => ({ ...i, companies: parse(i.companies, []) }));
 }
 
-/** Everything the dashboard draws, for one business unit or all ('' ). Plain data, sent to the page as JSON. */
+/**
+ * Which radar trends each move bears on. Three ways, joined when the page is read so nothing has to be kept in step:
+ * the trends picked by hand on the move, the trends the radar tied to the same article (same address, or the signal
+ * the move was made from), and the trends of the company report the move was read in.
+ */
+export async function trendLinks(db) {
+  const live = (await db.prepare(`SELECT slug, name, ring FROM radar_trends WHERE status = 'live'`).all().catch(() => ({ results: [] }))).results;
+  const names = new Map(live.map((t) => [t.slug, t]));
+  const byUrl = new Map(), byItem = new Map();
+  const add = (map, k, slug) => { if (k == null || !names.has(slug)) return; if (!map.has(k)) map.set(k, new Set()); map.get(k).add(slug); };
+  const ti = (await db.prepare(`SELECT i.id, i.url, t.slug FROM radar_trend_items ti JOIN radar_items i ON i.id = ti.item_id JOIN radar_trends t ON t.id = ti.trend_id WHERE t.status = 'live'`).all().catch(() => ({ results: [] }))).results;
+  for (const r of ti) { add(byUrl, r.url, r.slug); add(byItem, r.id, r.slug); }
+  for (const r of (await db.prepare(`SELECT url, trends FROM co_reports WHERE url IS NOT NULL AND trends != '[]'`).all()).results) for (const t of parse(r.trends, [])) add(byUrl, r.url, t.slug);
+  const of = (m) => [...new Set([...parse(m.trends, []), ...(byUrl.get(m.url) ?? []), ...(byItem.get(m.item_id) ?? [])])].filter((x) => names.has(x));
+  return { names, of };
+}
+/** Live moves that bear on one radar trend, newest first: shown on the trend's page. */
+export async function movesForTrend(db, slug) {
+  const { of } = await trendLinks(db);
+  return (await allMoves(db)).filter((m) => of(m).includes(slug)).slice(0, 10);
+}
+/** Radar items already made from a move's source, by address: so the admin can say "on the radar". */
+export async function radarItemsByUrl(db) {
+  return new Map((await db.prepare(`SELECT id, url, status FROM radar_items`).all().catch(() => ({ results: [] }))).results.map((r) => [r.url, r]));
+}
+
+/** Everything the dashboard draws, for one business unit or all (''). Plain data, sent to the page as JSON. */
 export async function dashboardData(db, companies, bu) {
   const profiles = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all()).results.map((r) => [r.company_id, parse(r.data, {})]));
   const inScope = (units) => !bu || units.includes(bu);
   const cos = companies.filter((c) => inScope(c.units)).map((c) => ({ slug: c.slug, name: c.name, role: c.role, units: c.units, country: c.country, p: profiles.get(c.id) ?? null }));
+  const links = await trendLinks(db);
   const moves = (await allMoves(db)).filter((m) => (bu ? m.unit === bu || (!m.unit && parse(m.company_units, []).includes(bu)) : true))
-    .map((m) => ({ id: m.id, co: m.company_slug, company: m.company, role: m.role, date: m.date, period: m.period, kind: m.kind, unit: m.unit, impact: m.impact, severity: m.severity, title: m.title, means: m.means, url: m.url }));
+    .map((m) => ({ id: m.id, co: m.company_slug, company: m.company, role: m.role, date: m.date, period: m.period, kind: m.kind, unit: m.unit, impact: m.impact, severity: m.severity, title: m.title, means: m.means, url: m.url, trends: links.of(m), auto: m.added_by === 'refresh' }));
+  const used = new Set(moves.flatMap((m) => m.trends));
   const ins = (await insights(db)).filter((i) => (bu ? i.unit === bu || i.unit === '' : true)).sort((a, b) => (bu ? (a.unit === bu ? 0 : 1) - (b.unit === bu ? 0 : 1) : 0) || a.sort - b.sort)
     .map((i) => ({ unit: i.unit, title: i.title, text: i.text, cos: i.companies.filter((s) => companies.some((c) => c.slug === s)) }));
-  return { bu, own: await getOwn(db), companies: cos, names: Object.fromEntries(companies.map((c) => [c.slug, c.name])), moves, insights: ins, axes: AXES, rates: RATES };
+  const st = Object.fromEntries((await db.prepare(`SELECT key, value FROM radar_settings WHERE key IN ('co_refresh_last', 'co_refresh')`).all()).results.map((r) => [r.key, r.value]));
+  const latest = (await db.prepare(`SELECT MAX(date) AS d FROM co_moves WHERE status = 'live'`).first())?.d ?? null;
+  return { bu, own: await getOwn(db), companies: cos, names: Object.fromEntries(companies.map((c) => [c.slug, c.name])), moves, insights: ins, axes: AXES, rates: RATES,
+    trends: Object.fromEntries([...links.names].filter(([k]) => used.has(k)).map(([k, t]) => [k, { name: t.name, ring: t.ring }])),
+    asOf: { refreshed: parse(st.co_refresh_last, null)?.at ?? null, latest, monthly: st.co_refresh !== 'off' } };
 }

@@ -7,7 +7,7 @@ import {
   sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
 } from './radar.js';
 import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
-import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveDelete, moveSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
+import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
 /** True when the request carries admin:ADMIN_PASSWORD. */
@@ -20,7 +20,7 @@ const POSTS = {
   '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/prompts/test': promptTest,
   '/admin/companies/save': companySave, '/admin/companies/toggle': companyToggle, '/admin/companies/delete': companyDelete, '/admin/companies/report/save': reportSave,
   '/admin/companies/report/delete': reportDelete, '/admin/companies/reading': readingSave,
-  '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave,
+  '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave, '/admin/companies/move/approve': moveApprove, '/admin/companies/move/radar': moveToRadar, '/admin/companies/refresh': refreshNow, '/admin/companies/refresh/settings': refreshSave,
 };
 const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,

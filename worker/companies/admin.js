@@ -3,7 +3,9 @@ import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/inde
 import { page } from '../admin/ui.js';
 import { UNITS } from '../radar/packs.js';
 import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompany, listCompanies, readings, updateCompany, upsertReport } from './db.js';
-import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, saveOwn, saveProfile, updateMove } from './strategy.js';
+import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, radarItemsByUrl, saveOwn, saveProfile, updateMove } from './strategy.js';
+import { nextRefresh, refreshCompanies, refreshSettings, sendToRadar } from './refresh.js';
+import { parse, setRadarSetting } from '../admin-kit/radar-db.js';
 
 const LIST = '/admin/companies';
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
@@ -89,10 +91,11 @@ ${f('Note', text('note', r.note, { max: 600 }))}
 <button type="submit" class="sm primary">${r.id ? 'Save the report' : 'Add the report'}</button>${r.id ? ` <a class="btn sm" href="${here}">Cancel</a>` : ''}</form>`)}</div>`;
   const prof = card('Strategic profile', `<form method="post" action="${LIST}/profile"><input type="hidden" name="company" value="${c.id}">${profileFields((await getProfile(db, c.id)) ?? {}, c.role !== 'customer')}<button type="submit" class="sm primary">Save the profile</button></form>`, { sub: 'What the dashboard on the public page shows for this company: its bubble on the matrix, its heatmap row and its SWOT panel.' });
   const moves = await movesFor(db, c.id);
+  const onRadar = await radarItemsByUrl(db);
   const mid = Number(url.searchParams.get('move'));
   const mv = moves.find((x) => x.id === mid) ?? {};
-  const moveList = card(`Key moves (${moves.length})`, tbl('<th>Move</th><th>Date</th><th>Impact for us</th><th></th>', moves.map((m) => `<tr><td><strong>${esc(m.title)}</strong><div class="muted" style="font-size:12px;max-width:440px">${esc(MOVE_KINDS[m.kind] ?? m.kind)}${m.unit ? `, ${esc(UNITS.find((u) => u.slug === m.unit)?.short ?? m.unit)}` : ''}. ${esc(m.means ?? '')}</div></td><td class="nowrap">${esc(m.date ?? m.period ?? '–')}</td><td>${pill(esc(SIGNALS[m.impact] ?? m.impact), { threat: 'bad', opportunity: 'ok', watch: 'mid' }[m.impact] ?? '')}${m.severity === 3 ? ' <span class="muted" style="font-size:12px">high</span>' : ''}</td>
-<td class="nowrap"><a class="btn sm" href="${here}&move=${m.id}#move">Edit</a> <form method="post" action="${LIST}/move/delete" class="inline" data-confirm="Delete this move?"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="company" value="${c.id}"><button class="sm danger" type="submit">Delete</button></form></td></tr>`).join('') || empty(4, 'No move recorded.')), { flush: true });
+  const moveList = card(`Key moves (${moves.length})`, tbl('<th>Move</th><th>Date</th><th>Impact for us</th><th></th>', moves.map((m) => `<tr><td><strong>${esc(m.title)}</strong><div class="muted" style="font-size:12px;max-width:440px">${esc(MOVE_KINDS[m.kind] ?? m.kind)}${m.unit ? `, ${esc(UNITS.find((u) => u.slug === m.unit)?.short ?? m.unit)}` : ''}. ${esc(m.means ?? '')}</div></td><td class="nowrap">${esc(m.date ?? m.period ?? '–')}</td><td>${pill(esc(SIGNALS[m.impact] ?? m.impact), { threat: 'bad', opportunity: 'ok', watch: 'mid' }[m.impact] ?? '')}${m.severity === 3 ? ' <span class="muted" style="font-size:12px">high</span>' : ''}${m.status === 'proposed' ? ` ${pill('Waiting for approval', 'mid')}` : ''}<div class="muted" style="font-size:12px">${radarState(m, onRadar)}</div></td>
+<td class="nowrap">${m.status === 'proposed' ? approveBtn(m, here) : ''}${radarBtn(m, onRadar, here)}<a class="btn sm" href="${here}&move=${m.id}#move">Edit</a> <form method="post" action="${LIST}/move/delete" class="inline" data-confirm="Delete this move?"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="company" value="${c.id}"><button class="sm danger" type="submit">Delete</button></form></td></tr>`).join('') || empty(4, 'No move recorded.')), { flush: true });
   const moveForm = `<div id="move">${card(mv.id ? 'Edit the move' : 'Add a key move', `<form method="post" action="${LIST}/move/save"><input type="hidden" name="company" value="${c.id}">${mv.id ? `<input type="hidden" name="id" value="${mv.id}">` : ''}${f('What happened', text('title', mv.title, { required: true, max: 200, ph: 'Closes its US tyre plant by 2028' }))}<div class="form2">
 ${f('Kind', `<select name="kind">${opts(MOVE_KINDS, mv.kind ?? 'capacity')}</select>`)}
 ${f('Impact for us', `<select name="impact">${opts(SIGNALS, mv.impact ?? 'watch')}</select>`)}
@@ -101,6 +104,7 @@ ${f('Business unit', `<select name="unit"><option value="">All</option>${UNITS.m
 ${f('Date', text('date', mv.date, { type: 'date', max: 10 }))}
 ${f('Period', text('period', mv.period, { max: 30, ph: 'FY2025' }), 'when there is no exact date')}
 </div>${f('What it means for us', area('means', mv.means, 2))}${f('Source', text('url', mv.url, { type: 'url', max: 600, ph: 'https://…' }))}
+${f('Radar trends it bears on', `<select name="trends" multiple size="5" style="width:100%">${trends.map((t) => `<option value="${esc(t.slug)}"${parse(mv.trends, []).includes(t.slug) ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`, 'optional: trends the radar tied to the same article or report are added by themselves')}
 <button type="submit" class="sm primary">${mv.id ? 'Save the move' : 'Add the move'}</button>${mv.id ? ` <a class="btn sm" href="${here}">Cancel</a>` : ''}</form>`)}</div>`;
   const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${prof}${moveList}${moveForm}${reports}${addReport}`;
   return page(v, { title: c.name, sub: `${ROLES[c.role]}${c.country ? `, ${c.country}` : ''}`, body, badges, periodic: false });
@@ -186,20 +190,50 @@ export async function moveSave(req, env) {
   const fd = await form(req);
   const c = await getCompany(env.DB, 'id', Number(fd.get('company')));
   if (!c) return back(LIST, 'Company not found.');
-  const m = cleanMove(Object.fromEntries(fd));
-  if (!m.title) return back(`${LIST}/edit?id=${c.id}#move`, 'Say what happened.');
   const id = Number(fd.get('id'));
+  const old = id ? await env.DB.prepare(`SELECT item_id FROM co_moves WHERE id = ?`).bind(id).first() : null;
+  const m = cleanMove({ ...Object.fromEntries(fd), trends: fd.getAll('trends'), item_id: old?.item_id });
+  if (!m.title) return back(`${LIST}/edit?id=${c.id}#move`, 'Say what happened.');
   if (id) await updateMove(env.DB, id, m).run(); else await insertMove(env.DB, c.slug, m, 'admin').run();
   return back(`${LIST}/edit?id=${c.id}`, 'Move saved.');
 }
 export async function moveDelete(req, env) {
   await ensureStrategy(env.DB);
   const fd = await form(req);
-  await env.DB.prepare(`DELETE FROM co_moves WHERE id = ?`).bind(Number(fd.get('id'))).run();
-  return back(`${LIST}/edit?id=${Number(fd.get('company'))}`, 'Move deleted.');
+  // A move made from a radar signal is kept as dismissed, so the next refresh does not bring it back.
+  await env.DB.batch([env.DB.prepare(`UPDATE co_moves SET status = 'dismissed' WHERE id = ? AND item_id IS NOT NULL`).bind(Number(fd.get('id'))), env.DB.prepare(`DELETE FROM co_moves WHERE id = ? AND item_id IS NULL`).bind(Number(fd.get('id')))]);
+  return back(safeBack(fd.get('back'), `${LIST}/edit?id=${Number(fd.get('company'))}`), 'Move deleted.');
 }
 
 const STRAT = `${LIST}/strategy`;
+const radarState = (m, onRadar) => { const it = m.item_id ? { id: m.item_id, status: 'kept' } : onRadar.get(m.url); return it ? `<a href="/admin/radar/item?id=${it.id}">On the radar (${esc(it.status)})</a>` : m.url ? 'Not on the radar' : 'No source'; };
+const radarBtn = (m, onRadar, here) => (m.url && !m.item_id && !onRadar.has(m.url) ? `<form method="post" action="${LIST}/move/radar" class="inline"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="back" value="${esc(here)}"><button class="sm" type="submit" title="Adds the source to the radar's reading queue">Send to the radar</button></form> ` : '');
+const approveBtn = (m, here) => `<form method="post" action="${LIST}/move/approve" class="inline"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="back" value="${esc(here)}"><button class="sm primary" type="submit">Approve</button></form> `;
+const safeBack = (v, fallback) => (typeof v === 'string' && v.startsWith(LIST) ? v : fallback);
+export async function moveApprove(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  await env.DB.prepare(`UPDATE co_moves SET status = 'live' WHERE id = ?`).bind(Number(fd.get('id'))).run();
+  return back(safeBack(fd.get('back'), STRAT), 'Move approved: it is on the dashboard.');
+}
+export async function moveToRadar(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  const m = await env.DB.prepare(`SELECT title, means, url FROM co_moves WHERE id = ?`).bind(Number(fd.get('id'))).first();
+  const ok = m?.url ? await sendToRadar(env.DB, m.url, m.title, m.means) : false;
+  return back(safeBack(fd.get('back'), STRAT), ok ? 'Sent to the radar. Its analyst reads the article at the next run and decides whether it is a signal.' : 'The radar already has this source.');
+}
+export async function refreshNow(req, env) {
+  const r = await refreshCompanies(env, { force: true });
+  return back(STRAT, r.note && !r.added ? r.note : `Refresh done: ${r.found} radar signals about listed companies, ${r.added} moves added.`);
+}
+export async function refreshSave(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  for (const k of ['co_refresh', 'co_refresh_auto', 'co_refresh_feed']) await setRadarSetting(env.DB, k, fd.get(k) === 'off' ? 'off' : 'on');
+  await setRadarSetting(env.DB, 'co_refresh_day', String(Math.min(28, Math.max(1, Number(fd.get('co_refresh_day')) || 3))));
+  return back(STRAT, 'Refresh settings saved.');
+}
 export async function strategyPage(env, url, v, badges) {
   const db = env.DB;
   await ensureStrategy(db);
@@ -216,7 +250,29 @@ ${f('Companies', text('companies', (it.companies ?? []).join(', '), { max: 600, 
 <button type="submit" class="sm primary">${it.id ? 'Save the insight' : 'Add the insight'}</button>${it.id ? ` <a class="btn sm" href="${STRAT}">Cancel</a>` : ''}</form>`)}</div>`;
   const ownCard = card('Our own profile', `<form method="post" action="${LIST}/own">${f('Name', text('name', own.name, { max: 80 }))}${profileFields(own, true, true)}
 <div class="form2">${UNITS.map((u) => f(u.title, text(`unit_${u.slug}`, own.units?.[u.slug], { max: 300 }))).join('')}</div>${f('Source', text('source', own.source, { type: 'url', max: 600 }))}<button type="submit" class="sm primary">Save our profile</button></form>`, { sub: 'The "Us" diamond on the matrix, our row on the heatmap and the panel shown first. Published figures only.' });
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${list}${iform}${ownCard}`;
+  const rs = await refreshSettings(db);
+  const sw = (name, label, hint) => f(label, `<select name="${name}">${opts({ on: 'On', off: 'Off' }, rs[name] === 'off' ? 'off' : 'on')}</select>`, hint);
+  const last = rs.last;
+  const lastLine = last ? `Last run ${esc(String(last.at).slice(0, 16).replace('T', ' '))} UTC: ${last.found} radar ${last.found === 1 ? 'signal' : 'signals'} about listed companies, ${last.added} ${last.added === 1 ? 'move' : 'moves'} added${last.ai ? ', worded by the model' : last.found ? ', worded by plain rules' : ''}${last.queued ? `, ${last.queued} sent to the radar's queue` : ''}.${last.note ? ` ${esc(last.note)}` : ''}` : 'Not run yet.';
+  const next = nextRefresh(rs);
+  const refresh = card('Monthly refresh', `<p style="margin-top:0">${lastLine} ${next ? `Next run: ${esc(next)}.` : 'The refresh is switched off.'}</p>
+<form method="post" action="${LIST}/refresh/settings"><div class="form2">${sw('co_refresh', 'Refresh every month', 'reads the signals the radar kept and turns those about listed companies into key moves')}
+${f('Day of the month', text('co_refresh_day', String(rs.day), { type: 'number', max: 2 }), '1 to 28, UTC')}
+${sw('co_refresh_auto', 'Show new moves at once', 'Off: they wait below for your approval')}
+${sw('co_refresh_feed', 'Send high-impact moves to the radar', 'their source joins the radar\'s reading queue; the analyst decides if it is a signal')}</div>
+<button type="submit" class="sm primary">Save</button></form>`, { sub: 'Runs by itself with the radar\'s Cron, inside the radar\'s daily AI budget. No paid service.', actions: `<form method="post" action="${LIST}/refresh" class="inline"><button class="sm" type="submit">Refresh now</button></form>` });
+  const onRadar = await radarItemsByUrl(db);
+  const all = (await db.prepare(`SELECT m.*, c.name AS company, c.id AS cid FROM co_moves m JOIN co_companies c ON c.id = m.company_id WHERE m.status != 'dismissed' ORDER BY (m.status = 'proposed') DESC, COALESCE(m.date, '') DESC, m.id DESC`).all()).results;
+  const waiting = all.filter((m) => m.status === 'proposed');
+  const moveRow = (m) => `<tr><td><strong>${esc(m.company)}</strong>: ${esc(m.title)}<div class="muted" style="font-size:12px;max-width:520px">${esc(MOVE_KINDS[m.kind] ?? m.kind)}. ${esc(m.means ?? '')}</div></td><td class="nowrap">${esc(m.date ?? m.period ?? '–')}</td>
+<td>${pill(esc(SIGNALS[m.impact] ?? m.impact), { threat: 'bad', opportunity: 'ok', watch: 'mid' }[m.impact] ?? '')}${m.severity === 3 ? ' <span class="muted" style="font-size:12px">high</span>' : ''}<div class="muted" style="font-size:12px">${m.added_by === 'refresh' ? 'monthly refresh. ' : ''}${radarState(m, onRadar)}</div></td>
+<td class="nowrap">${m.status === 'proposed' ? approveBtn(m, STRAT) : ''}${radarBtn(m, onRadar, STRAT)}<a class="btn sm" href="${LIST}/edit?id=${m.cid}&move=${m.id}#move">Edit</a> <form method="post" action="${LIST}/move/delete" class="inline" data-confirm="Delete this move?"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="company" value="${m.cid}"><input type="hidden" name="back" value="${STRAT}"><button class="sm danger" type="submit">${m.status === 'proposed' ? 'Dismiss' : 'Delete'}</button></form></td></tr>`;
+  const head = '<th>Move</th><th>Date</th><th>Impact for us</th><th></th>';
+  const waitCard = waiting.length ? card(`Waiting for approval (${waiting.length})`, tbl(head, waiting.map(moveRow).join('')), { flush: true, sub: 'Found by the monthly refresh. Approve to show on the dashboard, or dismiss.' }) : '';
+  const allCard = card(`All key moves (${all.length - waiting.length})`, tbl(head, all.filter((m) => m.status !== 'proposed').map(moveRow).join('') || empty(4, 'No move yet.')), { flush: true, sub: 'Add a move on the company\'s own page.' });
+  const due = (await db.prepare(`SELECT c.id, c.name, MAX(r.published) AS latest FROM co_companies c JOIN co_profiles p ON p.company_id = c.id LEFT JOIN co_reports r ON r.company_id = c.id WHERE c.active = 1 GROUP BY c.id HAVING latest IS NULL OR latest < date('now', '-120 days') ORDER BY latest`).all()).results;
+  const dueCard = due.length ? card(`Reports due (${due.length})`, `<p style="margin-top:0">These profiled companies have no report read in the last four months. Reading reports is not automatic: add the new one on the company's page and update its profile.</p><p>${due.map((d) => `<a class="btn sm" style="margin:0 6px 6px 0" href="${LIST}/edit?id=${d.id}">${esc(d.name)}${d.latest ? ` (${esc(d.latest)})` : ''}</a>`).join('')}</p>`) : '';
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${refresh}${waitCard}${dueCard}${list}${iform}${ownCard}${allCard}`;
   return page(v, { title: 'Dashboard: insights and our profile', sub: 'Company profiles and key moves are edited on each company\'s page.', body, badges, periodic: false });
 }
 export async function insightSave(req, env) {
