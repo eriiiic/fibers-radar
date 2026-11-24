@@ -8,7 +8,7 @@ import {
 } from './radar.js';
 import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
 import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
-import { analysisPage, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
+import { analysisPage, analysisProgress, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
 /** True when the request carries admin:ADMIN_PASSWORD. */
@@ -50,6 +50,7 @@ export async function adminRoute(request, env, url) {
   if (p === '/admin') return new Response(null, { status: 302, headers: { location: '/admin/radar', 'cache-control': 'no-store' } });
   if (p === '/admin/radar/progress') return runProgress(env, url);
   if (p === '/admin/radar.json') return radarJson(env);
+  if (p === '/admin/companies/analysis/progress') return analysisProgress(env);
   // What the dashboard shows across sites: only the radar's open items here.
   if (p === '/admin/status.json') return json({ v: 1, site: 'Fibers Radar', checks: [], needs: await radarStatusNeeds(env) });
 

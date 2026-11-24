@@ -21,7 +21,8 @@ export const { page } = createAdmin({
         { path: '/admin/radar/settings', label: 'Radar settings', icon: 'settings' },
       ] },
       { title: 'Economic analysis', items: [
-        { path: '/admin/companies', label: 'Customers and competitors', icon: 'contacts' },
+        { path: '/admin/companies', label: 'Customers and competitors', icon: 'contacts', exact: String(v?.path ?? '').startsWith('/admin/companies/analysis') },
+        { path: '/admin/companies/analysis', label: 'Automatic analysis', icon: 'ai' },
       ] },
     ];
   },

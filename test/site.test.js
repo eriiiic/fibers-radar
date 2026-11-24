@@ -418,6 +418,19 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   assert.equal(A.taskDue({ ...s0, co_ai_task: 'off', co_ai_request: 'on' }, 3, new Date('2026-12-04T00:00:00Z')), false);
   await post('/admin/companies/analysis/run', {});
   assert.equal(await set('co_ai_request'), 'on');
+  // The progress bar: waiting for the task, then following the stage the task reports, then gone once published.
+  const prog = async () => (await get('/admin/companies/analysis/progress', auth)).json();
+  let pg = await prog();
+  assert.equal(pg.active, true);
+  assert.match(pg.html, /Run in progress[\s\S]*<strong>Claude task starts<\/strong>/);
+  assert.match(await (await get('/admin/companies/analysis', auth)).text(), /href="\/admin\/companies\/analysis"[\s\S]*id="co-progress"/);
+  await env.DB.prepare(`INSERT INTO radar_settings (key, value) VALUES ('co_ai_progress', ?)`).bind(JSON.stringify({ at: new Date().toISOString(), stage: 'profiles', note: '3 of 7' })).run();
+  pg = await prog();
+  assert.match(pg.html, /<strong>Company profiles and SWOT updated<\/strong> <span class="muted">3 of 7/);
+  await env.DB.prepare(`UPDATE radar_settings SET value = ? WHERE key = 'co_ai_progress'`).bind(JSON.stringify({ at: new Date().toISOString(), stage: 'done' })).run();
+  await env.DB.prepare(`UPDATE radar_settings SET value = 'off' WHERE key = 'co_ai_request'`).run();
+  assert.equal((await prog()).active, false, 'nothing left to publish');
+  assert.equal((await get('/admin/companies/analysis', auth)).headers.get('referrer-policy'), 'same-origin', 'no-referrer would make the browser send Origin: null with the forms');
 
   // What the task writes: rows in co_proposals. The next tick applies them (publish at once is the default).
   const ins = (kind, company, data) => env.DB.prepare(`INSERT INTO co_proposals (kind, company, data, why, added_by) VALUES (?, ?, ?, 'Q3 report', 'claude')`).bind(kind, company, JSON.stringify(data)).run();
