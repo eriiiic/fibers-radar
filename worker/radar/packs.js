@@ -3,11 +3,11 @@
 // through each one. The strategist tags each trend; the tags can be changed in /admin when an edition is reviewed.
 export const UNITS = [
   { slug: 'automotive', title: 'Automotive', short: 'Automotive',
-    about: 'Mobility: tyre cord fabrics and industrial yarns (polyester, nylon 6.6, rayon, aramid) for tyre makers; airbag and seatbelt yarns; fibres for car interiors, carpets, headliners and insulation; reinforcement for hoses and belts.' },
+    about: 'Indorama Mobility: tyre cord yarns and dipped fabrics (high-modulus polyester, nylon 6.6, rayon under the Glanzstoff name, aramid and hybrid cords) for tyre makers; airbag and seatbelt yarns for safety module makers; fibres for car carpets, insulation and interiors; reinforcement for hoses and belts.' },
   { slug: 'lifestyle', title: 'Lifestyle', short: 'Lifestyle',
-    about: 'Polyester staple fibre and filament yarn for apparel, sportswear and home textiles (bedding, upholstery, fibrefill), sold to spinners, weavers, knitters and brands; recycled and bio-based grades.' },
+    about: 'Staple fibres and filament yarns (polyester, low-melt, recycled, modified and yarn-dyed grades, with speciality filaments from Trevira and Sinterama) for apparel, home, contract and industrial textiles, sold to spinners, weavers, knitters and brands; recycled and bio-based grades under the deja name.' },
   { slug: 'nonwovens', title: 'Nonwovens and hygiene', short: 'Nonwovens',
-    about: 'Hygiene: polyester, polypropylene and bicomponent fibres and spunmelt nonwovens for diapers, feminine care, adult incontinence and wipes; fibres for filtration, medical, construction and other technical nonwovens.' },
+    about: 'Hygiene: polyolefin and bicomponent staple fibres (FiberVisions) and polyester fibres for nonwovens in diapers, feminine care, adult incontinence, wipes and medical disposables, and spunmelt nonwovens (Avgol); customers are roll-goods makers and, through them, the hygiene brands; speciality fibres for technical nonwovens.' },
 ];
 export const RADAR_PACKS = UNITS.map(({ slug, title }) => ({ slug, title }));
 export const PACK_SLUGS = new Set(UNITS.map((u) => u.slug));
