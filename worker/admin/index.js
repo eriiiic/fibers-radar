@@ -8,6 +8,7 @@ import {
 } from './radar.js';
 import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
 import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
+import { analysisPage, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
 /** True when the request carries admin:ADMIN_PASSWORD. */
@@ -21,12 +22,13 @@ const POSTS = {
   '/admin/companies/save': companySave, '/admin/companies/toggle': companyToggle, '/admin/companies/delete': companyDelete, '/admin/companies/report/save': reportSave,
   '/admin/companies/report/delete': reportDelete, '/admin/companies/reading': readingSave,
   '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave, '/admin/companies/move/approve': moveApprove, '/admin/companies/move/radar': moveToRadar, '/admin/companies/refresh': refreshNow, '/admin/companies/refresh/settings': refreshSave,
+  '/admin/companies/analysis/settings': analysisSave, '/admin/companies/analysis/prompt': analysisPromptSave, '/admin/companies/analysis/run': analysisRun, '/admin/companies/analysis/proposal': proposalDecide,
 };
 const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
   '/admin/radar/prompts': promptsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
-  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage,
+  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage,
 };
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 

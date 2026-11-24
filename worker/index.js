@@ -16,6 +16,7 @@ import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
 import { applySeed } from './seed.js';
 import { refreshCompanies } from './companies/refresh.js';
+import { analysisTick } from './companies/analysis.js';
 
 const NOINDEX = 'noindex, nofollow, noarchive';
 
@@ -65,6 +66,9 @@ export default {
       // Once a month: the radar's kept signals about the listed companies become key moves on the companies dashboard.
       const c = await refreshCompanies(env);
       if (c.ran) console.log(JSON.stringify({ msg: 'companies refresh', ...c }));
+      // Every tick: a little of the open analysis run (company profiles, then the insights), inside the same AI budget.
+      const a = await analysisTick(env);
+      if (a.calls || a.applied || a.note) console.log(JSON.stringify({ msg: 'companies analysis', ...a }));
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
   },
 };
