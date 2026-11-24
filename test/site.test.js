@@ -113,6 +113,25 @@ test('admin: closed without the password, open with it, radar pages and JSON ans
   assert.equal((await call(env, '/admin/radar/run', { method: 'POST', headers: { authorization: auth.authorization, origin: 'https://evil.example' } })).status, 403);
 });
 
+test('seed: the second edition follows the first and starts the trend lines', async () => {
+  forgetSeed();
+  const env = mkEnv();
+  assert.equal(await applySeed(env.DB), true);
+  const one = (sql) => env.DB.raw.prepare(sql).get();
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'published'`).c, 2);
+  assert.equal(one(`SELECT value FROM radar_settings WHERE key = 'claude_seed_2'`).value, 'done');
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trends WHERE status = 'live'`).c, 15);
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_weeks WHERE week = '2026-W49'`).c, 15);
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_weeks w JOIN radar_trends t ON t.id = w.trend_id WHERE w.week = '2026-W49'`).c, 15, 'every week row belongs to a trend');
+  assert.equal(one(`SELECT COUNT(*) AS c FROM radar_trend_items ti LEFT JOIN radar_items i ON i.id = ti.item_id WHERE i.id IS NULL`).c, 0, 'every link has its article');
+  assert.equal(one(`SELECT ring FROM radar_trends WHERE slug = 'recycled-pet-loses-its-premium'`).ring, 'act');
+  assert.equal((await call(env, '/radar/chinese-overcapacity-moves-downstream')).status, 200);
+  assert.equal((await call(env, '/radar/edition/2026-w49')).status, 200);
+  forgetSeed();
+  assert.equal(await applySeed(env.DB), false, 'second time: nothing');
+  forgetSeed();
+});
+
 test('seed: applied once, in one transaction, and the pages then show the edition', async () => {
   forgetSeed();
   const env = mkEnv();
