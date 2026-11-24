@@ -7,7 +7,7 @@ import {
   sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
 } from './radar.js';
 import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
-import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, readingSave, reportDelete, reportSave } from '../companies/admin.js';
+import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveDelete, moveSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
 /** True when the request carries admin:ADMIN_PASSWORD. */
@@ -20,12 +20,13 @@ const POSTS = {
   '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/prompts/test': promptTest,
   '/admin/companies/save': companySave, '/admin/companies/toggle': companyToggle, '/admin/companies/delete': companyDelete, '/admin/companies/report/save': reportSave,
   '/admin/companies/report/delete': reportDelete, '/admin/companies/reading': readingSave,
+  '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave,
 };
 const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
   '/admin/radar/prompts': promptsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
-  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage,
+  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage,
 };
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 

@@ -2,7 +2,8 @@
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { page } from '../admin/ui.js';
 import { UNITS } from '../radar/packs.js';
-import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, ensureCompanies, getCompany, insertCompany, listCompanies, readings, updateCompany, upsertReport } from './db.js';
+import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompany, listCompanies, readings, updateCompany, upsertReport } from './db.js';
+import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, saveOwn, saveProfile, updateMove } from './strategy.js';
 
 const LIST = '/admin/companies';
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
@@ -32,7 +33,7 @@ ${f('Note', area('note', c.note, 2), 'internal; shown on the company page')}`;
 
 export async function companiesPage(env, url, v, badges) {
   const db = env.DB;
-  await ensureCompanies(db);
+  await ensureStrategy(db);
   const unit = url.searchParams.get('bu') ?? '';
   const role = url.searchParams.get('role') ?? '';
   const all = await listCompanies(db, { all: true });
@@ -51,7 +52,7 @@ export async function companiesPage(env, url, v, badges) {
   const add = card('Add a company', `<form method="post" action="${LIST}/save">${companyFields()}<button type="submit" class="sm primary">Add the company</button></form>`, { sub: 'It appears on the public page at once. Reports are added on the company\'s own page.' });
   const read = await readings(db);
   const reading = card('The economic reading per business unit', `<form method="post" action="${LIST}/reading">${UNITS.map((u) => f(u.title, area(`reading_${u.slug}`, read[u.slug], 7), 'what the reports say together; blank lines make paragraphs')).join('')}<button type="submit" class="sm primary">Save the readings</button></form>`, { sub: 'Shown at the top of the public page for each business unit.' });
-  const body = `${notice(url.searchParams.get('msg'))}${card(`Customers and competitors (${rows.length})`, filters + table, { flush: false, actions: '<a class="btn sm" href="/companies" target="_blank" rel="noopener">Open the public page</a>' })}${add}${reading}`;
+  const body = `${notice(url.searchParams.get('msg'))}${card(`Customers and competitors (${rows.length})`, filters + table, { flush: false, actions: `<a class="btn sm" href="${LIST}/strategy">Dashboard: insights and our profile</a> <a class="btn sm" href="/companies" target="_blank" rel="noopener">Open the public page</a>` })}${add}${reading}`;
   return page(v, { title: 'Customers and competitors', sub: 'Who buys from the Fibers business, who competes with it, and what their reports say.', body, badges, periodic: false });
 }
 
@@ -59,7 +60,7 @@ const lines = (s) => String(s ?? '').split(/\r?\n/).map((x) => x.trim()).filter(
 
 export async function companyEditPage(env, url, v, badges) {
   const db = env.DB;
-  await ensureCompanies(db);
+  await ensureStrategy(db);
   const c = await getCompany(db, 'id', Number(url.searchParams.get('id')));
   if (!c) return page(v, { title: 'Company not found', body: `<div class="note warn">This company is not in the list. <a href="${LIST}">Back to the list</a>.</div>`, badges, periodic: false, status: 404 });
   const here = `${LIST}/edit?id=${c.id}`;
@@ -86,13 +87,28 @@ ${f('Outlook', area('outlook', r.outlook, 2), 'what the company says about the c
 <div class="form2">${f('Supports these radar trends', sel('supports'), 'Ctrl or Cmd to pick several')}${f('Cuts against these trends', sel('challenges'))}</div>
 ${f('Note', text('note', r.note, { max: 600 }))}
 <button type="submit" class="sm primary">${r.id ? 'Save the report' : 'Add the report'}</button>${r.id ? ` <a class="btn sm" href="${here}">Cancel</a>` : ''}</form>`)}</div>`;
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${reports}${addReport}`;
+  const prof = card('Strategic profile', `<form method="post" action="${LIST}/profile"><input type="hidden" name="company" value="${c.id}">${profileFields((await getProfile(db, c.id)) ?? {}, c.role !== 'customer')}<button type="submit" class="sm primary">Save the profile</button></form>`, { sub: 'What the dashboard on the public page shows for this company: its bubble on the matrix, its heatmap row and its SWOT panel.' });
+  const moves = await movesFor(db, c.id);
+  const mid = Number(url.searchParams.get('move'));
+  const mv = moves.find((x) => x.id === mid) ?? {};
+  const moveList = card(`Key moves (${moves.length})`, tbl('<th>Move</th><th>Date</th><th>Impact for us</th><th></th>', moves.map((m) => `<tr><td><strong>${esc(m.title)}</strong><div class="muted" style="font-size:12px;max-width:440px">${esc(MOVE_KINDS[m.kind] ?? m.kind)}${m.unit ? `, ${esc(UNITS.find((u) => u.slug === m.unit)?.short ?? m.unit)}` : ''}. ${esc(m.means ?? '')}</div></td><td class="nowrap">${esc(m.date ?? m.period ?? '–')}</td><td>${pill(esc(SIGNALS[m.impact] ?? m.impact), { threat: 'bad', opportunity: 'ok', watch: 'mid' }[m.impact] ?? '')}${m.severity === 3 ? ' <span class="muted" style="font-size:12px">high</span>' : ''}</td>
+<td class="nowrap"><a class="btn sm" href="${here}&move=${m.id}#move">Edit</a> <form method="post" action="${LIST}/move/delete" class="inline" data-confirm="Delete this move?"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="company" value="${c.id}"><button class="sm danger" type="submit">Delete</button></form></td></tr>`).join('') || empty(4, 'No move recorded.')), { flush: true });
+  const moveForm = `<div id="move">${card(mv.id ? 'Edit the move' : 'Add a key move', `<form method="post" action="${LIST}/move/save"><input type="hidden" name="company" value="${c.id}">${mv.id ? `<input type="hidden" name="id" value="${mv.id}">` : ''}${f('What happened', text('title', mv.title, { required: true, max: 200, ph: 'Closes its US tyre plant by 2028' }))}<div class="form2">
+${f('Kind', `<select name="kind">${opts(MOVE_KINDS, mv.kind ?? 'capacity')}</select>`)}
+${f('Impact for us', `<select name="impact">${opts(SIGNALS, mv.impact ?? 'watch')}</select>`)}
+${f('Weight', `<select name="severity">${opts({ 3: 'High', 2: 'Medium', 1: 'Low' }, String(mv.severity ?? 2))}</select>`)}
+${f('Business unit', `<select name="unit"><option value="">All</option>${UNITS.map((u) => `<option value="${u.slug}"${mv.unit === u.slug ? ' selected' : ''}>${esc(u.title)}</option>`).join('')}</select>`)}
+${f('Date', text('date', mv.date, { type: 'date', max: 10 }))}
+${f('Period', text('period', mv.period, { max: 30, ph: 'FY2025' }), 'when there is no exact date')}
+</div>${f('What it means for us', area('means', mv.means, 2))}${f('Source', text('url', mv.url, { type: 'url', max: 600, ph: 'https://…' }))}
+<button type="submit" class="sm primary">${mv.id ? 'Save the move' : 'Add the move'}</button>${mv.id ? ` <a class="btn sm" href="${here}">Cancel</a>` : ''}</form>`)}</div>`;
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${prof}${moveList}${moveForm}${reports}${addReport}`;
   return page(v, { title: c.name, sub: `${ROLES[c.role]}${c.country ? `, ${c.country}` : ''}`, body, badges, periodic: false });
 }
 
 export async function companySave(req, env) {
   const db = env.DB;
-  await ensureCompanies(db);
+  await ensureStrategy(db);
   const fd = await form(req);
   const c = cleanCompany({ ...Object.fromEntries(fd), units: fd.getAll('units') });
   if (!c.name) return back(LIST, 'Give the company a name.');
@@ -104,20 +120,20 @@ export async function companySave(req, env) {
   return back(`${LIST}/edit?id=${row.id}`, r.meta?.changes ? `${c.name} added. Add its reports below.` : `${c.name} is already in the list.`);
 }
 export async function companyToggle(req, env) {
-  await ensureCompanies(env.DB);
+  await ensureStrategy(env.DB);
   const id = Number((await form(req)).get('id'));
   await env.DB.prepare(`UPDATE co_companies SET active = 1 - active, updated_at = datetime('now') WHERE id = ?`).bind(id).run();
   return redirect(LIST);
 }
 export async function companyDelete(req, env) {
-  await ensureCompanies(env.DB);
+  await ensureStrategy(env.DB);
   const id = Number((await form(req)).get('id'));
-  await env.DB.batch([env.DB.prepare(`DELETE FROM co_reports WHERE company_id = ?`).bind(id), env.DB.prepare(`DELETE FROM co_companies WHERE id = ?`).bind(id)]);
+  await env.DB.batch([env.DB.prepare(`DELETE FROM co_reports WHERE company_id = ?`).bind(id), env.DB.prepare(`DELETE FROM co_moves WHERE company_id = ?`).bind(id), env.DB.prepare(`DELETE FROM co_profiles WHERE company_id = ?`).bind(id), env.DB.prepare(`DELETE FROM co_companies WHERE id = ?`).bind(id)]);
   return back(LIST, 'Company deleted.');
 }
 export async function reportSave(req, env) {
   const db = env.DB;
-  await ensureCompanies(db);
+  await ensureStrategy(db);
   const fd = await form(req);
   const c = await getCompany(db, 'id', Number(fd.get('company')));
   if (!c) return back(LIST, 'Company not found.');
@@ -129,14 +145,97 @@ export async function reportSave(req, env) {
   return back(`${LIST}/edit?id=${c.id}`, 'Report saved.');
 }
 export async function reportDelete(req, env) {
-  await ensureCompanies(env.DB);
+  await ensureStrategy(env.DB);
   const fd = await form(req);
   await env.DB.prepare(`DELETE FROM co_reports WHERE id = ?`).bind(Number(fd.get('id'))).run();
   return back(`${LIST}/edit?id=${Number(fd.get('company'))}`, 'Report deleted.');
 }
 export async function readingSave(req, env) {
-  await ensureCompanies(env.DB);
+  await ensureStrategy(env.DB);
   const fd = await form(req);
   await env.DB.batch(UNITS.map((u) => env.DB.prepare(`INSERT INTO co_readings (unit, text, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(unit) DO UPDATE SET text = excluded.text, updated_at = excluded.updated_at`).bind(u.slug, String(fd.get(`reading_${u.slug}`) ?? '').trim().slice(0, 4000))));
   return back(LIST, 'Readings saved.');
+}
+
+const n = (v) => (v == null ? '' : String(v));
+/** The profile form, shared by a company and by our own profile. */
+function profileFields(p, scores = true, own = false) {
+  return `<div class="form2">
+${f('Revenue, USD bn', text('usd', n(p.usd), { max: 12 }), 'latest year or annualised')}${f('Which revenue', text('usd_label', p.usd_label, { max: 160, ph: 'Sales EUR 26.0bn FY2025' }))}
+${f('Growth, %', text('growth', n(p.growth), { max: 12 }))}${f('Which growth', text('growth_label', p.growth_label, { max: 160, ph: 'Tyre volumes, nine months 2026' }))}
+${f('Margin, %', text('margin', n(p.margin), { max: 12 }), 'operating, EBIT or EBITDA; leave empty if only a gross margin')}${f('Which margin', text('margin_label', p.margin_label, { max: 160, ph: 'Adjusted EBIT margin, Q3 2026' }))}
+${own ? '' : `${f('Posture', `<select name="posture"><option value="">–</option>${opts(POSTURES, p.posture)}</select>`)}${f('Signal for us', `<select name="signal"><option value="">–</option>${opts(SIGNALS, p.signal)}</select>`)}
+${f('Relevance to us', `<select name="relevance"><option value="">–</option>${opts({ 5: '5, top', 4: '4', 3: '3', 2: '2', 1: '1, low' }, n(p.relevance))}</select>`)}`}
+</div>${own ? '' : f('Headline', text('headline', p.headline, { max: 240 }), 'one line: what this company is doing that matters to us')}
+${scores ? `<div class="form2">${AXES.map(([k, l, d]) => f(l, `<select name="score_${k}"><option value="">–</option>${opts({ 1: '1, weak', 2: '2', 3: '3', 4: '4', 5: '5, strong' }, n(p.scores?.[k]))}</select>`, d)).join('')}</div>` : ''}
+<div class="form2">${f(own ? 'Our strengths' : 'Their strengths', area('strengths', (p.strengths ?? []).join('\n'), 3), 'one per line')}${f(own ? 'Our weaknesses' : 'Their weaknesses', area('weaknesses', (p.weaknesses ?? []).join('\n'), 3))}
+${own ? '' : `${f('Opportunities for us', area('opportunities', (p.opportunities ?? []).join('\n'), 3))}${f('Threats to us', area('threats', (p.threats ?? []).join('\n'), 3))}`}</div>`;
+}
+
+export async function profileSave(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  const id = Number(fd.get('company'));
+  const c = await getCompany(env.DB, 'id', id);
+  if (!c) return back(LIST, 'Company not found.');
+  await saveProfile(env.DB, id, cleanProfile(Object.fromEntries(fd))).run();
+  return back(`${LIST}/edit?id=${id}`, 'Profile saved.');
+}
+export async function moveSave(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  const c = await getCompany(env.DB, 'id', Number(fd.get('company')));
+  if (!c) return back(LIST, 'Company not found.');
+  const m = cleanMove(Object.fromEntries(fd));
+  if (!m.title) return back(`${LIST}/edit?id=${c.id}#move`, 'Say what happened.');
+  const id = Number(fd.get('id'));
+  if (id) await updateMove(env.DB, id, m).run(); else await insertMove(env.DB, c.slug, m, 'admin').run();
+  return back(`${LIST}/edit?id=${c.id}`, 'Move saved.');
+}
+export async function moveDelete(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  await env.DB.prepare(`DELETE FROM co_moves WHERE id = ?`).bind(Number(fd.get('id'))).run();
+  return back(`${LIST}/edit?id=${Number(fd.get('company'))}`, 'Move deleted.');
+}
+
+const STRAT = `${LIST}/strategy`;
+export async function strategyPage(env, url, v, badges) {
+  const db = env.DB;
+  await ensureStrategy(db);
+  const own = (await getOwn(db)) ?? {};
+  const ins = await insights(db);
+  const iid = Number(url.searchParams.get('insight'));
+  const it = ins.find((x) => x.id === iid) ?? {};
+  const unitName = (u) => (u ? UNITS.find((x) => x.slug === u)?.title ?? u : 'Across the business');
+  const list = card(`Insights (${ins.length})`, tbl('<th>Insight</th><th>Scope</th><th>Order</th><th></th>', ins.map((i) => `<tr><td><strong>${esc(i.title)}</strong><div class="muted" style="font-size:12px;max-width:520px">${esc(i.text ?? '')}</div><div class="muted" style="font-size:12px">${esc(i.companies.join(', '))}</div></td><td>${esc(unitName(i.unit))}</td><td>${i.sort}</td>
+<td class="nowrap"><a class="btn sm" href="${STRAT}?insight=${i.id}#insight">Edit</a> <form method="post" action="${LIST}/insight/delete" class="inline" data-confirm="Delete this insight?"><input type="hidden" name="id" value="${i.id}"><button class="sm danger" type="submit">Delete</button></form></td></tr>`).join('') || empty(4, 'No insight yet.')), { flush: true, sub: 'Shown in "What it adds up to" on the dashboard, those for the business unit first.' });
+  const iform = `<div id="insight">${card(it.id ? 'Edit the insight' : 'Add an insight', `<form method="post" action="${LIST}/insight/save">${it.id ? `<input type="hidden" name="id" value="${it.id}">` : ''}${f('Title', text('title', it.title, { required: true, max: 160 }))}${f('Text', area('text', it.text, 4))}<div class="form2">
+${f('Scope', `<select name="unit"><option value="">Across the business</option>${UNITS.map((u) => `<option value="${u.slug}"${it.unit === u.slug ? ' selected' : ''}>${esc(u.title)}</option>`).join('')}</select>`)}${f('Order', text('sort', n(it.sort ?? ins.length), { type: 'number', max: 4 }))}</div>
+${f('Companies', text('companies', (it.companies ?? []).join(', '), { max: 600, ph: 'michelin, goodyear' }), 'their short names from the company pages, separated by commas')}
+<button type="submit" class="sm primary">${it.id ? 'Save the insight' : 'Add the insight'}</button>${it.id ? ` <a class="btn sm" href="${STRAT}">Cancel</a>` : ''}</form>`)}</div>`;
+  const ownCard = card('Our own profile', `<form method="post" action="${LIST}/own">${f('Name', text('name', own.name, { max: 80 }))}${profileFields(own, true, true)}
+<div class="form2">${UNITS.map((u) => f(u.title, text(`unit_${u.slug}`, own.units?.[u.slug], { max: 300 }))).join('')}</div>${f('Source', text('source', own.source, { type: 'url', max: 600 }))}<button type="submit" class="sm primary">Save our profile</button></form>`, { sub: 'The "Us" diamond on the matrix, our row on the heatmap and the panel shown first. Published figures only.' });
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${list}${iform}${ownCard}`;
+  return page(v, { title: 'Dashboard: insights and our profile', sub: 'Company profiles and key moves are edited on each company\'s page.', body, badges, periodic: false });
+}
+export async function insightSave(req, env) {
+  await ensureStrategy(env.DB);
+  const fd = await form(req);
+  const i = cleanInsight(Object.fromEntries(fd));
+  if (!i.title) return back(STRAT, 'Give the insight a title.');
+  const id = Number(fd.get('id'));
+  if (id) await env.DB.prepare(`UPDATE co_insights SET unit = ?, title = ?, text = ?, companies = ?, sort = ?, updated_at = datetime('now') WHERE id = ?`).bind(i.unit, i.title, i.text, i.companies, i.sort, id).run();
+  else await env.DB.prepare(`INSERT INTO co_insights (unit, title, text, companies, sort, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`).bind(i.unit, i.title, i.text, i.companies, i.sort).run();
+  return back(STRAT, 'Insight saved.');
+}
+export async function insightDelete(req, env) {
+  await ensureStrategy(env.DB);
+  await env.DB.prepare(`DELETE FROM co_insights WHERE id = ?`).bind(Number((await form(req)).get('id'))).run();
+  return back(STRAT, 'Insight deleted.');
+}
+export async function ownSave(req, env) {
+  await ensureStrategy(env.DB);
+  await saveOwn(env.DB, cleanOwn(Object.fromEntries(await form(req)))).run();
+  return back(STRAT, 'Our profile saved.');
 }

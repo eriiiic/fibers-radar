@@ -2,6 +2,7 @@
 // business unit, from the annual and quarterly reports read. Rendered into the same shell as the radar's pages.
 import seed from './seed.json' with { type: 'json' };
 import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, readings } from './db.js';
+import { dashboardData, ensureStrategy } from './strategy.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
@@ -37,7 +38,10 @@ async function homePage(db, bu) {
   const chips = `<nav class="rd-bu" aria-label="Business unit">${[{ slug: '', short: 'All' }, ...UNITS].map((u) => `<a href="${href(u.slug)}"${u.slug === bu ? ' class="on" aria-current="true"' : ''}>${esc(u.short)} <span>${u.slug ? all.filter((c) => c.units.includes(u.slug)).length : all.length}</span></a>`).join('')}</nav>`;
   const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}"><p class="rd-kicker">${esc(unitTitle(u))}: what the reports say</p><div class="rd-prose">${paras(read[u])}</div>${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Customers and competitors in ${esc(unitTitle(u))}</a></p>`}</section>`).join('');
   const col = (id, title, intro, items) => `<section aria-labelledby="${id}"><h2 id="${id}">${title} <span class="rd-faint">${items.length}</span></h2><p class="rd-faint">${intro}</p>${items.length ? `<ul class="rd-cards co-cards">${items.map(companyCard).join('')}</ul>` : '<p>None listed yet.</p>'}</section>`;
-  const body = `${chips}${all.length ? '' : '<p>The list is being researched. It appears here once the first companies are added.</p>'}
+  const data = JSON.stringify(await dashboardData(db, all, bu)).replace(/</g, '\\u003c');
+  const dash = `<section class="dash" id="co-dash" aria-labelledby="dash-h"><h2 id="dash-h">Strategic dashboard</h2><noscript><p>The dashboard needs JavaScript. The companies and their reports are listed below.</p></noscript></section><script type="application/json" id="co-dash-data">${data}</script><script src="/companies-dash.js" defer></script>`;
+  const body = `${chips}${all.length ? '' : '<p>The list is being researched. It appears here once the first companies are added.</p>'}${all.length ? dash : ''}
+<h2 class="co-sec">Readings and the full list</h2>
 ${bu ? `<div class="co-top"><div class="co-readings">${reading}</div>${ownBlock(bu)}</div>` : `<div class="co-readings co-readings--all">${reading}</div>${ownBlock(bu)}`}
 <div class="co-cols">${col('cust-h', 'Customers', 'Who buys the fibres, yarns and fabrics, and the brands behind them. Companies with reports read come first.', side('customer'))}${col('comp-h', 'Competitors', 'Who sells the same products.', side('competitor'))}</div>
 <section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Nothing here is investment advice, and nothing is said about share prices. Public sources only. The list is kept in the admin, where companies and reports can be added or corrected.</p></section>`;
@@ -81,7 +85,7 @@ export async function companiesRoute(req, env, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
   const db = env.DB;
   if (!db) return notFound(env, url);
-  await ensureCompanies(db);
+  await ensureStrategy(db);
   const p = url.pathname.replace(/\/+$/, '');
   let page = null;
   if (p === '/companies') {
