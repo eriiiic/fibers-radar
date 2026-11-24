@@ -1,18 +1,21 @@
 /* Fibers Radar: the pages rendered by the Worker (worker/radar/public.js) into public/radar-shell/index.html.
-   Petrol for the business, dye magenta for what needs a decision now, grey for what is only watched.
+   Colours and manner taken from indoramaventures.com (read 2026-11-24): navy #002e61, red #cc0033 for what needs a
+   decision now, green #009933 for the chosen control, pale teal bands, Noto Sans set light with bold emphasis, pills.
    The structural radar rules below the "Radar pages" line come from the sister sites' radar stylesheet. */
 :root {
-  --color-base-100: #f4f7f6; --color-base-200: #e7eceb; --color-base-300: #d3dbd9; --color-base-content: #14262c;
-  --color-primary: #0b6672; --color-primary-content: #ffffff; --color-accent: #b3246a; --color-accent-content: #ffffff;
-  --color-neutral: #0d3038; --color-neutral-content: #eaf3f2; --hero-accent: #f29cc4;
-  --radius-box: 3px; --radius-field: 3px;
-  --font-sans: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif; --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-base-100: #ffffff; --color-base-200: #eef5f6; --color-base-300: #ccd5df; --color-base-content: #0b2545;
+  --color-primary: #002e61; --color-primary-content: #ffffff; --color-accent: #cc0033; --color-accent-content: #ffffff;
+  --color-neutral: #002e61; --color-neutral-content: #ffffff; --hero-accent: #a2dd7a; --color-go: #009933;
+  --top-bg: #ffffff; --top-ink: #002e61; --band: #d6ebeb;
+  --radius-box: 14px; --radius-field: 999px;
+  --font-sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --font-body: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --color-base-100: #0e1b1f; --color-base-200: #15262b; --color-base-300: #24393f; --color-base-content: #e3eceb;
-  --color-primary: #3fb3c0; --color-primary-content: #06181b; --color-accent: #ee6fa9; --color-accent-content: #1c0711;
-  --color-neutral: #091417; --color-neutral-content: #e3eceb; --hero-accent: #ee6fa9;
+  --color-base-100: #06172d; --color-base-200: #0b2140; --color-base-300: #1d3a60; --color-base-content: #e6edf5;
+  --color-primary: #8fc1f2; --color-primary-content: #04162c; --color-accent: #ff6b8b; --color-accent-content: #2a0410;
+  --color-neutral: #041127; --color-neutral-content: #e6edf5; --hero-accent: #a2dd7a; --color-go: #35b866;
+  --top-bg: #041127; --top-ink: #e6edf5; --band: #0b2140;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,14 +40,14 @@ img, svg { max-width: 100%; }
 .top nav a:hover { border-bottom-color: var(--hero-accent); }
 .theme { background: none; border: 1px solid color-mix(in srgb, var(--color-neutral-content) 45%, transparent); color: var(--color-neutral-content); border-radius: 999px; font: inherit; font-size: 0.82rem; padding: 0.2rem 0.7rem; cursor: pointer; }
 
-/* Hero: the petrol band, with a bicomponent fibre cross-section as the page's one mark */
+/* Hero: the navy band, one large rounded corner as on the company site */
 .rd-hero { position: relative; overflow: hidden; background: var(--color-neutral); color: var(--color-neutral-content); border-top: 1px solid color-mix(in srgb, var(--color-neutral-content) 14%, transparent); }
 .rd-hero .wrap { position: relative; padding-top: 2.5rem; padding-bottom: 3rem; }
 .rd-hero__mark { position: absolute; right: -4rem; top: 50%; width: 26rem; height: 26rem; transform: translateY(-50%); opacity: 0.5; pointer-events: none; }
 @media (max-width: 60rem) { .rd-hero__mark { display: none; } }
 .rd-hero .rd-eyebrow { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; font-size: 0.95rem; font-weight: 500; color: var(--hero-accent); }
 .rd-hero .rd-eyebrow a { color: var(--hero-accent); border-bottom-color: color-mix(in srgb, var(--hero-accent) 50%, transparent); }
-.rd-hero h1 { margin-top: 0.6rem; max-width: 20ch; font-size: clamp(2.1rem, 1.4rem + 3.2vw, 4rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; font-stretch: 88%; color: #fff; }
+.rd-hero h1 { margin-top: 0.6rem; max-width: 20ch; font-size: clamp(2.1rem, 1.4rem + 3.2vw, 4rem); line-height: 1.02; font-weight: 300; letter-spacing: -0.015em; color: #fff; }
 .rd-hero h1.rd-h1--long { max-width: 28ch; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem); line-height: 1.08; }
 .rd-hero .rd-lead { margin: 1.2rem 0 0; max-width: 46rem; font-size: 1.12rem; color: color-mix(in srgb, var(--color-neutral-content) 92%, transparent); }
 .rd-hero .rd-stamp { margin: 1rem 0 0; color: color-mix(in srgb, var(--color-neutral-content) 72%, transparent); font-size: 0.9rem; }
@@ -309,3 +312,29 @@ h1 + .rd-move { margin: 0.6rem 0 0; }
 .co-top{display:grid;gap:1.5rem 2rem;margin-bottom:2.5rem}
 .co-top .co-readings{margin:0}
 @media (min-width:64rem){.co-top{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.co-top .co-own{margin-top:0}}
+
+/* Indorama Ventures manner: white bar with a navy pill of small capitals, light headings, a red marker before section titles. */
+.top { background: var(--top-bg); color: var(--top-ink); border-bottom: 1px solid var(--color-base-300); }
+.brand { color: var(--top-ink); font-weight: 700; letter-spacing: 0.01em; }
+.top__tag { color: var(--top-ink); border-color: color-mix(in srgb, var(--top-ink) 35%, transparent); }
+.top nav { gap: 0; background: var(--color-neutral); border-radius: 999px; padding: 0.3rem 0.5rem; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.top nav a { color: #fff; padding: 0.15rem 0.85rem; border-bottom: 0; border-left: 1px solid rgba(255,255,255,.45); }
+.top nav a:first-child { border-left: 0; }
+.top nav a:hover { border-bottom: 0; text-decoration: underline; text-underline-offset: 3px; }
+.theme { background: var(--color-go); border-color: var(--color-go); color: #fff; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.04em; padding: 0.35rem 0.9rem; }
+.rd-hero { border-top: 0; border-bottom-right-radius: clamp(2rem, 6vw, 4.5rem); }
+.rd-hero h1 strong, .rd-hero .rd-lead strong { font-weight: 700; }
+.rd-hero .rd-lead { font-weight: 300; }
+.rd-hero .rd-eyebrow { text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.06em; }
+h1, h2, h3 { font-weight: 700; }
+.radar h2 { color: var(--color-primary); font-weight: 700; letter-spacing: 0; }
+.radar section > h2::before, .radar .rd-map__head h2::before { content: ""; display: inline-block; width: 0.8rem; height: 0.62rem; margin-right: 0.55rem; background: var(--color-accent); border-radius: 0 999px 999px 0; }
+.rd-view { border-top: 0; border-left: 0; background: var(--band); border-color: transparent; border-radius: var(--radius-box) var(--radius-box) clamp(1.5rem, 4vw, 3rem) var(--radius-box); }
+.rd-view h2 { font-weight: 300; font-size: 1.7rem; }
+.rd-view h2::before { display: none !important; }
+.rd-kicker { text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.06em; }
+.rd-bu a.on { background: var(--color-go); border-color: var(--color-go); color: #fff; }
+.rd-bu a { text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.04em; }
+.rd-story-card { border-radius: var(--radius-box) var(--radius-box) clamp(1.5rem, 4vw, 3rem) var(--radius-box); }
+.site-foot { background: var(--color-neutral); color: color-mix(in srgb, var(--color-neutral-content) 85%, transparent); border-top: 0; }
+:root[data-theme="dark"] .rd-view { background: var(--band); }
