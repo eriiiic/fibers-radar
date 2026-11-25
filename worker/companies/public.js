@@ -13,13 +13,6 @@ const href = (bu) => (bu ? `/companies?bu=${bu}` : '/companies');
 const ext = (url, label) => `<a href="${esc(url)}" rel="nofollow noopener noreferrer" target="_blank">${label}</a>`;
 const figure = (r) => (r?.figures?.[0] ? `${esc(r.figures[0].what)} ${esc(r.figures[0].value)}` : '');
 
-function companyCard(c) {
-  const r = c.latest;
-  return `<li class="rd-card co-card"><div class="rd-card__top"><a class="co-name" href="/companies/${esc(c.slug)}">${esc(c.name)}</a><span class="rd-faint">${esc([c.country, c.tier === 'indirect' ? 'indirect' : ''].filter(Boolean).join(', '))}</span></div>
-<p class="rd-card__shift">${esc(c.what ?? '')}</p>
-<div class="rd-card__foot"><span>${r ? `${esc(r.period)}: ${figure(r)}` : esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>${c.reports ? `<span>${c.reports} ${c.reports === 1 ? 'report' : 'reports'}</span>` : ''}</div></li>`;
-}
-
 /** The Fibers business's own published numbers (from the IVL annual report and fact sheet), as context. */
 function ownBlock(bu) {
   const o = seed.own;
@@ -30,26 +23,47 @@ function ownBlock(bu) {
 <p class="rd-faint">${esc(o.note)} ${o.url ? ext(o.url, 'Source') : ''}</p></section>`;
 }
 
+const TABS = [['position', 'Position'], ['moves', 'Moves'], ['companies', 'Companies'], ['readings', 'Readings'], ['numbers', 'Our numbers']];
+const ROLE_NAME = { customer: 'Customer', competitor: 'Competitor', both: 'Both' };
+
+/** Every company in view as one compact, sortable table (the dashboard script adds sorting and the search filter). */
+function allTable(list) {
+  const rows = list.slice().sort((a, b) => (b.reports - a.reports) || a.name.localeCompare(b.name));
+  const unitNames = (c) => c.units.map((u) => UNITS.find((x) => x.slug === u)?.short ?? u).join(', ');
+  return `<section class="ws-all" aria-labelledby="all-h"><div class="ws-all__head"><h2 id="all-h">All companies tracked <span class="rd-faint">${list.length}</span></h2>
+<label class="ws-check"><input type="checkbox" id="ws-read" checked> With a report read</label></div>
+<div class="co-scroll" tabindex="0" role="region" aria-label="All companies tracked"><table class="co-table ws-table" id="ws-all"><thead><tr>${['Company', 'Role', 'Units', 'Country', 'Latest report', 'Reports'].map((t, i) => `<th scope="col"${i === 5 ? ' class="num"' : ''}><button type="button" class="dash-sort" data-col="${i}">${t}</button></th>`).join('')}</tr></thead><tbody>
+${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${c.reports}"><th scope="row"><a href="/companies/${esc(c.slug)}" data-slug="${esc(c.slug)}">${esc(c.name)}</a></th><td>${esc(ROLE_NAME[c.role] ?? c.role)}</td><td>${esc(unitNames(c))}</td><td>${esc(c.country ?? '')}</td><td>${c.latest ? `${esc(c.latest.period)}${figure(c.latest) ? `: ${figure(c.latest)}` : ''}` : `<span class="rd-faint">${esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>`}</td><td class="num">${c.reports}</td></tr>`).join('\n')}
+</tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p></section>`;
+}
+
 async function homePage(db, bu) {
   const all = await listCompanies(db);
   const read = await readings(db);
   const list = bu ? all.filter((c) => c.units.includes(bu)) : all;
-  const side = (role) => list.filter((c) => c.role === role || c.role === 'both').sort((a, b) => (b.reports - a.reports) || (a.tier === b.tier ? 0 : a.tier === 'direct' ? -1 : 1) || a.name.localeCompare(b.name));
-  const chips = `<nav class="rd-bu" aria-label="Business unit">${[{ slug: '', short: 'All' }, ...UNITS].map((u) => `<a href="${href(u.slug)}"${u.slug === bu ? ' class="on" aria-current="true"' : ''}>${esc(u.short)} <span>${u.slug ? all.filter((c) => c.units.includes(u.slug)).length : all.length}</span></a>`).join('')}</nav>`;
-  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}"><p class="rd-kicker">${esc(unitTitle(u))}: what the reports say</p><div class="rd-prose">${paras(read[u])}</div>${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Customers and competitors in ${esc(unitTitle(u))}</a></p>`}</section>`).join('');
-  const col = (id, title, intro, items) => `<section aria-labelledby="${id}"><h2 id="${id}">${title} <span class="rd-faint">${items.length}</span></h2><p class="rd-faint">${intro}</p>${items.length ? `<ul class="rd-cards co-cards">${items.map(companyCard).join('')}</ul>` : '<p>None listed yet.</p>'}</section>`;
+  const nReports = all.reduce((n, c) => n + c.reports, 0);
+  const latest = all.map((c) => c.latest?.published).filter(Boolean).sort().pop();
+  const units = `<nav class="ws-seg ws-bu" aria-label="Business unit">${[{ slug: '', short: 'All units' }, ...UNITS].map((u) => `<a href="${href(u.slug)}"${u.slug === bu ? ' class="on" aria-current="page"' : ''}>${esc(u.short)} <span>${u.slug ? all.filter((c) => c.units.includes(u.slug)).length : all.length}</span></a>`).join('')}</nav>`;
+  const roles = `<div class="ws-seg ws-role" role="group" aria-label="Show" id="ws-role">${[['', 'All'], ['customer', 'Customers'], ['competitor', 'Competitors']].map(([r, t]) => `<button type="button" data-role="${r}" aria-pressed="${r ? 'false' : 'true'}">${t}</button>`).join('')}</div>`;
+  const find = `<div class="ws-find"><label for="ws-find" class="sr">Find a company</label><input id="ws-find" type="search" list="ws-names" placeholder="Find a company" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><datalist id="ws-names">${all.map((c) => `<option value="${esc(c.name)}" data-slug="${esc(c.slug)}"></option>`).join('')}</datalist></div>`;
+  const tabs = `<div class="ws-tabs" role="tablist" aria-label="Views">${TABS.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>`;
+  const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${units}${roles}${find}<a class="ws-reset" href="/companies">Reset</a></div>${tabs}</div>`;
+  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}"><h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
   const data = JSON.stringify(await dashboardData(db, all, bu)).replace(/</g, '\\u003c');
-  const dash = `<section class="dash" id="co-dash" aria-labelledby="dash-h"><h2 id="dash-h">Strategic dashboard</h2><noscript><p>The dashboard needs JavaScript. The companies and their reports are listed below.</p></noscript></section><script type="application/json" id="co-dash-data">${data}</script><script src="/companies-dash.js" defer></script>`;
-  const body = `${chips}${all.length ? '' : '<p>The list is being researched. It appears here once the first companies are added.</p>'}${all.length ? dash : ''}
-<h2 class="co-sec">Readings and the full list</h2>
-${bu ? `<div class="co-top"><div class="co-readings">${reading}</div>${ownBlock(bu)}</div>` : `<div class="co-readings co-readings--all">${reading}</div>${ownBlock(bu)}`}
-<div class="co-cols">${col('cust-h', 'Customers', 'Who buys the fibres, yarns and fabrics, and the brands behind them. Companies with reports read come first.', side('customer'))}${col('comp-h', 'Competitors', 'Who sells the same products.', side('competitor'))}</div>
-<section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Nothing here is investment advice, and nothing is said about share prices. Public sources only. The list is kept in the admin, where companies and reports can be added or corrected.</p></section>`;
+  const pane = (id, inner) => `<section class="ws-pane${id === 'position' ? ' is-on' : ''}" id="pane-${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="-1">${inner}</section>`;
+  const how = `<section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Scores, postures and readings are Claude's judgement from those reports, editable in the admin. Nothing here is investment advice, and nothing is said about share prices. Public sources only.</p></section>`;
+  const body = all.length ? `<div class="ws" id="ws">${bar}
+${pane('position', `<div class="dash" id="co-dash"><noscript><p>The dashboard needs JavaScript. The full list is under Companies below.</p></noscript></div>`)}
+${pane('moves', '<div class="ws-slot" id="slot-moves"></div>')}
+${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list)}`)}
+${pane('readings', `<div class="co-readings${bu ? '' : ' co-readings--all'}">${reading || '<p class="rd-faint">No reading written yet for this view.</p>'}</div>`)}
+${pane('numbers', `${ownBlock(bu)}${how}`)}
+</div><script type="application/json" id="co-dash-data">${data}</script><script src="/companies-dash.js" defer></script>` : '<p>The list is being researched. It appears here once the first companies are added.</p>';
   return {
     title: bu ? `Customers and competitors: ${unitTitle(bu)}` : 'Customers and competitors',
     description: 'What the customers and competitors of the Fibers business reported, by business unit.',
-    head: `<p class="rd-eyebrow"><a href="/radar">${NAME}</a> <span aria-hidden="true">/</span> Economic analysis</p><h1>Customers and competitors</h1><p class="rd-lead">What the companies that buy from the Fibers business, and those that compete with it, said in their latest annual and quarterly reports, and what it means for demand, pricing and capacity.</p><p class="rd-stamp">${all.length} companies, ${all.reduce((n, c) => n + c.reports, 0)} reports read.</p>`,
-    body, canonical: href(bu),
+    head: `<p class="rd-eyebrow"><a href="/radar">${NAME}</a> <span aria-hidden="true">/</span> Customers and competitors${bu ? ` <span aria-hidden="true">/</span> ${esc(unitTitle(bu))}` : ''}</p><h1>Customers and competitors</h1><p class="rd-stamp">${all.length} companies, ${nReports} reports read${latest ? `, latest published ${esc(latest)}` : ''}.</p>`,
+    body, canonical: href(bu), compact: true,
   };
 }
 
@@ -100,7 +114,10 @@ export async function companiesRoute(req, env, url) {
   const shell = await env.ASSETS.fetch(new Request(`${url.origin}${SITE.public.shellPath}`));
   if (!shell.ok) return new Response('The page is not built yet.', { status: 503, headers: { 'cache-control': 'no-store' } });
   page.noindex = true;
-  return new Response(req.method === 'HEAD' ? null : fill(await shell.text(), page), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, max-age=120' } });
+  let html = fill(await shell.text(), page);
+  // The workspace pages use a slim title row, not the hero with its radar drawing.
+  if (page.compact) html = html.replace('<section class="rd-hero">', '<section class="rd-hero rd-hero--compact">').replace(/<svg class="rd-hero__mark"[\s\S]*?<\/svg>/, '');
+  return new Response(req.method === 'HEAD' ? null : html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, max-age=120' } });
 }
 
 /** The block on a trend page: what customers and competitors reported that bears on it. */
