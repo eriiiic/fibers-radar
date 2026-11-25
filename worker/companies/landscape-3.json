@@ -1,0 +1,601 @@
+{
+ "companies": [
+  {
+   "name": "Zhejiang Kingsafe",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "what": "Chinese hygiene nonwovens maker, No. 9 in the 2026 Nonwovens Industry Top 40, about twice Avgol's sales; adding air-through and pulp spunlace lines; buys bicomponent fibre.",
+   "size": "Sales USD 930m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Nan Liu Enterprises",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Taiwan",
+   "listed": false,
+   "ticker": null,
+   "what": "Taiwanese nonwovens maker for hygiene and wipes.",
+   "size": "Sales USD 255m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Beautiful Group",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "what": "Chinese nonwovens maker with hygiene exposure.",
+   "size": "Sales USD 242m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Union Industries",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Italy",
+   "listed": false,
+   "ticker": null,
+   "what": "Italian spunmelt nonwovens maker for hygiene.",
+   "size": "Sales USD 216m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Dalian Ruiguang",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "what": "Chinese spunbond and SMS maker for hygiene and medical.",
+   "size": "Sales USD 195m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Hassan Group",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Türkiye",
+   "listed": false,
+   "ticker": null,
+   "what": "Turkish spunmelt nonwovens maker competing in Europe, the Middle East and Africa.",
+   "size": "Sales USD 184m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Shalag Nonwovens",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Israel",
+   "listed": false,
+   "ticker": null,
+   "what": "Israeli and US maker of air-through and spunbond hygiene nonwovens, adding air-through lines; also a small fibre customer.",
+   "size": "Sales USD 170m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Saudi German Nonwovens",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Saudi Arabia",
+   "listed": false,
+   "ticker": null,
+   "what": "Middle East spunmelt nonwovens maker.",
+   "size": "Sales USD 140m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Mogul",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Türkiye",
+   "listed": false,
+   "ticker": null,
+   "what": "Turkish spunbond and meltblown nonwovens maker.",
+   "size": "Sales USD 113m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Beijing Dayuan",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "what": "Chinese air-through nonwovens maker; bought one of JNC's Chinese nonwovens operations in November 2024.",
+   "size": "Sales USD 109m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Ahlstrom",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Finland",
+   "listed": false,
+   "ticker": null,
+   "what": "Specialty fibre materials (filtration, medical); lower hygiene overlap; also a small fibre customer.",
+   "size": "Sales USD 1.6bn (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Daiwabo Polytec",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": false,
+   "ticker": null,
+   "what": "Japanese polyolefin and bicomponent staple fibre maker; a rival to FiberVisions in Asia.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources). Size not verified."
+  },
+  {
+   "name": "Jiangsu Jiangnan High Polymer Fiber",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SSE:600527",
+   "what": "Chinese bicomponent (ES) and polyester staple fibre maker; a rival to FiberVisions.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources). Size not verified."
+  },
+  {
+   "name": "Meraklon",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Italy",
+   "listed": false,
+   "ticker": null,
+   "what": "Italian polypropylene staple fibre maker that launched PE/PP bicomponent fibre for hygiene.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources). Size not verified."
+  },
+  {
+   "name": "Arclin (Kevlar and Nomex)",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Bought DuPont's aramid business (Kevlar, Nomex) for USD 1.8bn; aramid for hybrid tyre cord and hoses.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Sanathan Textiles",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:SANATHAN",
+   "what": "Indian polyester, cotton and technical yarn maker with a new Punjab plant.",
+   "size": "Revenue INR 1,335 crore (Q1 FY27, headline)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Century Synthetic Fiber",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Vietnam",
+   "listed": true,
+   "ticker": "HOSE:STK",
+   "what": "Vietnamese polyester filament maker (REPREVE licensee); capacity raised 1.5 times with a new plant.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Aquafil",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Italy",
+   "listed": true,
+   "ticker": "BIT:ECNL",
+   "what": "ECONYL recycled nylon 6 yarn for apparel and carpet.",
+   "size": "Revenue EUR 399.2m (9M 2026, headline)",
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Ibrahim Fibres",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Pakistan",
+   "listed": true,
+   "ticker": "PSX:IBFL",
+   "what": "Pakistan's largest polyester staple fibre producer.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Advansa",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle",
+    "nonwovens"
+   ],
+   "country": "Germany / Türkiye",
+   "listed": false,
+   "ticker": null,
+   "what": "Polyester staple fibre and fiberfill, including hygiene grades and biodegradable ADVA terra.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  },
+  {
+   "name": "Nilit",
+   "role": "competitor",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Israel",
+   "listed": false,
+   "ticker": null,
+   "what": "Private nylon 6.6 apparel yarn maker in Europe and the Americas.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the competitor review (public sources)."
+  }
+ ],
+ "updates": [
+  {
+   "slug": "zhejiang-unifull-industrial-fibre",
+   "listed": 1,
+   "ticker": "SZSE:002427",
+   "what": "Polyester industrial yarn (300,000 t, 77% used in 2025) and tyre cord; owned by Shaanxi Coal and Chemical Industry Group.",
+   "size": "Revenue RMB 2.239bn (FY2025); back to profit",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "sinopec-yizheng-chemical-fibre",
+   "what": "Sinopec's polyester unit: 3.1 Mt of polyester including staple and hollow fibre, plus PTA. No own listing; wholly owned by Sinopec Corp.",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "jiangsu-sanfame",
+   "active": 0,
+   "note": "Removed 25 Nov 2026: a PET bottle chip and PTA maker, so a Packaging rival rather than a Fibers competitor."
+  },
+  {
+   "slug": "global-nonwovens",
+   "name": "Jindal Poly Films (Global Nonwovens)",
+   "listed": 1,
+   "ticker": "NSE:JINDALPOLY",
+   "what": "Nonwovens segment of listed Jindal Poly Films: India's spunmelt leader at Nashik (Reicofil R4 and R5 lines); planned demerger withdrawn April 2026.",
+   "size": "Nonwovens segment INR 226 crore (quarter to Sep 2026)",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "yantai-tayho-advanced-materials",
+   "what": "China's largest aramid maker, also spandex; adjacent to Mobility (aramid for hoses and hybrid cord), not a tyre cord, airbag or seatbelt yarn maker.",
+   "size": "Revenue RMB 3.595bn (FY2025)",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "radicigroup",
+   "name": "Raditex (formerly RadiciGroup textiles)",
+   "what": "The Radici family's textile business (nylon and polyester yarn, staple, nonwovens) kept after the chemicals and polymers were sold to Lone Star.",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "thai-polyester",
+   "note": "Unverified as a producer (25 Nov 2026): only directory listings found; may be a trader."
+  },
+  {
+   "slug": "greenfiber-international",
+   "name": "GreenTech SA (GreenFiber)",
+   "what": "Romanian bottle-to-staple-fibre recycler (about 150,000 t of PET a year in Buzău); GreenFiber is now its fibre brand; owned by Abris Capital.",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "korteks",
+   "what": "Zorlu Group's polyester filament maker in Bursa, with a bottle-to-yarn plant; shares unlisted, reports on KAP as a debt issuer.",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "shenma-industrial",
+   "note": "Also Indorama Ventures' partner in an airbag yarn joint venture (Shenma-PHP). Updated 25 Nov 2026.",
+   "size": "Revenue RMB 6.41bn (H1 2026)"
+  },
+  {
+   "slug": "jnc-corporation",
+   "note": "Also Indorama Ventures' partner in ES FiberVisions. Updated 25 Nov 2026."
+  },
+  {
+   "slug": "alpek",
+   "what": "PTA, PET resin and rPET in the Americas; its reporting no longer names fibre. Exits confirmed only at Fayetteville (PET) and Reading (rPET).",
+   "size": "Revenue USD 2,179m (Q3 2026)",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "invista",
+   "note": "The Maitland, Ontario closure (2025) was nylon intermediates, not fibre. Updated 25 Nov 2026."
+  },
+  {
+   "slug": "teijin",
+   "note": "Reorganised in April 2026 into four segments; Teijin Frontier and Asahi Kasei Advance became TA Frontier in October 2026. Updated 25 Nov 2026.",
+   "size": "Revenue JPY 439.6bn (H1 FY2026)"
+  },
+  {
+   "slug": "thrace-group",
+   "what": "Greek maker of technical fabrics, agricultural products and packaging; hygiene spunmelt is a small part, so a weak rival to Avgol.",
+   "size": "Sales EUR 389.6m (FY2025)",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "asia-pacific-fibers",
+   "what": "Distressed Indonesian polyester maker: Karawang plant closed in 2025, about USD 1bn of debt under restructuring talks.",
+   "size": "Revenue USD 45m (FY2025, aggregator)",
+   "note": "Updated 25 Nov 2026 from the competitor review."
+  },
+  {
+   "slug": "zhejiang-guxiandao-polyester-dope-dyed-yarn",
+   "note": "Formerly quoted on NEEQ (834677); English name may be outdated and current operating entity unconfirmed. Updated 25 Nov 2026."
+  },
+  {
+   "slug": "zhejiang-hailide-new-material",
+   "size": "Revenue RMB 2.628bn (H1 2026)",
+   "note": "Vietnam tyre cord plant (18,000 t) still installing equipment at 30 June 2026. Updated 25 Nov 2026."
+  },
+  {
+   "slug": "haiyang-technology",
+   "size": "Revenue RMB 4.276bn (FY2025)",
+   "note": "Adding 80,000 t of nylon tyre cord and 80,000 t of polyester HMLS yarn. Linglong Tire is a shareholder. Updated 25 Nov 2026."
+  },
+  {
+   "slug": "bekaert",
+   "size": "Sales EUR 1.9bn (H1 2026)"
+  },
+  {
+   "slug": "fitesa",
+   "size": "Sales USD 1.1bn (2025, Nonwovens Industry Top 40, No. 5)"
+  },
+  {
+   "slug": "pfnonwovens",
+   "size": "Sales USD 600m (2025, Nonwovens Industry Top 40, No. 12)"
+  },
+  {
+   "slug": "gulsan-holding",
+   "name": "Gulsan Group",
+   "size": "Sales USD 443m (2025, Nonwovens Industry Top 40, No. 16)",
+   "what": "Turkish family-owned spunmelt hygiene nonwovens maker with plants in Gaziantep, Çorlu and Egypt; now Avgol's closest peer by sales."
+  },
+  {
+   "slug": "mitsui-chemicals-asahi-life-materials",
+   "size": "Sales USD 267m (2025, Nonwovens Industry Top 40, No. 20)"
+  },
+  {
+   "slug": "jofo-nonwovens",
+   "size": "Sales about USD 300m (2024); not in the 2026 Top 40"
+  },
+  {
+   "slug": "century-enka",
+   "size": "Revenue INR 17,054m (FY26, to March 2026)"
+  },
+  {
+   "slug": "freudenberg-performance-materials",
+   "size": "Sales EUR 1,419.8m (FY2025)"
+  },
+  {
+   "slug": "kimberly-clark",
+   "role": "both",
+   "note": "Also runs its own spunmelt capacity (No. 4 in the 2026 Nonwovens Industry Top 40, USD 1.5bn), which limits the merchant market. Completed the Kenvue purchase on 2 November 2026."
+  },
+  {
+   "slug": "suominen",
+   "role": "both",
+   "size": "Sales USD 465m (2025, Nonwovens Industry Top 40, No. 14)"
+  },
+  {
+   "slug": "sandler",
+   "role": "both",
+   "size": "Sales USD 362m (2025, Nonwovens Industry Top 40, No. 17)"
+  },
+  {
+   "slug": "bridgestone",
+   "role": "both",
+   "note": "Its Firestone Fibers & Textiles unit makes tyre cord in North America and now also sells externally, so it competes as well as buys."
+  },
+  {
+   "slug": "nice-pak-rockline-industries",
+   "note": "Nice-Pak merged with Vivos Holdings in August 2025."
+  },
+  {
+   "slug": "sage-automotive-interiors",
+   "note": "Owned by Asahi Kasei; several French, Italian and Turkish weavers it bought also buy from us under their own names."
+  }
+ ],
+ "scores": [
+  {
+   "slug": "tongkun-group",
+   "axis": "finance",
+   "score": 4,
+   "why": "Nine-month 2026 net margin about 8.1% (calculated), about 41% of profit from associates."
+  },
+  {
+   "slug": "tongkun-group",
+   "axis": "scale",
+   "score": null,
+   "why": "World's largest polyester filament maker, 14.6 Mt at end-2025."
+  },
+  {
+   "slug": "hengyi-petrochemical",
+   "axis": "finance",
+   "score": 4,
+   "why": "Nine-month net margin about 7.4% (calculated); debt-to-assets down to 65.6% from 72.3%."
+  },
+  {
+   "slug": "hengyi-petrochemical",
+   "axis": "scale",
+   "score": null,
+   "why": "Fibre 9.38 Mt plus bottle chip 5.3 Mt; PTA 21.5 Mt including joint ventures."
+  },
+  {
+   "slug": "srf",
+   "axis": "scale",
+   "score": 1,
+   "why": "Technical textiles about USD 0.27bn a year (INR 595 crore in Q2 FY27), smaller than Unifi."
+  },
+  {
+   "slug": "toray",
+   "axis": "momentum",
+   "score": 4,
+   "why": "Fibers revenue +9.0% and core operating income +15.0% in Apr-Sep 2026; group forecast raised."
+  },
+  {
+   "slug": "toray",
+   "axis": "asia",
+   "score": null,
+   "why": "Fibre plants in China, Indonesia, Thailand, Malaysia, Vietnam and India (2021-22 group list)."
+  },
+  {
+   "slug": "reliance-industries",
+   "axis": "momentum",
+   "score": 3,
+   "why": "Filament output 1.7 to 1.6 MMT and staple 0.9 to 0.8 MMT in FY2025-26; no new polyester capacity."
+  },
+  {
+   "slug": "kordsa",
+   "axis": "specialty",
+   "score": 5,
+   "why": "Composites about a third of Q3 2026 sales (+33%) plus nylon 6.6 hybrid cord; close call."
+  },
+  {
+   "slug": "kordsa",
+   "axis": "finance",
+   "score": 2,
+   "why": "Back to profit in Q3 2026 (EBITDA margin 11.3%), but net debt 3.5 times EBITDA and a rights issue filed."
+  },
+  {
+   "slug": "kordsa",
+   "axis": "cost",
+   "score": null,
+   "why": "Rubber reinforcement sales -6% in Q3 2026 under Asian price pressure."
+  },
+  {
+   "slug": "kolon-industries",
+   "axis": "cost",
+   "score": 2,
+   "why": "Industrial materials made an operating loss of KRW 4.8bn in Q3 2026 as aramid input costs doubled."
+  },
+  {
+   "slug": "unifi",
+   "axis": "finance",
+   "score": 2,
+   "why": "Net debt down to USD 64.8m; term loan repaid from a USD 60m property sale in October 2026."
+  },
+  {
+   "slug": "unifi",
+   "axis": "specialty",
+   "score": null,
+   "why": "REPREVE recycled fibre brand, 30% of FY2026 sales."
+  },
+  {
+   "slug": "lenzing",
+   "axis": "cost",
+   "score": 3,
+   "why": "Owns dissolving pulp mills in Czechia and Brazil; nine-month adjusted EBITDA margin 18.3%."
+  },
+  {
+   "slug": "lenzing",
+   "axis": "asia",
+   "score": null,
+   "why": "Purwakarta, Indonesia viscose site (323 kt) in a sale process; score falls to 2 when it closes."
+  },
+  {
+   "slug": "magnera",
+   "axis": "asia",
+   "score": 2,
+   "why": "Only two Asian nonwovens plants (Suzhou and Nanhai, China) among 45 manufacturing sites."
+  },
+  {
+   "slug": "schouw-and-co",
+   "axis": "finance",
+   "score": 4,
+   "why": "Both Fibertex units raised 2026 EBITDA guidance; group net interest-bearing debt down to DKK 2,635m."
+  },
+  {
+   "slug": "schouw-and-co",
+   "axis": "scale",
+   "score": null,
+   "why": "Fibertex Nonwovens and Fibertex Personal Care together, Nos. 18 and 23 in the 2026 Top 40."
+  },
+  {
+   "slug": "xin-fengming-group",
+   "axis": "asia",
+   "score": null,
+   "why": "Chinese plants plus an Egypt complex of up to 1.08 Mt at Ain Sokhna, phase one Q4 2027."
+  },
+  {
+   "slug": "hyosung-advanced-materials",
+   "axis": "finance",
+   "score": null,
+   "why": "H1 2026 sales KRW 1.78tn; Q3 operating profit KRW 51.6bn, down 34% on Q2; debt ratio about 230% at end-2024 (watch)."
+  },
+  {
+   "slug": "us",
+   "axis": "finance",
+   "score": null,
+   "why": "Fibers EBITDA margin about 5% in 2025 (2% in Q4), below every peer scored here."
+  }
+ ]
+}

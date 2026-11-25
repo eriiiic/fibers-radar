@@ -10,6 +10,7 @@
 // its own key, after the companies themselves. After that everything is edited in /admin/companies.
 import strategy from './strategy.json' with { type: 'json' };
 import why1 from './why-1.json' with { type: 'json' };
+import landscape3 from './landscape-3.json' with { type: 'json' };
 import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
 
 const KEY = 'co_seed_2';
@@ -111,6 +112,21 @@ export async function ensureStrategy(db) {
     for (const [slug, why] of Object.entries(why1)) {
       if (slug === 'us') st.push(db.prepare(`UPDATE co_strategy SET data = json_set(data, '$.why', json(?)) WHERE key = 'own' AND json_extract(data, '$.why') IS NULL`).bind(JSON.stringify(why)));
       else st.push(db.prepare(`UPDATE co_profiles SET data = json_set(data, '$.why', json(?)) WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?) AND json_extract(data, '$.why') IS NULL`).bind(JSON.stringify(why), slug));
+    }
+    await db.batch(st);
+  }
+  // Score changes and better reasons from the November 2026 score check: added once. A null score keeps the score.
+  const S = 'co_scores_2';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(S).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(S)];
+    for (const x of landscape3.scores ?? []) {
+      if (!AXIS_KEYS.includes(x.axis)) continue;
+      const score = x.score == null ? null : Math.max(1, Math.min(5, Math.round(Number(x.score))));
+      const why = String(x.why ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
+      const expr = `json_set(json_set(data, '$.why', json(COALESCE(json_extract(data, '$.why'), '{}'))), '$.why.${x.axis}', ?${score == null ? '' : `, '$.scores.${x.axis}', ?`})`;
+      const args = score == null ? [why] : [why, score];
+      if (x.slug === 'us') st.push(db.prepare(`UPDATE co_strategy SET data = ${expr} WHERE key = 'own'`).bind(...args));
+      else st.push(db.prepare(`UPDATE co_profiles SET data = ${expr} WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?)`).bind(...args, x.slug));
     }
     await db.batch(st);
   }
