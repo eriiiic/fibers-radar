@@ -86,6 +86,7 @@ form.inline{display:inline} .stack>*+*{margin-top:10px}
 .steps li.done .tick{background:var(--green);border-color:var(--green)} .steps li.done b{color:var(--muted);font-weight:500}
 .steps li[data-next]{border-color:var(--blue);background:var(--blue-50)} .steps li[data-next] .tick{border-color:var(--blue)}
 .checks{list-style:none;margin:0;padding:0} .checks li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)} .checks li:last-child{border-bottom:0} .checks .dot{margin-top:6px} .checks div{flex:1} .checks .muted{display:block}
+.ck-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px} .how{font-size:13px} .how[open]{flex-basis:100%} .how summary{display:inline-flex;align-items:center;gap:6px;color:var(--muted);cursor:pointer;list-style:none;padding:2px 0} .how summary::-webkit-details-marker{display:none} .how summary::before{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s} .how[open] summary::before{transform:rotate(45deg)} .how summary:hover{color:var(--ink-2)} .how>.muted{margin-top:4px}
 .pname{font-weight:500} button.copy{font-size:11px;padding:1px 7px;margin-left:4px;border-radius:5px;color:var(--muted)}
 .flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tip);color:var(--tip-ink);padding:8px 14px;border-radius:8px;font-size:13.5px;z-index:50}
 .feed{list-style:none;margin:0;padding:0} .feed li{display:flex;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);align-items:flex-start} .feed li:last-child{border-bottom:0}
@@ -164,7 +165,7 @@ a.kpi:hover{background:var(--hover)}
 @media print{.side,.bar .ctrl,.bar .ctrl-w,.menu,.theme,.no-print,.scrim{display:none !important}.shell{margin:0}.bar{position:static;background:none;border:0;padding:0 0 12px}.content{padding:0;max-width:none}.card,.needs,.grid{break-inside:avoid}:root{--bg:#fff}}
 @media (prefers-reduced-motion:reduce){.trend-svg .bars{animation:none !important}}
 @media (max-width:1100px){.split{grid-template-columns:1fr}}
-@media (max-width:860px){
+@media (max-width:860px){.how summary{min-height:32px}
  .side{transform:translateX(-100%);transition:transform .2s ease}
  body.nav-open .side{transform:none;box-shadow:0 10px 40px rgba(15,28,46,.2)} body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(7,26,51,.35);z-index:25}
  .shell{margin-left:0} .menu{display:block} .bar{position:static;padding:10px 16px;flex-wrap:wrap} .ttl>.muted{display:none} .ttl h1{font-size:20px} .ctrl{width:100%;justify-content:flex-start}

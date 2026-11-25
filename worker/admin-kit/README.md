@@ -59,6 +59,7 @@ around them.
 - Every site has an Insights page (`/admin/insights`): download to purchase, weekly cohorts of new contacts, refund rate by product, the weekday and hour heatmap (`heatmap()`), and email health where the site logs email events.
 - Every site has a Traffic page (`/admin/traffic`) from `trafficBody(env, url, v, { domain, worker, beacon })`: Cloudflare Web Analytics (visits, pages, referrers, countries, devices) and edge traffic, with a live setup checklist. Settings: secret `CF_API_TOKEN`, variables `CF_ACCOUNT_ID`, `CF_WEB_ANALYTICS_SITE_TAG` (recommended) and `CF_ZONE_ID` (optional).
 - Every overview starts with `needsYou(items)`: one row per open item with its count, a plain sentence and the action (Answer, See orders...). With nothing open it says so.
+- Setup checklists use `checkRow(tone, title, now, howTo)` in a `<ul class="checks">`: the how-to text folds behind "How to set it up" unless the line is red. Say a message shared by several sites once ("All 5 sites: ...") rather than once per site.
 
 ## Growth
 
