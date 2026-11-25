@@ -10,6 +10,7 @@
 import seed from './seed.json' with { type: 'json' };
 import keyAccounts from './customers-2.json' with { type: 'json' };
 import landscape3 from './landscape-3.json' with { type: 'json' };
+import outlook1 from './outlook-1.json' with { type: 'json' };
 import { UNITS } from '../radar/packs.js';
 import { ensureRadar } from '../admin-kit/radar-db.js';
 
@@ -84,6 +85,15 @@ export async function ensureCompanies(db) {
     }
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
+  // The 18-month market outlook per business unit (added 2026-11-25): its own column, written once, then edited in the admin.
+  const rc = new Set((await db.prepare(`SELECT name FROM pragma_table_info('co_readings')`).all()).results.map((r) => r.name));
+  if (!rc.has('outlook')) await db.prepare(`ALTER TABLE co_readings ADD COLUMN outlook TEXT`).run().catch(() => {});
+  const O = 'co_outlook_1';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(O).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(O)];
+    for (const [unit, text] of Object.entries(outlook1.outlook ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`INSERT INTO co_readings (unit, text, outlook, updated_at) VALUES (?, '', ?, datetime('now')) ON CONFLICT(unit) DO UPDATE SET outlook = excluded.outlook WHERE co_readings.outlook IS NULL OR co_readings.outlook = ''`).bind(unit, String(text).slice(0, 4000)));
+    await db.batch(st);
+  }
   ready = true;
 }
 /** Tests only. */
@@ -106,7 +116,11 @@ export async function getCompany(db, where, value) {
   return { ...withUnits(c), reports };
 }
 export async function readings(db) {
-  return Object.fromEntries((await db.prepare(`SELECT unit, text FROM co_readings`).all()).results.map((r) => [r.unit, r.text]));
+  return Object.fromEntries((await db.prepare(`SELECT unit, text FROM co_readings`).all()).results.filter((r) => r.text).map((r) => [r.unit, r.text]));
+}
+/** The 18-month market outlook per business unit: first line the call, "Label: text" lines, "- " lines the dates to watch. */
+export async function outlooks(db) {
+  return Object.fromEntries((await db.prepare(`SELECT unit, outlook FROM co_readings`).all().catch(() => ({ results: [] }))).results.filter((r) => r.outlook).map((r) => [r.unit, r.outlook]));
 }
 /** Reports that bear on one radar trend, newest first. */
 export async function reportsForTrend(db, slug) {

@@ -1,7 +1,7 @@
 // /companies and /companies/<slug>: the economic reading of the Fibers business's customers and competitors, per
 // business unit, from the annual and quarterly reports read. Rendered into the same shell as the radar's pages.
 import seed from './seed.json' with { type: 'json' };
-import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, readings } from './db.js';
+import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, outlooks, readings } from './db.js';
 import { dashboardData, ensureStrategy } from './strategy.js';
 import { comparePage } from './compare.js';
 import { UNITS } from '../radar/packs.js';
@@ -38,9 +38,20 @@ ${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${
 </tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p></section>`;
 }
 
+/** The 18-month outlook for one unit, from its plain-text form (see outlooks in db.js). */
+function outlookBlock(u, text) {
+  if (!text) return '';
+  const lines = String(text).split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const call = lines.find((l) => !/^- /.test(l) && !/^[A-Z][A-Za-z ,]{2,30}: /.test(l)) ?? '';
+  const parts = lines.filter((l) => l !== call && !/^- /.test(l)).map((l) => { const m = /^([A-Z][A-Za-z ,]{2,30}): (.*)$/.exec(l); return m ? `<dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd>` : `<dd>${esc(l)}</dd>`; }).join('');
+  const watch = lines.filter((l) => /^- /.test(l)).map((l) => `<li>${esc(l.slice(2))}</li>`).join('');
+  return `<div class="co-outlook"><h3 class="co-reading__h">${esc(unitTitle(u))}: market trend and outlook, next 18 months</h3>${call ? `<p class="co-outlook__call">${esc(call)}</p>` : ''}${parts ? `<dl class="co-outlook__dl">${parts}</dl>` : ''}${watch ? `<p class="co-outlook__wh">Dates and signs to watch</p><ul class="co-outlook__watch">${watch}</ul>` : ''}<p class="rd-faint co-outlook__src">Claude's judgement from the radar's trends and signals and the companies' reports. Not a forecast of our results.</p></div>`;
+}
+
 async function homePage(db, bu) {
   const all = await listCompanies(db);
   const read = await readings(db);
+  const look = await outlooks(db);
   const list = bu ? all.filter((c) => c.units.includes(bu)) : all;
   const nReports = all.reduce((n, c) => n + c.reports, 0);
   const latest = all.map((c) => c.latest?.published).filter(Boolean).sort().pop();
@@ -49,7 +60,7 @@ async function homePage(db, bu) {
   const find = `<div class="ws-find"><label for="ws-find" class="sr">Find a company</label><input id="ws-find" type="search" list="ws-names" placeholder="Find a company" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><datalist id="ws-names">${all.map((c) => `<option value="${esc(c.name)}" data-slug="${esc(c.slug)}"></option>`).join('')}</datalist></div>`;
   const tabs = `<div class="ws-tabs" role="tablist" aria-label="Views">${TABS.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>`;
   const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${units}${roles}${find}<a class="ws-reset" href="/companies">Reset</a></div>${tabs}</div>`;
-  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}"><h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
+  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
   const data = JSON.stringify(await dashboardData(db, all, bu)).replace(/</g, '\\u003c');
   const pane = (id, inner) => `<section class="ws-pane${id === 'position' ? ' is-on' : ''}" id="pane-${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="-1">${inner}</section>`;
   const how = `<section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Scores, postures and readings are Claude's judgement from those reports, editable in the admin. Nothing here is investment advice, and nothing is said about share prices. Public sources only.</p></section>`;
