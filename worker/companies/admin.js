@@ -2,7 +2,7 @@
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { page } from '../admin/ui.js';
 import { UNITS } from '../radar/packs.js';
-import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompany, listCompanies, readings, updateCompany, upsertReport } from './db.js';
+import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompany, listCompanies, outlooks, readings, updateCompany, upsertReport } from './db.js';
 import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, radarItemsByUrl, saveOwn, saveProfile, updateMove } from './strategy.js';
 import { nextRefresh, refreshCompanies, refreshSettings, sendToRadar } from './refresh.js';
 import { parse, setRadarSetting } from '../admin-kit/radar-db.js';
@@ -53,7 +53,8 @@ export async function companiesPage(env, url, v, badges) {
 <form method="post" action="${LIST}/toggle" class="inline"><input type="hidden" name="id" value="${c.id}"><button class="sm" type="submit">${c.active ? 'Hide' : 'Show'}</button></form></td></tr>`).join('') || empty(7, 'No company matches.'));
   const add = card('Add a company', `<form method="post" action="${LIST}/save">${companyFields()}<button type="submit" class="sm primary">Add the company</button></form>`, { sub: 'It appears on the public page at once. Reports are added on the company\'s own page.' });
   const read = await readings(db);
-  const reading = card('The economic reading per business unit', `<form method="post" action="${LIST}/reading">${UNITS.map((u) => f(u.title, area(`reading_${u.slug}`, read[u.slug], 7), 'what the reports say together; blank lines make paragraphs')).join('')}<button type="submit" class="sm primary">Save the readings</button></form>`, { sub: 'Shown at the top of the public page for each business unit.' });
+  const look = await outlooks(db);
+  const reading = card('The economic reading per business unit', `<form method="post" action="${LIST}/reading">${UNITS.map((u) => f(`${u.title}: outlook, next 18 months`, area(`outlook_${u.slug}`, look[u.slug], 9), 'first line: the overall call; then lines "Demand: ...", "Supply: ...", "Prices and margins: ..."; lines starting with "- " are the dates to watch') + f(u.title, area(`reading_${u.slug}`, read[u.slug], 7), 'what the reports say together; blank lines make paragraphs')).join('')}<button type="submit" class="sm primary">Save the readings</button></form>`, { sub: 'Shown under Readings on the public page for each business unit: the outlook first, then the reading.' });
   const body = `${notice(url.searchParams.get('msg'))}${card(`Customers and competitors (${rows.length})`, filters + table, { flush: false, actions: `<a class="btn sm" href="${LIST}/strategy">Dashboard: insights and our profile</a> <a class="btn sm" href="${LIST}/analysis">Automatic analysis</a> <a class="btn sm" href="/companies" target="_blank" rel="noopener">Open the public page</a>` })}${add}${reading}`;
   return page(v, { title: 'Customers and competitors', sub: 'Who buys from the Fibers business, who competes with it, and what their reports say.', body, badges, periodic: false });
 }
@@ -157,7 +158,7 @@ export async function reportDelete(req, env) {
 export async function readingSave(req, env) {
   await ensureStrategy(env.DB);
   const fd = await form(req);
-  await env.DB.batch(UNITS.map((u) => env.DB.prepare(`INSERT INTO co_readings (unit, text, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(unit) DO UPDATE SET text = excluded.text, updated_at = excluded.updated_at`).bind(u.slug, String(fd.get(`reading_${u.slug}`) ?? '').trim().slice(0, 4000))));
+  await env.DB.batch(UNITS.map((u) => env.DB.prepare(`INSERT INTO co_readings (unit, text, outlook, updated_at) VALUES (?, ?, ?, datetime('now')) ON CONFLICT(unit) DO UPDATE SET text = excluded.text, outlook = excluded.outlook, updated_at = excluded.updated_at`).bind(u.slug, String(fd.get(`reading_${u.slug}`) ?? '').trim().slice(0, 4000), String(fd.get(`outlook_${u.slug}`) ?? '').trim().slice(0, 4000))));
   return back(LIST, 'Readings saved.');
 }
 

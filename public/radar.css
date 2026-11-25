@@ -893,3 +893,12 @@ h1, h2, h3 { font-weight: 700; }
 :root[data-theme="dark"] .hm-compare a { color: #041127; }
 .radar:has(> .cmp-wrap) { margin-top: 0; } .cmp-wrap { padding-top: 1.25rem; }
 .cmp-why { display: block; margin-top: .3rem; font-size: .8rem; line-height: 1.4; color: var(--rd-ink-soft); }
+/* The 18-month outlook above each unit's reading: a whole-card pale tint, no stripe. */
+.co-outlook { background: color-mix(in srgb, var(--q1) 70%, var(--color-base-100)); border-radius: var(--radius-box); padding: 1rem 1.1rem; margin: 0 0 1.4rem; }
+.co-outlook__call { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin: 0 0 .8rem; max-width: 68ch; color: var(--color-base-content); }
+.co-outlook__dl { margin: 0 0 .8rem; display: grid; gap: .15rem .9rem; }
+.co-outlook__dl dt { font-weight: 600; font-size: .9rem; margin-top: .45rem; }
+.co-outlook__dl dd { margin: 0; max-width: 68ch; font-size: .95rem; line-height: 1.55; }
+.co-outlook__wh { font-weight: 600; font-size: .9rem; margin: .6rem 0 .25rem; }
+.co-outlook__watch { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .93rem; line-height: 1.5; }
+.co-outlook__src { margin: .4rem 0 0; font-size: .82rem; }

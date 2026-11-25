@@ -199,6 +199,12 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'kordarna-plus'`).first()).active, 0);
   assert.equal((await env.DB.prepare(`SELECT tier FROM co_companies WHERE slug = 'arvind'`).first()).tier, 'indirect');
   assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'jiangsu-sanfame'`).first()).active, 0);
+  // The 18-month outlook per unit sits above the reading under Readings.
+  const ol = await (await get('/companies?bu=lifestyle')).text();
+  assert.match(ol, /Lifestyle: market trend and outlook, next 18 months/);
+  assert.match(ol, /class="co-outlook__call"/);
+  assert.match(ol, /<dt>Prices and margins<\/dt>/);
+  assert.ok(ol.indexOf('co-outlook') < ol.indexOf('what the reports say'), 'outlook on top of the reading');
   assert.equal((await env.DB.prepare(`SELECT name FROM co_companies WHERE slug = 'radicigroup'`).first()).name, 'Raditex (formerly RadiciGroup textiles)');
   const tk = JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = 'tongkun-group'`).first()).data);
   assert.equal(tk.scores.finance, 4);
