@@ -174,6 +174,18 @@ const THEME_BTN = '<button class="theme" type="button" data-theme-toggle aria-pr
  * The red health checks as one "Needs you" item, or null when every check is fine. checks = [[tone, title, text]] or
  * [{ tone, title }] (the shapes of a site's Health card and of /admin/status.json); tone 'bad' is red.
  */
+/**
+ * One line of a setup checklist: a dot, a title, what is true now, and how to set it up. The how-to text is folded
+ * behind "How to set it up" unless the line is red, where it is the next thing to read. Goes in a <ul class="checks">.
+ */
+export function checkRow(tone, title, msg, help) {
+  const now = msg ? `<span class="ck-now"${tone === 'bad' ? ' style="color:var(--red)"' : ''}>${msg}</span>` : '';
+  if (!help || tone === 'bad') return `<li><span class="dot ${esc(tone)}"></span><div><b>${title}</b>${now ? `<span style="display:block">${now}</span>` : ''}${help ? `<span class="muted">${help}</span>` : ''}</div></li>`;
+  // The toggle sits on the status line; opened, the how-to takes the full width below it.
+  const how = `<details class="how"><summary>How to set it up</summary><span class="muted">${help}</span></details>`;
+  return `<li><span class="dot ${esc(tone)}"></span><div>${now ? `<b>${title}</b><span class="ck-line">${now}${how}</span>` : `<span class="ck-line"><b>${title}</b>${how}</span>`}</div></li>`;
+}
+
 export function checkNeeds(checks, href, action = 'Fix') {
   const red = (checks ?? []).map((c) => (Array.isArray(c) ? { tone: c[0], title: c[1] } : c)).filter((c) => c?.tone === 'bad');
   if (!red.length) return null;

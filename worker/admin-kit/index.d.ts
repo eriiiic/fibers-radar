@@ -82,6 +82,8 @@ export const FONTS: string;
 export const THEME_SCRIPT: string;
 export type NeedItem = { count: number; text: string; href?: string; action?: string; tone?: 'bad' };
 export type HealthCheck = [tone: string, title: string, text?: string] | { tone: string; title: string; text?: string };
+/** One setup checklist line (inside <ul class="checks">): the how-to text folds away unless tone is 'bad'. */
+export function checkRow(tone: '' | 'on' | 'bad' | 'preview' | string, title: string, msg?: string, help?: string): string;
 export function checkNeeds(checks: HealthCheck[] | null | undefined, href?: string, action?: string): NeedItem | null;
 export function needsYou(items: (NeedItem | null | undefined)[], o?: { checks?: HealthCheck[]; checksHref?: string; checksAction?: string }): string;
 export function siteTrend(id: string, o: { days: number; metrics: { key: string; label: string; money?: boolean }[]; rows: { d: string; k: string; n: number }[]; currency?: string; name?: string; color?: string; metric?: string }): string;

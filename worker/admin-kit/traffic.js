@@ -14,7 +14,7 @@
 
 
 import { barChart } from './charts.js';
-import { card, delta, empty, esc, hbar, kpi, n, notice, tbl } from './ui.js';
+import { card, checkRow, delta, empty, esc, hbar, kpi, n, notice, tbl } from './ui.js';
 
 const API = 'https://api.cloudflare.com/client/v4/graphql';
 const DAY = 86_400_000;
@@ -276,7 +276,7 @@ function explain(e, source, site) {
 export function trafficSetup(env, site, st = {}) {
   const ids = st.ids ?? {};
   const state = (set, err, ok, optional = false) => (!set ? (optional ? ['', 'Not set.'] : ['bad', 'Not set.']) : err ? ['bad', err] : ok ? ['on', ''] : ['preview', 'Set, not tested yet (needs the other settings).']);
-  const row = ([tone, msg], title, text) => `<li><span class="dot ${tone}"></span><div><b>${title}</b>${msg ? `<span class="${tone === 'bad' ? '' : 'muted'}" style="display:block${tone === 'bad' ? ';color:var(--red)' : ''}">${msg}</span>` : ''}<span class="muted">${text}</span></div></li>`;
+  const row = ([tone, msg], title, text) => checkRow(tone, title, msg, text);
   const tokenErr = st.token && !st.token.ok ? `Cloudflare rejected the token: ${esc(st.token.message || 'invalid')}. Create it again and paste the full value.` : '';
   const rumErr = st.rum && st.rum !== 'ok' ? explain(st.rum, 'rum', site) : '';
   const zoneErr = st.zone && st.zone !== 'ok' ? explain(st.zone, 'zone', site) : '';
