@@ -1,0 +1,482 @@
+{
+ "note": "Public figures for listed customers, November 2026. Never from the sales export.",
+ "profiles": [
+  {
+   "slug": "far-eastern-new-century",
+   "usd": 8.2,
+   "usd_label": "Revenue TWD 254,056 million FY2025 (Dec-25), at ~31.0 TWD/USD",
+   "growth": -6.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 7.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "apollo-tyres",
+   "usd": 3.25,
+   "usd_label": "Revenue INR 28,471 crore FY2026 (Mar-26), at ~87.5 INR/USD",
+   "growth": 9.0,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 9.1,
+   "margin_label": "Operating margin FY2026 (StockAnalysis)"
+  },
+  {
+   "slug": "autoneum",
+   "usd": 2.75,
+   "usd_label": "Revenue CHF 2,291 million FY2025 (Dec-25), at ~1.20 USD/CHF",
+   "growth": -2.1,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 3.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis; company-reported EBIT margin is above 5%)"
+  },
+  {
+   "slug": "brisa-bridgestone-sabanci",
+   "usd": 1.05,
+   "usd_label": "Revenue TRY 41.3 billion FY2025 (Dec-25, headline), at ~39.5 TRY/USD",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "cheng-shin-rubber",
+   "usd": 2.93,
+   "usd_label": "Revenue TWD 90,781 million FY2025 (Dec-25), at ~31.0 TWD/USD",
+   "growth": -5.7,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 7.9,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "coats",
+   "usd": 1.47,
+   "usd_label": "Revenue USD 1,465 million FY2025 (Dec-25)",
+   "growth": 2.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 17.8,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "forvia",
+   "usd": 30.4,
+   "usd_label": "Sales EUR 26.9 billion FY2025 (Dec-25), at ~1.13 USD/EUR",
+   "growth": -3.0,
+   "growth_label": "Reported sales growth FY2025 (headline, about -3%)",
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "hyundai-mobis",
+   "usd": 43.0,
+   "usd_label": "Revenue KRW 61.12 trillion FY2025 (Dec-25), at ~1,422 KRW/USD",
+   "growth": 6.8,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 5.5,
+   "margin_label": "Operating margin FY2025 (operating profit KRW 3,357.6 billion)"
+  },
+  {
+   "slug": "jk-tyre-and-industries",
+   "usd": 1.87,
+   "usd_label": "Revenue INR 16,384 crore FY2026 (Mar-26, headline), at ~87.5 INR/USD",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "joyson-safety-systems",
+   "usd": 8.5,
+   "usd_label": "Revenue CNY 61,183 million FY2025 (Dec-25), Joyson Electronic group, at ~7.19 CNY/USD",
+   "growth": 9.5,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 6.0,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "kumho-tire",
+   "usd": 3.31,
+   "usd_label": "Revenue KRW 4,701 billion FY2025 (Dec-25), at ~1,422 KRW/USD",
+   "growth": 3.7,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 12.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "lear",
+   "usd": 23.3,
+   "usd_label": "Net sales USD 23,259 million FY2025 (Dec-25)",
+   "growth": -0.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 4.5,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "mrf",
+   "usd": 3.62,
+   "usd_label": "Total income INR 31,654 crore FY2026 (Mar-26, headline), at ~87.5 INR/USD",
+   "growth": 11.0,
+   "growth_label": "Revenue growth FY2026 (headline, rounded to 11%)",
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "nokian-tyres",
+   "usd": 1.55,
+   "usd_label": "Net sales EUR 1,374 million FY2025 (Dec-25), at ~1.13 USD/EUR",
+   "growth": 6.5,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 2.6,
+   "margin_label": "Operating margin FY2025 (StockAnalysis, reported basis)"
+  },
+  {
+   "slug": "sailun-group",
+   "usd": 5.12,
+   "usd_label": "Revenue CNY 36,792 million FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 15.7,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 12.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "semperit",
+   "usd": 0.75,
+   "usd_label": "Revenue EUR 663 million FY2025 (Dec-25, preliminary headline), at ~1.13 USD/EUR",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "shandong-linglong-tyre",
+   "usd": 3.43,
+   "usd_label": "Revenue CNY 24,642 million FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 11.7,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 4.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "sumitomo-rubber-industries",
+   "usd": 8.0,
+   "usd_label": "Revenue JPY 1,207,061 million FY2025 (Dec-25), at ~150 JPY/USD",
+   "growth": -0.4,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 7.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "toyo-tire",
+   "usd": 3.8,
+   "usd_label": "Net sales about USD 3.8 billion FY2025 (Dec-25, as converted by source)",
+   "growth": 5.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "toyobo",
+   "usd": 2.81,
+   "usd_label": "Net sales JPY 421,563 million FY2025 (Mar-26), at ~150 JPY/USD",
+   "growth": -0.1,
+   "growth_label": "Revenue growth FY to Mar-26",
+   "margin": 6.6,
+   "margin_label": "Operating margin FY to Mar-26 (StockAnalysis)"
+  },
+  {
+   "slug": "toyoda-gosei",
+   "usd": 7.2,
+   "usd_label": "Revenue about USD 7.2 billion FY2025/26 (Mar-26, as converted by source)",
+   "growth": 8.2,
+   "growth_label": "Revenue growth FY2025/26 (Mar-26)",
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "triangle-tyre",
+   "usd": 1.37,
+   "usd_label": "Revenue CNY 9,821 million FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": -3.3,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 7.8,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "yokohama-rubber",
+   "usd": 8.2,
+   "usd_label": "Revenue JPY 1,234,959 million FY2025 (Dec-25), at ~150 JPY/USD",
+   "growth": 12.8,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 12.7,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "zhongce-rubber",
+   "usd": 5.44,
+   "usd_label": "Revenue CNY 39,105 million FY2024 (Dec-24; FY2025 not seen), at ~7.19 CNY/USD",
+   "growth": 11.4,
+   "growth_label": "Revenue growth FY2024 (FY2025 not seen)",
+   "margin": 9.0,
+   "margin_label": "Operating margin FY2024 (StockAnalysis; FY2025 not seen)"
+  },
+  {
+   "slug": "arvind",
+   "usd": 1.06,
+   "usd_label": "Revenue INR 9,303 crore FY2026 (Mar-26), ~88 INR/USD",
+   "growth": 11.7,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 7.9,
+   "margin_label": "Operating margin FY2026 (Mar-26)"
+  },
+  {
+   "slug": "crystal-international",
+   "usd": 2.64,
+   "usd_label": "Revenue USD 2,641 million FY2025 (Dec-25)",
+   "growth": 7.0,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 10.1,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "eclat-textile",
+   "usd": 1.23,
+   "usd_label": "Revenue TWD 37,990 million FY2025 (Dec-25), ~31 TWD/USD",
+   "growth": 3.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 18.7,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "fast-retailing",
+   "usd": 26.1,
+   "usd_label": "Revenue JPY 3.96 trillion FY2026 (Aug-26), ~152 JPY/USD",
+   "growth": 16.6,
+   "growth_label": "Revenue growth FY2026 (Aug-26)",
+   "margin": 18.8,
+   "margin_label": "Operating margin FY2026 (Aug-26), JPY 743.1bn op. profit (calculated)"
+  },
+  {
+   "slug": "gildan-activewear",
+   "usd": 3.6,
+   "usd_label": "Net sales USD 3,619.2 million FY2025 (Dec-25), incl. one month of HanesBrands",
+   "growth": 10.7,
+   "growth_label": "Net sales growth FY2025 (about 4% excl. HanesBrands)",
+   "margin": 17.1,
+   "margin_label": "GAAP operating margin FY2025 (adjusted 21.5%)"
+  },
+  {
+   "slug": "huafu-fashion",
+   "usd": 1.12,
+   "usd_label": "Revenue CNY 8,050 million FY2025 (Dec-25), ~7.19 CNY/USD",
+   "growth": -25.2,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 1.5,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "lululemon",
+   "usd": 11.1,
+   "usd_label": "Net revenue USD 11.1 billion FY2025 (Feb-26)",
+   "growth": 5.0,
+   "growth_label": "Revenue growth FY2025 (7% excl. 53rd week in FY2024)",
+   "margin": 19.9,
+   "margin_label": "GAAP operating margin FY2025"
+  },
+  {
+   "slug": "pacific-textiles",
+   "usd": 0.64,
+   "usd_label": "Revenue HKD 5,014 million FY2026 (Mar-26), ~7.8 HKD/USD",
+   "growth": -0.9,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 3.7,
+   "margin_label": "Operating margin FY2026 (Mar-26)"
+  },
+  {
+   "slug": "puma",
+   "usd": 8.2,
+   "usd_label": "Sales EUR 7,296.2 million FY2025 (Dec-25), ~1.13 USD/EUR",
+   "growth": -13.1,
+   "growth_label": "Reported sales growth FY2025 (-8.1% currency-adjusted)",
+   "margin": -4.9,
+   "margin_label": "EBIT margin FY2025 (reported, EBIT EUR -357.2m)"
+  },
+  {
+   "slug": "reliance-spinning-mills",
+   "usd": 0.07,
+   "usd_label": "Revenue from operations NPR 10.46 arba FY2082/83 (Jul-26), ~141 NPR/USD",
+   "growth": null,
+   "growth_label": "Revenue growth not found (reported as increased)",
+   "margin": null,
+   "margin_label": "Operating margin not found"
+  },
+  {
+   "slug": "texhong-international",
+   "usd": 3.2,
+   "usd_label": "Revenue CNY 22,716 million FY2025 (Dec-25), ~7.19 CNY/USD",
+   "growth": -1.4,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 6.9,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "trident",
+   "usd": 0.76,
+   "usd_label": "Revenue INR 6,701 crore FY2026 (Mar-26), ~88 INR/USD",
+   "growth": -4.1,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 8.5,
+   "margin_label": "Operating margin FY2026 (Mar-26)"
+  },
+  {
+   "slug": "vf-corporation",
+   "usd": 9.6,
+   "usd_label": "Revenue USD 9,605 million FY2026 (Mar-26), continuing operations",
+   "growth": 1.1,
+   "growth_label": "Revenue growth FY2026 (calculated, reported +1%)",
+   "margin": 6.0,
+   "margin_label": "GAAP operating margin FY2026 (adjusted 6.9%)"
+  },
+  {
+   "slug": "vardhman-textiles",
+   "usd": 1.12,
+   "usd_label": "Revenue INR 9,869 crore FY2026 (Mar-26), ~88 INR/USD",
+   "growth": 0.9,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 9.0,
+   "margin_label": "Operating margin FY2026 (Mar-26)"
+  },
+  {
+   "slug": "welspun-living",
+   "usd": 1.07,
+   "usd_label": "Revenue INR 9,399 crore FY2026 (Mar-26), ~88 INR/USD",
+   "growth": -10.9,
+   "growth_label": "Revenue growth FY2026 (Mar-26)",
+   "margin": 4.4,
+   "margin_label": "Operating margin FY2026 (Mar-26)"
+  },
+  {
+   "slug": "youngone",
+   "usd": 2.9,
+   "usd_label": "Revenue KRW 4,063.6 billion FY2025 (Dec-25), ~1,420 KRW/USD",
+   "growth": 15.5,
+   "growth_label": "Revenue growth FY2025",
+   "margin": 12.7,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "3m",
+   "usd": 24.9,
+   "usd_label": "Net sales USD 24.9bn FY2025 (Dec-25), GAAP",
+   "growth": 1.5,
+   "growth_label": "GAAP sales growth FY2025",
+   "margin": 18.6,
+   "margin_label": "GAAP operating margin FY2025"
+  },
+  {
+   "slug": "anhui-jinchun-nonwoven",
+   "usd": 0.15,
+   "usd_label": "Revenue CNY 1.087bn FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 5.3,
+   "growth_label": "Revenue growth FY2025",
+   "margin": null,
+   "margin_label": null
+  },
+  {
+   "slug": "cardinal-health-greenwood",
+   "usd": 222.6,
+   "usd_label": "Cardinal Health group revenue USD 222.6bn FY2025 (Jun-25)",
+   "growth": -1.9,
+   "growth_label": "Revenue growth FY2025 (calculated; +18% ex expired customer contract)",
+   "margin": null,
+   "margin_label": "Group trading and distribution margin, not comparable with a manufacturer"
+  },
+  {
+   "slug": "chongqing-baiya-sanitary-products",
+   "usd": 0.49,
+   "usd_label": "Revenue CNY 3.49bn FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 7.3,
+   "growth_label": "Revenue growth FY2025 (StockAnalysis)",
+   "margin": 6.7,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "daio-paper",
+   "usd": 4.47,
+   "usd_label": "Revenue JPY 666.8bn FY2025 (Mar-26), at ~149 JPY/USD",
+   "growth": -0.3,
+   "growth_label": "Revenue growth FY ended Mar-26 (StockAnalysis)",
+   "margin": 3.6,
+   "margin_label": "Operating margin FY ended Mar-26 (StockAnalysis)"
+  },
+  {
+   "slug": "edgewell-personal-care",
+   "usd": 2.22,
+   "usd_label": "Net sales USD 2.22bn FY2025 (Sep-25)",
+   "growth": -1.3,
+   "growth_label": "Reported net sales growth FY2025",
+   "margin": 4.3,
+   "margin_label": "GAAP operating margin FY2025 (calculated)"
+  },
+  {
+   "slug": "hangzhou-haoyue-personal-care",
+   "usd": 0.52,
+   "usd_label": "Revenue CNY 3.76bn FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 28.2,
+   "growth_label": "Revenue growth FY2025 (StockAnalysis)",
+   "margin": 7.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "itochu",
+   "usd": 99.5,
+   "usd_label": "Itochu group revenue JPY 14,823bn FY2025 (Mar-26), at ~149 JPY/USD",
+   "growth": 0.7,
+   "growth_label": "Revenue growth FY ended Mar-26 (StockAnalysis)",
+   "margin": null,
+   "margin_label": "Group trading and distribution margin, not comparable with a manufacturer"
+  },
+  {
+   "slug": "kao",
+   "usd": 11.3,
+   "usd_label": "Net sales JPY 1,688.6bn FY2025 (Dec-25), at ~150 JPY/USD",
+   "growth": 3.7,
+   "growth_label": "Net sales growth FY2025",
+   "margin": 9.7,
+   "margin_label": "Operating margin FY2025"
+  },
+  {
+   "slug": "medline",
+   "usd": 28.4,
+   "usd_label": "Net sales USD 28.4bn FY2025 (Dec-25)",
+   "growth": 11.5,
+   "growth_label": "Net sales growth FY2025",
+   "margin": 12.3,
+   "margin_label": "Adjusted EBITDA margin FY2025 (calculated; operating income not in release)"
+  },
+  {
+   "slug": "nbond-nonwovens",
+   "usd": 0.4,
+   "usd_label": "Revenue CNY 2.87bn FY2025 (Dec-25), at ~7.19 CNY/USD",
+   "growth": 28.5,
+   "growth_label": "Revenue growth FY2025 (StockAnalysis)",
+   "margin": 5.2,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  },
+  {
+   "slug": "nitto-denko-ascania",
+   "usd": 6.9,
+   "usd_label": "Nitto Denko group revenue JPY 1,028bn FY2025 (Mar-26), at ~149 JPY/USD",
+   "growth": 1.4,
+   "growth_label": "Revenue growth FY ended Mar-26 (StockAnalysis)",
+   "margin": 17.2,
+   "margin_label": "Operating margin FY ended Mar-26 (StockAnalysis)"
+  },
+  {
+   "slug": "spuntech",
+   "usd": 0.18,
+   "usd_label": "Revenue ILS 651.8m FY2025 (Dec-25), at ~3.6 ILS/USD",
+   "growth": -1.9,
+   "growth_label": "Revenue growth FY2025 (StockAnalysis)",
+   "margin": 4.3,
+   "margin_label": "Operating margin FY2025 (StockAnalysis)"
+  }
+ ]
+}
