@@ -741,3 +741,47 @@ h1, h2, h3 { font-weight: 700; }
 .ws-pos > .dash-card, .ws-pos > .dash-mx { margin-top: 0 !important; }
 .dash-act > .ws-h { margin-top: 0; }
 @media (min-width: 72rem) { .ws-pos .dash-kpi { padding: .5rem .75rem; } .ws-pos .dash-kpi__note { font-size: .8rem; } }
+
+/* Board-pack look (2026-11-25): no coloured top or side stripes. Status reads as a whole-card tint with a dark
+   figure in the same hue, like a strategy-consulting slide; neutral cards are white with a hairline. */
+:root {
+  --tint-threat: #fbeeee; --tint-threat-rule: #efcfcf; --tint-threat-ink: #9e1c22;
+  --tint-opp: #ecf6ee; --tint-opp-rule: #c9e4cf; --tint-opp-ink: #1d6b33;
+  --tint-watch: #fdf5e4; --tint-watch-rule: #f0dfb5; --tint-watch-ink: #7a5400;
+  --tint-us: #eaf0f7; --tint-us-rule: #cbd8e8; --tint-us-ink: #002e61;
+}
+:root[data-theme="dark"] {
+  --tint-threat: #3a1a20; --tint-threat-rule: #5c2a31; --tint-threat-ink: #ffb3b3;
+  --tint-opp: #12331f; --tint-opp-rule: #24502f; --tint-opp-ink: #8fdfa8;
+  --tint-watch: #36290c; --tint-watch-rule: #574316; --tint-watch-ink: #f5cf7a;
+  --tint-us: #0f2847; --tint-us-rule: #23426b; --tint-us-ink: #d6e4f5;
+}
+.dash-kpi { border-top: 0; background: var(--color-base-100); border: 1px solid var(--rd-rule); }
+.dash-kpi__v { font-weight: 600; color: var(--tint-us-ink); letter-spacing: -.01em; }
+.dash-kpi--threat { background: var(--tint-threat); border-color: var(--tint-threat-rule); }
+.dash-kpi--threat .dash-kpi__v { color: var(--tint-threat-ink); }
+.dash-kpi--opportunity { background: var(--tint-opp); border-color: var(--tint-opp-rule); }
+.dash-kpi--opportunity .dash-kpi__v { color: var(--tint-opp-ink); }
+.dash-swot__q--opportunities, .dash-swot__q--threats, .dash-swot__q--strengths, .dash-swot__q--weaknesses { border-top-width: 1px; }
+.dash-swot__q--strengths { background: var(--tint-us); border-color: var(--tint-us-rule); }
+.dash-swot__q--weaknesses { background: var(--color-base-200); border-color: var(--rd-rule); }
+.dash-swot__q--opportunities { background: var(--tint-opp); border-color: var(--tint-opp-rule); }
+.dash-swot__q--threats { background: var(--tint-threat); border-color: var(--tint-threat-rule); }
+.dash-swot__q--strengths .dash-swot__h { color: var(--tint-us-ink); }
+.dash-swot__q--opportunities .dash-swot__h { color: var(--tint-opp-ink); }
+.dash-swot__q--threats .dash-swot__h { color: var(--tint-threat-ink); }
+.dash-move, .dash-move--key.dash-move--threat, .dash-move--key.dash-move--opportunity, .dash-move--key.dash-move--watch { border-left: 0; padding-left: .6rem; border-radius: 6px; }
+.dash-move--key.dash-move--threat { background: var(--tint-threat); }
+.dash-move--key.dash-move--opportunity { background: var(--tint-opp); }
+.dash-move--key.dash-move--watch { background: var(--tint-watch); }
+.dash-move--key + .dash-move { border-top-color: transparent; }
+.dash-lead__item { border-top: 0; border: 1px solid var(--rd-rule); background: var(--color-base-100); }
+.dash-sw4 { border-top-width: 1px; border-top-color: var(--rd-rule); }
+.dash-sw4 { border-width: 1px; }
+.dash-sw4--strengths { background: var(--tint-us); border-color: var(--tint-us-rule); }
+.dash-sw4--weaknesses { background: var(--color-base-200); border-color: var(--rd-rule); }
+.dash-sw4--opportunity, .dash-sw4--opportunities { background: var(--tint-opp); border-color: var(--tint-opp-rule); }
+.dash-sw4--threat, .dash-sw4--threats { background: var(--tint-threat); border-color: var(--tint-threat-rule); }
+.dash-lead__item--threat { background: var(--tint-threat); border-color: var(--tint-threat-rule); }
+.dash-lead__item--opportunity { background: var(--tint-opp); border-color: var(--tint-opp-rule); }
+.dash-sw4__n { font-weight: 600; }
