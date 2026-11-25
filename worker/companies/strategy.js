@@ -9,6 +9,7 @@
 // The first version was written by Claude from the reports already read (strategy.json) and is loaded once, under
 // its own key, after the companies themselves. After that everything is edited in /admin/companies.
 import strategy from './strategy.json' with { type: 'json' };
+import why1 from './why-1.json' with { type: 'json' };
 import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
 
 const KEY = 'co_seed_2';
@@ -37,13 +38,16 @@ const DDL = [
 export function cleanProfile(p = {}) {
   const scores = {};
   for (const k of AXIS_KEYS) { const s = num(p.scores?.[k] ?? p[`score_${k}`], 1, 5); if (s != null) scores[k] = Math.round(s); }
+  // One short reason per score, from the reports read: shown beside the number.
+  const why = {};
+  for (const k of AXIS_KEYS) { const w = clip(p.why?.[k] ?? p[`why_${k}`], 200); if (w && scores[k] != null) why[k] = w; }
   return {
     usd: num(p.usd, 0, 1000), usd_label: clip(p.usd_label, 160) || null,
     growth: num(p.growth, -100, 500), growth_label: clip(p.growth_label, 160) || null,
     margin: num(p.margin, -100, 100), margin_label: clip(p.margin_label, 160) || null,
     posture: POSTURES[p.posture] ? p.posture : null, relevance: num(p.relevance, 1, 5) == null ? null : Math.round(num(p.relevance, 1, 5)),
     signal: SIGNALS[p.signal] ? p.signal : null, headline: clip(p.headline, 240) || null,
-    scores: Object.keys(scores).length ? scores : null,
+    scores: Object.keys(scores).length ? scores : null, why: Object.keys(why).length ? why : null,
     strengths: list(p.strengths), weaknesses: list(p.weaknesses), opportunities: list(p.opportunities), threats: list(p.threats),
   };
 }
@@ -99,6 +103,16 @@ export async function ensureStrategy(db) {
     for (const m of strategy.moves) { const x = cleanMove(m); if (x.title) st.push(insertMove(db, m.co, x, 'claude')); }
     strategy.insights.forEach((i, n) => { const x = cleanInsight({ ...i, sort: n }); st.push(db.prepare(`INSERT INTO co_insights (unit, title, text, companies, sort, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))`).bind(x.unit, x.title, x.text, x.companies, x.sort)); });
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
+  }
+  // The reasons behind each score came later: added once, only where a profile has the score and no reason yet.
+  const W = 'co_why_1';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(W).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(W)];
+    for (const [slug, why] of Object.entries(why1)) {
+      if (slug === 'us') st.push(db.prepare(`UPDATE co_strategy SET data = json_set(data, '$.why', json(?)) WHERE key = 'own' AND json_extract(data, '$.why') IS NULL`).bind(JSON.stringify(why)));
+      else st.push(db.prepare(`UPDATE co_profiles SET data = json_set(data, '$.why', json(?)) WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?) AND json_extract(data, '$.why') IS NULL`).bind(JSON.stringify(why), slug));
+    }
+    await db.batch(st);
   }
   // Our per-unit figures came after the first version: added once to our saved profile if it has none.
   const own = await getOwn(db);

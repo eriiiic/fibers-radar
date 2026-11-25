@@ -171,7 +171,7 @@ ${f('Margin, %', text('margin', n(p.margin), { max: 12 }), 'operating, EBIT or E
 ${own ? '' : `${f('Posture', `<select name="posture"><option value="">–</option>${opts(POSTURES, p.posture)}</select>`)}${f('Signal for us', `<select name="signal"><option value="">–</option>${opts(SIGNALS, p.signal)}</select>`)}
 ${f('Relevance to us', `<select name="relevance"><option value="">–</option>${opts({ 5: '5, top', 4: '4', 3: '3', 2: '2', 1: '1, low' }, n(p.relevance))}</select>`)}`}
 </div>${own ? '' : f('Headline', text('headline', p.headline, { max: 240 }), 'one line: what this company is doing that matters to us')}
-${scores ? `<div class="form2">${AXES.map(([k, l, d]) => f(l, `<select name="score_${k}"><option value="">–</option>${opts({ 1: '1, weak', 2: '2', 3: '3', 4: '4', 5: '5, strong' }, n(p.scores?.[k]))}</select>`, d)).join('')}</div>` : ''}
+${scores ? `<div class="form2">${AXES.map(([k, l, d]) => f(l, `<select name="score_${k}"><option value="">–</option>${opts({ 1: '1, weak', 2: '2', 3: '3', 4: '4', 5: '5, strong' }, n(p.scores?.[k]))}</select>${text(`why_${k}`, p.why?.[k], { max: 200, ph: 'Why this score, from the reports' })}`, d)).join('')}</div>` : ''}
 <div class="form2">${f(own ? 'Our strengths' : 'Their strengths', area('strengths', (p.strengths ?? []).join('\n'), 3), 'one per line')}${f(own ? 'Our weaknesses' : 'Their weaknesses', area('weaknesses', (p.weaknesses ?? []).join('\n'), 3))}
 ${own ? '' : `${f('Opportunities for us', area('opportunities', (p.opportunities ?? []).join('\n'), 3))}${f('Threats to us', area('threats', (p.threats ?? []).join('\n'), 3))}`}</div>`;
 }

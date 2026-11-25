@@ -48,7 +48,8 @@ export async function comparePage(db, url) {
     const v = c.p.scores?.[k];
     if (!v) return '';
     const r = ref[k], d = c.us || r == null ? '' : v > r ? `<span class="cmp-d cmp-d--up">Stronger than us (${r})</span>` : v < r ? `<span class="cmp-d cmp-d--down">Weaker than us (${r})</span>` : `<span class="cmp-d">Level with us</span>`;
-    return `<span class="cmp-score"><span class="cmp-meter"><span class="dash-q${v}" style="width:${v * 20}%"></span></span><strong>${v}</strong>/5</span>${d}`;
+    const why = c.p.why?.[k];
+    return `<span class="cmp-score"><span class="cmp-meter"><span class="dash-q${v}" style="width:${v * 20}%"></span></span><strong>${v}</strong>/5</span>${d}${why ? `<span class="cmp-why">${esc(why)}</span>` : ''}`;
   };
   const avg = (c) => { const v = AXES.map((a) => c.p.scores?.[a[0]]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : ''; };
   const moveLine = (m) => `<li><span class="cmp-sub">${esc(m.date ? fmtDay(m.date) : m.period ?? '')}${m.kind ? `, ${esc(MOVE_KINDS[m.kind] ?? m.kind)}` : ''}${m.impact ? `, <span class="cmp-imp cmp-imp--${esc(m.impact)}">${esc(SIGNALS[m.impact] ?? m.impact)}</span>` : ''}</span>${m.url ? ext(m.url, esc(m.title)) : esc(m.title)}</li>`;

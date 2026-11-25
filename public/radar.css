@@ -892,3 +892,4 @@ h1, h2, h3 { font-weight: 700; }
 .hm-compare a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .9rem; border-radius: 999px; background: var(--cat-us); color: #fff; font-weight: 600; text-decoration: none; }
 :root[data-theme="dark"] .hm-compare a { color: #041127; }
 .radar:has(> .cmp-wrap) { margin-top: 0; } .cmp-wrap { padding-top: 1.25rem; }
+.cmp-why { display: block; margin-top: .3rem; font-size: .8rem; line-height: 1.4; color: var(--rd-ink-soft); }

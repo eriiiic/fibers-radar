@@ -530,6 +530,8 @@ test('compare: Indorama Ventures beside chosen competitors, a column each, with 
   for (const s of ['Indorama Ventures Fibers', 'HS Hyosung Advanced Materials', 'Kordsa', 'Competitive position', 'Strengths', 'Threats to us', 'Latest moves', 'Latest reports read', 'Plants and capacity', 'Stronger than us']) assert.ok(html.includes(s), s);
   assert.ok(!/undefined|NaN|\[object/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')));
   assert.ok(!/\bIVL\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'says Indorama Ventures, not IVL');
+  assert.ok(html.includes('class="cmp-why"') && html.includes('Nylon-aramid hybrid cord sold at a premium'), 'each score has its reason');
+  assert.ok(html.includes('Fibers revenue fell 11.7% in 2025'), 'our own scores have reasons too');
   const empty = await (await get('/companies/compare')).text();
   assert.ok(empty.includes('Choose up to four competitors'));
   const five = await (await get('/companies/compare?c=kordsa,toray,alpek,hyosung-tnc,hyosung-advanced-materials')).text();
