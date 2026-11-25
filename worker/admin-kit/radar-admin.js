@@ -35,9 +35,22 @@ const LENS_AREAS = Object.keys(SITE.lens);
 const LENS_RE = new RegExp(`^(${LENS_AREAS.join('|')})\\s*:\\s*(.+)$`, 'i');
 let page = () => { throw new Error('useRadarAdmin({ page }) was not called'); };
 let afterToggle = () => { };
-/** Gives the radar admin the site's page shell (createAdmin().page) and an optional hook after a switch changes. */
-export function useRadarAdmin(o) { page = o.page; if (o.afterToggle)
-    afterToggle = o.afterToggle; }
+/** The radar's own pages, shown as tabs on every radar page when the site's menu holds a single Radar entry (o.tabs). */
+export const RADAR_TABS = [['/admin/radar', 'Overview'], ['/admin/radar/editions', 'Editions'], ['/admin/radar/trends', 'Trends'], ['/admin/radar/signals', 'Signals'], ['/admin/radar/sources', 'Sources'], ['/admin/radar/prompts', 'Prompts and models'], ['/admin/radar/settings', 'Settings']];
+/** The tab strip of the radar pages: the current one is the longest matching path. */
+export function radarTabs(path) {
+    const on = RADAR_TABS.map(([p]) => p).filter((p) => path === p || path.startsWith(`${p}/`)).sort((a, b) => b.length - a.length)[0];
+    return `<nav class="seg tabs radar-tabs" aria-label="${esc(A.name)}">${RADAR_TABS.map(([p, l]) => `<a href="${p}"${p === on ? ' class="on" aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+}
+/**
+ * Gives the radar admin the site's page shell (createAdmin().page) and an optional hook after a switch changes.
+ * tabs: true puts the radar's pages in a tab strip on top of each radar page, so the site's menu needs one entry.
+ */
+export function useRadarAdmin(o) {
+    page = o.tabs ? (v, p) => o.page(v, String(v.path).startsWith('/admin/radar') ? { ...p, body: `${radarTabs(v.path)}${p.body ?? ''}` } : p) : o.page;
+    if (o.afterToggle)
+        afterToggle = o.afterToggle;
+}
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
 const back = (path, m, hash = '') => redirect(`${path}${path.includes('?') ? '&' : '?'}msg=${encodeURIComponent(m)}${hash}`);
 const f = (label, input, hint = '') => `<div class="field"><label>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label>${input}</div>`;

@@ -145,6 +145,7 @@ export const editionPill: (status: string) => string;
 export function trendRows(d: RadarData, o?: { link?: (path: string) => string; site?: string }): string;
 export const TREND_HEAD: string;
 export function radarSummary(d: RadarData, o?: { link?: (path: string) => string; needs?: boolean; run?: boolean }): string;
+export function radarMenuItem(badge?: Badge | null): NavItem;
 export function radarRunState(d: RadarData): string;
 export const radarProgress: (url?: string) => string;
 export const RADAR_PROGRESS_HEAD: string;
