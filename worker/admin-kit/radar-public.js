@@ -8,6 +8,7 @@ import { weights } from './radar-momentum.js';
 import { publishedFocus } from './radar-story.js';
 import { editionDives } from './radar-monthly.js';
 import { trendConfidences } from './radar-confidence.js';
+import { RADAR_ANIM_JS, RADAR_ANIM_VERSION } from './radar-anim.js';
 
 const P = () => SITE.public;
 
@@ -68,11 +69,14 @@ export function fill(shell, p) {
     .replaceAll('__RADAR_DESC__', () => esc(p.description))
     .replaceAll(`${o.origin}${o.shellPath}`, () => p.canonical)
     .replace('__RADAR_HEAD__', () => p.head)
-    .replace('__RADAR_BODY__', () => p.body);
+    .replace('__RADAR_BODY__', () => p.body + animTag(p.body));
   const ld = (p.ld ?? []).map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('');
   if (!p.noindex) html = html.replace(/<meta name="robots" content="noindex[^"]*"\s*\/?>/, () => `${o.indexMeta ?? ''}<link rel="canonical" href="${esc(p.canonical)}">${ld}`);
   return html;
 }
+
+/** The motion script (radar-anim.js), only on pages with a chart it animates. */
+const animTag = (body) => (/class="rd-(svg|bars|wc|areas)/.test(body) ? `<script type="module" src="/radar/anim.js?v=${RADAR_ANIM_VERSION}"></script>` : '');
 
 export async function notFound(env, url) {
   const r = await env.ASSETS.fetch(new Request(`${url.origin}/404`)).catch(() => null);
@@ -205,7 +209,8 @@ export function radarSvg(trends, numbers) {
         const [x, y] = pt(ang, r);
         const n = numbers.get(String(t.slug)) ?? 0;
         const size = o.dot[0] + Math.round((strengthOf(t) / maxS) * o.dot[1]);
-        dots += `<a href="${trendUrl(esc(t.slug))}" class="rd-dot rd-dot--${esc(ring)}"><title>${esc(t.name)} (${mom(t).label.toLowerCase()})</title><circle cx="${x}" cy="${y}" r="${size}"/><text x="${x}" y="${y}" dy="0.35em">${n}</text></a>`;
+        const deg = Math.round((ang * 180) / Math.PI);
+        dots += `<a href="${trendUrl(esc(t.slug))}" class="rd-dot rd-dot--${esc(ring)}" data-g="${esc(g)}" data-ring="${ri}" data-a="${deg}"><title>${esc(t.name)} (${mom(t).label.toLowerCase()})</title><circle cx="${x}" cy="${y}" r="${size}"/><text x="${x}" y="${y}" dy="0.35em">${n}</text></a>`;
       });
     });
   });
@@ -219,15 +224,15 @@ export function radarSvg(trends, numbers) {
   const groupLabels = groupOrder.map((g, i) => {
     const [x, y] = pt(-Math.PI / 2 + (i + 0.5) * span, R + o.labelR);
     const anchor = x > C + 5 ? 'start' : x < C - 5 ? 'end' : 'middle';
-    return `<text x="${x}" y="${y + (y > C + R * o.drop[0] ? o.drop[1] : 0)}" class="rd-group-label" text-anchor="${anchor}">${esc(o.labels?.[g] ?? GROUPS[g])}</text>`;
+    return `<text x="${x}" y="${y + (y > C + R * o.drop[0] ? o.drop[1] : 0)}" class="rd-group-label" data-g="${esc(g)}" text-anchor="${anchor}">${esc(o.labels?.[g] ?? GROUPS[g])}</text>`;
   }).join('');
-  return `<svg class="rd-svg" viewBox="${o.viewBox}" role="img" aria-label="${esc(o.aria(trends.length))}">${rings}${spokes}${ringLabels}${groupLabels}${dots}</svg>`;
+  return `<svg class="rd-svg" viewBox="${o.viewBox}" data-c="${C}" data-r="${R}" data-groups="${groupOrder.length}" role="img" aria-label="${esc(o.aria(trends.length))}">${rings}${spokes}${ringLabels}${groupLabels}${dots}</svg>`;
 }
 
 /** One trend in the ring lists beside the diagram. */
 export function trendCard(t, n) {
   const series = (t.weight?.history ?? []).map((r) => Number(r.strength));
-  return `<li class="rd-card"><div class="rd-card__top"><span class="rd-num">${n ?? ''}</span><a class="rd-trend__name" href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a>${move(t.movement)}</div>
+  return `<li class="rd-card" data-g="${esc(GROUPS[t.grp] ? t.grp : groupOrder[0])}"><div class="rd-card__top"><span class="rd-num">${n ?? ''}</span><a class="rd-trend__name" href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a>${move(t.movement)}</div>
 <p class="rd-card__shift">${esc(firstSentence(t.shift))}</p>
 <div class="rd-card__foot"><span>${esc(GROUPS[t.grp] ?? '')}</span>${momentumTag(t)}${sparkline(series)}</div></li>`;
 }
@@ -264,6 +269,11 @@ export function createRadarRoute(pages) {
     const p = url.pathname.replace(/\/+$/, '') || '/';
     if (p === '/radar-shell' || p === '/radar-shell.html') return notFound(env, url);
     if (p !== '/radar' && !p.startsWith('/radar/')) return null;
+    // The pages' motion script (D73): the same for everyone, cached for a year under its version.
+    if (p === '/radar/anim.js') {
+      return new Response(req.method === 'HEAD' ? null : RADAR_ANIM_JS, { headers: { 'content-type': 'text/javascript; charset=utf-8',
+        'cache-control': url.searchParams.get('v') === RADAR_ANIM_VERSION ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } });
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
     const db = env.DB;
     if (!db) return notFound(env, url);

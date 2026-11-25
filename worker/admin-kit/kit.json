@@ -1,17 +1,17 @@
 {
   "note": "Shared admin kit. Source: eriiiic/dashboard admin-kit/. Do not edit these files here; change the source and run sync.mjs.",
-  "version": "6b7bf2d1ca7b",
+  "version": "1e61f97f61a6",
   "files": {
-    "README.md": "98bce681ce9dbc5802cf6d3b32eed083531685355aea94d5a2a9571f28df2a2f",
+    "README.md": "fc82be91b4d1bb7384cbe512e7f6142930338ebb5b07a395f1345b249ef79f92",
     "index.js": "d47e9d4a9f08908f052f4267893eed79383131a1054cc0dda951da34a663063f",
-    "index.d.ts": "437d6cd8e2e7c5b955e2223705c5f0b612982bc5b89afc54df76d9c6333f25ec",
-    "ui.js": "d7ffa0e582e301a205b54740474cf7b5254f555ba5c4afca89e0b3247a6918c1",
+    "index.d.ts": "56f99fde1284b4360f3ebe560936d794352314dd35061a8a426bac48cf262041",
+    "ui.js": "fa16f86d6f51442804c054bec6e0e3fcc8bad8ef85d435ed1de4ee0d8d3f0eda",
     "charts.js": "c792906cc2cda5da40da30f459c308e54ac933428b94b7336d23122a38983245",
     "auth.js": "8b8846df158753813cea1bb732efdd624ff6f0e34495c03b2658bc3848c62cf6",
     "traffic.js": "18ddd3e6584086b6f0fff2f75353eb4c5d66cace1a20d53098d36ec10801b762",
     "radar.js": "a9b0e40386c49823fb94eb4220a208db3a5aa801b3c3448eab254645f63f11b5",
     "growth.js": "5a27572972a33b8e0f6c47b5923a694c435b227a9c2bbdb146cc27fc39660ba6",
-    "styles.js": "e5aeae9cb112e5b58efa7993d0e33b41a776422ae0dffd5f55f1ca66adcdc33a",
+    "styles.js": "d5d074975ae7a9e412b838a34bdfae3d447c5b61a2f71da2cc63aa43b2c96c6d",
     "trend-client.js": "b8298ba963610957f8cf95c83d42555a262fbac009564ff6087f2942331c8bf4",
     "check.mjs": "32a273367cc7f9170328575c07c0edb70b1a08180561939326e082f793375bda",
     "radar-ai.js": "f7e63256629ce257397379dd81f3be3507841db4193ed4fdd4832088abeb57db",
@@ -37,8 +37,13 @@
     "radar-types.d.ts": "6a2076c123fc06ae198c09ae15aa64a44efb524c226fdb4fabe22130cc0ec885",
     "radar-admin.js": "7987c5ff28a4788b7e1401fa177288faabea877c9c6adf4abeb927045a58802b",
     "radar-admin.d.ts": "6518e1584a3655f792733a06eaa5acf91b61e8572987256691dde854584e41c1",
-    "radar-public.js": "cf8829e42c27676c91f3ec52b872077807a4c3e6e22689218c6553d9f8d03d5a",
-    "radar-public.d.ts": "581cb5108d3ebd2296d8dc631fcebb840ff514874e6cb0082bae7dc6164849ff"
+    "radar-public.js": "f772431d184f0235882eca32bd0de2d599a8ce77a48eb3e3330f9dcccccd29ea",
+    "radar-public.d.ts": "581cb5108d3ebd2296d8dc631fcebb840ff514874e6cb0082bae7dc6164849ff",
+    "radar-anim.js": "09c895b4918a2df11ac962545d5fe11144baaf0e423276c8c337807f87b1c316",
+    "radar-anim.d.ts": "bc336c97761e51d584f26eb7ab92f7a49e51cb683cd9e536e4282628887916aa",
+    "growth-task.yml": "72244af6b98394feff20b6203fa2c3c5d5f5be3ce257c39645d9da349b5f2e05",
+    "growth-task-guard.mjs": "8d62697208fad9bf71b12d402e1005d64af80c4cc86d4c0f3348cc43c3d28ace",
+    "growth-task.skill.md": "6929404a03b9708981749643d15a5c6557a92ddd27774a20db20d3ff9f1de545"
   },
-  "updated": "2026-11-24"
+  "updated": "2026-11-25"
 }

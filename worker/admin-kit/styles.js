@@ -5,7 +5,7 @@ import { trendClient } from './trend-client.js';
 
 /** The admin stylesheet: one design for every site (tokens on :root). */
 export const CSS = `
-:root{color-scheme:light;--ink:#10233a;--ink-2:#34485e;--muted:#66778a;--line:#dfe5eb;--line-2:#c9d2db;--grid:#e9eef2;--bg:#edf1f4;--card:#fff;--field:#fff;--head:#f6f8fa;--hover:#f1f4f7;--chip:#e3e9ee;--sunk:#f3f5f7;--navy:#10233a;--tip:#10233a;--tip-ink:#fff;--on-blue:#fff;--blue:#1f4fd8;--blue-d:#173fb0;--blue-50:#edf2fe;--blue-100:#d9e3fc;--green:#11695f;--green-50:#e3f2ef;--green-b:#b5dbd3;--amber:#9a6a12;--amber-50:#f8efdc;--amber-b:#e6cf9c;--red:#b42318;--red-50:#fbe9e7;--red-b:#f0c0ba;--violet:#5b4bc4;--violet-50:#f1effd;--side:248px;--r:8px;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:light;--ink:#10233a;--ink-2:#34485e;--muted:#576879;--line:#dfe5eb;--line-2:#c9d2db;--grid:#e9eef2;--bg:#edf1f4;--card:#fff;--field:#fff;--head:#f6f8fa;--hover:#f1f4f7;--chip:#e3e9ee;--sunk:#f3f5f7;--navy:#10233a;--tip:#10233a;--tip-ink:#fff;--on-blue:#fff;--blue:#1f4fd8;--blue-d:#173fb0;--blue-50:#edf2fe;--blue-100:#d9e3fc;--green:#11695f;--green-50:#e3f2ef;--green-b:#b5dbd3;--amber:#8a5e0f;--amber-50:#f8efdc;--amber-b:#e6cf9c;--red:#b42318;--red-50:#fbe9e7;--red-b:#f0c0ba;--violet:#5b4bc4;--violet-50:#f1effd;--side:248px;--r:8px;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--ink:#e4ebf2;--ink-2:#bfccd8;--muted:#8a9bad;--line:#24364a;--line-2:#34495f;--grid:#1b2b3c;--bg:#0c1622;--card:#121f2e;--field:#0f1a27;--head:#152434;--hover:#182a3c;--chip:#1c2e41;--sunk:#101c29;--navy:#e4ebf2;--tip:#e4ebf2;--tip-ink:#10233a;--on-blue:#0c1622;--blue:#86a8ff;--blue-d:#a9c1ff;--blue-50:rgba(134,168,255,.12);--blue-100:rgba(134,168,255,.28);--green:#5cc8b0;--green-50:rgba(92,200,176,.12);--green-b:rgba(92,200,176,.35);--amber:#e3b05a;--amber-50:rgba(227,176,90,.12);--amber-b:rgba(227,176,90,.35);--red:#f2867b;--red-50:rgba(242,134,123,.12);--red-b:rgba(242,134,123,.35);--violet:#b3a8ff;--violet-50:rgba(179,168,255,.12)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -30,7 +30,7 @@ p{margin:0 0 10px} .muted{color:var(--muted);font-size:13px} .small{font-size:12
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:14px 28px}
 .ttl{flex:1;min-width:0} .ttl .muted{margin:2px 0 0} .crumbs{font-size:12px;color:var(--muted);margin-bottom:2px} .crumbs a{color:var(--muted)}
 .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:3px} .seg a{padding:4px 10px;border-radius:6px;color:var(--ink-2);font-size:12.5px;font-weight:600;text-decoration:none} .seg a.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--chip);border-radius:8px;padding:3px} .seg::-webkit-scrollbar{display:none} .seg>*{flex:none} .seg a{padding:4px 10px;border-radius:6px;color:var(--ink-2);font-size:12.5px;font-weight:600;text-decoration:none} .seg a.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
 .toggle{font-size:12.5px;font-weight:500;color:var(--muted);border:1px solid var(--line-2);border-radius:8px;padding:5px 10px;text-decoration:none;background:var(--field)} .toggle.on{color:var(--amber);border-color:var(--amber-b);background:var(--amber-50)}
 .menu{display:none;background:none;border:0;padding:6px;cursor:pointer} .menu span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
 .content{padding:24px 28px 72px;max-width:1240px}
@@ -69,6 +69,7 @@ a.kpi{text-decoration:none;color:inherit} a.kpi:hover{border-color:var(--blue)}
 button:disabled,.btn[aria-disabled]{opacity:.45;cursor:not-allowed;border-color:var(--line-2);color:var(--muted);background:var(--sunk)}
 input,select,textarea{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--field);color:var(--ink);max-width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-100);border-color:var(--blue)}
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px} .seg :focus-visible,.nav a:focus-visible{outline-offset:-2px}
 textarea{width:100%;min-height:280px;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;resize:vertical}
 label{font-weight:500;font-size:13px} .field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px} .field input[type=text],.field input[type=email],.field select{width:100%} .hint{font-size:12px;color:var(--muted);font-weight:400}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)} .filters input[type=search]{flex:1;min-width:200px}
@@ -114,7 +115,7 @@ code,.mono{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,
 .tbl tr.total td{font-weight:600;background:var(--head)}
 .site-name{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .spark{display:block;width:100%;height:26px;margin-top:8px}
-.ctrl-w{display:flex;flex-direction:column;align-items:flex-end;gap:4px} .upd{font-size:11.5px;color:var(--muted)}
+.ctrl-w{display:flex;flex-direction:column;align-items:flex-end;gap:4px} .upd{font-size:12px;color:var(--muted)}
 .trend{position:relative}
 .trend-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .trend-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:40px} .trend-sum b{font:500 36px/1.1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--navy)} .trend-sum>span{color:var(--muted)} .trend-d{font-size:13px}
@@ -172,6 +173,7 @@ a.kpi:hover{background:var(--hover)}
  .card-b.flush .tbl th:first-child,.card-b.flush .tbl td:first-child{padding-left:16px}
  .grid>*{flex-basis:calc(50% - 1px)} .kpi b{font-size:24px} .bar .ctrl,.bar .ctrl-w{order:3} .needs,.needs.clear{grid-template-columns:1fr} .needs h2{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px} .needs li{grid-template-columns:28px 1fr auto;gap:10px;padding:9px 16px} .needs li>b{font-size:18px} .cols{grid-template-columns:1fr} .dl{grid-template-columns:1fr} .dl dt{margin-top:6px}
  .ctrl-w{align-items:flex-start;width:100%} .trend-sum b{font-size:28px}
+ .seg a,.seg button{padding:9px 12px} .btn,button{min-height:40px} .btn.sm,button.sm{min-height:34px;padding:6px 11px} button.copy{min-height:28px} .lg{min-height:32px} .theme{padding:11px} .toggle{padding:9px 12px} .nav a{padding:10px 10px} .upd a{display:inline-block;padding:6px 0}
  .hide-m,.tbl .hide-m{display:none} .tbl th,.tbl td{padding:8px 7px} .tbl{font-size:13px}
 }
 /* Radar (radar.js): the diagram, ring key, trend rows */
@@ -184,7 +186,7 @@ a.kpi:hover{background:var(--hover)}
 .rk-of{font:500 14px var(--sans);color:var(--muted)} .rk-bad{color:var(--red)} .rk-sw{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .rk-wk{margin:0 0 4px} .rk-t{margin:0 0 8px;font:500 19px/1.3 var(--serif);color:var(--ink)} .rk-t a{color:inherit}
 .rk-run[hidden]{display:none} .rk-run{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap} .rk-run b{display:inline-flex;align-items:center;gap:7px;font-weight:600} .rk-run b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)} .rk-run.on b::before{background:var(--blue);animation:rp-pulse 1.2s ease-in-out infinite} @media (prefers-reduced-motion:reduce){.rk-run.on b::before{animation:none}} #run .rp{margin-top:12px}
-.rk-focus{border-left:3px solid var(--amber);padding:6px 10px;background:var(--amber-50);border-radius:0 6px 6px 0;margin:10px 0 0} .rk-focus b{display:block;font-size:12px;color:var(--amber)}
+.rk-focus{border:1px solid var(--amber-b);padding:6px 10px;background:var(--amber-50);border-radius:6px;margin:10px 0 0} .rk-focus b{display:block;font-size:12px;color:var(--amber)}
 `;
 
 /** Runs in <head> before the page paints: dark mode only when the viewer chose it (light by default). */
