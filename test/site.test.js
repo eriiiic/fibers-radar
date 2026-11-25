@@ -204,6 +204,13 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.match(ol, /Lifestyle: market trend and outlook, next 18 months/);
   assert.match(ol, /class="co-outlook__call"/);
   assert.match(ol, /<dt>Prices and margins<\/dt>/);
+  assert.match(ol, /class="co-ol__d is-head"><svg class="co-ol__arrow" viewBox="0 0 24 24" role="img" aria-label="Rising">/, 'more capacity reads as a headwind');
+  assert.match(ol, /Customers ask for lower prices in H1 2027/);
+  assert.match(ol, /class="co-tl__rows"/);
+  const mob = await (await get('/companies?bu=automotive')).text();
+  assert.match(mob, /At any time<\/p><ul class="co-tl__list"><li>Any decision on a US safeguard/);
+  assert.match(mob, /co-tl__pt|co-tl__bar" style="left:/);
+  assert.doesNotMatch(ol, /\[down:/, 'the direction tags never show as text');
   assert.ok(ol.indexOf('co-outlook') < ol.indexOf('what the reports say'), 'outlook on top of the reading');
   assert.equal((await env.DB.prepare(`SELECT name FROM co_companies WHERE slug = 'radicigroup'`).first()).name, 'Raditex (formerly RadiciGroup textiles)');
   const tk = JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = 'tongkun-group'`).first()).data);

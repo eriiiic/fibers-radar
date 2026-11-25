@@ -894,11 +894,43 @@ h1, h2, h3 { font-weight: 700; }
 .radar:has(> .cmp-wrap) { margin-top: 0; } .cmp-wrap { padding-top: 1.25rem; }
 .cmp-why { display: block; margin-top: .3rem; font-size: .8rem; line-height: 1.4; color: var(--rd-ink-soft); }
 /* The 18-month outlook above each unit's reading: a whole-card pale tint, no stripe. */
-.co-outlook { background: color-mix(in srgb, var(--q1) 70%, var(--color-base-100)); border-radius: var(--radius-box); padding: 1rem 1.1rem; margin: 0 0 1.4rem; }
-.co-outlook__call { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin: 0 0 .8rem; max-width: 68ch; color: var(--color-base-content); }
-.co-outlook__dl { margin: 0 0 .8rem; display: grid; gap: .15rem .9rem; }
+/* The 18-month outlook, drawn: driver tiles, then the watch timeline. It sits flat on the reading's band (no card in a card). */
+:root { --ol-tail: #2c7352; --ol-tail-bg: #dff0e6; --ol-head: #9f3f2a; --ol-head-bg: #f7e3dc; --ol-even: #4f5f72; --ol-even-bg: #e6ebf0; }
+:root[data-theme="dark"] { --ol-tail: #86d3ad; --ol-tail-bg: #163a2a; --ol-head: #f2a38d; --ol-head-bg: #3d211a; --ol-even: #b3c0cd; --ol-even-bg: #222e3a; }
+.co-outlook { margin: 0 0 1.6rem; padding: 0 0 1.4rem; border-bottom: 1px solid var(--rd-rule); }
+.co-outlook__call { font-size: 1.08rem; font-weight: 600; line-height: 1.45; margin: 0 0 1rem; max-width: 68ch; color: var(--color-base-content); }
+.co-ol__drivers { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .45rem; }
+.co-ol__d { display: grid; grid-template-columns: 2.4rem 1fr; gap: .75rem; align-items: center; padding: .6rem .75rem; border-radius: var(--radius-box); background: var(--ol-even-bg); color: var(--color-base-content); }
+.co-ol__d.is-tail { background: var(--ol-tail-bg); }
+.co-ol__d.is-head { background: var(--ol-head-bg); }
+.co-ol__arrow { width: 2.4rem; height: 2.4rem; padding: .45rem; border-radius: 50%; background: var(--color-base-100); fill: none; stroke: var(--ol-even); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.is-tail .co-ol__arrow { stroke: var(--ol-tail); }
+.is-head .co-ol__arrow { stroke: var(--ol-head); }
+.co-ol__k { margin: 0; font-weight: 700; font-size: .92rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+.co-ol__tag { font-weight: 600; font-size: .78rem; color: var(--ol-even); }
+.is-tail .co-ol__tag { color: var(--ol-tail); }
+.is-head .co-ol__tag { color: var(--ol-head); }
+.co-ol__v { margin: .1rem 0 0; font-size: .92rem; line-height: 1.4; }
+.co-ol__more { margin: 0 0 1rem; font-size: .92rem; }
+.co-ol__more summary { cursor: pointer; font-weight: 600; color: var(--rd-pen, var(--color-primary)); }
+.co-ol__more[open] summary { margin-bottom: .3rem; }
+.co-outlook__dl { margin: 0; display: grid; gap: .15rem .9rem; }
 .co-outlook__dl dt { font-weight: 600; font-size: .9rem; margin-top: .45rem; }
-.co-outlook__dl dd { margin: 0; max-width: 68ch; font-size: .95rem; line-height: 1.55; }
-.co-outlook__wh { font-weight: 600; font-size: .9rem; margin: .6rem 0 .25rem; }
-.co-outlook__watch { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .93rem; line-height: 1.5; }
+.co-outlook__dl dd { margin: 0; max-width: 68ch; font-size: .93rem; line-height: 1.55; }
+.co-outlook__wh { font-weight: 700; font-size: .92rem; margin: 0 0 .5rem; }
+.co-tl { margin: 0 0 .8rem; }
+.co-tl__axis { position: relative; height: 1.2rem; font-size: .74rem; color: color-mix(in srgb, var(--color-base-content) 65%, transparent); border-bottom: 1px solid var(--rd-rule); }
+.co-tl__lab { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.co-tl__lab.is-first { transform: none; font-weight: 600; }
+.co-tl__lab.is-yr { font-weight: 700; color: var(--color-base-content); }
+.co-tl__rows { list-style: none; margin: 0; padding: 0; }
+.co-tl__rows li { padding: .45rem 0 .55rem; border-bottom: 1px solid color-mix(in srgb, var(--rd-rule) 60%, transparent); }
+.co-tl__t { margin: 0 0 .3rem; font-size: .87rem; line-height: 1.4; }
+.co-tl__track { position: relative; height: .5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-base-content) 7%, transparent); }
+.co-tl__yr { position: absolute; top: -.3rem; bottom: -.3rem; width: 1px; background: color-mix(in srgb, var(--color-base-content) 30%, transparent); }
+.co-tl__bar { position: absolute; top: 0; bottom: 0; min-width: .5rem; border-radius: 999px; background: var(--q3); }
+.co-tl__bar.is-ongoing { background: repeating-linear-gradient(90deg, var(--q3) 0 .45rem, transparent .45rem .75rem); }
+.co-tl__pt { position: absolute; top: 50%; width: .8rem; height: .8rem; background: var(--q5); border: 2px solid var(--band, var(--color-base-100)); transform: translate(-50%, -50%) rotate(45deg); }
+.co-tl__any { font-weight: 600; font-size: .85rem; margin: .7rem 0 .2rem; }
+.co-tl__list { margin: 0; padding-left: 1.1rem; font-size: .87rem; line-height: 1.45; }
 .co-outlook__src { margin: .4rem 0 0; font-size: .82rem; }
