@@ -13,7 +13,7 @@
   var POSTURE = { grow: 'Growing', defend: 'Defending', retrench: 'Retrenching', pivot: 'Pivoting', outsource: 'Outsourcing' };
   var SIGNAL = { threat: 'Threat', opportunity: 'Opportunity', watch: 'Watch' };
   var KIND = { capacity: 'Capacity added', closure: 'Plant closure', exit: 'Market exit', pivot: 'Pivot', deal: 'Deal', pricing: 'Pricing', cost: 'Cost squeeze', relocation: 'Moving production', demand: 'Demand shift' };
-  var UNIT = { automotive: 'Automotive', lifestyle: 'Lifestyle', nonwovens: 'Nonwovens and hygiene' };
+  var UNIT = { automotive: 'Mobility', lifestyle: 'Lifestyle', nonwovens: 'Nonwovens and hygiene' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SVGNS = 'http://www.w3.org/2000/svg';
 

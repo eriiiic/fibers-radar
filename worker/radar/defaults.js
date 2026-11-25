@@ -344,7 +344,7 @@ export const SITE = {
     site: 'Fibers Radar', name: NAME, publicUrl: '/radar',
     why: 'Why it matters to the Fibers business', implication: 'What it affects', lens: 'For the business', lensFallback: 'strategy',
     questions: 'Questions for the leadership team',
-    packs: 'Business units', packsHint: 'Who should read this trend: Automotive, Lifestyle, Nonwovens and hygiene. Hold Ctrl or Cmd to pick more than one',
+    packs: 'Business units', packsHint: 'Who should read this trend: Mobility, Lifestyle, Nonwovens and hygiene. Hold Ctrl or Cmd to pick more than one',
     deskAngle: 'What should the Fibers business take from this, beyond the headlines?', storyExample: 'e.g. A large Chinese PTA producer delays its new line',
     sourceLens: 'Why it helps the Fibers business', sourceLensExample: 'e.g. weekly PX, PTA and MEG price notes',
     feedbackExample: 'For example: a market-size report, not a real signal; the quote does not support the claim',

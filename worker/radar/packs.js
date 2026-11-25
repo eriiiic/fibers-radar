@@ -2,7 +2,7 @@
 // and on the big story) carry the three business units of Indorama Ventures Fibers instead, so the radar can be read
 // through each one. The strategist tags each trend; the tags can be changed in /admin when an edition is reviewed.
 export const UNITS = [
-  { slug: 'automotive', title: 'Automotive', short: 'Automotive',
+  { slug: 'automotive', title: 'Mobility', short: 'Mobility',
     about: 'Indorama Mobility: tyre cord yarns and dipped fabrics (high-modulus polyester, nylon 6.6, rayon under the Glanzstoff name, aramid and hybrid cords) for tyre makers; airbag and seatbelt yarns for safety module makers; fibres for car carpets, insulation and interiors; reinforcement for hoses and belts.' },
   { slug: 'lifestyle', title: 'Lifestyle', short: 'Lifestyle',
     about: 'Staple fibres and filament yarns (polyester, low-melt, recycled, modified and yarn-dyed grades, with speciality filaments from Trevira and Sinterama) for apparel, home, contract and industrial textiles, sold to spinners, weavers, knitters and brands; recycled and bio-based grades under the deja name.' },
