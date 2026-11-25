@@ -101,10 +101,10 @@ test('pages: an empty radar says so, is never indexed, and / leads to it', async
   assert.equal((await call(env, '/radar-shell/')).status, 404);
 });
 
-test('admin: closed without the password, open with it, radar pages and JSON answer', async () => {
+test('admin: open without a password, radar pages and JSON answer', async () => {
   const env = mkEnv();
-  assert.equal((await call(env, '/admin/radar', { headers: { 'x-test-anon': '1' } })).status, 401);
-  assert.equal((await call(mkEnv({ ADMIN_PASSWORD: '' }), '/admin/radar')).status, 503);
+  assert.equal((await call(env, '/admin/radar', { headers: { 'x-test-anon': '1' } })).status, 200);
+  assert.equal((await call(mkEnv({ ADMIN_PASSWORD: '' }), '/admin/radar')).status, 200);
   assert.equal((await call(env, '/admin', { headers: auth })).headers.get('location'), '/admin/radar');
   for (const p of ['/admin/radar', '/admin/radar/editions', '/admin/radar/trends', '/admin/radar/signals', '/admin/radar/sources', '/admin/radar/prompts', '/admin/radar/settings', '/admin/radar/runs']) {
     const r = await call(env, p, { headers: auth });
@@ -214,8 +214,8 @@ test('companies: the list is seeded once, shown per business unit, and editable 
     assert.match(await r.text(), new RegExp(co.companies[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&amp;')));
   }
   assert.equal((await get('/companies/no-such-company')).status, 404);
-  // Admin: gated, then add, add a report tied to a trend, hide, delete.
-  assert.equal((await get('/admin/companies', { 'x-test-anon': '1' })).status, 401);
+  // Admin: open, then add, add a report tied to a trend, hide, delete.
+  assert.equal((await get('/admin/companies', { 'x-test-anon': '1' })).status, 200);
   assert.equal((await get('/admin/companies', auth)).status, 200);
   r = await post('/admin/companies/save', { name: 'Test Tyres & Co', role: 'customer', tier: 'direct', units: 'automotive', country: 'Nowhere', listed: '1' });
   assert.equal(r.status, 303);
@@ -522,23 +522,19 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   assert.equal(JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = ?`).bind(wait.company).first()).data).posture, 'grow');
 });
 
-test('gate: every page needs the admin password, except robots.txt; the dashboard gets in with its secret', async () => {
+test('open: no page asks for a password, not even the admin; admin forms must still come from the site', async () => {
   forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
-  const SECRET = 'x'.repeat(40);
-  const env = mkEnv({ ADMIN_PROXY_SECRET: SECRET });
+  const env = mkEnv({ ADMIN_PASSWORD: '' });
   const anon = (p, h = {}) => worker.fetch(new Request(B + p, { headers: { 'x-test-anon': '1', ...h } }), env, ctx);
-  for (const p of ['/', '/radar', '/companies', '/companies?bu=automotive', '/radar-shell/', '/companies-dash.js', '/admin/radar']) {
+  for (const p of ['/radar', '/companies', '/companies?bu=automotive', '/robots.txt', '/admin/radar', '/admin/companies', '/admin/status.json']) {
     const r = await anon(p);
-    assert.equal(r.status, 401, p);
-    assert.match(r.headers.get('www-authenticate') ?? '', /realm="Fibers Radar"/, `${p}: one realm for the whole site`);
+    assert.equal(r.status, 200, p);
+    assert.equal(r.headers.get('www-authenticate'), null, `${p}: no sign-in box`);
+    assert.match(r.headers.get('x-robots-tag') ?? '', /noindex/, `${p}: still kept out of search engines`);
   }
-  assert.equal((await anon('/companies', { authorization: `Basic ${btoa('admin:wrong')}` })).status, 401);
-  assert.equal((await anon('/robots.txt')).status, 200);
-  assert.equal((await anon('/companies', { authorization: `Basic ${btoa('admin:pw')}` })).status, 200);
-  assert.equal((await anon('/admin/status.json', { 'x-dashboard-auth': SECRET })).status, 200);
-  assert.equal((await anon('/companies', { 'x-dashboard-auth': SECRET })).status, 200);
-  // No password set: closed, never open.
-  assert.equal((await worker.fetch(new Request(B + '/radar', { headers: { 'x-test-anon': '1' } }), mkEnv({ ADMIN_PASSWORD: '' }), ctx)).status, 503);
+  assert.equal((await anon('/')).status, 302);
+  const post = await worker.fetch(new Request(B + '/admin/companies/toggle', { method: 'POST', headers: { 'x-test-anon': '1', origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' }, body: 'id=1' }), env, ctx);
+  assert.equal(post.status, 403, 'a form from another site is refused');
 });
 
 test('compare: Indorama Ventures beside chosen competitors, a column each, with scores, SWOT and latest signals', async () => {

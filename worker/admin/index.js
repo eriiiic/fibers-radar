@@ -1,12 +1,12 @@
-// /admin: the radar's back office, password-protected (HTTP Basic, user name "admin", secret ADMIN_PASSWORD). The
-// shared admin kit gives the sign-in, the design and every radar page. Besides the radar, the site keeps one
+// /admin: the radar's back office, open without a password since 2026-11-25 (Eric's choice). The
+// shared admin kit gives the design and every radar page. Besides the radar, the site keeps one
 // list of its own: the customers and competitors of the Fibers business and their reports (worker/companies/).
 import {
   callPage, editionPage, editionSave, editionsPage, feedbackSave, focusSave, itemPage, promptSave, promptsPage, promptTest, radarJson, radarOverview, radarRun,
   radarSettingsPage, radarSettingsSave, radarStatusNeeds, radarStop, radarToggle, runProgress, runsPage, signalAdd, signalRetry, signalStatus, signalsPage,
   sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
 } from './radar.js';
-import { adminGate, isAdmin as kitIsAdmin } from '../admin-kit/index.js';
+import { isAdmin as kitIsAdmin, plainPage } from '../admin-kit/index.js';
 import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
 import { analysisPage, analysisProgress, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
@@ -37,8 +37,8 @@ const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-
 
 /** Handles every /admin request. */
 export async function adminRoute(request, env, url) {
-  const stop = await adminGate(request, env, { realm: REALM });
-  if (stop) return stop;
+  // No sign-in (Eric's choice, 2026-11-25); forms still have to come from this site (sameOrigin below).
+  if (!env.DB) return plainPage(503, 'Database not connected', 'Bind a Cloudflare D1 database as <b>DB</b> (see wrangler.jsonc).');
   const p = url.pathname.replace(/\/+$/, '') || '/admin';
   const v = viewOf(url);
 

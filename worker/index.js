@@ -3,15 +3,14 @@
 //   GET  /                      -> /radar
 //   GET  /radar, /radar/<trend>, /radar/edition/<week>, /radar/feed.xml   the radar's pages (worker/radar/public.js)
 //   GET  /companies, /companies/<slug>   customers and competitors: what their reports say (worker/companies/)
-//   *    /admin, /admin/*       the radar's back office (password: secret ADMIN_PASSWORD, user name "admin")
+//   *    /admin, /admin/*       the radar's back office (open: no password since 2026-11-25, Eric's choice)
 //   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition),
 //                               and once a month the refresh of the companies dashboard (worker/companies/refresh.js)
 //
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
-import { REALM, adminRoute, isAdmin } from './admin/index.js';
-import { adminGate } from './admin-kit/index.js';
+import { adminRoute } from './admin/index.js';
 import { radarRoute } from './radar/public.js';
 import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
@@ -39,16 +38,12 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
   const p = url.pathname;
   if (p === '/admin' || p.startsWith('/admin/')) return adminRoute(request, env, url);
-  // The whole site sits behind the admin password (Eric's choice, 2026-11-24): same sign-in as /admin, so the
-  // browser asks once. The dashboard still gets in with its secret header; only robots.txt and the icon stay open.
-  if (p !== '/robots.txt' && p !== '/favicon.svg') {
-    const stop = await adminGate(request, env, { realm: REALM, needsDb: false });
-    if (stop) return stop;
-  }
+  // No password anywhere (Eric's choice, 2026-11-25): the site and its admin are open. Pages stay out of search
+  // engines (X-Robots-Tag, robots.txt).
   if (p === '/') return new Response(null, { status: 302, headers: { location: '/radar' } });
   if (p === '/radar' || p.startsWith('/radar/') || p.startsWith('/radar-shell')) {
     await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));
-    const r = await radarRoute(request, env, url, url.searchParams.has('preview') && (await isAdmin(request, env)));
+    const r = await radarRoute(request, env, url, url.searchParams.has('preview'));
     if (r) return r;
   }
   if (p === '/companies' || p.startsWith('/companies/')) return companiesRoute(request, env, url);

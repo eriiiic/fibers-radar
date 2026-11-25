@@ -27,7 +27,7 @@ approval of each edition.
 
 | What | Where |
 | --- | --- |
-| `ADMIN_PASSWORD` (secret) | Password for `/admin`, user name `admin`. The admin stays closed until it is set. |
+| `ADMIN_PASSWORD` (secret) | No longer used: since 2026-11-25 the site and `/admin` are open without a password. |
 | D1 `fibers-radar` | Bound as `DB` in `wrangler.jsonc`. Tables are created on first use. |
 | Workers AI | Bound as `AI`. The daily budget is in `/admin/radar/settings` (1,000 neurons by default). |
 
