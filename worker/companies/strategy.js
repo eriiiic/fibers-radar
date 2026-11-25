@@ -12,6 +12,7 @@ import strategy from './strategy.json' with { type: 'json' };
 import why1 from './why-1.json' with { type: 'json' };
 import landscape3 from './landscape-3.json' with { type: 'json' };
 import customerFigures from './customer-figures.json' with { type: 'json' };
+import intel from './competitor-intel.json' with { type: 'json' };
 import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
 
 const KEY = 'co_seed_2';
@@ -137,6 +138,29 @@ export async function ensureStrategy(db) {
   if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(F).first().catch(() => null))) {
     const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(F)];
     for (const p of customerFigures.profiles ?? []) st.push(profileBySlug(db, p.slug, cleanProfile(p)));
+    for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
+  }
+  // The competitor review of November 2026: new profiles (never over an existing one), missing margins filled, and
+  // dated moves not already listed. Added once.
+  const I = 'co_intel_1';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(I).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(I)];
+    for (const p of intel.profiles ?? []) {
+      const c = cleanProfile(p);
+      st.push(profileBySlug(db, p.slug, c));
+      // A company that already had a profile with figures only (a customer that also competes) gets the reading.
+      const words = Object.fromEntries(['posture', 'headline', 'strengths', 'weaknesses', 'opportunities', 'threats'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && !c[k].length)).map((k) => [k, c[k]]));
+      if (words.headline) st.push(db.prepare(`UPDATE co_profiles SET data = json_patch(data, ?) WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?) AND json_extract(data, '$.headline') IS NULL`).bind(JSON.stringify(words), p.slug));
+    }
+    for (const f of intel.fills ?? []) {
+      const c = cleanProfile(f);
+      if (c.margin != null) st.push(db.prepare(`UPDATE co_profiles SET data = json_set(data, '$.margin', ?, '$.margin_label', ?), updated_at = datetime('now') WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?) AND json_extract(data, '$.margin') IS NULL`).bind(c.margin, c.margin_label, f.slug));
+    }
+    for (const m of intel.moves ?? []) {
+      const x = cleanMove(m);
+      if (!x.title || !x.url) continue;
+      st.push(db.prepare(`INSERT INTO co_moves (company_id, ${MCOLS.join(', ')}, added_by) SELECT id, ${MCOLS.map(() => '?').join(', ')}, 'claude' FROM co_companies WHERE slug = ? AND NOT EXISTS (SELECT 1 FROM co_moves WHERE url = ?)`).bind(...MCOLS.map((k) => x[k]), m.co, x.url));
+    }
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
   // Our per-unit figures came after the first version: added once to our saved profile if it has none.

@@ -1,0 +1,1616 @@
+{
+ "note": "Competitor review of 25 Nov 2026: public sources only.",
+ "profiles": [
+  {
+   "slug": "teijin",
+   "usd": 6.13,
+   "usd_label": "Group FY2026 revenue guidance JPY 920bn (USD at 150); fibre-only not retrieved",
+   "growth": -2.5,
+   "growth_label": "H1 FY2026 (Apr-Sep 2026) group revenue YoY",
+   "margin": 7.0,
+   "margin_label": "H1 FY2026 group adjusted operating margin (AOI JPY 30.8bn), calculated",
+   "posture": "retrench",
+   "headline": "Restores profit through restructuring and asset gains while revenue shrinks",
+   "strengths": [
+    "H1 FY2026 AOI +136% to JPY 30.8bn; guidance raised (Nov 2026)",
+    "Aramid franchise (segment figures not retrieved)"
+   ],
+   "weaknesses": [
+    "Revenue -2.5% in H1 FY2026",
+    "Profit relies on JPY 40.3bn non-recurring gains"
+   ],
+   "opportunities": [
+    "Restructuring and asset sales may open customers in industrial and automotive fibres",
+    "Higher-cost inventory to weigh on H2 FY2026"
+   ],
+   "threats": [
+    "Aramid supply to hybrid cord makers strengthens Korean rivals",
+    "Recovered profits could fund fibre reinvestment"
+   ]
+  },
+  {
+   "slug": "shenma-industrial",
+   "usd": null,
+   "usd_label": "Not retrieved",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null,
+   "posture": "defend",
+   "headline": "Integrated nylon 66 chain rides out the cycle on in-house process technology"
+  },
+  {
+   "slug": "zhejiang-hailide-new-material",
+   "usd": 0.74,
+   "usd_label": "Run-rate: H1 2026 revenue RMB 2.628bn x2 (USD at 7.1)",
+   "growth": -10.0,
+   "growth_label": "H1 2026 revenue YoY",
+   "margin": 11.3,
+   "margin_label": "H1 2026 net margin (no EBIT disclosed; gross margin 24.0%)",
+   "posture": "grow",
+   "headline": "Shifts polyester yarn and tyre cord to Vietnam while Chinese cord prices fall",
+   "strengths": [
+    "Industrial yarn gross margin 28.5% (+5.9 pts) in H1 2026",
+    "Vietnam phase 1 industrial yarn at full capacity"
+   ],
+   "weaknesses": [
+    "Revenue -10% in H1 2026",
+    "Tyre cord revenue -10.3%, gross margin -2.8 pts on competition and lower prices"
+   ],
+   "opportunities": [
+    "Chinese tyre cord price war is eroding its cord margins",
+    "Received US tariff refund, showing exposure to US trade policy"
+   ],
+   "threats": [
+    "18,000 t Vietnam high-performance tyre cord project nearing start-up",
+    "Vietnam base offers tariff-advantaged polyester yarn and cord into US and EU"
+   ]
+  },
+  {
+   "slug": "zhejiang-unifull-industrial-fibre",
+   "usd": 0.36,
+   "usd_label": "Run-rate: Jan-Sep 2026 revenue RMB 1,896.9m annualised (USD at 7.1)",
+   "growth": 7.5,
+   "growth_label": "Jan-Sep 2026 revenue YoY (Q3 +31.2%)",
+   "margin": 1.0,
+   "margin_label": "Jan-Sep 2026 operating profit / revenue, calculated",
+   "posture": "defend",
+   "headline": "Volume rebound in polyester industrial yarn with near-zero margins",
+   "strengths": [
+    "Q3 2026 revenue +31.2% YoY",
+    "Q3 2026 net profit +34.8%"
+   ],
+   "weaknesses": [
+    "9M 2026 operating margin about 1%",
+    "9M net profit -7.0%"
+   ],
+   "opportunities": [
+    "Thin margins limit capacity investment",
+    "Likely price-taker vulnerable to raw material swings"
+   ],
+   "threats": [
+    "Volume-led pricing in polyester industrial yarn and cord",
+    "Chinese overcapacity export pressure"
+   ]
+  },
+  {
+   "slug": "haiyang-technology",
+   "usd": 0.63,
+   "usd_label": "Run-rate: H1 2026 revenue RMB 2.221bn x2 (USD at 7.1)",
+   "growth": null,
+   "growth_label": null,
+   "margin": 2.9,
+   "margin_label": "Net margin H1 2026 (no EBIT disclosed), a proxy",
+   "posture": "grow",
+   "headline": "Recently listed nylon and polyester cord maker integrating into 80,000 t HMLS yarn",
+   "strengths": [
+    "9.73% share of China polyester tyre cord (2025)",
+    "Operating cash flow +107% in H1 2026"
+   ],
+   "weaknesses": [
+    "H1 2026 net profit down YoY; gross margin only 10.65%",
+    "Project spending above RMB 1.3bn"
+   ],
+   "opportunities": [
+    "Low margins could force discipline",
+    "International tyre majors still auditing; not yet qualified"
+   ],
+   "threats": [
+    "80,000 t polyester HMLS industrial yarn project completes Q1 2027",
+    "Qualification by global tyre majors would add low-cost cord supply"
+   ]
+  },
+  {
+   "slug": "formosa-taffeta",
+   "usd": 0.87,
+   "usd_label": "FY2025 revenue TWD 27,544m (USD at 31.5)",
+   "growth": -4.1,
+   "growth_label": "FY2025 revenue YoY",
+   "margin": 2.7,
+   "margin_label": "FY2025 operating margin (TTM Jun 2026: 2.0%)",
+   "posture": "retrench",
+   "headline": "Shrinking revenue and sub-3% margins across nylon, airbag and tyre cord",
+   "strengths": [
+    "Formosa Plastics group backing",
+    "Operating income improved to TWD 741.7m in FY2025 from TWD 660.6m"
+   ],
+   "weaknesses": [
+    "FY2025 revenue -4.1%; TTM Jun 2026 operating margin 2.0%",
+    "Feb 2026 monthly revenue -27.1% YoY"
+   ],
+   "opportunities": [
+    "Margin squeeze may limit airbag and cord investment",
+    "Possible share gains with Taiwanese and Asian airbag customers"
+   ],
+   "threats": [
+    "Integrated nylon 66 airbag fabric and tyre cord supplier competing on price",
+    "Group feedstock integration"
+   ]
+  },
+  {
+   "slug": "century-enka",
+   "usd": 0.25,
+   "usd_label": "Run-rate: H1 FY27 revenue Rs 1,113 crore x2 (USD at 88)",
+   "growth": 37.0,
+   "growth_label": "Q2 FY27 (Jul-Sep 2026) revenue YoY",
+   "margin": 5.9,
+   "margin_label": "Q2 FY27 EBITDA margin (EBITDA, not EBIT)",
+   "posture": "grow",
+   "headline": "Nylon cord revenue up on caprolactam prices; entering polyester tyre cord in Q4 FY27",
+   "strengths": [
+    "NTCF sales +37% to Rs 251 crore in Q2 FY27",
+    "Volume +13% to 20,162 t"
+   ],
+   "weaknesses": [
+    "Q2 FY27 PAT -17%; EBITDA margin 5.9%",
+    "Chinese imports hitting NTCF volumes and pricing"
+   ],
+   "opportunities": [
+    "Squeezed by Chinese imports and energy costs",
+    "New to polyester cord; qualification takes time"
+   ],
+   "threats": [
+    "Commercial polyester tyre cord fabric sales from Q4 FY27 (Jan-Mar 2027) in India",
+    "Pune and Bharuch expansions"
+   ]
+  },
+  {
+   "slug": "yantai-tayho-advanced-materials",
+   "usd": 0.58,
+   "usd_label": "Run-rate: Jan-Sep 2026 revenue RMB 3.11bn annualised (USD at 7.1)",
+   "growth": 13.9,
+   "growth_label": "Jan-Sep 2026 revenue YoY",
+   "margin": 2.6,
+   "margin_label": "Net margin 9M 2026 (no EBIT disclosed), a proxy",
+   "posture": "pivot",
+   "headline": "Aramid producer pivots to battery separator coatings while spandex lines retrofit",
+   "strengths": [
+    "9M 2026 revenue +13.9%, net profit +72.9%",
+    "Domestic aramid supplier"
+   ],
+   "weaknesses": [
+    "Recurring net profit a loss of RMB 21m in 9M 2026",
+    "Q3 2026 gross margin down to 15.7%"
+   ],
+   "opportunities": [
+    "Focus on separators diverts attention from mobility aramid",
+    "Cost barriers in separator adoption"
+   ],
+   "threats": [
+    "Low-cost Chinese aramid could enable Chinese hybrid tyre cord",
+    "Aramid supply to Chinese cord makers"
+   ]
+  },
+  {
+   "slug": "bekaert",
+   "usd": 4.22,
+   "usd_label": "Run-rate: Q1 2026 sales EUR 917m x4 (USD at 1.15)",
+   "growth": -7.0,
+   "growth_label": "Q1 2026 group sales YoY",
+   "margin": null,
+   "margin_label": "Underlying EBIT not retrieved",
+   "posture": "grow",
+   "headline": "Consolidates steel tyre cord by buying Bridgestone's Asian plants",
+   "strengths": [
+    "Acquired Bridgestone steel cord plants in Thailand and China (Apr 2026)",
+    "Rubber reinforcement volumes up in Asia and North America"
+   ],
+   "weaknesses": [
+    "Q1 2026 sales -7%; price-mix -EUR 30m",
+    "Weak Europe demand"
+   ],
+   "opportunities": [
+    "Steel cord focus, not a textile cord competitor; possible partner for combined reinforcement offers",
+    "Energy and raw material cost pressure (Middle East)"
+   ],
+   "threats": [
+    "Captures tyre maker outsourcing of reinforcement first",
+    "Competitive climate in tyre cord pricing"
+   ]
+  },
+  {
+   "slug": "hengli-petrochemical",
+   "usd": 28.1,
+   "usd_label": "Revenue RMB 151.07bn in nine months 2026, annualised",
+   "growth": -4.0,
+   "growth_label": "9M 2026 revenue YoY",
+   "margin": 6.8,
+   "margin_label": "Calculated 9M 2026 net profit/revenue proxy (RMB 10.26bn / 151.07bn); H1 2026 polyester gross margin 12.56%, PTA 3.60%",
+   "posture": "pivot",
+   "headline": "Refining-led profit doubles; polyester effort shifts to film, PBT and battery separators",
+   "strengths": [
+    "H1 2026 polyester new-materials gross margin 12.56% (Gelonghui, Nov 2026)",
+    "9M 2026 net profit RMB 10.26bn, up 104.2% (Gelonghui, Nov 2026)"
+   ],
+   "weaknesses": [
+    "PTA gross margin only 3.60% in H1 2026 (Gelonghui)",
+    "9M 2026 revenue down 4.0%"
+   ],
+   "opportunities": [
+    "Its investment focus is on films and separators, not textile yarn",
+    "Lower textile-fibre focus leaves room in specialty apparel yarn"
+   ],
+   "threats": [
+    "Integrated refinery-to-polyester cost position",
+    "Cash for buybacks and dividends signals financial strength for expansion"
+   ]
+  },
+  {
+   "slug": "jiangsu-eastern-shenghong",
+   "usd": 17.2,
+   "usd_label": "Revenue RMB 92.84bn in nine months 2026, annualised",
+   "growth": 0.74,
+   "growth_label": "9M 2026 revenue YoY; Q3 -26.65% on refinery shutdown",
+   "margin": 5.0,
+   "margin_label": "Calculated 9M 2026 net profit/revenue proxy (RMB 4.64bn / 92.84bn)",
+   "posture": "pivot",
+   "headline": "Refinery maintenance hit Q3, but September profit hit a record RMB 1.275bn; pushing new energy materials",
+   "strengths": [
+    "Record single-month profit of RMB 1.275bn in Sep 2026 after the refinery restart (The Paper)",
+    "Controlling shareholder added RMB 1.167bn of shares in three months (The Paper)"
+   ],
+   "weaknesses": [
+    "Q3 2026 net profit only RMB 0.143bn due to the refinery shutdown (Gelonghui)",
+    "Capital going to EVA/HEV/EnBA, not fibre"
+   ],
+   "opportunities": [
+    "New-energy materials focus may reduce attention on recycled and differentiated filament, where it competes with Indorama Ventures",
+    "Planned shutdowns show the exposure of single-site integration"
+   ],
+   "threats": [
+    "Integrated refinery-PX-PTA-filament chain",
+    "RMB 6.54bn capital injection to subsidiaries funds expansion"
+   ]
+  },
+  {
+   "slug": "rongsheng-petrochemical",
+   "usd": 36.0,
+   "usd_label": "Revenue RMB 193.60bn in nine months 2026, annualised",
+   "growth": -15.02,
+   "growth_label": "9M 2026 revenue YoY",
+   "margin": 4.1,
+   "margin_label": "Calculated 9M 2026 net profit/revenue proxy (RMB 8.02bn / 193.60bn); Q3 2026 gross margin 16.16%",
+   "posture": "pivot",
+   "headline": "Profit up 8x on refining spreads while revenue falls; big chemicals push with SABIC",
+   "strengths": [
+    "21.5 Mt/yr PTA plus 8.8 Mt/yr PX at Zhejiang Petrochemical (Gelonghui)",
+    "Q3 2026 gross margin 16.16%, up 4.83 points QoQ"
+   ],
+   "weaknesses": [
+    "9M 2026 revenue down 15.02%",
+    "5.3 Mt/yr bottle-chip capacity at negative margins in Sep 2026 (Gelonghui)"
+   ],
+   "opportunities": [
+    "Capital is going to EVA, POE and nylon 66, not textile fibre",
+    "Bottle-chip weakness shows the risk to integrated rivals of oversupply"
+   ],
+   "threats": [
+    "Supplies PX/PTA to Chinese fibre peers, including Tongkun (equity stake), lowering their cost",
+    "SABIC partnership strengthens its global reach"
+   ]
+  },
+  {
+   "slug": "billion-industrial-holdings",
+   "usd": 2.5,
+   "usd_label": "FY2025 revenue RMB 18.05bn, -12.5% (USD at assumed 7.18)",
+   "growth": 34.0,
+   "growth_label": "H1 2026 revenue YoY, calculated (RMB 12.71bn vs 9.49bn)",
+   "margin": 7.7,
+   "margin_label": "Calculated H1 2026 net profit/revenue proxy (RMB 0.985bn / 12.71bn)",
+   "posture": "defend",
+   "headline": "Filament specialist rebounds: H1 2026 profit +161.6% after a weak 2025",
+   "strengths": [
+    "H1 2026 profit RMB 0.985bn, up 161.6% (Sina; PChome, Aug 2026)",
+    "Revenue rebounded to RMB 12.71bn in H1 2026"
+   ],
+   "weaknesses": [
+    "FY2025 revenue down 12.5% with lower volumes and value (Stockstar, Mar 2026)",
+    "Much smaller than integrated rivals"
+   ],
+   "opportunities": [
+    "2025 showed volatility, so it is vulnerable when spreads compress",
+    "No overseas plant found, so it relies on China export"
+   ],
+   "threats": [
+    "Differentiated filament offers for apparel compete directly with Indorama Ventures Lifestyle",
+    "Restored profitability funds product upgrades"
+   ]
+  },
+  {
+   "slug": "nan-ya-plastics",
+   "usd": null,
+   "usd_label": "Revenue not retrieved",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null,
+   "posture": "pivot",
+   "headline": "Record 2026 profit from electronics materials; polyester now minority"
+  },
+  {
+   "slug": "hyosung-tnc",
+   "usd": null,
+   "usd_label": "FY2025 revenue not retrieved; Q3 2026 sales KRW 2,133.1bn",
+   "growth": 6.1,
+   "growth_label": "Q3 2026 sales YoY (preliminary)",
+   "margin": 5.2,
+   "margin_label": "Calculated Q3 2026 operating profit/sales (KRW 110.2bn / 2,133.1bn)",
+   "posture": "pivot",
+   "headline": "Q3 2026 operating profit nearly doubles; betting on bio-spandex and Vietnam"
+  },
+  {
+   "slug": "alpek",
+   "usd": 5.7,
+   "usd_label": "9M 2026 group revenue MXN 104.8bn = approx. USD 5.7bn (calc. at ~MXN 18.5/USD); FY2025 and polyester-only figures not retrieved",
+   "growth": 6.0,
+   "growth_label": "9M 2026 group revenue +6% y/y (Q3 2026 +21%)",
+   "margin": 14.5,
+   "margin_label": "Group EBITDA margin 9M 2026 (calculated)",
+   "posture": "retrench",
+   "headline": "Closing US rPET and PET sites while enjoying a 2026 PET margin windfall",
+   "strengths": [
+    "2026 comparable EBITDA guidance raised to USD 990m from USD 750-800m",
+    "Scale: 4.6 Mt production volume guidance for 2026"
+   ],
+   "weaknesses": [
+    "Leverage reached 4.4x after weak 2025",
+    "Closed several US recycling/PET sites in 2025-2026, conceding rPET position"
+   ],
+   "opportunities": [
+    "Alpek's rPET exits (Reading PA, second US recycling plant) open recycled-feedstock and customer share in North America",
+    "Management expects PET margins to moderate, which may restrain Alpek fibre pricing aggression"
+   ],
+   "threats": [
+    "Windfall cash in 2026 could fund renewed polyester investment in the Americas",
+    "Integrated PTA/PET/PSF footprint in Mexico and US competes with Indorama Ventures' Americas fibre business"
+   ]
+  },
+  {
+   "slug": "filatex-india",
+   "usd": 0.48,
+   "usd_label": "FY26 (to Mar 2026) revenue ~INR 4,160 crore = approx. USD 0.48bn (calc. at INR 87/USD)",
+   "growth": 21.2,
+   "growth_label": "Q2 FY27 (Sep 2026 qtr, standalone) revenue +21.2% y/y; H1 FY27 +15.3%",
+   "margin": 7.0,
+   "margin_label": "EBITDA margin only: Q2 FY27 6.98% (H1 6.90%); EBIT not available",
+   "posture": "grow",
+   "headline": "Low-cost Indian PFY maker adding 55 kt yarn and a 26.75 kt textile-to-textile recycling plant",
+   "strengths": [
+    "FY26 PAT ~INR 184 crore, +37%",
+    "Recycled yarn trials with American & Efird and Decathlon"
+   ],
+   "weaknesses": [
+    "EBITDA margin squeezed to 6.98% (-129 bp) in Q2 FY27",
+    "Sales volume fell 8.3% y/y in Q2 FY27; growth is price-led"
+   ],
+   "opportunities": [
+    "Thin margins limit Filatex's ability to undercut Indorama Ventures on premium specialty yarns",
+    "Textile-to-textile recycling is unproven at scale; Indorama Ventures can lead on certified recycled supply"
+   ],
+   "threats": [
+    "Ecosis 26,750 tpa textile-to-textile plant (Dec qtr 2026) targets the same global brands",
+    "55,000 tpa new PFY capacity plus renewables to 55% of power lowers cost and carbon footprint"
+   ]
+  },
+  {
+   "slug": "ganesha-ecosphere",
+   "usd": 0.117,
+   "usd_label": "FY26 (to Mar 2026) revenue INR 1,014 crore = approx. USD 0.12bn (calc. at INR 87/USD)",
+   "growth": 36.3,
+   "growth_label": "Q2 FY27 consolidated revenue +36.3% y/y (INR 512.96 crore); H1 FY27 +33.7% (calc.)",
+   "margin": 11.8,
+   "margin_label": "EBITDA margin only: Q2 FY27 consolidated 11.8% (standalone 7.7%); EBIT not available",
+   "posture": "grow",
+   "headline": "India's largest rPET fibre recycler back to strong growth, pivoting to brownfield expansion",
+   "strengths": [
+    "Q2 FY27 EBITDA up 172% to INR 60.7 crore, margin 11.8%",
+    "Profit turnaround: Q2 PAT INR 28.1 crore vs loss"
+   ],
+   "weaknesses": [
+    "FY26 revenue grew only 3%",
+    "Dropped Odisha greenfield project, scaling back expansion ambition"
+   ],
+   "opportunities": [
+    "Smaller scale (about USD 0.12bn revenue) leaves global brand recycled programmes open to Indorama Ventures",
+    "Brownfield-only focus caps capacity additions"
+   ],
+   "threats": [
+    "Fast growth in recycled PSF and rPET in India, Indorama Ventures' key Asian market",
+    "Strong margins in recycled fibre can fund pricing competition"
+   ]
+  },
+  {
+   "slug": "bombay-dyeing",
+   "usd": null,
+   "usd_label": "FY26 revenue slipped 9% (headline); absolute figure and polyester segment not retrieved",
+   "growth": 8.7,
+   "growth_label": "Q1 FY27 (Jun 2026 qtr) group revenue +8.7% to INR 410.8 crore (headline); Q2 FY27 revenue INR 644 crore, y/y not given",
+   "margin": null,
+   "margin_label": null,
+   "posture": "pivot",
+   "headline": "Wadia group's PSF business is a minor, loss-prone part of a real-estate and retail-led group",
+   "strengths": [
+    "Q2 FY27 net profit INR 12.93 crore on revenue INR 644 crore",
+    "Established Indian PSF presence (Patalganga)"
+   ],
+   "weaknesses": [
+    "FY26 revenue -9%, profit -94%",
+    "Q3 and Q4 FY26 consolidated losses (~INR 10 crore each)"
+   ],
+   "opportunities": [
+    "Weak polyester economics could lead to a PSF exit or asset sale",
+    "Customers may seek more reliable PSF supply"
+   ],
+   "threats": [
+    "Group real-estate cash can subsidise PSF pricing in India",
+    "Limited; low threat"
+   ]
+  },
+  {
+   "slug": "asia-pacific-fibers",
+   "usd": null,
+   "usd_label": "Not retrieved; press reports sales plunged 80% (headline, date unclear)",
+   "growth": null,
+   "growth_label": null,
+   "margin": null,
+   "margin_label": null,
+   "posture": "retrench",
+   "headline": "Indonesian polyester maker shut Karawang and is seeking state-backed debt restructuring",
+   "strengths": [
+    "Remaining Indonesian polyester fibre/yarn base",
+    "Government engagement on restructuring and textile stimulus"
+   ],
+   "weaknesses": [
+    "Permanent closure of Karawang chemical and fibre plant",
+    "Debt distress, PKPU suit from its own shareholder"
+   ],
+   "opportunities": [
+    "Indonesian customers losing APF supply, where Indorama Ventures has local operations",
+    "Possible distressed asset sales"
+   ],
+   "threats": [
+    "State-backed restructuring could revive a low-cost rival",
+    "Rp101 trillion textile stimulus could support distressed producers"
+   ]
+  },
+  {
+   "slug": "sanathan-textiles",
+   "usd": 0.438,
+   "usd_label": "FY26 (to Mar 2026) revenue INR 3,811.18 crore = approx. USD 0.44bn (calc. at INR 87/USD)",
+   "growth": 120.5,
+   "growth_label": "Q2 FY27 consolidated revenue +120.5% y/y to INR 1,804 crore",
+   "margin": 6.5,
+   "margin_label": "Q2 FY27 EBIT ~6.5% (calc.: EBITDA ex other income INR 154.7 crore less depreciation INR 36.6 crore); EBITDA margin 8.6%",
+   "posture": "grow",
+   "headline": "Punjab mega-plant doubles revenue; fastest-growing polyester yarn rival in India",
+   "strengths": [
+    "Punjab Phase 1 of 255,500 MTPA commissioned; group 488,250 MTPA",
+    "EBITDA margin up to 8.6% with PAT +204% y/y"
+   ],
+   "weaknesses": [
+    "FY26 PAT fell ~52% on ramp-up costs",
+    "Finance cost INR 42 crore per quarter on long-term debt of INR 1,285 crore"
+   ],
+   "opportunities": [
+    "Ramp-up execution risk on Phase 2",
+    "Commodity-heavy mix leaves specialty and recycled yarn space to Indorama Ventures"
+   ],
+   "threats": [
+    "91,250 MTPA Phase 2 adds more north-India yarn supply",
+    "FY27 EBITDA target INR 520-550 crore signals price-competitive volume push"
+   ]
+  },
+  {
+   "slug": "century-synthetic-fiber",
+   "usd": 0.052,
+   "usd_label": "FY2025 revenue VND 1,353.0bn = approx. USD 0.05bn (calc. at VND 26,000/USD)",
+   "growth": 26.7,
+   "growth_label": "Latest 2026 quarter revenue +26.7% y/y (headline); TTM to Sep 2026 +2.1%",
+   "margin": 6.7,
+   "margin_label": "TTM to 30 Sep 2026 operating margin 6.66% (FY2025: 15.3%)",
+   "posture": "grow",
+   "headline": "Vietnamese recycled-yarn supplier to Nike/Adidas chain stretched by new Unitex plant",
+   "strengths": [
+    "Unitex plant raises capacity 1.5x",
+    "Recycled fibre focus aligned with sportswear brands"
+   ],
+   "weaknesses": [
+    "Three consecutive quarterly losses; TTM net loss VND 99bn",
+    "Interest burden from Unitex investment"
+   ],
+   "opportunities": [
+    "Financial strain may open Vietnamese brand-supplier share",
+    "Small scale versus Indorama Ventures' recycled yarn capacity"
+   ],
+   "threats": [
+    "Local recycled yarn for Vietnam's sportswear export base",
+    "Targeting ~38% profit growth with recycled fibre bet"
+   ]
+  },
+  {
+   "slug": "aquafil",
+   "usd": 0.46,
+   "usd_label": "9M 2026 revenue EUR 399.2m = approx. USD 0.46bn (calc. at 1.15); FY2025 revenue fell (headline), figure not retrieved",
+   "growth": -0.7,
+   "growth_label": "9M 2026 revenue about -0.7% y/y; Q3 2026 about +7.4% (assignment of the two figures inferred)",
+   "margin": 4.5,
+   "margin_label": "9M 2026 EBIT EUR 17.9m / EUR 399.2m = 4.5% (calc.); EBITDA margin 14.5%",
+   "posture": "defend",
+   "headline": "ECONYL nylon recycler repairing profits and debt without volume growth",
+   "strengths": [
+    "ECONYL regenerated nylon brand; EBITDA margin 14.5% in 9M 2026",
+    "Net financial position cut to EUR 201.8m from 227.1m"
+   ],
+   "weaknesses": [
+    "Flat volumes (+0.1% 9M 2026)",
+    "Thin net profit EUR 3.3m in 9M 2026"
+   ],
+   "opportunities": [
+    "Flat demand in nylon 6 apparel yarn limits Aquafil investment",
+    "Indorama Ventures can offer recycled nylon/polyester alternatives to brands"
+   ],
+   "threats": [
+    "Leading brand in recycled nylon, a lifestyle segment Indorama Ventures targets",
+    "Carpet collection (Planet Recycling) secures feedstock"
+   ]
+  },
+  {
+   "slug": "ibrahim-fibres",
+   "usd": 0.291,
+   "usd_label": "9M 2026 sales PKR 81.78bn = approx. USD 0.29bn (calc. at PKR 281/USD); FY2025 not retrieved",
+   "growth": 12.2,
+   "growth_label": "Q3 2026 (to 30 Sep) sales +12.2% y/y; 9M 2026 +4.5%",
+   "margin": 3.8,
+   "margin_label": "Pre-tax margin Q3 2026 (calculated, no EBIT disclosed), a proxy",
+   "posture": "defend",
+   "headline": "Pakistan's dominant PSF maker returning to quarterly profit after a loss-making half",
+   "strengths": [
+    "Q3 2026 PAT PKR 632m vs 152m",
+    "Scale in Pakistan PSF (sales PKR 82bn in 9M)"
+   ],
+   "weaknesses": [
+    "9M 2026 loss after tax PKR 271m vs profit PKR 1.59bn",
+    "No dividend declared"
+   ],
+   "opportunities": [
+    "Pakistan PSF imports where Ibrahim is uncompetitive",
+    "Weak profitability limits Ibrahim's export push"
+   ],
+   "threats": [
+    "Protected home market for PSF",
+    "Q3 recovery may restore export capacity"
+   ]
+  },
+  {
+   "slug": "global-nonwovens",
+   "usd": 0.1,
+   "usd_label": "Run-rate est.: Jindal Poly Films nonwoven segment Q2 FY27 Rs 226.18 crore x4, assumed FX",
+   "growth": 31.0,
+   "growth_label": "Nonwoven segment Q2 FY27 (Jul-Sep 2026) y/y; company revenue +27%",
+   "margin": 15.5,
+   "margin_label": "Calc. nonwoven segment result before finance cost and tax / segment revenue, Q2 FY27",
+   "posture": "grow",
+   "headline": "Indian spunbond arm grows 31% and carries a loss-making films parent",
+   "strengths": [
+    "Nonwoven segment revenue +31% and segment result Rs 35.09 crore in Q2 FY27",
+    "Segment margin about 15.5% (calc.)"
+   ],
+   "weaknesses": [
+    "Parent Jindal Poly Films net loss Rs 86.17 crore in Q2 FY27",
+    "Restructuring scheme with Global Non Woven withdrawn 10 Apr 2026"
+   ],
+   "opportunities": [
+    "Fast-growing Indian hygiene market creates fibre and spunbond supply openings",
+    "Parent losses may favour outsourcing or partnering over capex"
+   ],
+   "threats": [
+    "Competes with Indorama Ventures spunbond in Indian hygiene",
+    "Strong segment margins may fund local capacity additions"
+   ]
+  },
+  {
+   "slug": "xiamen-yanjan-new-material",
+   "usd": 0.25,
+   "usd_label": "Run-rate est.: 9M 2026 revenue CNY 1,355m annualised, assumed FX",
+   "growth": 4.63,
+   "growth_label": "9M 2026 y/y; Q3 2026 +2.50%",
+   "margin": 5.1,
+   "margin_label": "Calc. 9M 2026 operating profit (营业利润) / revenue",
+   "posture": "grow",
+   "headline": "Topsheet and ADL maker lifts profit 80% and builds new lines",
+   "strengths": [
+    "9M 2026 operating profit CNY 69.5m (+45%) and gross margin up to about 18.6% (calc.)",
+    "Construction-in-progress +47.72% on new production lines"
+   ],
+   "weaknesses": [
+    "Q3 2026 revenue growth only +2.5%",
+    "FX losses from RMB appreciation raised financial expenses 37%"
+   ],
+   "opportunities": [
+    "New lines need staple fibre and bico inputs",
+    "Export-oriented hygiene materials business"
+   ],
+   "threats": [
+    "Added Chinese hygiene materials capacity",
+    "Cited trade-related investigation adds policy uncertainty"
+   ]
+  },
+  {
+   "slug": "nbond-nonwovens",
+   "usd": 0.46,
+   "usd_label": "Run-rate est.: 9M 2026 revenue CNY 2,466m annualised, assumed FX",
+   "growth": 21.95,
+   "growth_label": "9M 2026 y/y; Q3 2026 +33.76%",
+   "margin": 2.9,
+   "margin_label": "Net margin 9M 2026 (no EBIT disclosed), a proxy",
+   "posture": "grow",
+   "headline": "Spunlace wipes leader buys volume: revenue +22%, profit -29%",
+   "strengths": [
+    "9M 2026 revenue +22%, Q3 +34%",
+    "Scale in spunlace and wipes"
+   ],
+   "weaknesses": [
+    "9M net profit -29.44%, Q3 -51.61%",
+    "Receivables +36.96%"
+   ],
+   "opportunities": [
+    "Rapid volume growth raises staple fibre demand",
+    "Margin squeeze increases interest in lower-cost inputs"
+   ],
+   "threats": [
+    "Aggressive pricing in wipes pressures the whole chain",
+    "Margin pressure may drive tougher fibre price negotiations"
+   ]
+  },
+  {
+   "slug": "anhui-jinchun-nonwoven",
+   "usd": 0.18,
+   "usd_label": "Run-rate est.: H1 2026 revenue CNY 645m x2, assumed FX",
+   "growth": 20.31,
+   "growth_label": "H1 2026 y/y (Q3 not obtained)",
+   "margin": 4.9,
+   "margin_label": "Net margin H1 2026 (calculated, no EBIT disclosed), a proxy",
+   "posture": "grow",
+   "headline": "Spunlace maker integrates into ES bico fibre and sells it externally",
+   "strengths": [
+    "Utilisation up to 93.9% from 80.7% in H1 2026",
+    "ES bicomponent fibre revenue CNY 130m, +120.85%"
+   ],
+   "weaknesses": [
+    "ES fibre gross margin only 10.49%",
+    "High overseas customer concentration and receivables risk (company-flagged)"
+   ],
+   "opportunities": [
+    "Low ES fibre margins limit its ability to undercut on price",
+    "Nonwoven growth still needs PET staple inputs"
+   ],
+   "threats": [
+    "Direct competitor to Indorama Ventures bicomponent staple fibre via external ES sales",
+    "Backward integration removes a potential bico customer"
+   ]
+  },
+  {
+   "slug": "thrace-group",
+   "usd": 0.47,
+   "usd_label": "Run-rate est.: Q1 2026 turnover EUR 100.3m x4, assumed FX; FY2025 not obtained",
+   "growth": 4.0,
+   "growth_label": "Q1 2026 turnover y/y; H1 2026 EBITDA +57.1% (title only)",
+   "margin": 7.7,
+   "margin_label": "Calc. Q1 2026 group EBIT margin",
+   "posture": "grow",
+   "headline": "Greek technical fabrics and packaging group rebounds and makes an acquisition",
+   "strengths": [
+    "Q1 2026 EBITDA +64.9%, EBIT EUR 7.7m",
+    "Technical Textiles EBITDA +38.8%"
+   ],
+   "weaknesses": [
+    "Net debt up to EUR 71.1m",
+    "Growth driven mainly by packaging, not nonwovens"
+   ],
+   "opportunities": [
+    "Acquisitive posture may add nonwoven capacity needing fibre",
+    "Better profitability supports investment"
+   ],
+   "threats": [
+    "Competes in spunbond and technical nonwovens",
+    "Unnamed acquisition could expand overlapping capacity"
+   ]
+  }
+ ],
+ "fills": [
+  {
+   "slug": "tongkun-group",
+   "margin": 8.1,
+   "margin_label": "Net margin 9M 2026 (calculated, no operating margin disclosed), a proxy"
+  },
+  {
+   "slug": "xin-fengming-group",
+   "margin": 4.0,
+   "margin_label": "Net margin 9M 2026 (calculated, no operating margin disclosed), a proxy"
+  },
+  {
+   "slug": "hengyi-petrochemical",
+   "margin": 7.4,
+   "margin_label": "Net margin 9M 2026 (calculated, no operating margin disclosed), a proxy"
+  },
+  {
+   "slug": "unifi",
+   "margin": 4.8,
+   "margin_label": "Adjusted EBITDA margin Q1 FY2027 (calculated); operating margin about 0%"
+  },
+  {
+   "slug": "kimberly-clark",
+   "margin": 17.3,
+   "margin_label": "Adjusted operating margin 9M 2026 (calculated)"
+  }
+ ],
+ "moves": [
+  {
+   "co": "toray",
+   "date": "2026-05-14",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "FY to Mar 2026: F&T revenue +4.0%, core OI +6.0%; automotive industrial demand weaker",
+   "means": "Toray is defending margins rather than chasing volume",
+   "url": "https://www.indianchemicalnews.com/general/toray-reports-modest-revenue-growth-as-profits-diverge-across-businesses-in-fy-2026-30413"
+  },
+  {
+   "co": "bridgestone",
+   "date": "2026-04-30",
+   "kind": "exit",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Steel cord plants in Thailand and China sold to Bekaert (closed end-April 2026)",
+   "means": "Tyre makers are outsourcing reinforcement manufacture",
+   "url": "https://www.european-rubber-journal.com/article/2099188/bekaert-sales-decline-as-rubber-reinforcement-volumes-grow-in-asia-north-america"
+  },
+  {
+   "co": "bridgestone",
+   "date": "2026-11-16",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026 Europe: replacement +4% vs market -1%, OE -14%",
+   "means": "Cord demand in Europe tilts to replacement",
+   "url": "https://www.tyrepress.com/2026/11/bridgestone-grows-european-replacement-tyre-sales-as-oe-volumes-fall/"
+  },
+  {
+   "co": "hyosung-advanced-materials",
+   "date": "2026-04-06",
+   "kind": "deal",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Steel cord sale scrapped; says Umicore JV unaffected",
+   "means": "Keeps steel cord, retains full reinforcement range",
+   "url": "https://www.koreatimes.co.kr/business/companies/20260406/hs-hyosung-confident-scrapped-steel-cord-deal-wont-hurt-umicore-joint-venture"
+  },
+  {
+   "co": "hyosung-advanced-materials",
+   "date": "2026-11-02",
+   "kind": "pricing",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026 tyre cord prices +3% QoQ, OP KRW 49.7bn at 9.6% margin",
+   "means": "Market leader still passing on costs",
+   "url": "https://stockhub.kr/en/news/news_751a89f47879"
+  },
+  {
+   "co": "hyosung-advanced-materials",
+   "date": "2026-11-16",
+   "kind": "capacity",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Carbon fibre 14,000 t to 24,000 t by 2028 incl. Vietnam",
+   "means": "Capital going to carbon fibre, not cord",
+   "url": "https://ceoscoredaily.com/page/view/2026111613013087882"
+  },
+  {
+   "co": "kordsa",
+   "date": "2026-01-01",
+   "kind": "cost",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Indo Kordsa flood (Mar 2025) insurance: USD 5m recognised Q1 2026, USD 25m total",
+   "means": "Indonesia plant recovery from flood",
+   "url": "https://www.foreks.com/haber/detay/6ae0e260422c786f3f7ab0ec/PICNEWS/tr/kordsa-bilancosu-aciklandi-satis-gelirleri-yuzde-22-7-artti-27-10-26/"
+  },
+  {
+   "co": "kordsa",
+   "date": "2026-09-30",
+   "kind": "deal",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Bonus issue registered 15 Sep; 100% rights issue filed with CMB 30 Sep 2026",
+   "means": "Deleveraging, limits growth capex",
+   "url": "https://www.foreks.com/haber/detay/6ae0e260422c786f3f7ab0ec/PICNEWS/tr/kordsa-bilancosu-aciklandi-satis-gelirleri-yuzde-22-7-artti-27-10-26/"
+  },
+  {
+   "co": "kordsa",
+   "date": "2026-10-27",
+   "kind": "pivot",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026: composites +33%, rubber reinforcement -6%",
+   "means": "Mix moving away from cord",
+   "url": "https://www.foreks.com/haber/detay/6ae0e260422c786f3f7ab0ec/PICNEWS/tr/kordsa-bilancosu-aciklandi-satis-gelirleri-yuzde-22-7-artti-27-10-26/"
+  },
+  {
+   "co": "kolon-industries",
+   "date": "2026-11-11",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026: revenue KRW 1.27tn +9.8%, OP +66%; tyre cord sales to majors up",
+   "means": "Korean cord demand firm",
+   "url": "https://biz.heraldcorp.com/article/10934183"
+  },
+  {
+   "co": "srf",
+   "date": "2026-10-22",
+   "kind": "pivot",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Board approves Rs 600 crore, 12,000 t battery aluminium foil plant (Phase I Sep 2028)",
+   "means": "Growth capex outside textiles",
+   "url": "https://www.indianchemicalnews.com/chemical/srf-q2-profit-jumps-31-to-rs-509-crore-revenue-35-32367"
+  },
+  {
+   "co": "srf",
+   "date": "2026-10-22",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q2 FY27 TT revenue +25%, operating profit +71%",
+   "means": "Indian cord demand healthy",
+   "url": "https://www.indianchemicalnews.com/chemical/srf-q2-profit-jumps-31-to-rs-509-crore-revenue-35-32367"
+  },
+  {
+   "co": "teijin",
+   "date": "2026-11-20",
+   "kind": "cost",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "H1 FY2026: AOI JPY 30.8bn, non-recurring gains JPY 40.3bn, guidance raised",
+   "means": "Restructuring-led recovery",
+   "url": "https://quartr.com/events/teijin-limited-3401-q2-2027_FeKIq1v8"
+  },
+  {
+   "co": "shenma-industrial",
+   "date": "2026-07-13",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "H1 2026 net profit pre-announced about RMB 66m",
+   "means": "Profitable but thin",
+   "url": "https://stock.10jqka.com.cn/20260713/c678144206.shtml"
+  },
+  {
+   "co": "asahi-kasei",
+   "date": "2026-01-29",
+   "kind": "pivot",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Launched PFAS-free PA66 for low-friction, high-load use",
+   "means": "Material innovation in PA66 (resin)",
+   "url": "https://www.asahi-kasei.com/news/2026/e260129"
+  },
+  {
+   "co": "zhejiang-hailide-new-material",
+   "date": "2026-10-23",
+   "kind": "relocation",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Vietnam 18,000 t tyre cord project in equipment installation; phase 2 expanding",
+   "means": "More low-cost cord outside China",
+   "url": "https://data.eastmoney.com/report/info/AP202610231830848244.html"
+  },
+  {
+   "co": "zhejiang-hailide-new-material",
+   "date": "2026-10-23",
+   "kind": "pricing",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "H1 2026 tyre cord gross margin -2.8 pts on competition and lower prices",
+   "means": "Cord price pressure in China",
+   "url": "https://data.eastmoney.com/report/info/AP202610231830848244.html"
+  },
+  {
+   "co": "zhejiang-unifull-industrial-fibre",
+   "date": "2026-10-27",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026 revenue +31.2%, 9M +7.5%; 9M operating profit RMB 18.2m",
+   "means": "Volume up, margins near zero",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622077.PDF"
+  },
+  {
+   "co": "haiyang-technology",
+   "date": "2026-04-30",
+   "kind": "capacity",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "IPO project changed to 80,000 t polyester HMLS industrial yarn (RMB 548m), full completion Q1 2027",
+   "means": "Adds Chinese HMLS yarn and cord capacity",
+   "url": "https://news.10jqka.com.cn/20260904/c679581391.shtml"
+  },
+  {
+   "co": "formosa-taffeta",
+   "date": "2026-05-01",
+   "kind": "demand",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "May 2026 revenue TWD 2.498bn, +5.6% YoY (Feb -27.1%)",
+   "means": "Volatile demand",
+   "url": "https://aeo.washinmura.jp/ai/%E7%A6%8F%E6%87%8B/en/news/2026-05-01-%E7%A6%8F%E6%87%8B-2026-05-%E6%9C%88%E7%87%9F%E6%94%B6-24-98%E5%84%84-%E5%B9%B4%E5%A2%9E-5-6"
+  },
+  {
+   "co": "century-enka",
+   "date": "2026-10-31",
+   "kind": "capacity",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "PTCF commercial sales from Q4 FY27; hybrid-power capacity savings from Q4 FY27",
+   "means": "New polyester cord entrant in India",
+   "url": "https://www.multibagg.ai/market-pulse/articles/century-enka-q2-margin-pressure-concall-cmvvyl38f00u52klz8ebrzvgq"
+  },
+  {
+   "co": "century-enka",
+   "date": "2026-10-31",
+   "kind": "pricing",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Chinese imports pressure NTCF volumes; realisations up on caprolactam",
+   "means": "Indian nylon cord price pressure",
+   "url": "https://www.multibagg.ai/market-pulse/articles/century-enka-q2-margin-pressure-concall-cmvvyl38f00u52klz8ebrzvgq"
+  },
+  {
+   "co": "yantai-tayho-advanced-materials",
+   "date": "2026-10-28",
+   "kind": "pivot",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Aramid-coated separator commercialization; spandex retrofit through end-2026",
+   "means": "Moving beyond fibres",
+   "url": "https://m.gelonghui.com/news/5336562"
+  },
+  {
+   "co": "bekaert",
+   "date": "2026-04-30",
+   "kind": "deal",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Completed acquisition of Bridgestone steel cord plants in Thailand and China",
+   "means": "Steel cord consolidation",
+   "url": "https://www.european-rubber-journal.com/article/2099188/bekaert-sales-decline-as-rubber-reinforcement-volumes-grow-in-asia-north-america"
+  },
+  {
+   "co": "bekaert",
+   "date": "2026-05-13",
+   "kind": "exit",
+   "unit": "automotive",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Latin America disposals cut Q1 sales by EUR 31m",
+   "means": "Portfolio pruning",
+   "url": "https://www.european-rubber-journal.com/article/2099188/bekaert-sales-decline-as-rubber-reinforcement-volumes-grow-in-asia-north-america"
+  },
+  {
+   "co": "tongkun-group",
+   "date": "2026-02-26",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Filament cycle called a bottom reversal; Tongkun 2025 profit +60%+",
+   "means": "Chinese filament pricing power returning",
+   "url": "https://finance.sina.com.cn/stock/wbstock/2026-02-26/doc-inhpcusf0517211.shtml"
+  },
+  {
+   "co": "tongkun-group",
+   "date": "2026-05-01",
+   "kind": "pricing",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Analysts: filament industry anti-involution taking effect, Q1 2026 profit up sharply",
+   "means": "Output discipline lifting spreads",
+   "url": "https://finance.sina.com.cn/wm/2026-05-01/doc-inhwkimh5639677.shtml"
+  },
+  {
+   "co": "tongkun-group",
+   "date": "2026-10-30",
+   "kind": "pricing",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "9M 2026 revenue +26.76%, net profit +345.66%; Q3 revenue +40.83%",
+   "means": "Margin recovery in Chinese filament",
+   "url": "https://www.sohu.com/a/1094970833_114984"
+  },
+  {
+   "co": "xin-fengming-group",
+   "date": "2025-12-13",
+   "kind": "relocation",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Outbound investment announcement for Egypt functional fibre project",
+   "means": "First overseas polyester plant",
+   "url": "http://static.cninfo.com.cn/finalpage/2025-12-13/1224874713.PDF"
+  },
+  {
+   "co": "xin-fengming-group",
+   "date": "2026-01-29",
+   "kind": "capacity",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Signed Egypt land-use contract for 360 kt/yr functional fibre project, RMB 1.978bn",
+   "means": "Egypt plant moves to execution",
+   "url": "http://finance.sina.com.cn/stock/aigc/tzxm/2026-01-29/doc-inhiympy5217023.shtml"
+  },
+  {
+   "co": "xin-fengming-group",
+   "date": "2026-10-28",
+   "kind": "pricing",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "9M 2026 revenue +25.97%, net profit +200.65%; Q3 profit +630.62%",
+   "means": "Filament spreads restored",
+   "url": "https://www.thepaper.cn/newsDetail_forward_34357300"
+  },
+  {
+   "co": "hengyi-petrochemical",
+   "date": "2026-10-25",
+   "kind": "capacity",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Brunei Phase 2 under construction, +12 Mt/yr, completion end-2028",
+   "means": "Long-run feedstock cost advantage",
+   "url": "https://finance.sina.cn/2026-10-25/detail-iniwmxst3045964.d.html"
+  },
+  {
+   "co": "hengyi-petrochemical",
+   "date": "2026-10-25",
+   "kind": "capacity",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Waste-textile recycling and PA6 direct-spinning projects under construction",
+   "means": "Entering recycled textile fibre",
+   "url": "https://finance.sina.cn/2026-10-25/detail-iniwmxst3045964.d.html"
+  },
+  {
+   "co": "rongsheng-petrochemical",
+   "date": "2026-11-20",
+   "kind": "deal",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Controlling shareholder plans up to RMB 2bn share purchase",
+   "means": "Confidence signal",
+   "url": "https://m.21jingji.com/article/20261120/herald/779a3c87de1ba6aa7974816fbaab0b8c.html"
+  },
+  {
+   "co": "billion-industrial-holdings",
+   "date": "2026-03-16",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "FY2025 revenue RMB 18.05bn, -12.5%; profit -14%",
+   "means": "Weak 2025 demand",
+   "url": "https://hk.stockstar.com/RB2026031600033329.shtml"
+  },
+  {
+   "co": "billion-industrial-holdings",
+   "date": "2026-08-17",
+   "kind": "pricing",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "H1 2026 profit +161.6%, interim dividend HK 11 cents",
+   "means": "Spread recovery",
+   "url": "https://pchome.megatime.com.tw/m/news/cat1/20260817/9900100000001538748.html"
+  },
+  {
+   "co": "nan-ya-plastics",
+   "date": "2026-05-26",
+   "kind": "pivot",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Electronic materials over 52% of Q1 2026 revenue",
+   "means": "Shift away from commodity",
+   "url": "https://finance.biggo.com/news/TW_1303.TW_2026-05-26"
+  },
+  {
+   "co": "shinkong-synthetic-fibers",
+   "date": "2026-08-27",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Investor conference",
+   "means": "Outlook update",
+   "url": "https://mopsov.twse.com.tw/nas/STR/140920260827M001.pdf"
+  },
+  {
+   "co": "hyosung-tnc",
+   "date": "2026-10-30",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026 sales +6.1%, operating profit +96.7%",
+   "means": "Recovery",
+   "url": "https://www.fibre2fashion.com/news/prime-content/textile-news/hyosung-tnc-profit-jumps-97-but-can-bio-spandex-transform-its-future-314867-newsdetails.htm"
+  },
+  {
+   "co": "unifi",
+   "date": "2026-08-19",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "FY2026 results: sales -7.0%, adj. EBITDA turned positive at USD 8.9m",
+   "means": "Demand still weak in Americas and Asia",
+   "url": "https://www.businesswire.com/news/home/20260819328676/en/UNIFI-Makers-of-REPREVE-Reports-Fourth-Quarter-Revenue-Growth-Higher-Margins-and-Cash-Generation"
+  },
+  {
+   "co": "unifi",
+   "date": "2026-10-31",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q1 FY27: sales -5.7%, gross margin 9.8%, outlook calls for FY27 improvement, Asia under pressure",
+   "means": "Pricing discipline in Americas; Asia remains soft",
+   "url": "https://www.fibre2fashion.com/news/textile-news/us-unifi-improves-q1-fy27-profitability-despite-weaker-demand-314654-newsdetails.htm"
+  },
+  {
+   "co": "sasa-polyester",
+   "date": "2026-10-01",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "September 2026 sales of USD 173m",
+   "means": "High run-rate export volumes",
+   "url": "https://www.foreks.com/haber/detay/6abe797e24008d7d4373a76c/FRKS/tr/sasa-polyester-eylul-ayinda-173-milyon-dolarlik-satis-gerceklestirdi-01-10-26/"
+  },
+  {
+   "co": "sasa-polyester",
+   "date": "2026-11-06",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "9M 2026: revenue +32.2%, EBITDA +85.8%, net loss down 89.5%; Q3 loss widened",
+   "means": "Operational recovery, but balance sheet still a drag",
+   "url": "https://www.foreks.com/haber/detay/6aed59804b1852391445d28c/PICNEWS/tr/sasa-bilancosu-aciklandi-9-aylik-zarari-geriledi-satislari-artti-06-11-26/"
+  },
+  {
+   "co": "alpek",
+   "date": "2025-06-04",
+   "kind": "closure",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Closing Fayetteville, North Carolina PET facility",
+   "means": "Reduced US PET capacity",
+   "url": "https://resource-recycling.com/plastics/2025/06/04/alpek-closing-north-carolina-pet-plant/"
+  },
+  {
+   "co": "alpek",
+   "date": "2026-01-22",
+   "kind": "closure",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Closing Reading, Pennsylvania rPET plant",
+   "means": "Exit from part of US rPET flake supply",
+   "url": "https://resource-recycling.com/plastics/2026/01/22/alpek-closing-pennsylvania-rpet-plant/"
+  },
+  {
+   "co": "alpek",
+   "date": "2026-02-03",
+   "kind": "closure",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Closes second US PET recycling plant",
+   "means": "rPET economics poor; feedstock competition eases",
+   "url": "https://www.euwid-recycling.com/news/business/alpek-polymers-closes-second-pet-recycling-plant-in-the-us-030226/"
+  },
+  {
+   "co": "alpek",
+   "date": "2026-02-25",
+   "kind": "closure",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Closes General Pacheco plant in Argentina (~40 jobs)",
+   "means": "Footprint rationalisation in South America",
+   "url": "https://www.canal26.com/economia/2026/02/25/una-multinacional-mexicana-cierra-su-planta-en-pacheco-y-deja-a-40-empleados-sin-trabajo/"
+  },
+  {
+   "co": "ganesha-ecosphere",
+   "date": "2026-10-31",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q2 FY27: revenue +36.3%, EBITDA margin 11.8%",
+   "means": "Recycled fibre demand recovering",
+   "url": "https://www.investywise.com/?p=127408"
+  },
+  {
+   "co": "asia-pacific-fibers",
+   "date": "2025-07-27",
+   "kind": "closure",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Karawang plant permanently shut",
+   "means": "Supply gap in Indonesian polyester",
+   "url": "https://www.cnbcindonesia.com/market/20250727154446-17-652582/tumbang-lagi-pabrik-tekstil-di-karawang-milik-perusahaan-ini-tutup"
+  },
+  {
+   "co": "asia-pacific-fibers",
+   "date": "2025-12-11",
+   "kind": "deal",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Awaits Finance Minister approval to accelerate debt restructuring",
+   "means": "Survival depends on state support",
+   "url": "https://ekonomi.bisnis.com/read/20251211/257/1936164/asia-pacific-fiber-poly-menanti-restu-purbaya-percepat-restrukturisasi-utang"
+  },
+  {
+   "co": "asia-pacific-fibers",
+   "date": "2026-01-19",
+   "kind": "deal",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Hopes Rp101 trillion textile stimulus opens debt restructuring",
+   "means": "Possible revival via policy",
+   "url": "https://ekonomi.bisnis.com/read/20260119/257/1945135/poly-harap-stimulus-tekstil-rp101-triliun-buka-jalan-restrukturisasi-utang"
+  },
+  {
+   "co": "sanathan-textiles",
+   "date": "2026-11-05",
+   "kind": "capacity",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Punjab (Wazirabad) Phase 1 255,500 MTPA ramp lifts Q2 FY27 revenue +120.5%; Phase 2 91,250 MTPA planned",
+   "means": "Major domestic polyester yarn competitor",
+   "url": "https://www.multibagg.ai/market-pulse/articles/sanathan-textiles-limited-punjab-ramp-ppt-cmw3ey71d00af2mphbv1jovm9"
+  },
+  {
+   "co": "aquafil",
+   "date": "2026-03-12",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "FY2025: revenue down, net loss narrowed",
+   "means": "Low growth in nylon",
+   "url": "https://www.teleborsa.it/News/2026/03/12/aquafil-ricavi-in-calo-ma-si-riduce-la-perdita-netta-nel-2025-243.html"
+  },
+  {
+   "co": "aquafil",
+   "date": "2026-11-12",
+   "kind": "cost",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "9M 2026: EBIT +155% on ECONYL efficiencies, cost cuts, raw-material pass-through",
+   "means": "Margin recovery via cost and pricing",
+   "url": "https://www.teleborsa.it/DettaglioNews/241_2026-11-12_TLB/Aquafil-fatturato-flette-a-3992-milioni-e-lEBITDA-sale-a-58-milioni-al-30-settembre.html"
+  },
+  {
+   "co": "ibrahim-fibres",
+   "date": "2026-10-23",
+   "kind": "demand",
+   "unit": "lifestyle",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026: sales +12.2%, PAT PKR 632m; 9M still loss",
+   "means": "Recovery in Pakistan PSF demand",
+   "url": "https://finhisaab.com/stocks/psx-announcements/psx-ann-d34ed2352a14a901fd5127d7/ibfl-ibrahim-fibres-limited-financial-results-for-q3-2026"
+  },
+  {
+   "co": "magnera",
+   "date": "2026-11-18",
+   "kind": "cost",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "USD 106m goodwill and other impairment; Project CORE savings",
+   "means": "Restructuring continues; supplier price pressure likely",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm"
+  },
+  {
+   "co": "magnera",
+   "date": "2026-11-18",
+   "kind": "pricing",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q4 FY2026 selling prices +USD 43m, mainly raw material pass-through",
+   "means": "Raw material cost changes flow through to roll-goods prices",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm"
+  },
+  {
+   "co": "magnera",
+   "date": "2026-11-18",
+   "kind": "demand",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q4 organic volume -4%; softer Americas healthcare and Europe",
+   "means": "Weaker downstream demand for hygiene and medical substrates",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm"
+  },
+  {
+   "co": "schouw-and-co",
+   "date": "2026-11-06",
+   "kind": "capacity",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "New spunlacing line in Czechia expected operational late 2026",
+   "means": "More European wipes roll-goods capacity",
+   "url": "https://via.ritzau.dk/files/90446/15273417/601657/en"
+  },
+  {
+   "co": "schouw-and-co",
+   "date": "2026-11-06",
+   "kind": "cost",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "FPC production adjustments in Malaysia for efficiency",
+   "means": "Asian hygiene spunbond under margin pressure",
+   "url": "https://via.ritzau.dk/files/90446/15273417/601657/en"
+  },
+  {
+   "co": "schouw-and-co",
+   "date": "2026-11-06",
+   "kind": "pricing",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Revised pricing mechanisms and diversified sourcing for oil-based raw materials",
+   "means": "Supplier contracts more index-linked and competitive",
+   "url": "https://via.ritzau.dk/files/90446/15273417/601657/en"
+  },
+  {
+   "co": "suominen",
+   "date": "2026-11-05",
+   "kind": "pivot",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Non-plastic solutions adoption continues to grow",
+   "means": "Substitution away from polyester in wipes",
+   "url": "https://www.inderes.fi/releases/suominen-corporations-interim-report-for-january-1-september-30-2026-continued-performance-improvement-in-the-third-quarter"
+  },
+  {
+   "co": "lenzing",
+   "date": "2026-11-05",
+   "kind": "closure",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Heiligenkreuz and Grimsby site closures, impairments in 9M 2026",
+   "means": "Smaller footprint, focus on higher-margin fibres",
+   "url": "https://fashionunited.com/news/business/lenzing-reports-revenue-decline-and-higher-loss/2026110575566"
+  },
+  {
+   "co": "lenzing",
+   "date": "2026-11-05",
+   "kind": "pivot",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Grow Nonwovens, Reset Textile; scaling back standard fibre",
+   "means": "More cellulosic competition in wipes",
+   "url": "https://fashionunited.com/news/business/lenzing-reports-revenue-decline-and-higher-loss/2026110575566"
+  },
+  {
+   "co": "lenzing",
+   "date": "2026-11-05",
+   "kind": "exit",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Further portfolio and production network decisions by year-end 2026",
+   "means": "Possible further capacity exits",
+   "url": "https://fashionunited.com/news/business/lenzing-reports-revenue-decline-and-higher-loss/2026110575566"
+  },
+  {
+   "co": "kimberly-clark",
+   "date": "2026-07-01",
+   "kind": "deal",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "IFP business moved into Arbex JV with Suzano",
+   "means": "Tissue exposure reduced; focus on personal care",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm"
+  },
+  {
+   "co": "kimberly-clark",
+   "date": "2026-11-02",
+   "kind": "deal",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Kenvue acquisition completed",
+   "means": "Larger personal care and consumer health group",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm"
+  },
+  {
+   "co": "kimberly-clark",
+   "date": "2026-11-05",
+   "kind": "exit",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Exit of US private label diaper business (-0.5% 9M sales)",
+   "means": "Less private label diaper volume",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm"
+  },
+  {
+   "co": "kimberly-clark",
+   "date": "2026-11-05",
+   "kind": "pricing",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Q3 2026 net price -1.1%, more NA promotion",
+   "means": "Downward price pressure in hygiene chain",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm"
+  },
+  {
+   "co": "global-nonwovens",
+   "date": "2026-04-10",
+   "kind": "deal",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Board withdrew scheme of arrangement with Global Non Woven Limited",
+   "means": "Corporate structure of nonwovens unchanged",
+   "url": "https://www.multibagg.ai/market-pulse/articles/jindal-poly-films-quarterly-loss-announcement-cmwgo8lgc00iq2rpbtsa08jja"
+  },
+  {
+   "co": "global-nonwovens",
+   "date": "2026-11-14",
+   "kind": "demand",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Nonwoven segment revenue +31% in Q2 FY27",
+   "means": "Strong Indian nonwoven demand",
+   "url": "https://www.multibagg.ai/market-pulse/articles/jindal-poly-films-quarterly-loss-announcement-cmwgo8lgc00iq2rpbtsa08jja"
+  },
+  {
+   "co": "xiamen-yanjan-new-material",
+   "date": "2026-10-27",
+   "kind": "capacity",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Construction-in-progress +47.72% for production line projects",
+   "means": "More hygiene component capacity",
+   "url": "https://wap.stockstar.com/detail/SN2026102700036792"
+  },
+  {
+   "co": "xiamen-yanjan-new-material",
+   "date": "2026-10-27",
+   "kind": "demand",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Expects impact of four-ministry joint investigation to fade",
+   "means": "Policy risk easing per company",
+   "url": "https://wap.stockstar.com/detail/SN2026102700036792"
+  },
+  {
+   "co": "nbond-nonwovens",
+   "date": "2026-10-31",
+   "kind": "pricing",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "9M revenue +22% but net profit -29% (revenue up, profit not up)",
+   "means": "Volume gained at lower margin",
+   "url": "https://wap.stockstar.com/detail/RB2026103100016097"
+  },
+  {
+   "co": "anhui-jinchun-nonwoven",
+   "date": "2026-08-25",
+   "kind": "capacity",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "ES bicomponent fibre revenue +120.85%, part external sales",
+   "means": "New bico fibre competitor",
+   "url": "https://www.lanjinger.com/d/1787707475735236279"
+  },
+  {
+   "co": "anhui-jinchun-nonwoven",
+   "date": "2026-08-25",
+   "kind": "deal",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Acquired 51% of Anhui Jinshengyuan (protective clothing)",
+   "means": "Diversification downstream",
+   "url": "https://www.lanjinger.com/d/1787707475735236279"
+  },
+  {
+   "co": "thrace-group",
+   "date": "2026-06-18",
+   "kind": "deal",
+   "unit": "nonwovens",
+   "impact": "watch",
+   "severity": 1,
+   "title": "Acquisition financing raised net debt (target not named)",
+   "means": "Group expanding by M&A",
+   "url": "https://ered.gr/en/thrace-plastics-reports-strong-operating-performance-in-early-2026/"
+  }
+ ]
+}
