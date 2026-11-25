@@ -163,9 +163,12 @@ Schedule (D70): `radar-db.js` adds `SCHEDULE_SETTINGS` (`edition_cadence`, `edit
 ```js
 import { page } from './ui.ts';
 import { useRadarAdmin } from '../admin-kit/radar-admin.js';
-useRadarAdmin({ page, afterToggle: (key) => {} }); // afterToggle: optional, after a switch changes
+useRadarAdmin({ page, tabs: true, afterToggle: (key) => {} }); // afterToggle: optional, after a switch changes
 export * from '../admin-kit/radar-admin.js';
 ```
+
+With `tabs: true` every radar page starts with a tab strip (Overview, Editions, Trends, Signals, Sources, Prompts and
+models, Settings), so the site's menu holds one entry: `radarMenuItem({ count: b.radar, tone: 'info', title: '...' })`.
 
 The site routes the paths it uses (`/admin/radar/stop`, `/admin/radar/monthly` only where the bulletin is on, ...).
 The public pages: the site writes its pages in its own words and layout (`radarHome`, `trendPage`, `editionPage`,

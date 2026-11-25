@@ -393,3 +393,6 @@ export const RADAR_PROGRESS_HEAD = `<style>
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', follow); else follow();
 })();
 </script>`;
+
+/** One menu entry for the whole radar admin (with useRadarAdmin({ tabs: true }), radar-admin.js): active on every radar page. */
+export const radarMenuItem = (badge) => ({ path: '/admin/radar', label: 'Radar', icon: 'radar', badge });
