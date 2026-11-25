@@ -25,6 +25,18 @@ import {
 const NAME = PROFILE.public.name;
 /** The business units a trend is tagged for (the engine's "packs"). */
 const unitsOf = (t) => arr(t.packs).map(String);
+/** Short unit codes on each trend card in the ring columns, so a reader sees at once which units a trend touches. */
+const UNIT_CODE = { automotive: 'AUTO', lifestyle: 'LS', nonwovens: 'NW' };
+function unitTags(html, trends) {
+  const bySlug = new Map(trends.map((t) => [String(t.slug), t]));
+  return html.replace(/<li class="rd-card"[\s\S]*?<\/li>/g, (li) => {
+    const slug = /href="\/radar\/([^"/?#]+)/.exec(li)?.[1];
+    const units = UNITS.filter((u) => unitsOf(bySlug.get(slug) ?? {}).includes(u.slug));
+    if (!units.length) return li;
+    const tags = `<p class="rx-units" aria-label="Business units">${units.map((u) => `<span class="rx-unit rx-unit--${u.slug}" title="${esc(u.title)}">${UNIT_CODE[u.slug] ?? esc(u.short)}</span>`).join('')}</p>`;
+    return li.replace('<div class="rd-card__foot">', `${tags}<div class="rd-card__foot">`);
+  });
+}
 const long = (s) => (String(s ?? '').length > 34 ? ' class="rd-h1--long"' : '');
 
 function radarHome(latest, trends, past, big) {
@@ -49,7 +61,7 @@ ${ps.length > 1 ? `<details class="rx-more"><summary>Read the rest of this month
   }).join('\n');
   const boards = views.map((v, i) => {
     const n = numbered(v.list);
-    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}${v.list.length ? `<div class="rx-rings">${ringLists(n.sorted, n.numbers)}</div>` : ''}</div>`;
+    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}${v.list.length ? `<div class="rx-rings">${unitTags(ringLists(n.sorted, n.numbers), trends)}</div>` : ''}</div>`;
   }).join('\n');
   const script = `<script>(function(){var q=new URLSearchParams(location.search).get("bu")||"";function show(b){var ok=false;document.querySelectorAll(".rd-buview").forEach(function(v){var on=v.dataset.bu===b;v.hidden=!on;ok=ok||on});if(!ok)return show("");document.querySelectorAll(".rd-bu a").forEach(function(a){var on=a.dataset.bu===b;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}document.querySelectorAll(".rd-bu a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.bu);history.replaceState(null,"",a.getAttribute("href"))})});if(q)show(q)})()</script>`;
   const archive = past.length ? `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><ul>${past.map((e) => `<li><a href="${weekUrl(esc(e.week))}">${esc(e.title)}</a> <span class="rd-faint">${esc(fmtDay(e.published_at))}</span></li>`).join('')}</ul></section>`

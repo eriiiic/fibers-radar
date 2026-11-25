@@ -834,3 +834,5 @@ h1, h2, h3 { font-weight: 700; }
 .rx-rings .rd-card__shift { -webkit-line-clamp: 2; line-clamp: 2; margin: .3rem 0 .45rem; font-size: .85rem; }
 @media print { .rx-bar { position: static; } .rx-more:not([open]) > :not(summary) { display: block; } }
 @media (max-width: 47.99rem) { .rx-bar { position: static; } }
+.rx-units { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .45rem; }
+.rx-unit { display: inline-flex; align-items: center; min-height: 1.35rem; padding: 0 .45rem; border-radius: 4px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--tint-us-rule); background: var(--tint-us); color: var(--tint-us-ink); }
