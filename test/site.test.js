@@ -435,6 +435,11 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   const set = async (k) => (await env.DB.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(k).first())?.value;
   // The W50 cycle's company proposals (seed/edition-3.json) all pass the site's checks and are applied by the tick.
   const cycle = async (st) => (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_proposals WHERE added_by = 'claude-cycle' AND status = ?`).bind(st).first()).c;
+  await A.ensureAnalysis(env.DB);
+  const mine = await env.DB.prepare(`SELECT status, before FROM co_proposals WHERE kind = 'insights' AND added_by = 'claude'`).all();
+  assert.equal(mine.results.length, 1, 'the review insights are proposed once');
+  assert.equal(mine.results[0].status, 'applied');
+  assert.ok(JSON.parse(mine.results[0].before).insights.length, 'the earlier insights are kept for undo');
   const waiting = await cycle('proposed');
   if (waiting) {
     for (let i = 0; i < 3; i++) await A.analysisTick(env);

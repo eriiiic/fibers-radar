@@ -15,6 +15,7 @@ import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
 import { num, parse, prompts, radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
 import { UNITS } from '../radar/packs.js';
 import { cleanReport, getCompany, listCompanies, upsertReport } from './db.js';
+import insights2 from './insights-2.json' with { type: 'json' };
 import { MOVE_KINDS, POSTURES, SIGNALS, allMoves, cleanInsight, cleanMove, cleanProfile, ensureStrategy, getProfile, insertMove, insights, saveProfile } from './strategy.js';
 
 export const ANALYSIS_ROLES = {
@@ -83,6 +84,14 @@ export async function ensureAnalysis(db) {
   await ensureStrategy(db);
   await db.prepare(DDL).run();
   ready = true;
+  // The insights from the competitor review of November 2026 go on the dashboard once, as an applied proposal, so
+  // the admin page can put the earlier ones back.
+  const K = 'co_insights_2';
+  const won = await db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(K).run().catch(() => null);
+  if (won?.meta?.changes) {
+    const r = await db.prepare(`INSERT INTO co_proposals (kind, company, data, why, added_by) VALUES ('insights', NULL, ?, ?, 'claude') RETURNING id`).bind(JSON.stringify({ insights: insights2.insights }), 'Competitor intelligence review, 25 Nov 2026').first();
+    if (r?.id) await applyProposal(db, r.id);
+  }
   await writeBrief(db).catch(() => {});
 }
 /** Tests only. */
