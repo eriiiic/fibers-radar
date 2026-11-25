@@ -9,6 +9,7 @@
 // After that the list is edited in /admin/companies.
 import seed from './seed.json' with { type: 'json' };
 import keyAccounts from './customers-2.json' with { type: 'json' };
+import landscape3 from './landscape-3.json' with { type: 'json' };
 import { UNITS } from '../radar/packs.js';
 import { ensureRadar } from '../admin-kit/radar-db.js';
 
@@ -69,13 +70,16 @@ export async function ensureCompanies(db) {
     for (const [unit, text] of Object.entries(seed.readings ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`INSERT INTO co_readings (unit, text, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(unit) DO NOTHING`).bind(unit, String(text).slice(0, 4000)));
     for (let i = 0; i < st.length; i += 60) await db.batch(i ? st.slice(i, i + 60) : st.slice(0, 60));
   }
-  // Key accounts from the November 2026 customer review: added once, with a few corrections to older rows.
-  const K = 'co_seed_3';
-  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(K).first().catch(() => null))) {
+  // Later reviews, each added once: key accounts from the November 2026 customer review (co_seed_3), then the
+  // competitor and customer corrections from the business-unit reviews (co_seed_4). Updates fix older rows.
+  const LIMITS = { name: 120, what: 400, size: 200, note: 600, ticker: 40, country: 80 };
+  const FIELDS = { co_seed_3: ['tier', 'note', 'active'], co_seed_4: ['name', 'role', 'tier', 'listed', 'ticker', 'what', 'size', 'note', 'active', 'country'] };
+  for (const [K, pack] of [['co_seed_3', keyAccounts], ['co_seed_4', landscape3]]) {
+    if (await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(K).first().catch(() => null)) continue;
     const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(K)];
-    for (const c of keyAccounts.companies ?? []) st.push(insertCompany(db, cleanCompany(c), 'claude'));
-    for (const u of keyAccounts.updates ?? []) {
-      const set = Object.entries(u).filter(([k]) => ['tier', 'note', 'active'].includes(k));
+    for (const c of pack.companies ?? []) st.push(insertCompany(db, cleanCompany(c), 'claude'));
+    for (const u of pack.updates ?? []) {
+      const set = Object.entries(u).filter(([k]) => FIELDS[K].includes(k)).map(([k, v]) => [k, LIMITS[k] ? clip(v, LIMITS[k]) : v]);
       if (set.length) st.push(db.prepare(`UPDATE co_companies SET ${set.map(([k]) => `${k} = ?`).join(', ')}, updated_at = datetime('now') WHERE slug = ?`).bind(...set.map(([, v]) => v), u.slug));
     }
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));

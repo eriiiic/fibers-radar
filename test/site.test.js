@@ -193,10 +193,18 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.match(html, /Customers and competitors/);
   const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c;
   const ka = (await import('../worker/companies/customers-2.json', { with: { type: 'json' } })).default;
-  assert.equal(n, co.companies.length + ka.companies.length); // key accounts never clash with the first list
+  const l3 = (await import('../worker/companies/landscape-3.json', { with: { type: 'json' } })).default;
+  assert.equal(n, co.companies.length + ka.companies.length + l3.companies.length); // later lists never clash with the first
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports`).first()).c, co.reports.length);
   assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'kordarna-plus'`).first()).active, 0);
   assert.equal((await env.DB.prepare(`SELECT tier FROM co_companies WHERE slug = 'arvind'`).first()).tier, 'indirect');
+  assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'jiangsu-sanfame'`).first()).active, 0);
+  assert.equal((await env.DB.prepare(`SELECT name FROM co_companies WHERE slug = 'radicigroup'`).first()).name, 'Raditex (formerly RadiciGroup textiles)');
+  const tk = JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = 'tongkun-group'`).first()).data);
+  assert.equal(tk.scores.finance, 4);
+  assert.match(tk.why.scale, /14\.6 Mt/);
+  const own = JSON.parse((await env.DB.prepare(`SELECT data FROM co_strategy WHERE key = 'own'`).first()).data);
+  assert.ok(own.why.finance);
   for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.equal((await get(`/companies?bu=${u}`)).status, 200);
   if (co.companies.length) {
     r = await get(`/companies/${co.companies[0].slug}`);
