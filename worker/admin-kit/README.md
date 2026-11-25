@@ -52,9 +52,9 @@ around them.
 
 ## Look
 
-- Colours are tokens on `:root` (ink #10233A, paper #EDF1F4, brass #9A6A12 for things that need you, sea #11695F for money in, red #B42318 for refunds and failures, blue #1F4FD8 for links and buttons). Use the tokens (`var(--amber)`), never raw colours, so dark mode works.
+- Colours are tokens on `:root` (ink #10233A, paper #EDF1F4, brass #8A5E0F for things that need you, muted #576879 for secondary text (4.5:1 or more on every surface), sea #11695F for money in, red #B42318 for refunds and failures, blue #1F4FD8 for links and buttons). Use the tokens (`var(--amber)`), never raw colours, so dark mode works.
 - Light by default. The switch in the top bar turns on dark mode for that browser (kept in `localStorage`).
-- Newsreader for titles and big figures, Schibsted Grotesk for everything else. Sentence-case labels, no shadows.
+- Newsreader for titles and big figures, Schibsted Grotesk for everything else. Sentence-case labels, no shadows. Everything you can tab to shows a 2px blue focus ring.
 - KPIs in a `.grid` form one ruled band.
 - Every site has an Insights page (`/admin/insights`): download to purchase, weekly cohorts of new contacts, refund rate by product, the weekday and hour heatmap (`heatmap()`), and email health where the site logs email events.
 - Every site has a Traffic page (`/admin/traffic`) from `trafficBody(env, url, v, { domain, worker, beacon })`: Cloudflare Web Analytics (visits, pages, referrers, countries, devices) and edge traffic, with a live setup checklist. Settings: secret `CF_API_TOKEN`, variables `CF_ACCOUNT_ID`, `CF_WEB_ANALYTICS_SITE_TAG` (recommended) and `CF_ZONE_ID` (optional).

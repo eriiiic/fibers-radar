@@ -1,0 +1,97 @@
+# Growth engine, Phase 4 (eriiiic/dashboard docs/growth-agent/PHASE4_PLAN.md). Copied from the shared admin kit by
+# sync.mjs --repo: do not edit here. The dashboard dispatches one approved task; Claude Code (the owner's
+# subscription, CLAUDE_CODE_OAUTH_TOKEN) makes the edit; the repo's own checks run; a PR opens for the owner to
+# merge. The engine never merges. Paths a task may change: .github/growth-task.json.
+name: Growth task
+run-name: 'Growth task ${{ inputs.task_id }}'
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: Task id from the dashboard
+        required: true
+      brief:
+        description: The task brief (JSON, written by the dashboard from the task's evidence)
+        required: true
+      draft:
+        description: Open the PR as a draft (new pages)
+        required: false
+        default: 'false'
+      revert:
+        description: Merge commit to revert (the dashboard's live check failed); no Claude run then
+        required: false
+        default: ''
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+concurrency:
+  # One group per task: a shared group lets GitHub cancel queued runs when the weekly dispatch sends several at once.
+  group: growth-task-${{ inputs.task_id }}
+  cancel-in-progress: false
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history: page builds date the sitemap by each source's last commit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Brief
+        env:
+          BRIEF: ${{ inputs.brief }}
+          TASK: ${{ inputs.task_id }}
+        run: |
+          case "$TASK" in (*[!A-Za-z0-9-]*|'') echo "Bad task id"; exit 1;; esac
+          mkdir -p .growth && printf '%s' "$BRIEF" > .growth/brief.json
+          node -e "JSON.parse(require('fs').readFileSync('.growth/brief.json','utf8'))"
+          git checkout -b "growth/$TASK"
+      - name: Revert a merged growth change
+        if: inputs.revert != ''
+        env:
+          SHA: ${{ inputs.revert }}
+        run: |
+          case "$SHA" in (*[!0-9a-f]*|'') echo "Bad commit"; exit 1;; esac
+          git -c user.name='growth-engine' -c user.email='growth-engine@users.noreply.github.com' revert --no-commit -m 1 "$SHA" 2>/dev/null || git revert --no-commit "$SHA"
+      - name: Claude Code makes the change
+        id: claude
+        if: inputs.revert == ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            /growth-task
+            The brief is in .growth/brief.json. Follow .claude/skills/growth-task/SKILL.md exactly.
+          claude_args: >-
+            --max-turns 25
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run:*),Bash(npm test:*),Bash(node:*),Bash(git diff:*),Bash(git status:*)"
+      - name: Check what changed
+        if: inputs.revert == ''
+        run: node .github/growth-task-guard.mjs
+      - name: The repo's own checks
+        run: |
+          CHECK="$(node -p "require('./.github/growth-task.json').check")"
+          echo "Running: $CHECK"
+          bash -c "$CHECK"
+      - name: Open the PR
+        env:
+          # The workflow's own token: the Claude app token is revoked when the Claude step ends.
+          GH_TOKEN: ${{ github.token }}
+          TASK: ${{ inputs.task_id }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          node .github/growth-task-guard.mjs --body > "$RUNNER_TEMP/body.md"
+          TITLE="$(node .github/growth-task-guard.mjs --title)"
+          rm -rf .growth
+          git config user.name 'growth-engine'
+          git config user.email 'growth-engine@users.noreply.github.com'
+          git add -A
+          git commit -q -m "$TITLE" -m "Growth task $TASK (dashboard /growth/tasks)."
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "growth/$TASK"
+          gh label create growth --color 2f6feb --description 'Growth engine task' 2>/dev/null || true
+          gh pr create --head "growth/$TASK" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" --label growth $([ "$DRAFT" = "true" ] && echo --draft)

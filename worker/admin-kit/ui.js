@@ -171,12 +171,26 @@ ${upd ? `<div class="ctrl-w">${ctrl}${upd}</div>` : ctrl}${THEME_BTN}</header>
 const THEME_BTN = '<button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>';
 
 /**
- * "Needs you": the open items at the top of an overview. items = [{ count, text, href, action, tone? ('bad') }];
- * items with a zero count are left out, and an empty list says nothing is waiting.
+ * The red health checks as one "Needs you" item, or null when every check is fine. checks = [[tone, title, text]] or
+ * [{ tone, title }] (the shapes of a site's Health card and of /admin/status.json); tone 'bad' is red.
  */
-export function needsYou(items) {
-  const open = items.filter((i) => Number(i.count) > 0);
-  if (!open.length) return `<section class="needs clear"><h2>Needs you</h2><p>Nothing is waiting for you.</p></section>`;
+export function checkNeeds(checks, href, action = 'Fix') {
+  const red = (checks ?? []).map((c) => (Array.isArray(c) ? { tone: c[0], title: c[1] } : c)).filter((c) => c?.tone === 'bad');
+  if (!red.length) return null;
+  const names = red.map((c) => `<b>${esc(String(c.title ?? '').replace(/<[^>]*>/g, ''))}</b>`);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+  return { count: red.length, tone: 'bad', text: `${list} ${red.length === 1 ? 'is' : 'are'} not working`, href, action };
+}
+
+/**
+ * "Needs you": the open items at the top of an overview. items = [{ count, text, href, action, tone? ('bad') }];
+ * items with a zero count are left out, and an empty list says nothing is waiting. o.checks: the page's health checks,
+ * so a red check is never hidden behind "Nothing is waiting" (o.checksHref: where to fix them).
+ */
+export function needsYou(items, o = {}) {
+  const fromChecks = o.checks ? checkNeeds(o.checks, o.checksHref, o.checksAction) : null;
+  const open = [...(fromChecks ? [fromChecks] : []), ...items].filter((i) => i && Number(i.count) > 0);
+  if (!open.length) return `<section class="needs clear"><h2>Needs you</h2><p>Nothing is waiting for you.${o.checks ? ' Every health check is green.' : ''}</p></section>`;
   const total = open.reduce((t, i) => t + Number(i.count), 0);
   return `<section class="needs"><h2>Needs you<small>${total} open ${total === 1 ? 'item' : 'items'}</small></h2><ul>${open.map((i) =>
     `<li${i.tone === 'bad' ? ' class="bad"' : ''}><b>${Number(i.count)}</b><span>${i.text}</span>${i.href ? `<a href="${esc(i.href)}">${esc(i.action ?? 'Open')}</a>` : '<span></span>'}</li>`).join('')}</ul></section>`;
