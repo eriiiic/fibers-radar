@@ -38,14 +38,88 @@ ${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${
 </tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p></section>`;
 }
 
-/** The 18-month outlook for one unit, from its plain-text form (see outlooks in db.js). */
-function outlookBlock(u, text) {
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** When a watch item falls, from its lead ("Q2 2027", "19 May 2027", "Late 2027", "Monthly"), as month numbers (year * 12 + month). */
+export function watchWhen(lead) {
+  const s = String(lead ?? '').toLowerCase();
+  const y = (v) => Number(v) * 12;
+  let m;
+  if (/^(monthly|weekly|quarterly|ongoing|every )/.test(s)) return { ongoing: true };
+  if ((m = new RegExp(`(\\d{1,2}) (${MONTHS.join('|')}) (\\d{4})`).exec(s))) { const v = y(m[3]) + MONTHS.indexOf(m[2]); return { a: v, b: v, day: Number(m[1]) }; }
+  if ((m = /q([1-4]) to q([1-4]) (\d{4})/.exec(s))) return { a: y(m[3]) + (m[1] - 1) * 3, b: y(m[3]) + m[2] * 3 - 1 };
+  if ((m = /q([1-4]) (\d{4})/.exec(s))) return { a: y(m[2]) + (m[1] - 1) * 3, b: y(m[2]) + m[1] * 3 - 1 };
+  if ((m = /h([12]) (\d{4})/.exec(s))) return { a: y(m[2]) + (m[1] - 1) * 6, b: y(m[2]) + m[1] * 6 - 1 };
+  if ((m = /early[- ](\d{4})/.exec(s))) return { a: y(m[1]), b: y(m[1]) + 2 };
+  if ((m = /mid[- ](\d{4})/.exec(s))) return { a: y(m[1]) + 5, b: y(m[1]) + 6 };
+  if ((m = /late[- ](\d{4})/.exec(s))) return { a: y(m[1]) + 9, b: y(m[1]) + 11 };
+  if ((m = new RegExp(`(${MONTHS.join('|')}) (\\d{4})`).exec(s))) { const v = y(m[2]) + MONTHS.indexOf(m[1]); return { a: v, b: v }; }
+  if ((m = /\b(20\d\d)\b/.exec(s))) return { a: y(m[1]), b: y(m[1]) + 11 };
+  return null;
+}
+
+// What a move in each driver means for a fibre maker: more demand or higher prices help, more capacity hurts.
+const SIGN = { demand: 1, supply: -1, 'prices and margins': 1, prices: 1, margins: 1 };
+const DIR = { up: 1, flat: 0, down: -1, mixed: 0 };
+const ARROW = {
+  up: '<path d="M6 18 18 6M9 6h9v9"/>',
+  down: '<path d="M6 6l12 12M18 9v9H9"/>',
+  flat: '<path d="M4 12h15M14 7l5 5-5 5"/>',
+  mixed: '<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>',
+};
+const DIR_WORD = { up: 'Rising', flat: 'Flat', down: 'Falling', mixed: 'Mixed' };
+
+/** The 18-month timeline of dated watch items, from now. */
+function watchTimeline(items, now = new Date()) {
+  const start = now.getUTCFullYear() * 12 + now.getUTCMonth(), N = 18, end = start + N - 1;
+  const pct = (v) => `${(Math.max(0, Math.min(N, v)) / N * 100).toFixed(2)}%`;
+  const dated = [], other = [];
+  for (const it of items) {
+    const w = it.when;
+    if (w?.ongoing) dated.push({ ...it, ongoing: true, a: start });
+    else if (w && w.b >= start && w.a <= end) dated.push({ ...it, a: Math.max(w.a, start), b: Math.min(w.b, end), day: w.day });
+    else other.push(it);
+  }
+  dated.sort((x, y) => (x.ongoing ? -1 : 0) - (y.ongoing ? -1 : 0) || x.a - y.a);
+  const years = [], ticks = [];
+  for (let v = start; v <= end; v++) {
+    const mo = ((v % 12) + 12) % 12;
+    if (v === start) { if (mo === 0 || 12 - mo > 2) ticks.push(`<span class="co-tl__lab is-first" style="left:0" title="${MON[mo]} ${Math.floor(v / 12)}">${mo === 0 ? Math.floor(v / 12) : 'Now'}</span>`); }
+    else if (mo === 0) { years.push(v); ticks.push(`<span class="co-tl__lab is-yr" style="left:${pct(v - start)}">${Math.floor(v / 12)}</span>`); }
+    else if (mo % 3 === 0 && v - start > 1) ticks.push(`<span class="co-tl__lab" style="left:${pct(v - start)}">Q${mo / 3 + 1}</span>`);
+  }
+  const grid = years.map((v) => `<i class="co-tl__yr" style="left:${pct(v - start)}"></i>`).join('');
+  const mark = (d) => d.ongoing
+    ? `<span class="co-tl__bar is-ongoing" style="left:0;width:100%"></span>`
+    : d.day && d.a === d.b
+      ? `<span class="co-tl__pt" style="left:${pct(d.a - start + (d.day - 0.5) / 31)}"></span>`
+      : `<span class="co-tl__bar" style="left:${pct(d.a - start)};width:${pct(d.b - d.a + 1)}"></span>`;
+  const row = (d) => `<li><p class="co-tl__t">${d.lead ? `<b>${esc(d.lead)}</b> ` : ''}${esc(d.text)}</p><div class="co-tl__track" aria-hidden="true">${grid}${mark(d)}</div></li>`;
+  return `<figure class="co-tl"><figcaption class="co-outlook__wh">Dates and signs to watch</figcaption>${dated.length ? `<div class="co-tl__axis" aria-hidden="true">${ticks.join('')}</div><ol class="co-tl__rows">${dated.map(row).join('')}</ol>` : ''}${other.length ? `<p class="co-tl__any">At any time</p><ul class="co-tl__list">${other.map((d) => `<li>${d.lead ? `<b>${esc(d.lead)}</b> ` : ''}${esc(d.text)}</li>`).join('')}</ul>` : ''}</figure>`;
+}
+
+/**
+ * The 18-month outlook for one unit, drawn from its plain-text form (see outlooks in db.js): the call, one tile per driver
+ * ("Demand [flat: short reading]: evidence") with its direction and what it means for us, the evidence on demand, and
+ * the watch items ("- Q2 2027: ...") on an 18-month timeline.
+ */
+function outlookBlock(u, text, now) {
   if (!text) return '';
   const lines = String(text).split(/\n+/).map((l) => l.trim()).filter(Boolean);
-  const call = lines.find((l) => !/^- /.test(l) && !/^[A-Z][A-Za-z ,]{2,30}: /.test(l)) ?? '';
-  const parts = lines.filter((l) => l !== call && !/^- /.test(l)).map((l) => { const m = /^([A-Z][A-Za-z ,]{2,30}): (.*)$/.exec(l); return m ? `<dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd>` : `<dd>${esc(l)}</dd>`; }).join('');
-  const watch = lines.filter((l) => /^- /.test(l)).map((l) => `<li>${esc(l.slice(2))}</li>`).join('');
-  return `<div class="co-outlook"><h3 class="co-reading__h">${esc(unitTitle(u))}: market trend and outlook, next 18 months</h3>${call ? `<p class="co-outlook__call">${esc(call)}</p>` : ''}${parts ? `<dl class="co-outlook__dl">${parts}</dl>` : ''}${watch ? `<p class="co-outlook__wh">Dates and signs to watch</p><ul class="co-outlook__watch">${watch}</ul>` : ''}<p class="rd-faint co-outlook__src">Claude's judgement from the radar's trends and signals and the companies' reports. Not a forecast of our results.</p></div>`;
+  const DRIVER = /^([A-Z][A-Za-z ,]{2,30})(?: \[(up|flat|down|mixed)(?::\s*([^\]]{1,120}))?\])?: (.*)$/;
+  const call = lines.find((l) => !/^- /.test(l) && !DRIVER.test(l)) ?? '';
+  const drivers = lines.filter((l) => l !== call && !/^- /.test(l)).map((l) => { const m = DRIVER.exec(l); return m ? { key: m[1], dir: m[2], short: m[3], text: m[4] } : { key: '', text: l }; });
+  const tile = (d) => {
+    const sign = (SIGN[d.key.toLowerCase()] ?? 0) * (DIR[d.dir] ?? 0);
+    const tone = !d.dir ? '' : sign > 0 ? 'tail' : sign < 0 ? 'head' : 'even';
+    const word = { tail: 'Tailwind for us', head: 'Headwind for us', even: 'Neutral for us' }[tone];
+    return `<li class="co-ol__d${tone ? ` is-${tone}` : ''}">${d.dir ? `<svg class="co-ol__arrow" viewBox="0 0 24 24" role="img" aria-label="${DIR_WORD[d.dir]}">${ARROW[d.dir]}</svg>` : ''}<div><p class="co-ol__k">${esc(d.key)}${word ? ` <span class="co-ol__tag">${word}</span>` : ''}</p>${d.short ? `<p class="co-ol__v">${esc(d.short)}</p>` : ''}</div></li>`;
+  };
+  const tiles = drivers.filter((d) => d.key);
+  const evidence = drivers.map((d) => d.key ? `<dt>${esc(d.key)}</dt><dd>${esc(d.text)}</dd>` : `<dd>${esc(d.text)}</dd>`).join('');
+  const watch = lines.filter((l) => /^- /.test(l)).map((l) => { const t = l.slice(2); const m = /^([^:]{2,40}): (.+)$/.exec(t); const when = m ? watchWhen(m[1]) : null; return when ? { lead: m[1], text: m[2], when } : { lead: '', text: t, when: null }; });
+  return `<div class="co-outlook"><h3 class="co-reading__h">${esc(unitTitle(u))}: market trend and outlook, next 18 months</h3>${call ? `<p class="co-outlook__call">${esc(call)}</p>` : ''}${tiles.length ? `<ul class="co-ol__drivers">${tiles.map(tile).join('')}</ul>` : ''}${evidence ? `<details class="co-ol__more"><summary>The evidence behind each driver</summary><dl class="co-outlook__dl">${evidence}</dl></details>` : ''}${watch.length ? watchTimeline(watch, now) : ''}<p class="rd-faint co-outlook__src">Claude's judgement from the radar's trends and signals and the companies' reports. Not a forecast of our results.</p></div>`;
 }
 
 async function homePage(db, bu) {

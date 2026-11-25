@@ -11,6 +11,7 @@ import seed from './seed.json' with { type: 'json' };
 import keyAccounts from './customers-2.json' with { type: 'json' };
 import landscape3 from './landscape-3.json' with { type: 'json' };
 import outlook1 from './outlook-1.json' with { type: 'json' };
+import outlook2 from './outlook-2.json' with { type: 'json' };
 import { UNITS } from '../radar/packs.js';
 import { ensureRadar } from '../admin-kit/radar-db.js';
 
@@ -92,6 +93,13 @@ export async function ensureCompanies(db) {
   if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(O).first().catch(() => null))) {
     const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(O)];
     for (const [unit, text] of Object.entries(outlook1.outlook ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`INSERT INTO co_readings (unit, text, outlook, updated_at) VALUES (?, '', ?, datetime('now')) ON CONFLICT(unit) DO UPDATE SET outlook = excluded.outlook WHERE co_readings.outlook IS NULL OR co_readings.outlook = ''`).bind(unit, String(text).slice(0, 4000)));
+    await db.batch(st);
+  }
+  // The same outlook with a direction per driver, for the graphic view. It replaces only the first text, never an edit.
+  const O2 = 'co_outlook_2';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(O2).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(O2)];
+    for (const [unit, text] of Object.entries(outlook2.outlook ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`UPDATE co_readings SET outlook = ?, updated_at = datetime('now') WHERE unit = ? AND (outlook IS NULL OR outlook = '' OR outlook = ?)`).bind(String(text).slice(0, 4000), unit, String(outlook1.outlook?.[unit] ?? '').slice(0, 4000)));
     await db.batch(st);
   }
   ready = true;
