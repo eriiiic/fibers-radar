@@ -641,7 +641,7 @@
     }
     if (zoomed && shown.length < all.length) notes.appendChild(h('p', { class: 'dash-note', text: (all.length - shown.length) + ' outside this view. ' }, null));
     mxCard.appendChild(notes);
-    mxCard.appendChild(h('p', { class: 'dash-note', text: 'Margins are as each company reports them, so EBITDA (us, Kordsa, SASA, Lenzing, Magnera, Fibertex, Reliance) sits higher than EBIT for the same business. ' + (zoomed ? '' : 'Growth beyond ' + pct(base.x1) + ' is drawn at the edge with an arrow. ') + (D.rates || '') }));
+    mxCard.appendChild(h('p', { class: 'dash-note', text: 'Margins are as each company reports them: EBITDA (us and several others) sits higher than EBIT, and some Chinese makers disclose only net profit, used as a proxy. Each bubble\u2019s label says which. ' + (zoomed ? '' : 'Growth beyond ' + pct(base.x1) + ' is drawn at the edge with an arrow. ') + (D.rates || '') }));
     var off = P.off;
     if (off.length) {
       var op = h('p', { class: 'dash-note' }, ['Not plotted, no comparable margin or growth: ']);

@@ -266,8 +266,14 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   assert.match(html, /\/companies-dash\.js/);
   const d = JSON.parse(m[1]);
   const cf = (await import('../worker/companies/customer-figures.json', { with: { type: 'json' } })).default;
-  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length + cf.profiles.length); // customer figures never clash with a profile
-  assert.equal(d.moves.length, st.moves.length);
+  const ci = (await import('../worker/companies/competitor-intel.json', { with: { type: 'json' } })).default;
+  const both = ci.profiles.filter((p) => cf.profiles.some((q) => q.slug === p.slug)).length; // customers that also compete keep one profile
+  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length + cf.profiles.length + ci.profiles.length - both);
+  const nb = d.companies.find((c) => c.slug === 'nbond-nonwovens');
+  assert.ok(nb.p.headline && nb.p.margin != null, 'a customer that competes gets the competitor reading over its figures');
+  assert.ok(d.companies.find((c) => c.slug === 'kimberly-clark').p.margin != null, 'missing margins are filled');
+  assert.ok(d.moves.length > st.moves.length && d.moves.length <= st.moves.length + ci.moves.length, 'review moves added once, no repeated source');
+  assert.equal(new Set(d.moves.map((x) => x.url)).size, d.moves.length);
   assert.ok(d.moves.every((x) => /^https?:/.test(x.url)), 'every move has a source');
   assert.equal(d.own.margin, 4.7);
   assert.deepEqual(['automotive', 'lifestyle', 'nonwovens'].map((u) => d.own.bu[u].margin), [5.7, 4.6, 3.1], 'our figures per business unit');
@@ -291,7 +297,7 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   // A second start does not load the seed again.
   forgetStrategy();
   await get('/companies');
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_moves`).first()).c, st.moves.length + 1);
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_moves`).first()).c, d.moves.length + 1);
   forgetCompanies(); forgetStrategy();
 });
 
