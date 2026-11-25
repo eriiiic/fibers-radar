@@ -31,34 +31,47 @@ function radarHome(latest, trends, past, big) {
   const { sorted, numbers } = numbered(trends);
   const view = !latest
     ? `<section class="rd-view" aria-labelledby="view-h"><p class="rd-kicker">In preparation</p><h2 id="view-h">The first edition is being written</h2><div class="rd-prose"><p>The sources are being read and the first signals weighed. The radar, its trends and the first edition appear here once it is published.</p></div></section>`
-    : `<section class="rd-view" aria-labelledby="view-h"><p class="rd-kicker">Latest edition, ${esc(fmtDay(latest.published_at))}</p><h2 id="view-h">${esc(latest.title)}</h2><div class="rd-prose">${paras(latest.view)}</div>
-<p class="rd-more"><a href="${weekUrl(esc(latest.week))}">Read the full edition: patterns and what moved</a></p></section>`;
+    : (() => {
+      const ps = String(latest.view ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+      return `<section class="rd-view rx-brief" aria-labelledby="view-h"><p class="rd-kicker">Latest edition, ${esc(fmtDay(latest.published_at))}</p><h2 id="view-h">${esc(latest.title)}</h2><div class="rd-prose">${paras(ps[0] ?? '')}</div>
+${ps.length > 1 ? `<details class="rx-more"><summary>Read the rest of this month's view</summary><div class="rd-prose">${paras(ps.slice(1).join('\n\n'))}</div></details>` : ''}
+<p class="rd-more"><a href="${weekUrl(esc(latest.week))}">Open the full edition: patterns and what moved</a></p></section>`;
+    })();
   // The radar through each business unit: the same trends, narrowed to those tagged for it. All variants are in the
   // page; the buttons (and ?bu=automotive in the address) choose which one shows.
   const views = [{ slug: '', title: 'All business units', list: trends }, ...UNITS.map((u) => ({ slug: u.slug, title: u.title, about: u.about, list: trends.filter((t) => unitsOf(t).includes(u.slug)) }))];
   const filter = trends.length ? `<nav class="rd-bu" aria-label="Business unit">${views.map((v, i) => `<a href="${v.slug ? packHref(v.slug) : '/radar'}" data-bu="${v.slug}"${i ? '' : ' class="on" aria-current="true"'}>${esc(v.slug ? UNITS.find((u) => u.slug === v.slug).short : 'All')} <span>${v.list.length}</span></a>`).join('')}</nav>` : '';
   const bars = weightBars(trends, numbers);
   const side = `<aside class="rd-side">${big && latest ? bigStoryCard(latest.week, big.focus) : ''}${bars ? `<section class="rd-weight" aria-labelledby="weight-h"><h2 id="weight-h">Where the weight is</h2><p class="rd-weight__intro">Evidence behind each trend over recent weeks, strongest first, and which way it is heading.</p>${bars}</section>` : ''}</aside>`;
-  const map = (v, i) => {
+  const charts = views.map((v, i) => {
     const n = numbered(v.list);
-    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}
-${v.list.length ? `<div class="rd-map__grid"><div class="rd-map__chart">${radarSvg(n.sorted, n.numbers)}${legend('rd-legend')}</div><div class="rd-map__lists">${ringLists(n.sorted, n.numbers)}</div></div>` : ''}</div>`;
-  };
-  const maps = views.map(map).join('\n');
+    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.list.length ? `${radarSvg(n.sorted, n.numbers)}${legend('rd-legend')}` : `<p class="rd-faint">No trend is tagged for this unit yet.</p>`}</div>`;
+  }).join('\n');
+  const boards = views.map((v, i) => {
+    const n = numbered(v.list);
+    return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}${v.list.length ? `<div class="rx-rings">${ringLists(n.sorted, n.numbers)}</div>` : ''}</div>`;
+  }).join('\n');
   const script = `<script>(function(){var q=new URLSearchParams(location.search).get("bu")||"";function show(b){var ok=false;document.querySelectorAll(".rd-buview").forEach(function(v){var on=v.dataset.bu===b;v.hidden=!on;ok=ok||on});if(!ok)return show("");document.querySelectorAll(".rd-bu a").forEach(function(a){var on=a.dataset.bu===b;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}document.querySelectorAll(".rd-bu a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.bu);history.replaceState(null,"",a.getAttribute("href"))})});if(q)show(q)})()</script>`;
   const archive = past.length ? `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><ul>${past.map((e) => `<li><a href="${weekUrl(esc(e.week))}">${esc(e.title)}</a> <span class="rd-faint">${esc(fmtDay(e.published_at))}</span></li>`).join('')}</ul></section>`
     : `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><p>Earlier editions are listed here once there is more than one.</p></section>`;
-  const body = `<div class="rd-top">${view}${side}</div>
-${trends.length ? `<section class="rd-map" aria-labelledby="map-h"><div class="rd-map__head"><h2 id="map-h">The radar</h2><p class="rd-map__intro">Each point is a lasting shift we track. The closer to the centre, the sooner it needs a decision; the larger the dot, the more evidence behind it.${momentumNote(trends)}</p></div>
-${filter}${maps}${script}</section>
-` : ''}<div class="rd-foot">${archive}<section class="rd-how" aria-labelledby="how-h"><h2 id="how-h">How it is built</h2><p>Every day the radar reads trade press for fibres, nonwovens, textiles, chemicals and recycling, price reporters, regulators, trade authorities, industry associations and company newsrooms. It sets aside market-size reports, product launches and single-day price moves, keeps only what points to lasting change, tests it against the common view, and updates the trends. A trend’s weight grows with evidence and fades without it, so the radar changes by degrees. Every source is linked and none is reproduced. Public sources only.</p></section>
+  const intro = `Each point is a lasting shift we track. The closer to the centre, the sooner it needs a decision; the larger the dot, the more evidence behind it.${momentumNote(trends)}`;
+  const body = `${trends.length ? `<div class="rx">
+<div class="rx-bar">${filter}${latest ? `<a class="rx-bar__ed" href="${weekUrl(esc(latest.week))}">Latest edition</a>` : ''}</div>
+<div class="rx-top">
+<section class="rx-chart" aria-labelledby="map-h"><h2 id="map-h" class="rx-h">The radar</h2><p class="rx-intro">${intro}</p>${charts}</section>
+${view}
+${side}
+</div>
+<section class="rx-board" aria-label="The trends by ring">${boards}</section>
+${script}</div>
+` : `<div class="rd-top">${view}${side}</div>`}<div class="rd-foot">${archive}<section class="rd-how" aria-labelledby="how-h"><h2 id="how-h">How it is built</h2><p>Every day the radar reads trade press for fibres, nonwovens, textiles, chemicals and recycling, price reporters, regulators, trade authorities, industry associations and company newsrooms. It sets aside market-size reports, product launches and single-day price moves, keeps only what points to lasting change, tests it against the common view, and updates the trends. A trend’s weight grows with evidence and fades without it, so the radar changes by degrees. Every source is linked and none is reproduced. Public sources only.</p></section>
 <section aria-labelledby="read-h"><h2 id="read-h">How to read the rings</h2><p>${['act', 'prepare', 'watch'].map((k) => `<strong>${esc(ringLabel(k))}.</strong> ${esc(RINGS[k].text)}`).join(' ')}</p></section></div>`;
   return {
     title: `${NAME}: the shifts that matter to polyester fibres`,
     description: 'An internal radar of the lasting shifts in polyester fibres, nonwovens, industrial yarns and their raw materials.',
     head: `<p class="rd-eyebrow">${NAME}</p><h1>What is shifting in polyester fibres</h1><p class="rd-lead">Raw materials, end markets, competitors, trade rules and circularity, read every day and reduced to the few shifts that deserve a decision in hygiene, mobility and lifestyle fibres.</p>${latest ? `<p class="rd-stamp">Updated ${esc(fmtDay(latest.published_at))}. ${trends.length} ${trends.length === 1 ? 'trend' : 'trends'} on the radar.</p>` : ''}`,
     body,
-    canonical: '/radar',
+    canonical: '/radar', compact: true,
   };
 }
 
@@ -132,5 +145,11 @@ ${big ? bigStory(big.focus, big.pick, trends) : ''}`;
   };
 }
 
-/** Handles /radar and /radar/*. Returns null for paths that are not radar pages. */
-export const radarRoute = createRadarRoute({ home: radarHome, trend: trendPage, edition: editionPage });
+const route = createRadarRoute({ home: radarHome, trend: trendPage, edition: editionPage });
+/** Handles /radar and /radar/*. The home page gets the slim header: the radar, not the banner, comes first. */
+export async function radarRoute(request, env, url, preview) {
+  const r = await route(request, env, url, preview);
+  if (!r || url.pathname !== '/radar' || r.status !== 200 || !(r.headers.get('content-type') ?? '').includes('text/html')) return r;
+  const html = (await r.text()).replace('<section class="rd-hero">', '<section class="rd-hero rd-hero--compact">').replace(/<svg class="rd-hero__mark"[\s\S]*?<\/svg>/, '');
+  return new Response(html, { status: r.status, headers: r.headers });
+}
