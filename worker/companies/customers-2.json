@@ -1,0 +1,601 @@
+{
+ "companies": [
+  {
+   "name": "Toyobo",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:3101",
+   "what": "Japanese fibre and materials group; buys yarn for its airbag fabric chain in Japan, Malaysia and the US. Also a competitor in airbag fabric.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Triangle Tyre",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHA:601163",
+   "what": "Chinese truck, car and off-road tyre maker; buys dipped tyre fabric.",
+   "size": "Tyre sales EUR 1,193.9m (2025, Tyrepress)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Sentury Tire",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": true,
+   "ticker": "SHE:002984",
+   "what": "Qingdao-based tyre maker with plants in Thailand and Spain and a Turkish plant approved in October 2026; buys dipped tyre fabric.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Taixinda",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "China",
+   "listed": false,
+   "ticker": null,
+   "what": "Chinese buyer of tyre yarn, twisted yarn and dipped fabric; probably a twisting and dipping converter that resells to Chinese tyre makers.",
+   "size": null,
+   "note": "Identity not confirmed in public sources; check ownership internally. Added 25 Nov 2026 from the key-account review."
+  },
+  {
+   "name": "Semperit",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Austria",
+   "listed": true,
+   "ticker": "VIE:SEM",
+   "what": "Austrian rubber group; its Sempertrans conveyor belt plants in Austria and Poland buy conveyor fabric and twisted yarn.",
+   "size": "Revenue EUR 662.4m (FY2025)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Coats",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United Kingdom",
+   "listed": true,
+   "ticker": "LON:COA",
+   "what": "World's largest industrial thread maker; buys yarn, dipped fabric and monofilament for reinforcement and technical threads.",
+   "size": "Revenue USD 1,465m (FY2025)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Mehler Engineered Products",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "Technical yarns and rubber-goods cords (hoses, belts); buys yarn in China for its Suzhou site. Sold its US tyre-cord assets to SKS in 2024.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Ikon Tyres",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "Russia",
+   "listed": false,
+   "ticker": null,
+   "what": "Former Nokian Tyres plant in Vsevolozhsk, owned by Tatneftekhiminvest Holding since January 2026; buys dipped and greige fabric.",
+   "size": null,
+   "note": "Russian entity: check sanctions and compliance status internally. Added 25 Nov 2026 from the key-account review."
+  },
+  {
+   "name": "Elevate Textiles",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "US textile group (industrial, safety and protective fabrics); buys industrial yarn. Sold a majority of Cone Denim in 2025.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Schneider Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Industrial and technical fabric weaver in Taylorsville, North Carolina; buys industrial yarn.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Seaman Corporation",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "automotive"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Wooster, Ohio maker of coated fabrics and membranes (roofing, geomembranes, shelters); buys industrial yarn for base fabric.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "3M",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:MMM",
+   "what": "Buys bicomponent and mono fibre and carded fabric for filtration, insulation, tapes and medical products in the US, Canada, Europe and Asia; a Solventum entity buys separately.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Cardinal Health (Greenwood)",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NYSE:CAH",
+   "what": "Greenwood, South Carolina plant (ex-Covidien, ex-Medtronic) making adult briefs, protective underwear and underpads; buys spunmelt nonwovens.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Medline",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": true,
+   "ticker": "NASDAQ:MDLN",
+   "what": "Medical supplies maker (incontinence, medical disposables), listed December 2025; buys spunmelt nonwovens.",
+   "size": "Sales USD 20.6bn in first nine months of 2025",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Nitto Denko (Ascania)",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:6988",
+   "what": "Nitto's nonwoven composites and diaper elastic laminates, including the Ascania site in Aschersleben, Germany; buys fibre and spunmelt.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Principle Business Enterprises",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Ohio maker of Tranquility adult incontinence products; buys spunmelt nonwovens.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Spuntech",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Israel",
+   "listed": true,
+   "ticker": "TLV:SPNTC",
+   "what": "Spunlace nonwovens for wipes and hygiene in Israel and the US; buys mono-component staple fibre.",
+   "size": "Revenue ILS 651.8m (FY2025)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "TWE Group",
+   "role": "both",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "German nonwovens maker (hygiene acquisition layers, technical); buys bicomponent and mono fibre; building a hygiene plant in Bhopal, India.",
+   "size": "Sales USD 500m (2025, Nonwovens Industry Top 40)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Everra (formerly Stein Fibers)",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Charlotte-based fibre distributor (renamed February 2025) supplying nonwovens, geotextile and medical converters; buys bicomponent, mono and hollow fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Skaps Industries",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Athens, Georgia maker of needlepunched geotextiles; buys mono-component fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Itochu",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Japan",
+   "listed": true,
+   "ticker": "TYO:8001",
+   "what": "Japanese trading house buying spunmelt nonwovens in Japan and Indonesia, likely for hygiene makers.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "BTG Pactual Commodities Sertrading",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Brazil",
+   "listed": false,
+   "ticker": null,
+   "what": "Brazilian import trading arm of BTG Pactual buying spunmelt nonwovens; the end user is not public.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Belemsa",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "nonwovens"
+   ],
+   "country": "Belarus",
+   "listed": false,
+   "ticker": null,
+   "what": "Belarusian maker of hygiene and medical products; buys spunmelt nonwovens.",
+   "size": null,
+   "note": "Belarusian entity: check sanctions and compliance status internally. Added 25 Nov 2026 from the key-account review."
+  },
+  {
+   "name": "AUNDE Group",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "Car seat and trim fabric maker (about 23,000 staff, 127 sites in 29 countries); buys textured and flat polyester filament in Europe, Mexico, Brazil, Turkey and South Africa.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Sage Automotive Interiors",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "United States",
+   "listed": false,
+   "ticker": null,
+   "what": "Asahi Kasei's car seat, headliner and trim fabric business; buys textured and partially oriented polyester filament in Europe, the Americas and Morocco.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Borgstena",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Sweden",
+   "listed": false,
+   "ticker": null,
+   "what": "Car seat, headliner and door-panel fabric maker with plants in Portugal, Czechia, Romania, Brazil, China and Tunisia; buys textured filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Copo",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Spain",
+   "listed": false,
+   "ticker": null,
+   "what": "Vigo-based car interior supplier (seat foam, covers, carpets, headliner fabric) with nine plants in Spain, Portugal, Mexico, Czechia and Slovakia; buys polyester filament.",
+   "size": "Sales EUR 209m (2024)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Tuchfabrik Willy Schmitz",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "Mönchengladbach automotive fabric weaver (Willy Schmitz TESCAgroup); buys textured filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Mattes & Ammann",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "Circular-knit fabrics, about 60% automotive; buys textured filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Fidivi",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Italy",
+   "listed": false,
+   "ticker": null,
+   "what": "Poirino weaver of contract and transport fabrics; its automotive business moved into AUNDE Italia. Buys flame-retardant and textured filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Gabriel",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Denmark",
+   "listed": true,
+   "ticker": "CPH:GABR",
+   "what": "Contract upholstery fabric maker; buys textured filament.",
+   "size": "Revenue DKK 516.0m (FY2024/25)",
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Weber & Heusser",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Germany",
+   "listed": false,
+   "ticker": null,
+   "what": "Yarn wholesaler in Albstadt; buys textured filament for resale.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Phu Bai Spinning",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Vietnam",
+   "listed": true,
+   "ticker": "UPCOM:SPB",
+   "what": "Vinatex-group spinner in Hue; buys polyester staple fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Fiação Alpina",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Brazil",
+   "listed": false,
+   "ticker": null,
+   "what": "Man-made-fibre spinner in Morungaba, São Paulo; buys polyester staple fibre. Appears as 'Alpla' in sales data; not the ALPLA packaging group.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Toallitas Alteñas",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Mexico",
+   "listed": false,
+   "ticker": null,
+   "what": "Diaper and wipes maker in Tepatitlán, Jalisco; buys polyester staple fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Reliance Spinning Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Nepal",
+   "listed": true,
+   "ticker": "NEPSE:RSML",
+   "what": "Golyan Group spinner making about 139 tonnes of blended yarn a day for export; listed February 2026; buys polyester staple fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Jagdamba Spinning Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Nepal",
+   "listed": false,
+   "ticker": null,
+   "what": "Nepali yarn spinner backed by NIBL Equity Partners ahead of a planned listing; buys polyester staple fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Triveni Spinning Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "Nepal",
+   "listed": false,
+   "ticker": null,
+   "what": "Nepali yarn spinner; buys polyester staple fibre.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Ginni Filaments",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "NSE:GINNIFILA",
+   "what": "Indian spinner and nonwovens maker; buys polyester staple fibre and filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  },
+  {
+   "name": "Suryaamba Spinning Mills",
+   "role": "customer",
+   "tier": "direct",
+   "units": [
+    "lifestyle"
+   ],
+   "country": "India",
+   "listed": true,
+   "ticker": "BSE:533101",
+   "what": "Indian spinner of spun and texturised yarn; buys polyester staple fibre and textured filament.",
+   "size": null,
+   "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
+  }
+ ],
+ "updates": [
+  {
+   "slug": "vardhman-textiles",
+   "tier": "indirect",
+   "note": "Re-labelled 25 Nov 2026: no direct sales in Jan 2025 to Oct 2026 in the sales data, so shown as indirect."
+  },
+  {
+   "slug": "arvind",
+   "tier": "indirect",
+   "note": "Re-labelled 25 Nov 2026: no direct sales in Jan 2025 to Oct 2026 in the sales data, so shown as indirect."
+  },
+  {
+   "slug": "sanko-kipas",
+   "tier": "indirect",
+   "note": "Re-labelled 25 Nov 2026: no direct sales in Jan 2025 to Oct 2026 in the sales data, so shown as indirect."
+  },
+  {
+   "slug": "parkdale-mills",
+   "tier": "indirect",
+   "note": "Re-labelled 25 Nov 2026: no direct sales in Jan 2025 to Oct 2026 in the sales data, so shown as indirect."
+  },
+  {
+   "slug": "gildan-activewear",
+   "tier": "indirect",
+   "note": "Re-labelled 25 Nov 2026: no direct sales in Jan 2025 to Oct 2026 in the sales data, so shown as indirect."
+  },
+  {
+   "slug": "kordarna-plus",
+   "active": 0,
+   "note": "Removed 25 Nov 2026: owned by Indorama Ventures since 2018, so not a competitor."
+  },
+  {
+   "slug": "kenvue",
+   "active": 0,
+   "note": "Removed 25 Nov 2026: now part of Kimberly-Clark (deal completed 2 November 2026)."
+  }
+ ]
+}
