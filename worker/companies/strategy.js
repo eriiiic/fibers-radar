@@ -11,6 +11,7 @@
 import strategy from './strategy.json' with { type: 'json' };
 import why1 from './why-1.json' with { type: 'json' };
 import landscape3 from './landscape-3.json' with { type: 'json' };
+import customerFigures from './customer-figures.json' with { type: 'json' };
 import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
 
 const KEY = 'co_seed_2';
@@ -129,6 +130,14 @@ export async function ensureStrategy(db) {
       else st.push(db.prepare(`UPDATE co_profiles SET data = ${expr} WHERE company_id = (SELECT id FROM co_companies WHERE slug = ?)`).bind(...args, x.slug));
     }
     await db.batch(st);
+  }
+  // Published revenue, growth and margin for listed customers, so they show on the matrix: added once, never over
+  // a profile that already exists.
+  const F = 'co_profiles_3';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(F).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(F)];
+    for (const p of customerFigures.profiles ?? []) st.push(profileBySlug(db, p.slug, cleanProfile(p)));
+    for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
   // Our per-unit figures came after the first version: added once to our saved profile if it has none.
   const own = await getOwn(db);

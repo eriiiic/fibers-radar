@@ -205,6 +205,8 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.match(tk.why.scale, /14\.6 Mt/);
   const own = JSON.parse((await env.DB.prepare(`SELECT data FROM co_strategy WHERE key = 'own'`).first()).data);
   assert.ok(own.why.finance);
+  const yk = JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = 'yokohama-rubber'`).first()).data);
+  assert.ok(yk.growth != null && yk.margin != null); // listed customers get public figures for the matrix
   for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.equal((await get(`/companies?bu=${u}`)).status, 200);
   if (co.companies.length) {
     r = await get(`/companies/${co.companies[0].slug}`);
@@ -263,7 +265,8 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   assert.ok(m, 'dashboard data embedded');
   assert.match(html, /\/companies-dash\.js/);
   const d = JSON.parse(m[1]);
-  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length);
+  const cf = (await import('../worker/companies/customer-figures.json', { with: { type: 'json' } })).default;
+  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length + cf.profiles.length); // customer figures never clash with a profile
   assert.equal(d.moves.length, st.moves.length);
   assert.ok(d.moves.every((x) => /^https?:/.test(x.url)), 'every move has a source');
   assert.equal(d.own.margin, 4.7);
