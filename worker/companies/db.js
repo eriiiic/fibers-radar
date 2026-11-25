@@ -8,6 +8,7 @@
 // The first list was researched by Claude from public reports (seed.json) and is loaded once into an empty table.
 // After that the list is edited in /admin/companies.
 import seed from './seed.json' with { type: 'json' };
+import keyAccounts from './customers-2.json' with { type: 'json' };
 import { UNITS } from '../radar/packs.js';
 import { ensureRadar } from '../admin-kit/radar-db.js';
 
@@ -67,6 +68,17 @@ export async function ensureCompanies(db) {
     for (const r of seed.reports ?? []) { const x = cleanReport(r); if (x.period) st.push(upsertReport(db, slugify(r.company), x, 'claude')); }
     for (const [unit, text] of Object.entries(seed.readings ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`INSERT INTO co_readings (unit, text, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(unit) DO NOTHING`).bind(unit, String(text).slice(0, 4000)));
     for (let i = 0; i < st.length; i += 60) await db.batch(i ? st.slice(i, i + 60) : st.slice(0, 60));
+  }
+  // Key accounts from the November 2026 customer review: added once, with a few corrections to older rows.
+  const K = 'co_seed_3';
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(K).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(K)];
+    for (const c of keyAccounts.companies ?? []) st.push(insertCompany(db, cleanCompany(c), 'claude'));
+    for (const u of keyAccounts.updates ?? []) {
+      const set = Object.entries(u).filter(([k]) => ['tier', 'note', 'active'].includes(k));
+      if (set.length) st.push(db.prepare(`UPDATE co_companies SET ${set.map(([k]) => `${k} = ?`).join(', ')}, updated_at = datetime('now') WHERE slug = ?`).bind(...set.map(([, v]) => v), u.slug));
+    }
+    for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
   }
   ready = true;
 }

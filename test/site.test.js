@@ -192,8 +192,11 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   let html = await r.text();
   assert.match(html, /Customers and competitors/);
   const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c;
-  assert.equal(n, co.companies.length);
+  const ka = (await import('../worker/companies/customers-2.json', { with: { type: 'json' } })).default;
+  assert.equal(n, co.companies.length + ka.companies.length); // key accounts never clash with the first list
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports`).first()).c, co.reports.length);
+  assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'kordarna-plus'`).first()).active, 0);
+  assert.equal((await env.DB.prepare(`SELECT tier FROM co_companies WHERE slug = 'arvind'`).first()).tier, 'indirect');
   for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.equal((await get(`/companies?bu=${u}`)).status, 200);
   if (co.companies.length) {
     r = await get(`/companies/${co.companies[0].slug}`);
