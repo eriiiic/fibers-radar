@@ -1,0 +1,122 @@
+{
+  "us": {
+    "scale": "Fibers revenue of about USD 2.9bn (THB 100,159m) in 2025, spread over three units.",
+    "cost": "Not integrated like the Chinese majors in the fibre chain read here; EBITDA margin of 4.7% gives no sign of a cost lead.",
+    "asia": "Plants and sales across Asia, Europe and the Americas, close to most large customers.",
+    "specialty": "The only supplier in tyre cord, airbag yarn, apparel fibre and hygiene fibre at once.",
+    "finance": "Fibers EBITDA margin of 4.7% is below every competitor with a comparable margin except Kolon.",
+    "momentum": "Fibers revenue fell 11.7% in 2025 and Mobility EBITDA almost halved."
+  },
+  "hyosung-advanced-materials": {
+    "scale": "World's largest polyester tyre cord maker; sales of KRW 899.78bn in Q3 2026 alone.",
+    "cost": "Plants run at 89% utilisation, which spreads fixed cost, but its margin is a modest 5.7%.",
+    "asia": "Big plants in Vietnam and its first tyre cord plant in India.",
+    "specialty": "Nylon-aramid hybrid cord sold at a premium, plus aramid and carbon fibre.",
+    "finance": "Operating margin of 5.7% in Q3 2026; profit fell a third from Q2 and the steel cord sale fell through.",
+    "momentum": "Sales +12.3% in Q3 2026; carbon fibre to rise from 14 kt to 24 kt by 2028."
+  },
+  "kordsa": {
+    "scale": "Sales of about USD 207m a quarter, well below the tyre cord leaders.",
+    "cost": "No cost edge in its reports; full-year 2025 EBITDA margin was 5.1% with a negative Q4.",
+    "asia": "Plants in Indonesia and Thailand, but its base is Turkey, Brazil and the US.",
+    "specialty": "Nylon 6.6 cord and a composites business that grew 33% in Q3 2026.",
+    "finance": "Net debt 3.5 times EBITDA, a 2025 net loss, and a rights issue filed.",
+    "momentum": "Tyre cord sales -6% in Q3 2026 as European and US tyre plants cut output."
+  },
+  "kolon-industries": {
+    "scale": "Group sales of KRW 4.88tn in 2025, a mid-sized player against the leaders.",
+    "cost": "Nothing in its reports points to a cost lead or gap.",
+    "asia": "Tyre cord in Korea and Vietnam; an airbag fabric plant being built in Vietnam for Autoliv.",
+    "specialty": "Aramid (Heracron) running full, plus airbag fabric and cushions.",
+    "finance": "Group operating margin of 3.2% in Q3 2026; 2025 operating profit fell 27.5%.",
+    "momentum": "Sales +9.8% in Q3 2026, but aramid prices are being cut by new capacity."
+  },
+  "srf": {
+    "scale": "Technical textiles is about a tenth of the group, around INR 595 crore a quarter.",
+    "cost": "Operating margin of 12.1% in technical textiles on an Indian cost base.",
+    "asia": "Plants in India, the fast-growing tyre market, but little elsewhere in Asia in our reading.",
+    "specialty": "Nylon tyre cord fabric, belting fabric and polyester industrial yarn.",
+    "finance": "Group EBIT +29% in FY26; strong group backing.",
+    "momentum": "Technical textiles revenue +25% and operating profit +71% in Q2 FY27."
+  },
+  "toray": {
+    "scale": "Fibers and textiles revenue of JPY 1,051bn, about USD 7bn, in the year to March 2026.",
+    "cost": "Core operating margin of 7.3%; price increases stuck, but no cost lead shown.",
+    "asia": "Plants in Japan, Thailand, China, India, Korea and Indonesia across airbags, textiles and spunbond.",
+    "specialty": "Airbag and seatbelt yarn, tyre cord, technical textiles and spunbond for diapers.",
+    "finance": "Fibers profit +15% in H1 FY2026 and the full-year forecast raised.",
+    "momentum": "Fibers revenue +9% in H1 FY2026, though it names stronger overseas competition in apparel."
+  },
+  "reliance-industries": {
+    "scale": "India's largest polyester staple and filament maker inside an O2C business of INR 662,401 crore.",
+    "cost": "Integrated from crude through PX, PTA and MEG to polyester.",
+    "asia": "Strong in India, but our reading shows no plants elsewhere in Asia.",
+    "specialty": "Mostly commodity staple and filament, with some recycled fibre.",
+    "finance": "O2C EBITDA of INR 25,203 crore in Q2 FY2027, margin 10.9%.",
+    "momentum": "Polyester chain margin at a three-year high, while Indian polyester demand fell 6.1% in the quarter."
+  },
+  "tongkun-group": {
+    "scale": "World's largest polyester filament maker, about 12.9 Mt a year.",
+    "cost": "Integrated into PTA with very large plants.",
+    "asia": "A Chinese producer serving Asian textile chains.",
+    "specialty": "Commodity POY, FDY and DTY filament.",
+    "finance": "No operating margin in the summary read; industry POY margin still thin.",
+    "momentum": "Revenue +26.8% in nine months of 2026, while the industry holds output down."
+  },
+  "xin-fengming-group": {
+    "scale": "Second-largest Chinese filament maker; revenue of RMB 64.9bn in nine months.",
+    "cost": "Own PTA and large plants.",
+    "asia": "A Chinese producer, now planning a 360,000 t filament plant in Egypt.",
+    "specialty": "Commodity filament and staple fibre.",
+    "finance": "Gross margin up 3.3 points, but only gross margin is reported.",
+    "momentum": "Revenue +26% in nine months of 2026, though Q3 output fell 10% under industry restraint."
+  },
+  "hengyi-petrochemical": {
+    "scale": "PTA 21.5 Mt and polyester 14.68 Mt a year.",
+    "cost": "Integrated from a Brunei refinery through PTA to polyester.",
+    "asia": "China plus a refinery in Brunei.",
+    "specialty": "Commodity filament, staple fibre and chips.",
+    "finance": "No operating margin in the summary read; polyester itself is not where it earns.",
+    "momentum": "Revenue +29.1% in nine months; building textile recycling plants and more refining."
+  },
+  "unifi": {
+    "scale": "Net sales of USD 531.3m in the year to June 2026.",
+    "cost": "Gross margin under 6% for the year.",
+    "asia": "Asia sales of USD 90.9m for the year and falling about 17% in Q1 FY2027.",
+    "specialty": "REPREVE recycled fibre brand, 28% of net sales in Q4.",
+    "finance": "Gross margin of 5.7% for the year; no room shown to invest.",
+    "momentum": "Net sales -5.7% in Q1 FY2027; only Brazil is growing."
+  },
+  "sasa-polyester": {
+    "scale": "About 1.09 Mt sold in nine months, mostly chips, with 277 kt of fibre.",
+    "cost": "EBITDA margin of about 19.5% in nine months on new Turkish capacity.",
+    "asia": "Its plants and sales are in Turkey.",
+    "specialty": "Mostly chips, staple and filament.",
+    "finance": "A Q3 net loss of TRY 1.9bn despite strong EBITDA.",
+    "momentum": "Tonnes sold +36% and EBITDA +86% in nine months of 2026."
+  },
+  "magnera": {
+    "scale": "World's largest nonwovens maker, net sales of USD 3,296m.",
+    "cost": "Passed resin cost through in full; merger synergies lifted EBITDA 7%.",
+    "asia": "Rest of world sales of USD 1,461m, but volume there fell 6%.",
+    "specialty": "Spunmelt, carded, airlaid and spunlace nonwovens.",
+    "finance": "Adjusted EBITDA margin of 11.5%, but USD 106m written down and spending limited to maintenance.",
+    "momentum": "Comparable sales -4% in FY2026."
+  },
+  "schouw-and-co": {
+    "scale": "Fibertex Personal Care revenue of DKK 1,720m in 2025, about USD 0.25bn.",
+    "cost": "Nothing in its reports points to a cost lead; Q3 revenue rose on prices while volume fell.",
+    "asia": "Spunmelt in Malaysia, where it is cutting output.",
+    "specialty": "Hygiene spunmelt plus needlepunch and spunlace at Fibertex Nonwovens.",
+    "finance": "EBITDA margin of 10.5% in Q3 2026 and 2026 guidance raised.",
+    "momentum": "Revenue +21% in Q3 2026 on prices; a new spunlace line in Czechia."
+  },
+  "lenzing": {
+    "scale": "Revenue of EUR 1.93bn in nine months.",
+    "cost": "Closing two European sites and selling Indonesia to cut cost.",
+    "asia": "Selling its Indonesian site, which shrinks its Asian base.",
+    "specialty": "Branded specialty cellulosic fibres that plastic-free wipes rules favour.",
+    "finance": "Net loss of EUR 130m in nine months despite an EBITDA margin above 16%.",
+    "momentum": "Revenue -2.3% in nine months while it restructures."
+  }
+}

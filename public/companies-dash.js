@@ -717,7 +717,7 @@
       D.axes.forEach(function (a) {
         var v = c.p.scores[a[0]], ref = us && us.p.scores ? us.p.scores[a[0]] : null;
         var td = h('td', { class: 'dash-cell' + (v ? ' dash-q' + v : ''), tabindex: '0', text: v ? String(v) : '–' });
-        tipAt(td, function () { return [c.name + ' · ' + a[1] + ': ' + (v || 'n/a') + ' of 5', a[2], isUs || ref == null || !v ? '' : v > ref ? 'Stronger than us (' + ref + ')' : v < ref ? 'Weaker than us (' + ref + ')' : 'Level with us (' + ref + ')'].filter(Boolean); });
+        tipAt(td, function () { return [c.name + ' · ' + a[1] + ': ' + (v || 'n/a') + ' of 5', (c.p.why && c.p.why[a[0]]) ? 'Why: ' + c.p.why[a[0]] : a[2], isUs || ref == null || !v ? '' : v > ref ? 'Stronger than us (' + ref + ')' : v < ref ? 'Weaker than us (' + ref + ')' : 'Level with us (' + ref + ')'].filter(Boolean); });
         tr.appendChild(td);
       });
       tr.appendChild(h('td', { class: 'dash-avg', text: avg(c.p.scores).toFixed(1) }));
