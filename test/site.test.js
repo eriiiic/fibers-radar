@@ -375,7 +375,7 @@ test('companies dashboard script: draws every section from the embedded data wit
   const src = readFileSync(new URL('../public/companies-dash.js', import.meta.url), 'utf8');
   // A DOM just large enough for the script: elements keep children, attributes, text and listeners.
   const mk = (tag) => {
-    const e = { tag, children: [], attrs: {}, listeners: {}, style: {}, className: '', hidden: false, open: false, clientWidth: 900, offsetWidth: 100, offsetHeight: 40, _t: '',
+    const e = { tag, children: [], attrs: {}, listeners: {}, style: {}, className: '', hidden: false, open: false, clientWidth: 900, offsetWidth: 100, offsetHeight: 40, _t: '', classList: { _s: new Set(), add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, toggle(c, on) { if (on ?? !this._s.has(c)) this._s.add(c); else this._s.delete(c); }, contains(c) { return this._s.has(c); } }, focus() {}, querySelector() { return { focus() {} }; },
       appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k] ?? null; },
       addEventListener(k, f) { (this.listeners[k] ??= []).push(f); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 10, height: 10 }), scrollIntoView() {},
       querySelectorAll(sel) { const out = []; const walk = (n) => { for (const c of n.children ?? []) { if (c.tag === sel) out.push(c); walk(c); } }; walk(this); return out; },
@@ -386,10 +386,10 @@ test('companies dashboard script: draws every section from the embedded data wit
     const html = await (await worker.fetch(new Request(B + path), env, ctx)).text();
     const json = /id="co-dash-data">([\s\S]*?)<\/script>/.exec(html)[1];
     const root = mk('section'), dataEl = mk('script'); dataEl._t = json;
-    const document = { getElementById: (id) => (id === 'co-dash' ? root : id === 'co-dash-data' ? dataEl : null), createElement: mk, createElementNS: (_n, t) => mk(t), createTextNode: (t) => ({ textContent: String(t) }), body: mk('body'), documentElement: { clientWidth: 1200 } };
-    vm.runInNewContext(src, { document, window: { addEventListener() {}, scrollX: 0, scrollY: 0 }, location: {}, setTimeout, clearTimeout, console });
+    const document = { getElementById: (id) => (id === 'co-dash' ? root : id === 'co-dash-data' ? dataEl : null), createElement: mk, createElementNS: (_n, t) => mk(t), createTextNode: (t) => ({ textContent: String(t) }), body: mk('body'), documentElement: Object.assign(mk('html'), { clientWidth: 1200 }), querySelectorAll: () => [], addEventListener() {} };
+    vm.runInNewContext(src, { document, window: { addEventListener() {}, scrollX: 0, scrollY: 0 }, location: { search: '', pathname: '/companies', href: 'https://x.example/companies' }, URLSearchParams, URL, setTimeout, clearTimeout, console });
     const text = root.textContent;
-    for (const h of ['Strategic dashboard', 'Our position at a glance', 'Strengths', 'Weaknesses', 'Opportunities', 'Threats', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Table view of the profiles']) assert.ok(text.includes(h), `${path}: ${h}`);
+    for (const h of ['Where we stand', 'Our position at a glance', 'Strengths', 'Weaknesses', 'Opportunities', 'Threats', 'What it adds up to', 'Radar trends these moves bear on', 'When it happened', 'Positioning: growth against margin', 'Competitive position', 'Profiled companies']) assert.ok(text.includes(h), `${path}: ${h}`);
     assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: no stray value`);
     if (path.includes('automotive')) assert.ok(text.includes('Our Mobility unit rank'), 'us placed with the unit figures');
     if (path === '/companies') assert.ok(text.includes('Our three units') && text.includes('Fibers, all units'));
