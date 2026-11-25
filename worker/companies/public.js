@@ -3,6 +3,7 @@
 import seed from './seed.json' with { type: 'json' };
 import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, readings } from './db.js';
 import { dashboardData, ensureStrategy } from './strategy.js';
+import { comparePage } from './compare.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
@@ -105,6 +106,8 @@ export async function companiesRoute(req, env, url) {
   if (p === '/companies') {
     const bu = url.searchParams.get('bu') ?? '';
     page = await homePage(db, UNITS.some((u) => u.slug === bu) ? bu : '');
+  } else if (p === '/companies/compare') {
+    page = await comparePage(db, url);
   } else {
     const slug = p.slice('/companies/'.length);
     const c = /^[a-z0-9-]{1,60}$/.test(slug) ? await getCompany(db, 'slug', slug) : null;

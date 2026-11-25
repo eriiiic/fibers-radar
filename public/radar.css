@@ -836,3 +836,59 @@ h1, h2, h3 { font-weight: 700; }
 @media (max-width: 47.99rem) { .rx-bar { position: static; } }
 .rx-units { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .45rem; }
 .rx-unit { display: inline-flex; align-items: center; min-height: 1.35rem; padding: 0 .45rem; border-radius: 4px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--tint-us-rule); background: var(--tint-us); color: var(--tint-us-ink); }
+
+/* Compare page: Indorama Ventures Fibers beside up to four companies, a column each, a row per question. */
+.cmp-wrap { margin-top: 0; }
+.cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 0 0 1rem; }
+.cmp-lead { flex: 1 1 28rem; margin: 0; color: var(--rd-ink-soft); font-size: .92rem; max-width: 75ch; }
+.cmp-add { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; }
+.cmp-add label { font-weight: 600; }
+.cmp-add select, .cmp-add button { min-height: 2.25rem; font: inherit; border: 1px solid var(--rd-rule); border-radius: 6px; padding: 0 .6rem; background: var(--color-base-100); color: inherit; }
+.cmp-add button { background: var(--cat-us); border-color: var(--cat-us); color: #fff; font-weight: 600; cursor: pointer; }
+:root[data-theme="dark"] .cmp-add button { color: #041127; }
+.cmp-back { font-weight: 600; font-size: .9rem; }
+.cmp-scroll { overflow-x: auto; border: 1px solid var(--rd-rule); border-radius: var(--radius-box); background: var(--color-base-100); }
+.cmp-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.cmp { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .88rem; line-height: 1.45; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--rd-rule); }
+.cmp td { min-width: 15rem; }
+.cmp tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; width: 12rem; min-width: 10rem; background: var(--color-base-100); font-weight: 600; border-right: 1px solid var(--rd-rule); }
+.cmp-corner { position: sticky; left: 0; z-index: 2; background: var(--color-base-100); font-size: .78rem; color: var(--rd-ink-faint); font-weight: 500; border-right: 1px solid var(--rd-rule); }
+.cmp-note { display: block; font-weight: 400; font-size: .74rem; color: var(--rd-ink-faint); margin-top: .15rem; }
+.cmp thead th { background: var(--color-base-100); border-bottom: 2px solid var(--rd-ink, #002e61); }
+.cmp-col { min-width: 15rem; }
+.cmp-col--us, .cmp td.cmp-us { background: var(--tint-us); }
+.cmp-name { display: block; font-size: 1.05rem; font-weight: 700; color: var(--tint-us-ink); }
+.cmp-role { display: block; font-size: .78rem; color: var(--rd-ink-faint); font-weight: 500; }
+.cmp-x { display: inline-block; margin-top: .3rem; font-size: .78rem; font-weight: 500; }
+.cmp-sec th { background: var(--color-base-200); font-size: .8rem; font-weight: 700; color: var(--tint-us-ink); padding: .45rem .8rem; position: static; }
+.cmp-fig { display: block; font-size: 1.15rem; font-weight: 700; color: var(--tint-us-ink); font-variant-numeric: tabular-nums; }
+.cmp-sub { display: block; font-size: .76rem; color: var(--rd-ink-faint); }
+.cmp-list { margin: 0; padding-left: 1rem; }
+.cmp-list li + li { margin-top: .35rem; }
+.cmp-moves { list-style: none; padding: 0; }
+.cmp-score { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.cmp-meter { flex: 0 0 6rem; height: .55rem; background: var(--color-base-200); border-radius: 3px; overflow: hidden; }
+.cmp-meter > span { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.cmp-d { display: block; font-size: .76rem; color: var(--rd-ink-faint); margin-top: .15rem; }
+.cmp-d--up { color: var(--tint-threat-ink); font-weight: 600; }
+.cmp-d--down { color: var(--tint-opp-ink); font-weight: 600; }
+.cmp-imp { display: inline-block; padding: 0 .4rem; border-radius: 4px; font-size: .74rem; font-weight: 700; border: 1px solid var(--rd-rule); }
+.cmp-imp--threat { background: var(--tint-threat); border-color: var(--tint-threat-rule); color: var(--tint-threat-ink); }
+.cmp-imp--opportunity { background: var(--tint-opp); border-color: var(--tint-opp-rule); color: var(--tint-opp-ink); }
+.cmp-imp--watch { background: var(--tint-watch); border-color: var(--tint-watch-rule); color: var(--tint-watch-ink); }
+.cmp-figs { display: grid; gap: .2rem; margin: .35rem 0 0; font-size: .8rem; }
+.cmp-figs div { display: flex; gap: .4rem; }
+.cmp-figs dt { color: var(--rd-ink-faint); }
+.cmp-figs dd { margin: 0; font-weight: 600; }
+.cmp-foot { margin-top: .8rem; font-size: .8rem; max-width: 75ch; }
+@media print { .cmp-add, .cmp-x, .cmp-back { display: none; } .cmp-scroll { overflow: visible; border: 0; } .cmp tbody th[scope="row"], .cmp-corner { position: static; } }
+
+/* Competitive position: pick competitors to compare. */
+.dash-heat .hm-pick { width: 2rem; text-align: center; }
+.hm-pick input { width: 1.1rem; height: 1.1rem; accent-color: var(--cat-us); cursor: pointer; }
+.hm-compare { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .5rem 0 .75rem; font-size: .88rem; }
+.hm-compare a.is-off { pointer-events: none; opacity: .5; }
+.hm-compare a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .9rem; border-radius: 999px; background: var(--cat-us); color: #fff; font-weight: 600; text-decoration: none; }
+:root[data-theme="dark"] .hm-compare a { color: #041127; }
+.radar:has(> .cmp-wrap) { margin-top: 0; } .cmp-wrap { padding-top: 1.25rem; }

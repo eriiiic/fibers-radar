@@ -515,3 +515,24 @@ test('gate: every page needs the admin password, except robots.txt; the dashboar
   // No password set: closed, never open.
   assert.equal((await worker.fetch(new Request(B + '/radar', { headers: { 'x-test-anon': '1' } }), mkEnv({ ADMIN_PASSWORD: '' }), ctx)).status, 503);
 });
+
+test('compare: Indorama Ventures beside chosen competitors, a column each, with scores, SWOT and latest signals', async () => {
+  const { forgetCompanies } = await import('../worker/companies/db.js');
+  const { forgetStrategy } = await import('../worker/companies/strategy.js');
+  forgetSeed(); forgetCompanies(); forgetStrategy();
+  const env = mkEnv();
+  for (let i = 0; i < 40; i++) await applySeed(env.DB);
+  const get = async (p) => (await worker.fetch(new Request(B + p, { headers: auth }), env, ctx));
+  const r = await get('/companies/compare?c=hyosung-advanced-materials,kordsa&c=toray&c=nope,kordsa');
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  assert.equal((html.match(/class="cmp-col/g) ?? []).length, 4, 'us and three companies');
+  for (const s of ['Indorama Ventures Fibers', 'HS Hyosung Advanced Materials', 'Kordsa', 'Competitive position', 'Strengths', 'Threats to us', 'Latest moves', 'Latest reports read', 'Plants and capacity', 'Stronger than us']) assert.ok(html.includes(s), s);
+  assert.ok(!/undefined|NaN|\[object/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')));
+  assert.ok(!/\bIVL\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'says Indorama Ventures, not IVL');
+  const empty = await (await get('/companies/compare')).text();
+  assert.ok(empty.includes('Choose up to four competitors'));
+  const five = await (await get('/companies/compare?c=kordsa,toray,alpek,hyosung-tnc,hyosung-advanced-materials')).text();
+  assert.equal((five.match(/class="cmp-col/g) ?? []).length, 5, 'at most four beside us');
+  forgetCompanies(); forgetStrategy();
+});

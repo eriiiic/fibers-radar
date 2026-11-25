@@ -697,8 +697,11 @@
     hmCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'hm-h', text: 'Competitive position' })]));
     hmCard.appendChild(h('p', { class: 'dash-note', text: 'Claude\'s reading of each competitor\'s latest reports, 1 (weak) to 5 (strong), with our own row on top for comparison. Click a column to sort, a row for the profile.' }));
     if (rows.length < 2) { hmCard.appendChild(h('p', { class: 'rd-faint', text: 'No competitor scored in this view yet.' })); return; }
+    var pick = state.pick || (state.pick = []);
+    var cmpLink = h('a', { href: '/companies/compare' + (pick.length ? '?c=' + pick.join(',') : ''), class: pick.length ? '' : 'is-off', 'aria-disabled': pick.length ? null : 'true', text: pick.length ? 'Compare ' + pick.length + ' with Indorama Ventures' : 'Compare with Indorama Ventures' });
+    hmCard.appendChild(h('div', { class: 'hm-compare' }, [cmpLink, h('span', { class: 'rd-faint', text: pick.length >= 4 ? 'Four is the most side by side.' : 'Tick up to four competitors, then compare them with us side by side.' })]));
     var t = h('table', { class: 'dash-heat' });
-    var hr = h('tr', null, [h('th', { scope: 'col', text: 'Company' })]);
+    var hr = h('tr', null, [h('th', { scope: 'col', class: 'hm-pick' }, [h('span', { class: 'sr', text: 'Pick to compare' })]), h('th', { scope: 'col', text: 'Company' })]);
     D.axes.concat([['avg', 'Average', 'Mean of the six scores']]).forEach(function (a) {
       var b = h('button', { type: 'button', class: 'dash-sort', 'aria-pressed': String(key === a[0]), title: a[2], text: a[1], onclick: function () { state.sort = a[0]; drawHeatmap(); } });
       hr.appendChild(h('th', { scope: 'col', 'aria-sort': key === a[0] ? 'descending' : null }, [b]));
@@ -708,7 +711,9 @@
     rows.forEach(function (c) {
       var isUs = c.slug === 'us';
       var name = h('button', { type: 'button', class: 'dash-link', text: isUs ? 'Us: ' + c.name.replace(/ \(us\)$/, '') : c.name, onclick: function () { select(c.slug, false); } });
-      var tr = h('tr', { class: (isUs ? 'is-us' : '') + (state.sel === c.slug ? ' is-sel' : '') }, [h('th', { scope: 'row' }, [name])]);
+      var on = pick.indexOf(c.slug) >= 0;
+      var box = isUs ? null : h('input', { type: 'checkbox', 'aria-label': 'Compare ' + c.name, checked: on ? '' : null, disabled: !on && pick.length >= 4 ? '' : null, onchange: function () { var i = pick.indexOf(c.slug); if (i >= 0) pick.splice(i, 1); else if (pick.length < 4) pick.push(c.slug); drawHeatmap(); } });
+      var tr = h('tr', { class: (isUs ? 'is-us' : '') + (state.sel === c.slug ? ' is-sel' : '') }, [h('td', { class: 'hm-pick' }, box ? [box] : []), h('th', { scope: 'row' }, [name])]);
       D.axes.forEach(function (a) {
         var v = c.p.scores[a[0]], ref = us && us.p.scores ? us.p.scores[a[0]] : null;
         var td = h('td', { class: 'dash-cell' + (v ? ' dash-q' + v : ''), tabindex: '0', text: v ? String(v) : '–' });
