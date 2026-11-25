@@ -2,7 +2,7 @@
  "companies": [
   {
    "name": "Toyobo",
-   "role": "both",
+   "role": "customer",
    "tier": "direct",
    "units": [
     "automotive"
@@ -10,7 +10,7 @@
    "country": "Japan",
    "listed": true,
    "ticker": "TYO:3101",
-   "what": "Japanese fibre and materials group; buys yarn for its airbag fabric chain in Japan, Malaysia and the US. Also a competitor in airbag fabric.",
+   "what": "Japanese fibre and materials group; buys yarn for its airbag fabric chain in Japan, Malaysia and the US. Also a joint-venture partner of Indorama Ventures.",
    "size": null,
    "note": "Added 25 Nov 2026 from the key-account review (direct buyer in Jan 2025 to Oct 2026). Profile from public sources."
   },
