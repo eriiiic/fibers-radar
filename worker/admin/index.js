@@ -7,7 +7,7 @@ import {
   sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
 } from './radar.js';
 import { isAdmin as kitIsAdmin, plainPage } from '../admin-kit/index.js';
-import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, strategyPage } from '../companies/admin.js';
+import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, resultsDelete, resultsSave, strategyPage } from '../companies/admin.js';
 import { analysisPage, analysisProgress, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
@@ -23,7 +23,7 @@ const POSTS = {
   '/admin/radar/signals/status': signalStatus, '/admin/radar/feedback': feedbackSave, '/admin/radar/sources/add': sourceAdd, '/admin/radar/sources/save': sourceSave,
   '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/prompts/test': promptTest,
   '/admin/companies/save': companySave, '/admin/companies/toggle': companyToggle, '/admin/companies/delete': companyDelete, '/admin/companies/report/save': reportSave,
-  '/admin/companies/report/delete': reportDelete, '/admin/companies/reading': readingSave,
+  '/admin/companies/report/delete': reportDelete, '/admin/companies/results/save': resultsSave, '/admin/companies/results/delete': resultsDelete, '/admin/companies/reading': readingSave,
   '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave, '/admin/companies/move/approve': moveApprove, '/admin/companies/move/radar': moveToRadar, '/admin/companies/refresh': refreshNow, '/admin/companies/refresh/settings': refreshSave,
   '/admin/companies/analysis/settings': analysisSave, '/admin/companies/analysis/prompt': analysisPromptSave, '/admin/companies/analysis/run': analysisRun, '/admin/companies/analysis/proposal': proposalDecide,
 };

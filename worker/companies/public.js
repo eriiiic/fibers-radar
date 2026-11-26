@@ -4,6 +4,7 @@ import seed from './seed.json' with { type: 'json' };
 import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, outlooks, readings } from './db.js';
 import { dashboardData, ensureStrategy } from './strategy.js';
 import { comparePage } from './compare.js';
+import { ensureResults, resultsBlock, resultsFor } from './results.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
@@ -170,7 +171,8 @@ ${r.confidence && r.confidence !== 'high' ? `<p class="rd-faint">Confidence: ${e
   const facts = `<dl class="rd-facts">${fact('Role', esc(ROLES[c.role] ?? c.role))}${fact('Link to us', c.tier === 'indirect' ? 'Indirect: buys from our customers' : 'Direct')}${fact('Country', esc(c.country ?? ''))}${fact('Listed', c.listed ? esc(c.ticker ?? 'Yes') : 'No')}
 ${c.size ? `<div style="grid-column:1/-1"><dt>Size</dt><dd>${esc(c.size)}</dd></div>` : ''}<div style="grid-column:1/-1"><dt>Business units</dt><dd style="display:block">${c.units.map((u) => `<a class="rd-chip" href="${href(u)}">${esc(unitTitle(u))}</a>`).join(' ')}</dd></div>
 ${c.ir_url ? `<div style="grid-column:1/-1"><dt>Reports</dt><dd style="display:block;font-weight:400">${ext(c.ir_url, 'Investor and reports page')}</dd></div>` : ''}</dl>`;
-  const body = `<div class="rd-two"><div class="rd-main"><div class="rd-prose"><p>${esc(c.what ?? '')}</p></div>
+  const results = resultsBlock(await resultsFor(db, c.id).catch(() => []), names, fmtDay);
+  const body = `${results}<div class="rd-two"><div class="rd-main"><div class="rd-prose"><p>${esc(c.what ?? '')}</p></div>
 <section aria-labelledby="rep-h"><h2 id="rep-h">Reports read</h2>${c.reports.length ? c.reports.map(report).join('') : `<p>No report has been read for this company yet${c.listed ? '' : '; it is not listed and publishes little'}.</p>`}</section></div>
 <aside class="rd-aside">${facts}${c.note ? `<p class="rd-faint" style="margin-top:1rem">${esc(c.note)}</p>` : ''}<p class="rd-more"><a href="/companies">All customers and competitors</a></p></aside></div>`;
   return {
@@ -186,6 +188,7 @@ export async function companiesRoute(req, env, url) {
   const db = env.DB;
   if (!db) return notFound(env, url);
   await ensureStrategy(db);
+  await ensureResults(db);
   const p = url.pathname.replace(/\/+$/, '');
   let page = null;
   if (p === '/companies') {
@@ -211,7 +214,7 @@ export async function companiesRoute(req, env, url) {
 /** The block on a trend page: what customers and competitors reported that bears on it. */
 export function trendReports(rows) {
   if (!rows.length) return '';
-  return `<section aria-labelledby="co-h"><h2 id="co-h">What customers and competitors reported</h2><ul class="rd-evidence">${rows.map((r) => `<li${r.stance === 'challenges' ? ' class="rd-evidence--against"' : ''}><p class="rd-faint">${esc(ROLES[r.role] ?? '')}, ${esc(KINDS[r.kind] ?? r.kind)} ${esc(r.period)}${r.stance === 'challenges' ? ', cuts against the trend' : ''}</p><p><a href="/companies/${esc(r.company_slug)}">${esc(r.company)}</a>${figure(r) ? `: ${figure(r)}` : ''}</p>${r.takeaways[0] ? `<p class="rd-evidence__what">${esc(r.takeaways[0])}</p>` : ''}</li>`).join('')}</ul></section>`;
+  return `<section aria-labelledby="co-h"><h2 id="co-h">What customers and competitors reported</h2><ul class="rd-evidence">${rows.map((r) => `<li${r.stance === 'challenges' ? ' class="rd-evidence--against"' : ''}><p class="rd-faint">${esc(ROLES[r.role] ?? '')}, ${esc(r.kind === 'results' ? 'Quarterly results' : KINDS[r.kind] ?? r.kind)} ${esc(r.period)}${r.stance === 'challenges' ? ', cuts against the trend' : ''}</p><p><a href="/companies/${esc(r.company_slug)}">${esc(r.company)}</a>${figure(r) ? `: ${figure(r)}` : ''}</p>${r.takeaways[0] ? `<p class="rd-evidence__what">${esc(r.takeaways[0])}</p>` : ''}</li>`).join('')}</ul></section>`;
 }
 
 const IMPACT = { threat: 'Threat', opportunity: 'Opportunity', watch: 'To watch' };

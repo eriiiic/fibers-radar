@@ -6,6 +6,7 @@ import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompa
 import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, radarItemsByUrl, saveOwn, saveProfile, updateMove } from './strategy.js';
 import { nextRefresh, refreshCompanies, refreshSettings, sendToRadar } from './refresh.js';
 import { parse, setRadarSetting } from '../admin-kit/radar-db.js';
+import { cleanResult, ensureResults, resultsFor, saveResult } from './results.js';
 
 const LIST = '/admin/companies';
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
@@ -107,7 +108,13 @@ ${f('Period', text('period', mv.period, { max: 30, ph: 'FY2025' }), 'when there 
 </div>${f('What it means for us', area('means', mv.means, 2))}${f('Source', text('url', mv.url, { type: 'url', max: 600, ph: 'https://…' }))}
 ${f('Radar trends it bears on', `<select name="trends" multiple size="5" style="width:100%">${trends.map((t) => `<option value="${esc(t.slug)}"${parse(mv.trends, []).includes(t.slug) ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`, 'optional: trends the radar tied to the same article or report are added by themselves')}
 <button type="submit" class="sm primary">${mv.id ? 'Save the move' : 'Add the move'}</button>${mv.id ? ` <a class="btn sm" href="${here}">Cancel</a>` : ''}</form>`)}</div>`;
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${prof}${moveList}${moveForm}${reports}${addReport}`;
+  await ensureResults(db);
+  const res = await resultsFor(db, c.id);
+  const rp = url.searchParams.get('results');
+  const cur = res.find((x) => x.period === rp) ?? res[0];
+  const resCard = `<div id="results">${card(`Quarterly results (${res.length})`, `${res.length ? tbl('<th>Period</th><th>Headline</th><th>Charts</th><th></th>', res.map((x) => `<tr><td class="nowrap"><strong>${esc(x.period)}</strong><div class="muted" style="font-size:12px">${esc(x.added_by ?? '')}</div></td><td style="font-size:12px;max-width:460px">${esc(x.headline)}</td><td>${x.charts.length}</td><td class="nowrap"><a class="btn sm" href="${here}&results=${encodeURIComponent(x.period)}#results">Edit</a> <form method="post" action="${LIST}/results/delete" class="inline" data-confirm="Delete these results?"><input type="hidden" name="company" value="${c.id}"><input type="hidden" name="period" value="${esc(x.period)}"><button type="submit" class="sm">Delete</button></form></td></tr>`).join('')) : empty('No quarterly results yet.')}
+<form method="post" action="${LIST}/results/save"><input type="hidden" name="company" value="${c.id}">${f('Results as JSON', area('json', cur ? JSON.stringify(Object.fromEntries(Object.entries(cur).filter(([k]) => k !== 'added_by')), null, 1) : '', 18, '{"period":"Q3 2026","headline":"…","charts":[…],"recap":[…],"outlook":[…],"sources":[…],"trends":[…]}'), 'the format is in README.md; saving the same period replaces it')}<button type="submit" class="sm primary">Save the results</button></form>`)}</div>`;
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${prof}${resCard}${moveList}${moveForm}${reports}${addReport}`;
   return page(v, { title: c.name, sub: `${ROLES[c.role]}${c.country ? `, ${c.country}` : ''}`, body, badges, periodic: false });
 }
 
@@ -148,6 +155,24 @@ export async function reportSave(req, env) {
   if (!r.period) return back(`${LIST}/edit?id=${c.id}`, 'Give the report a period, such as FY2025 or Q3 2026.');
   await upsertReport(db, c.slug, r, 'admin').run();
   return back(`${LIST}/edit?id=${c.id}`, 'Report saved.');
+}
+export async function resultsSave(req, env) {
+  await ensureResults(env.DB);
+  const fd = await form(req);
+  const c = await getCompany(env.DB, 'id', Number(fd.get('company')));
+  if (!c) return back(LIST, 'Company not found.');
+  let data = null;
+  try { data = JSON.parse(String(fd.get('json') ?? '')); } catch { return back(`${LIST}/edit?id=${c.id}#results`, 'Not saved: the text is not valid JSON.'); }
+  const r = cleanResult(data);
+  if (!r) return back(`${LIST}/edit?id=${c.id}#results`, 'Not saved: a period such as "Q3 2026" is needed.');
+  await saveResult(env.DB, c.slug, r, 'admin').run();
+  return back(`${LIST}/edit?id=${c.id}&results=${encodeURIComponent(r.period)}#results`, `Results for ${r.period} saved.`);
+}
+export async function resultsDelete(req, env) {
+  await ensureResults(env.DB);
+  const fd = await form(req);
+  await env.DB.prepare(`DELETE FROM co_results WHERE company_id = ? AND period = ?`).bind(Number(fd.get('company')), String(fd.get('period') ?? '')).run();
+  return back(`${LIST}/edit?id=${Number(fd.get('company'))}#results`, 'Results deleted.');
 }
 export async function reportDelete(req, env) {
   await ensureStrategy(env.DB);
