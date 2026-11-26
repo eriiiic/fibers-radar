@@ -12,10 +12,11 @@ import results3 from './results-3.json' with { type: 'json' };
 import results4 from './results-4.json' with { type: 'json' };
 import results5 from './results-5.json' with { type: 'json' };
 import results6 from './results-6.json' with { type: 'json' };
+import results7 from './results-7.json' with { type: 'json' };
 import { cleanProfile, ensureStrategy } from './strategy.js';
 import { esc, trendUrl } from '../admin-kit/radar-public.js';
 
-const SEEDS = [['co_results_1', results1], ['co_results_2', results2], ['co_results_3', results3], ['co_results_4', results4], ['co_results_5', results5], ['co_results_6', results6]];
+const SEEDS = [['co_results_1', results1], ['co_results_2', results2], ['co_results_3', results3], ['co_results_4', results4], ['co_results_5', results5], ['co_results_6', results6], ['co_results_7', results7, true]];
 let ready = new WeakSet(); // the databases already set up (one in production; one per test)
 
 const DDL = `CREATE TABLE IF NOT EXISTS co_results (company_id INTEGER NOT NULL, period TEXT NOT NULL, published TEXT, data TEXT NOT NULL, added_by TEXT,
