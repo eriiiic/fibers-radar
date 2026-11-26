@@ -9,10 +9,11 @@
 import results1 from './results-1.json' with { type: 'json' };
 import results2 from './results-2.json' with { type: 'json' };
 import results3 from './results-3.json' with { type: 'json' };
+import results4 from './results-4.json' with { type: 'json' };
 import { cleanProfile, ensureStrategy } from './strategy.js';
 import { esc, trendUrl } from '../admin-kit/radar-public.js';
 
-const SEEDS = [['co_results_1', results1], ['co_results_2', results2], ['co_results_3', results3]];
+const SEEDS = [['co_results_1', results1], ['co_results_2', results2], ['co_results_3', results3], ['co_results_4', results4]];
 let ready = new WeakSet(); // the databases already set up (one in production; one per test)
 
 const DDL = `CREATE TABLE IF NOT EXISTS co_results (company_id INTEGER NOT NULL, period TEXT NOT NULL, published TEXT, data TEXT NOT NULL, added_by TEXT,
@@ -62,10 +63,10 @@ export async function ensureResults(db) {
   if (!db || ready.has(db)) return;
   await ensureStrategy(db);
   await db.prepare(DDL).run();
-  for (const [key, file] of SEEDS) {
+  for (const [key, file, replace = false] of SEEDS) {
     if (await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(key).first()) continue;
     const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(key)];
-    for (const r of file.results ?? []) { const x = cleanResult(r); if (x) st.push(upsert(db, r.slug, x, 'claude', false)); }
+    for (const r of file.results ?? []) { const x = cleanResult(r); if (x) st.push(upsert(db, r.slug, x, 'claude', replace)); }
     for (const c of file.companies ?? []) {
       const sets = [], args = [];
       if (c.listed !== undefined) { sets.push('listed = ?'); args.push(c.listed ? 1 : 0); }
