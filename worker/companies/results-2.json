@@ -1,0 +1,5711 @@
+{
+ "note": "Quarterly results for 30 listed peers and key accounts (Q3 2026), from company releases, stockanalysis.com quarterly statements and press or broker summaries where named. Partial entries say so in their note.",
+ "results": [
+  {
+   "slug": "hyosung-advanced-materials",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "HS Hyosung Advanced Materials, Q3 2026",
+   "headline": "Revenue rose 12.3% and operating profit more than doubled on a weak year-ago base, but higher oil-linked raw material costs cut tyre cord margins from the Q2 peak.",
+   "note": "Figures in KRW. Q1 2025 to Q2 2026 come from stockanalysis.com; Q3 2026 comes from the preliminary (provisional) results filed on DART on 30 October 2026 as reported in the press, since stockanalysis.com had not yet added Q3. Segment figures are from a Hana Securities note, not from the company.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "KRW bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        853.6,
+        843,
+        801,
+        785.5,
+        829,
+        952.7,
+        899.8
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+12.3%"
+     },
+     "note": "Q3 2026 is the preliminary figure (KRW 899.8bn) reported in the press."
+    },
+    {
+     "type": "combo",
+     "title": "Operating profit and operating margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Operating profit (KRW bn)",
+      "values": [
+       49.1,
+       58.7,
+       19.3,
+       30.3,
+       34.4,
+       77.6,
+       51.6
+      ]
+     },
+     "lines": [
+      {
+       "name": "Operating margin (%)",
+       "values": [
+        5.8,
+        7,
+        2.4,
+        3.9,
+        4.2,
+        8.1,
+        5.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Operating profit by business, Q3 2026",
+     "cols": [
+      "",
+      "Operating profit",
+      "Change on Q2 2026",
+      "Comment"
+     ],
+     "rows": [
+      [
+       "Tyre reinforcement materials",
+       "KRW 49.7bn",
+       "-23%",
+       "Margin 9.6%. Volume flat and prices up 3%, but oil-linked raw material costs rose faster."
+      ],
+      [
+       "Industrial yarn and GST",
+       "KRW 7.4bn",
+       "+9%",
+       "Supported by price increases."
+      ],
+      [
+       "Aramid and carbon fibre",
+       "KRW -15.1bn",
+       "Loss KRW 2.9bn wider",
+       "Aramid spread narrowed once low-cost inventory was used up; carbon fibre hit by raw materials and Jeonju restart costs."
+      ]
+     ],
+     "note": "Hana Securities estimates of 2 November 2026, as summarised by StockHub. Inventory days are not shown because the Q3 balance sheet was not yet available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue KRW 899.8bn, +12.3%",
+     "text": "Nine-month revenue reached KRW 2,681.5bn, up 7.4% on the year."
+    },
+    {
+     "lead": "Operating profit KRW 51.6bn, +167%",
+     "text": "Margin rose to 5.7% from 2.4% a year earlier, but profit fell 33.5% from the KRW 77.6bn record of Q2 2026."
+    },
+    {
+     "lead": "Net profit KRW 16.4bn",
+     "text": "A swing from a loss of KRW 3.5bn in Q3 2025."
+    },
+    {
+     "lead": "Tyre cord margin squeezed",
+     "text": "Tyre reinforcement profit fell 23% on the quarter as oil-driven raw material costs outran a 3% price increase on flat volume."
+    },
+    {
+     "lead": "Aramid and carbon fibre still loss-making",
+     "text": "The combined loss widened to KRW 15.1bn; the Chinese carbon fibre subsidiary lost KRW 12.6bn over nine months on revenue of KRW 45.1bn."
+    },
+    {
+     "lead": "Industrial materials plants near full",
+     "text": "Utilisation of the industrial materials business was 89.43% over January to September, up from 87.19% in 2025."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "The preliminary release gives no guidance. Nine-month operating profit of KRW 163.6bn already exceeds the KRW 157.4bn earned in all of 2025."
+    },
+    {
+     "lead": "Tyre cord mix upgrade",
+     "text": "The company is pushing hybrid nylon-aramid tyre cord, priced at about five times conventional nylon cord, and long-term supply deals with global tyre makers."
+    },
+    {
+     "lead": "Carbon fibre expansion",
+     "text": "Capacity of 14,000 tonnes in Korea and China is planned to rise in stages to 24,000 tonnes by 2028, including a Vietnam plant."
+    }
+   ],
+   "sources": [
+    {
+     "title": "HS Hyosung Advanced Materials (KRX 298050) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/krx/298050/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Sateconomy: HS Hyosung Advanced Materials Q3 2026 preliminary results (Korean)",
+     "url": "https://sateconomy.co.kr/news/view/1065611188668626"
+    },
+    {
+     "title": "StockHub: Hana Securities note on HS Hyosung Advanced Materials Q3 2026",
+     "url": "https://stockhub.kr/en/news/news_751a89f47879"
+    },
+    {
+     "title": "CEO Score Daily: industrial materials utilisation 89.43% (Korean)",
+     "url": "https://ceoscoredaily.com/page/view/2026111613013087882"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Oil-linked raw material costs cut tyre reinforcement profit by 23% in one quarter despite a 3% price rise."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "The tyre cord leader runs its industrial materials plants near 90% and is adding capacity in Vietnam rather than in the West."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q3 2026 preliminary results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "kordsa",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "title": "Kordsa, Q3 2026",
+   "headline": "Revenue rose 22.7% in lira and gross margin widened to 18.5%, turning last year's loss into a small net profit, though rising debt and finance costs absorbed most of the gain.",
+   "note": "Figures in TRY as reported. Turkish companies report under hyperinflation accounting (IAS 29), so lira growth overstates real growth and earlier quarters may be restated; stockanalysis.com does not say whether its quarterly series is restated. The company reports Q3 operating profit of TRY 730m, against TRY 533m on stockanalysis.com.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "TRY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        7847,
+        7612,
+        8037,
+        7546,
+        8756,
+        9838,
+        9859
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+22.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        13.9,
+        13.9,
+        14.4,
+        9.4,
+        15.6,
+        19.7,
+        18.5
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       100,
+       106,
+       103,
+       104,
+       109,
+       116,
+       null
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.7,
+        3.4,
+        3.5,
+        3.5,
+        3.3,
+        3.2,
+        null
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Q3 2026 inventory was not yet on stockanalysis.com."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue TRY 9,859m, +22.7%",
+     "text": "Nine-month revenue TRY 28,452m against TRY 23,496m a year earlier."
+    },
+    {
+     "lead": "Gross margin 18.5%, up from 14.4%",
+     "text": "Gross profit TRY 1,823m against TRY 1,160m; the nine-month gross margin rose to 18.0% from 14.1%."
+    },
+    {
+     "lead": "Operating profit TRY 730m",
+     "text": "Up from TRY 46m in Q3 2025, helped by a fall in other operating expenses (nine months TRY 292m against TRY 1,277m)."
+    },
+    {
+     "lead": "Net profit TRY 177m",
+     "text": "Attributable to shareholders, against a loss of TRY 398m a year earlier; nine-month net profit TRY 769m against a TRY 859m loss."
+    },
+    {
+     "lead": "Net debt up 11.3% to TRY 15,844m",
+     "text": "Cash fell to TRY 3,648m from TRY 6,516m; nine-month finance expenses of TRY 2,236m exceeded nine-month operating profit of TRY 2,145m."
+    },
+    {
+     "lead": "Inventory 116 days at mid-year",
+     "text": "Up from 103 days a year earlier on stockanalysis.com data; the Q3 figure is not yet available."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the material read",
+     "text": "The press summary of the KAP filing carries no management outlook, and the analyst meeting notes could not be opened."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Whether the higher gross margin holds in Q4, and whether inventory, which rose through the first half, starts to come down."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Kordsa (IST KORDS) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/ist/KORDS/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Kordsa (IST KORDS) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/ist/KORDS/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Endeks24: Kordsa nine-month results and net profit (Turkish)",
+     "url": "https://www.endeks24.com/kordsa-9-aylik-bilanco-net-kar"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "challenges",
+     "why": "Gross margin widened four points to 18.5%, so raw material costs did not squeeze this tyre cord maker in Q3."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a press summary of the company's Q3 2026 KAP filing, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "kolon-industries",
+   "period": "Q3 2026",
+   "published": "2026-11-11",
+   "title": "Kolon Industries, Q3 2026",
+   "headline": "Revenue and operating profit rose on the year, led by CPI film, with aramid at full capacity, but profit more than halved from Q2 on a weaker won and dearer raw materials.",
+   "note": "Figures in KRW. Q1 2025 to Q2 2026 come from stockanalysis.com; Q3 2026 comes from the company's preliminary results as reported in the press, since stockanalysis.com had not yet added Q3. The company states growth of +9.8% in revenue and +66% in operating profit, which implies a restated Q3 2025 base; the figures shown here give +8.0% and +49%.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "KRW bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1231.6,
+        1258.5,
+        1180.6,
+        1202.7,
+        1237.4,
+        1356.5,
+        1274.7
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+8.0%",
+      "local": "+9.8% as stated by the company"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "Operating profit and operating margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Operating profit (KRW bn)",
+      "values": [
+       26.9,
+       45.3,
+       26.9,
+       9.8,
+       61.9,
+       97.7,
+       40.2
+      ]
+     },
+     "lines": [
+      {
+       "name": "Operating margin (%)",
+       "values": [
+        2.2,
+        3.6,
+        2.3,
+        0.8,
+        5,
+        7.2,
+        3.2
+       ]
+      }
+     ],
+     "note": "Segment profits for Q3 2026 were not given in the sources read. Inventory days are not shown because the Q3 balance sheet was not yet available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue KRW 1,274.7bn, +9.8%",
+     "text": "Growth as stated by the company; revenue fell 6% from Q2 2026."
+    },
+    {
+     "lead": "Operating profit KRW 40.2bn, +66%",
+     "text": "Margin about 3.2%, down from 7.2% in Q2 2026, as a weaker exchange rate and higher raw material prices weighed."
+    },
+    {
+     "lead": "Industrial materials: modest growth",
+     "text": "Aramid ran at full production and sales capacity, and tyre cord sales to major customers rose."
+    },
+    {
+     "lead": "Chemicals led the gain",
+     "text": "Revenue and profit rose on higher CPI film supply, with stable petroleum, phenolic and epoxy resin sales."
+    },
+    {
+     "lead": "Fashion grew in the off-season",
+     "text": "Outdoor and menswear lifted sales, and operating profit improved slightly."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "The company said it will continue to secure mid- to long-term growth engines, restructure around higher-value products and strengthen its core materials business."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Whether Q2's 7.2% margin was a peak: the Q3 drop shows how quickly currency and raw material costs reach the industrial materials business."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Kolon Industries (KRX 120110) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/krx/120110/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Korea Herald: Kolon Industries Q3 sales 1.27 trillion won, operating profit 40.2 billion won",
+     "url": "https://biz.heraldcorp.com/article/10934183"
+    },
+    {
+     "title": "StockHub: Kolon Industries Q3 2026 results summary",
+     "url": "https://stockhub.kr/en/news/news_f732c9a4f830"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Higher raw material prices and currency cut the operating margin from 7.2% to 3.2% in one quarter."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q3 2026 results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "srf",
+   "period": "Q3 2026",
+   "published": "2026-10-21",
+   "title": "SRF, July to September 2026",
+   "headline": "Revenue rose 35% and profit 31%, led by films and refrigerants; Technical Textiles, home of SRF's nylon tyre cord, grew revenue 25% and lifted operating profit 71%.",
+   "note": "SRF's fiscal year ends in March: Q3 2026 here is the second quarter of the year to March 2027 (Q2 FY27). Figures in INR; 1 crore = 10 million. Q1 2025 to Q2 2026 come from stockanalysis.com; Q3 2026 group revenue comes from the company release as reported in the press, since stockanalysis.com had not yet added it. Technical Textiles covers nylon tyre cord, belting fabric and polyester industrial yarn.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "INR bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        43.1,
+        38.2,
+        36.4,
+        37.1,
+        46.2,
+        50.3,
+        49
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+34.7%"
+     },
+     "note": "Q3 2026 is consolidated revenue of INR 4,904 crore from the company release."
+    },
+    {
+     "type": "table",
+     "title": "Segment revenue and operating profit, Q3 2026 vs Q3 2025",
+     "cols": [
+      "",
+      "Revenue Q3 2025",
+      "Revenue Q3 2026",
+      "Operating profit Q3 2025",
+      "Operating profit Q3 2026",
+      "Margin Q3 2025",
+      "Margin Q3 2026"
+     ],
+     "rows": [
+      [
+       "Technical Textiles",
+       "INR 474 cr",
+       "INR 595 cr",
+       "INR 42 cr",
+       "INR 72 cr",
+       "8.9%",
+       "12.1%"
+      ],
+      [
+       "Chemicals",
+       "INR 1,667 cr",
+       "INR 2,079 cr",
+       "INR 481 cr",
+       "INR 528 cr",
+       "28.9%",
+       "25.4%"
+      ],
+      [
+       "Performance Films and Foil",
+       "INR 1,408 cr",
+       "INR 2,122 cr",
+       "INR 119 cr",
+       "INR 206 cr",
+       "8.5%",
+       "9.7%"
+      ],
+      [
+       "Other businesses",
+       "INR 91 cr",
+       "INR 107 cr",
+       "INR 8 cr",
+       "INR 10 cr",
+       "8.8%",
+       "9.3%"
+      ]
+     ],
+     "note": "Margins are segment operating profit divided by segment revenue, calculated from the figures shown."
+    },
+    {
+     "type": "lines",
+     "title": "EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "EBITDA margin",
+       "values": [
+        23.2,
+        21,
+        22,
+        21.2,
+        25,
+        26.2,
+        null
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com. The company does not give Q3 2026 EBITDA in the material read; operational EBIT was INR 816 crore, about 16.6% of revenue."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue INR 4,904 crore, +35%",
+     "text": "First-half revenue INR 9,937 crore, +33%."
+    },
+    {
+     "lead": "Net profit INR 509 crore, +31%",
+     "text": "Operational EBIT rose 26% to INR 816 crore; first-half net profit INR 1,268 crore, +55%."
+    },
+    {
+     "lead": "Technical Textiles: revenue +25%, profit +71%",
+     "text": "Revenue INR 595 crore and operating profit INR 72 crore, lifting the segment margin to about 12.1% from 8.9%."
+    },
+    {
+     "lead": "Films and foil the fastest grower",
+     "text": "Revenue +51% to INR 2,122 crore and profit +73%, with record film output, though film demand softened as customers' stocks built up after heavy buying in the June quarter."
+    },
+    {
+     "lead": "Chemicals margin narrower",
+     "text": "Revenue +25% and profit +10%: strong refrigerant volumes and pricing, but specialty chemicals faced Chinese overcapacity and volatile prices."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "The chairman said the businesses delivered a strong performance despite an uncertain and volatile global environment."
+    },
+    {
+     "lead": "Battery foil investment",
+     "text": "The board approved about INR 600 crore for a 12,000-tonne battery-grade aluminium foil plant in India, in two phases due by September 2028 and September 2030."
+    },
+    {
+     "lead": "Not covered",
+     "text": "The material read gives no detail on tyre cord or belting fabric volumes, pricing or imports."
+    }
+   ],
+   "sources": [
+    {
+     "title": "SRF (NSE SRF) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/nse/SRF/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Indian Chemical News: SRF Q2 profit jumps 31% to Rs 509 crore",
+     "url": "https://www.indianchemicalnews.com/chemical/srf-q2-profit-jumps-31-to-rs-509-crore-revenue-35-32367"
+    },
+    {
+     "title": "Investywise: SRF Q2 FY27 revenue surges 35% to Rs 4,904 crore",
+     "url": "https://www.investywise.com/srf-limited-reports-strong-q2-h1-fy27-growth/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "SRF's Indian tyre cord and belting business grew revenue 25% and profit 71% in a year."
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "SRF names Chinese overcapacity as a pressure on its specialty chemicals business."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q2 FY27 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "teijin",
+   "period": "Q3 2026",
+   "published": "2026-11-10",
+   "title": "Teijin, July to September 2026",
+   "headline": "Underlying profit recovered strongly from a loss-making year, with adjusted operating income up 136% in the half, and full-year guidance was raised, though revenue slipped and costlier inventory will weigh in the second half.",
+   "note": "Teijin's fiscal year ends in March: Q3 2026 here is the second quarter of the year to March 2027 (July to September 2026). Figures in JPY. The exact release date was not confirmed; the results were public by 10 November 2026. Earlier quarters carry large one-off charges and gains, so reported margins swing widely. Segment results were not available in the material read; Teijin now reports Apparel and Industries, Healthcare and Life Solutions, Electronics and Energy, and Specialty Materials.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        249.4,
+        243.1,
+        207.9,
+        208.8,
+        213.3,
+        221.9,
+        217.6
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+4.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        21.7,
+        23,
+        4.1,
+        27.3,
+        -0.6,
+        26.4,
+        28.4
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com. The Q3 2025 and Q1 2026 lows reflect one-off charges booked in cost of sales."
+    },
+    {
+     "type": "table",
+     "title": "First half to September, year on year",
+     "cols": [
+      "",
+      "H1 to Sep 2025",
+      "H1 to Sep 2026"
+     ],
+     "rows": [
+      [
+       "Revenue",
+       "JPY 451.0bn",
+       "JPY 439.6bn"
+      ],
+      [
+       "Adjusted operating income",
+       "n/a",
+       "JPY 30.8bn (+136.4%)"
+      ],
+      [
+       "Reported operating income",
+       "JPY -54.1bn",
+       "JPY 70.8bn"
+      ],
+      [
+       "Non-recurring items",
+       "JPY -64.8bn",
+       "JPY +40.3bn"
+      ],
+      [
+       "EBITDA",
+       "JPY 44.4bn",
+       "JPY 55.9bn"
+      ],
+      [
+       "Net profit attributable to owners",
+       "about JPY -54.8bn",
+       "JPY 52.5bn"
+      ]
+     ],
+     "note": "Adjusted operating income by quarter: JPY 12.3bn in April to June and JPY 18.5bn in July to September 2026."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 revenue JPY 217.6bn, +4.7%",
+     "text": "Down 2% from the June quarter; first-half revenue JPY 439.6bn, -2.5% on the year."
+    },
+    {
+     "lead": "Adjusted operating income JPY 18.5bn in the quarter",
+     "text": "Up from JPY 12.3bn in the June quarter; JPY 30.8bn for the half, +136.4%."
+    },
+    {
+     "lead": "Gross margin 28.4%",
+     "text": "The highest of the seven quarters shown, against 4.1% a year earlier when one-off charges hit cost of sales."
+    },
+    {
+     "lead": "One-offs flipped to a gain",
+     "text": "Non-recurring items were a net gain of JPY 40.3bn in the half, against a JPY 64.8bn loss a year earlier, lifting net profit to JPY 52.5bn."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Full-year guidance raised",
+     "text": "Revenue JPY 920bn (up JPY 20bn), adjusted operating income JPY 40bn (up JPY 10bn), net profit JPY 50bn (up JPY 5bn), operating income JPY 75bn."
+    },
+    {
+     "lead": "Segment targets",
+     "text": "Adjusted operating income forecasts: Apparel and Industries JPY 20bn, Healthcare and Life Solutions JPY 11bn, Electronics and Energy JPY 22bn, Specialty Materials JPY 4bn."
+    },
+    {
+     "lead": "Second-half headwinds",
+     "text": "Management expects higher-cost inventory to weigh more in the second half, and raw material and fuel costs to keep rising."
+    }
+   ],
+   "guidance": {
+    "title": "Full-year guidance, year to March 2027",
+    "cols": [
+     "",
+     "Change",
+     "New"
+    ],
+    "rows": [
+     [
+      "Revenue",
+      "+JPY 20bn",
+      "JPY 920bn"
+     ],
+     [
+      "Adjusted operating income",
+      "+JPY 10bn",
+      "JPY 40bn"
+     ],
+     [
+      "Net profit attributable to owners",
+      "+JPY 5bn",
+      "JPY 50bn"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Teijin (TYO 3401) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/3401/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Quartr: Teijin first-half results summary (Q2 of fiscal year to March 2027)",
+     "url": "https://quartr.com/events/teijin-limited-3401-q2-2027_FeKIq1v8"
+    },
+    {
+     "title": "Webull (Simply Wall St): Teijin after its profit return",
+     "url": "https://www.webull.com/news/15896868381650944"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Teijin expects higher-cost inventory and rising raw material and fuel costs to weigh on the second half."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and third-party summaries of the company's first-half results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "michelin",
+   "period": "Q3 2026",
+   "published": "2026-10-20",
+   "title": "Michelin, Q3 2026",
+   "headline": "Sales returned to growth in the third quarter, up 2.2% at constant exchange rates, as Michelin-brand replacement tyres and a North American truck rebound offset weak original equipment demand; 2026 guidance was confirmed.",
+   "note": "Michelin reports sales only at the end of the third quarter, and full accounts by half year; stockanalysis.com shows half-year figures, so no quarterly series is charted. Figures in EUR. The Q3 sales figures in the third table are derived by subtracting the half-year from the nine-month totals; Michelin did not state Q3 sales in euros in the material read. Michelin now reports Consumer, Transportation, Specialties and Polymer Composite Solutions.",
+   "charts": [
+    {
+     "type": "table",
+     "title": "Sales by segment, nine months to September 2026",
+     "cols": [
+      "",
+      "9M 2026 (EUR m)",
+      "Change, 9M",
+      "Change, Q3"
+     ],
+     "rows": [
+      [
+       "Consumer",
+       "10,397",
+       "-1.0%",
+       "+2.2%"
+      ],
+      [
+       "Transportation",
+       "4,342",
+       "-3.7%",
+       "+1.7%"
+      ],
+      [
+       "Specialties",
+       "3,287",
+       "-0.9% (+0.4% at comparable scope)",
+       "+2.2%"
+      ],
+      [
+       "Polymer Composite Solutions",
+       "1,149",
+       "+21.9% (-2.7% excluding scope)",
+       "n/a"
+      ],
+      [
+       "Group",
+       "19,175",
+       "-0.5%",
+       "+2.2% at constant exchange rates"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Sales bridge, nine months to September 2026",
+     "cols": [
+      "Driver",
+      "EUR m",
+      "%"
+     ],
+     "rows": [
+      [
+       "Tyre volumes",
+       "-159",
+       "-0.8%"
+      ],
+      [
+       "Price-mix",
+       "+206",
+       "+1.1%"
+      ],
+      [
+       "of which mix",
+       "+303",
+       ""
+      ],
+      [
+       "of which price",
+       "-97",
+       ""
+      ],
+      [
+       "Non-tyre activities",
+       "-26",
+       "-0.1%"
+      ],
+      [
+       "Scope",
+       "+179",
+       "+0.9%"
+      ],
+      [
+       "Currency",
+       "-300",
+       "-1.6%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Third-quarter sales, derived",
+     "cols": [
+      "",
+      "Q3 2025",
+      "Q3 2026"
+     ],
+     "rows": [
+      [
+       "Nine-month sales (EUR m)",
+       "19,275",
+       "19,175"
+      ],
+      [
+       "Less first-half sales (EUR m)",
+       "13,028",
+       "12,687"
+      ],
+      [
+       "Third-quarter sales (EUR m)",
+       "6,247",
+       "6,488"
+      ]
+     ],
+     "note": "Derived from the nine-month totals in the release and half-year revenue on stockanalysis.com; implies +3.9% reported. Michelin states +2.2% at constant exchange rates and +0.8% at constant scope and exchange rates."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 sales +2.2% at constant exchange rates",
+     "text": "+0.8% at constant scope and exchange rates, a return to growth after a weaker first half; currency turned favourable in Q3."
+    },
+    {
+     "lead": "Nine-month sales EUR 19,175m, -0.5%",
+     "text": "+1.0% at constant exchange rates; tyre volumes -0.8%, price-mix +1.1%, currency -1.6%."
+    },
+    {
+     "lead": "Replacement carries the group",
+     "text": "Michelin-brand replacement volumes were up 4% through September, and price turned positive again in Q3 after replacement price increases in Q2."
+    },
+    {
+     "lead": "Original equipment weak",
+     "text": "Passenger car OE was weak globally, especially in Europe and North America; China grew in a contracting market."
+    },
+    {
+     "lead": "Truck rebound in North America",
+     "text": "Heavy-duty OE in North America rose 18% in Q3 as Class 8 orders resumed; South American OE stayed weak and Americas replacement declined."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 guidance confirmed",
+     "text": "Michelin is \"targeting growth in segment operating income at iso-forex and iso-scope compared with 2025\" and \"over EUR 1.6 billion in free cash flow before M&A\"."
+    },
+    {
+     "lead": "No Q4 volume recovery",
+     "text": "Michelin no longer expects tyre volumes to return to growth in the final quarter of 2026."
+    },
+    {
+     "lead": "Next report",
+     "text": "Full-year results are due on 11 February 2027."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Michelin (EPA ML) income statement (half-year periods)",
+     "url": "https://stockanalysis.com/quote/epa/ML/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Michelin: financial information at September 30, 2026",
+     "url": "https://www.michelin.com/en/publications/group/financial-information-at-september-30-2026"
+    },
+    {
+     "title": "Idéal Investisseur: Michelin sales down 0.5% over nine months, return to growth in third quarter",
+     "url": "https://www.ideal-investisseur.fr/en/stock-news/michelin-sales-down-0-5-over-nine-months-return-to-growth-in-third-quarter/27582.html"
+    },
+    {
+     "title": "Tyre Press: Michelin maintains outlook as third-quarter sales improve",
+     "url": "https://tyrepress.com/2026/10/michelin-maintains-outlook-as-third-quarter-sales-improve"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "Michelin's original equipment sales fell in Europe and North America while China grew."
+    }
+   ],
+   "basis": "Half-year figures from stockanalysis.com and the company's Q3 2026 sales release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "continental",
+   "period": "Q3 2026",
+   "published": "2026-11-04",
+   "title": "Continental, Q3 2026",
+   "headline": "Continental's tyre business lifted its adjusted EBIT margin to 14.9% on winter and high-performance tyres and lower tariffs, and the 2026 margin outlook was raised despite rising raw material costs.",
+   "note": "Figures in EUR. After the Aumovio spin-off, the sale of OESL in February 2026 and the planned sale of ContiTech (reported as discontinued since August 2026), continuing operations are essentially the Tires business, reported by region. Quarterly series on stockanalysis.com are not restated on this basis (2025 quarters still include businesses since separated), so no seven-quarter chart is shown; the stockanalysis.com page shows continuing revenue of EUR 3,362m in Q1 2026 and EUR 3,320m in Q2 2026.",
+   "charts": [
+    {
+     "type": "table",
+     "title": "Tires by region, Q3 2026",
+     "cols": [
+      "",
+      "Sales Q3 2025",
+      "Sales Q3 2026",
+      "Change",
+      "Adj. EBIT margin Q3 2025",
+      "Adj. EBIT margin Q3 2026"
+     ],
+     "rows": [
+      [
+       "EMEA",
+       "EUR 1.9bn",
+       "EUR 1.9bn",
+       "+0.4%",
+       "17.7%",
+       "18.7%"
+      ],
+      [
+       "Americas",
+       "EUR 1.2bn",
+       "EUR 1.1bn",
+       "-5.0%",
+       "8.5%",
+       "8.7%"
+      ],
+      [
+       "APAC",
+       "EUR 454m",
+       "EUR 476m",
+       "+4.7%",
+       "19.0%",
+       "18.6%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Continuing operations, Q3 2026 vs Q3 2025",
+     "cols": [
+      "",
+      "Q3 2025",
+      "Q3 2026",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Sales",
+       "EUR 3.9bn",
+       "EUR 3.5bn",
+       "-1.5% organic"
+      ],
+      [
+       "Adjusted EBIT",
+       "EUR 482m",
+       "EUR 514m",
+       "+6.7%"
+      ],
+      [
+       "Adjusted EBIT margin",
+       "13.9%",
+       "14.9%",
+       "+1.0 points"
+      ],
+      [
+       "Adjusted free cash flow",
+       "EUR 99m",
+       "EUR 31m",
+       "-69.0%"
+      ],
+      [
+       "Net income (incl. discontinued)",
+       "EUR -756m",
+       "EUR 349m",
+       ""
+      ]
+     ],
+     "note": "The fall in reported sales mainly reflects the OESL sale in early February 2026."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Adjusted EBIT EUR 514m, margin 14.9%",
+     "text": "Up from EUR 482m and 13.9%; the CEO called it another very good quarter in the tyre business."
+    },
+    {
+     "lead": "EMEA margin 18.7%",
+     "text": "Sales flat at EUR 1.9bn (+0.4%), with gains from ultra-high-performance tyres, especially winter tyres, and truck tyres."
+    },
+    {
+     "lead": "Americas sales -5.0%",
+     "text": "Weak replacement markets, particularly in South America, were offset in margin (8.7%) by a richer high-performance mix and lower tariff impacts."
+    },
+    {
+     "lead": "APAC sales +4.7%",
+     "text": "EUR 476m on strong original equipment business and currency; margin 18.6%."
+    },
+    {
+     "lead": "Raw materials start to bite",
+     "text": "Higher raw material prices are increasingly hitting earnings, partly offset by commercial measures. Global vehicle production fell about 1.6% in Q3, with North America down 5% and China down 6%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Margin outlook raised",
+     "text": "2026 adjusted EBIT margin \"around 13.4 to 14.0 percent\" (previously 12.0 to 13.5%); adjusted free cash flow \"around EUR 1.0 billion to EUR 1.3 billion\" (previously EUR 0.7 to 1.1bn)."
+    },
+    {
+     "lead": "Sales range narrowed",
+     "text": "Sales \"around EUR 13.5 billion to EUR 13.9 billion\" (previously EUR 13.2 to 14.2bn); capex around 7.0 to 8.0% of sales."
+    },
+    {
+     "lead": "Fourth quarter harder",
+     "text": "The CFO said higher raw material prices \"will impact us even more in the fourth quarter\"."
+    },
+    {
+     "lead": "ContiTech outlook lowered",
+     "text": "Sales around EUR 4.2 to 4.4bn (from 4.2 to 4.8bn) and adjusted EBIT margin around 6.5 to 7.5% (from 7.0 to 8.5%)."
+    }
+   ],
+   "guidance": {
+    "title": "2026 outlook, continuing operations",
+    "cols": [
+     "",
+     "Old",
+     "New"
+    ],
+    "rows": [
+     [
+      "Sales",
+      "EUR 13.2-14.2bn",
+      "EUR 13.5-13.9bn"
+     ],
+     [
+      "Adjusted EBIT margin",
+      "12.0-13.5%",
+      "13.4-14.0%"
+     ],
+     [
+      "Adjusted free cash flow",
+      "EUR 0.7-1.1bn",
+      "EUR 1.0-1.3bn"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Continental (ETR CON) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/etr/CON/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Continental press release: results nine months 2026",
+     "url": "https://www.continental.com/en/press/press-releases/results-nine-months-2026/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "The CFO warned that rising raw material prices will hit fourth-quarter earnings even harder."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "APAC was the only region where Continental's tyre sales grew meaningfully, on original equipment, while Americas sales fell 5%."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "goodyear",
+   "period": "Q3 2026",
+   "published": "2026-11-04",
+   "title": "Goodyear, Q3 2026",
+   "headline": "Tyre volumes fell 3.3% on weak replacement demand and segment operating income dropped to USD 174m from USD 287m, as Goodyear set up a transformation office after admitting results remain below expectations.",
+   "note": "Figures in USD. Q1 2025 to Q2 2026 come from stockanalysis.com and Q3 2026 from the company release. Year-on-year comparisons are affected by the sale of the Dunlop brand (May 2025) and the Chemical business (October 2025), which together cut Q3 sales by USD 177m.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        4253,
+        4465,
+        4645,
+        4917,
+        3881,
+        4250,
+        4540
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-2.3%"
+     }
+    },
+    {
+     "type": "table",
+     "title": "Segments, Q3 2026 vs Q3 2025",
+     "cols": [
+      "",
+      "Sales (USD m)",
+      "Tyre units (m)",
+      "Segment operating income (USD m)",
+      "Margin"
+     ],
+     "rows": [
+      [
+       "Americas",
+       "2,675 (2,737)",
+       "19.6 (19.6)",
+       "96 (206)",
+       "3.6% (7.5%)"
+      ],
+      [
+       "EMEA",
+       "1,355 (1,407)",
+       "11.1 (12.0)",
+       "12 (30)",
+       "0.9% (2.1%)"
+      ],
+      [
+       "Asia Pacific",
+       "510 (501)",
+       "7.9 (8.4)",
+       "66 (51)",
+       "12.9% (10.2%)"
+      ]
+     ],
+     "note": "Q3 2025 in brackets."
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        17.4,
+        17,
+        18.2,
+        20.9,
+        16.7,
+        16,
+        15.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       103,
+       99,
+       95,
+       84,
+       109,
+       100,
+       90
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.6,
+        3.7,
+        3.8,
+        4.4,
+        3.3,
+        3.6,
+        4.1
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of goods sold x 4) x 365; turns = 365 / days. Q3 2026 inventory of USD 3,748m and cost of goods sold of USD 3,817m from the release."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales USD 4,540m, -2.3%",
+     "text": "Organic sales +1.6%; divestitures removed USD 177m."
+    },
+    {
+     "lead": "Tyre units 38.6m, -3.3%",
+     "text": "Replacement weakness outweighed higher original equipment volume: Americas replacement -2.2% and OE +8.7%, EMEA replacement -11.3% and OE +5.5%."
+    },
+    {
+     "lead": "Segment operating income USD 174m, from USD 287m",
+     "text": "Lower volume (-USD 77m), inflation (-USD 69m) and tariffs and other costs (-USD 48m) outweighed Goodyear Forward savings (+USD 90m) and price-mix ahead of raw materials (+USD 76m)."
+    },
+    {
+     "lead": "Americas margin halved to 3.6%",
+     "text": "Factory under-utilisation, inflation and other costs cut segment income to USD 96m from USD 206m."
+    },
+    {
+     "lead": "Asia Pacific the bright spot",
+     "text": "Margin up to 12.9% on price-mix and Goodyear Forward, despite units down 6% mainly in China."
+    },
+    {
+     "lead": "Net loss USD 238m",
+     "text": "Adjusted net loss USD 31m (USD -0.11 per share) against adjusted earnings of USD 0.28 a year earlier."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the release",
+     "text": "The release gives no outlook for Q4 2026 or 2027."
+    },
+    {
+     "lead": "Transformation office",
+     "text": "The CEO said \"our financial performance remains below our expectations\" and \"incremental improvements alone won't get us to where we need to be\"; a dedicated office will pursue structural changes for steadier free cash flow."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Goodyear (NASDAQ GT) quarterly income statement",
+     "url": "https://stockanalysis.com/stocks/gt/financials/?p=quarterly"
+    },
+    {
+     "title": "Goodyear (NASDAQ GT) quarterly balance sheet",
+     "url": "https://stockanalysis.com/stocks/gt/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Goodyear announces third quarter 2026 results (SEC exhibit)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000042582/000162828026070193/q32026nrearningsrelease_dr.htm"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "Goodyear's only margin gain came in Asia Pacific while EMEA replacement volume fell 11.3% and the Americas margin halved."
+    },
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports",
+     "why": "A Western tyre maker under-using its factories and seeking structural change is a weaker home for Western tyre cord supply."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "bridgestone",
+   "period": "Q3 2026",
+   "published": "2026-11-12",
+   "title": "Bridgestone, Q3 2026",
+   "headline": "Nine-month revenue rose 10% and adjusted operating profit 21% to a record on volume, price, premium mix and a weak yen; revenue guidance rose but profit guidance held for a costlier Q4.",
+   "note": "Figures in JPY; fiscal year is the calendar year. Q1 2025 to Q2 2026 come from stockanalysis.com, which had not yet added Q3. The Q3 2026 revenue bar is derived as the nine-month total reported in the press (JPY 3,554bn, rounded) less the first two quarters, so it is accurate only to about JPY 1bn. The exact release date was not confirmed; the results were public by 12 November 2026. Regional profit was not available in the material read.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1058.1,
+        1058.3,
+        1118.5,
+        1194.5,
+        1113.4,
+        1208.2,
+        1232.3
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+10.2%"
+     },
+     "note": "Q3 2026 derived from the nine-month total less Q1 and Q2 2026."
+    },
+    {
+     "type": "lines",
+     "title": "Operating margin and gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Operating margin",
+       "values": [
+        8.4,
+        7.1,
+        5.7,
+        15.7,
+        11.3,
+        12.8,
+        null
+       ]
+      },
+      {
+       "name": "Gross margin",
+       "values": [
+        38.6,
+        38.5,
+        38.7,
+        38.2,
+        38.9,
+        40.5,
+        null
+       ]
+      }
+     ],
+     "note": "Reported operating income from stockanalysis.com, not adjusted operating profit. Q3 2026 not yet available; nine-month adjusted operating profit of JPY 445.3bn is about 12.5% of revenue."
+    },
+    {
+     "type": "table",
+     "title": "European car and van tyre volumes",
+     "cols": [
+      "",
+      "Q3 2026",
+      "Nine months 2026"
+     ],
+     "rows": [
+      [
+       "European market",
+       "-1%",
+       "flat"
+      ],
+      [
+       "Bridgestone replacement",
+       "+4%",
+       "+7%"
+      ],
+      [
+       "Bridgestone original equipment",
+       "-14%",
+       "-5%"
+      ]
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue JPY 3,554bn, +10%",
+     "text": "Higher volumes, firmer pricing, a shift to premium tyres and a weaker yen all helped."
+    },
+    {
+     "lead": "Adjusted operating profit JPY 445.3bn, +21%, a record",
+     "text": "Retail profitability improved in passenger and light-truck tyres, with the Americas the biggest contributor."
+    },
+    {
+     "lead": "Net profit JPY 318.9bn, +57%",
+     "text": "Helped by cost cuts under the business rebuilding programme."
+    },
+    {
+     "lead": "Europe: replacement up, OE down",
+     "text": "In Q3, Bridgestone's European replacement car tyre sales rose 4% in a market down 1%, while original equipment volumes fell 14%."
+    },
+    {
+     "lead": "Costs rising",
+     "text": "Input costs rose; Middle East conflict-related costs are expected slightly above JPY 70bn, and the impact of a fire at the Tosu plant is described as limited."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Revenue guidance raised to JPY 4.7 trillion",
+     "text": "Profit guidance was left unchanged."
+    },
+    {
+     "lead": "Cautious on Q4",
+     "text": "Management sees potential upside but kept the profit target to allow for a cost-heavy fourth quarter with a larger raw material hit."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bridgestone (TYO 5108) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/5108/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Finimize: Bridgestone kept growing even as costs rose",
+     "url": "https://finimize.com/content/bridgestone-kept-growing-even-as-costs-rose"
+    },
+    {
+     "title": "Tyre Press: Bridgestone grows European replacement tyre sales as OE volumes fall",
+     "url": "https://www.tyrepress.com/2026/11/bridgestone-grows-european-replacement-tyre-sales-as-oe-volumes-fall/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Bridgestone held profit guidance despite a record nine months because it expects a larger raw material hit in Q4."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's nine-month 2026 results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "autoliv",
+   "period": "Q3 2026",
+   "published": "2026-10-23",
+   "title": "Autoliv, Q3 2026",
+   "headline": "Sales were flat as airbags held up and seatbelts fell 3.9% organically; raw material, logistics and Thai flooding costs trimmed the margin, and the full-year margin target was narrowed to the low end.",
+   "note": "Figures in USD. Q1 2025 to Q2 2026 come from stockanalysis.com and Q3 2026 from the company release. Airbags, Steering Wheels and Other and Seatbelt Products and Other are Autoliv's two product lines; airbag cushions and seatbelt webbing are its main textile inputs.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        2578,
+        2714,
+        2706,
+        2817,
+        2753,
+        2803,
+        2693
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-0.5%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        18.5,
+        18.5,
+        19.3,
+        20.3,
+        19.1,
+        18.5,
+        18.4
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        9.4,
+        9.2,
+        9.9,
+        12.2,
+        8.9,
+        9.6,
+        9.4
+       ]
+      }
+     ],
+     "note": "Reported operating margin; adjusted operating margin was 9.7% in Q3 2026."
+    },
+    {
+     "type": "table",
+     "title": "Sales by product and region, Q3 2026",
+     "cols": [
+      "",
+      "Sales (USD m)",
+      "Organic growth",
+      "Versus light vehicle production"
+     ],
+     "rows": [
+      [
+       "Airbags, steering wheels and other",
+       "1,847",
+       "+0.2%",
+       ""
+      ],
+      [
+       "Seatbelt products and other",
+       "845",
+       "-3.9%",
+       ""
+      ],
+      [
+       "Americas",
+       "901",
+       "-2.9%",
+       "in line"
+      ],
+      [
+       "EMEA",
+       "711",
+       "-2.9%",
+       "-3.7 points"
+      ],
+      [
+       "Asia excluding China",
+       "553",
+       "+8.8%",
+       "+2.5 points"
+      ],
+      [
+       "China",
+       "528",
+       "-5.8%",
+       "+1.1 points"
+      ],
+      [
+       "Group",
+       "2,693",
+       "-1.1%",
+       "+0.8 points"
+      ]
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       40,
+       39,
+       43,
+       40,
+       39,
+       38,
+       42
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        9.2,
+        9.2,
+        8.4,
+        9.1,
+        9.4,
+        9.7,
+        8.6
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of sales x 4) x 365; turns = 365 / days. Cost of sales is revenue less gross profit."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales USD 2,693m, -0.5%",
+     "text": "Organic sales -1.1% against global light vehicle production down 1.9%, an outperformance of 0.8 points."
+    },
+    {
+     "lead": "Airbags steady, seatbelts weaker",
+     "text": "Airbags, steering wheels and other +0.2% organic to USD 1,847m; seatbelt products -3.9% organic to USD 845m."
+    },
+    {
+     "lead": "Asia outside China grew 8.8%",
+     "text": "China fell 5.8% organically and EMEA 2.9%, where Autoliv underperformed vehicle production by 3.7 points."
+    },
+    {
+     "lead": "Gross margin 18.4%, from 19.3%",
+     "text": "Raw materials cost about USD 42m gross in the quarter, with higher logistics costs, flooding in Thailand and weaker customer call-off accuracy, mainly in China."
+    },
+    {
+     "lead": "Adjusted operating margin 9.7%",
+     "text": "Operating income USD 254m (-5.0%); tariffs were more than 80% recovered from customers, leaving about 35 basis points of dilution."
+    },
+    {
+     "lead": "Inventory 42 days",
+     "text": "Up from 38 days in Q2 2026 on period-end inventory of USD 1,020m."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Margin target narrowed to the low end",
+     "text": "2026 adjusted operating margin \"around 10.5%\", from around 10.5-11%; organic sales growth around 0% and operating cash flow around USD 1.2bn unchanged."
+    },
+    {
+     "lead": "Raw materials",
+     "text": "About USD 120m of gross raw material headwind expected for 2026, most of it to be mitigated."
+    },
+    {
+     "lead": "Strong Q4 expected",
+     "text": "The CEO said \"we anticipate a strong fourth quarter supported by an increasing number of product launches\", while cost headwinds \"have increased materially, mainly related to raw materials, logistics\"."
+    }
+   ],
+   "guidance": {
+    "title": "Full-year 2026 guidance",
+    "cols": [
+     "",
+     "Old",
+     "New"
+    ],
+    "rows": [
+     [
+      "Organic sales growth",
+      "around 0%",
+      "around 0%"
+     ],
+     [
+      "Adjusted operating margin",
+      "around 10.5-11%",
+      "around 10.5%"
+     ],
+     [
+      "Operating cash flow",
+      "around USD 1.2bn",
+      "around USD 1.2bn"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Autoliv (NYSE ALV) quarterly income statement",
+     "url": "https://stockanalysis.com/stocks/alv/financials/?p=quarterly"
+    },
+    {
+     "title": "Autoliv (NYSE ALV) quarterly balance sheet",
+     "url": "https://stockanalysis.com/stocks/alv/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Autoliv financial report July to September 2026 (SEC exhibit 99.1)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001034670/000119312526429404/alv-ex99_1.htm"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "airbag-textiles-move-to-asia",
+     "stance": "supports",
+     "why": "Autoliv's only strong region was Asia outside China (+8.8% organic) while it underperformed in EMEA."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw materials cost about USD 42m gross in Q3 and an expected USD 120m for the year, pushing gross margin down 0.9 points."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "pirelli",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "title": "Pirelli, Q3 2026",
+   "headline": "Revenue rose 5.1% on price and mix while volumes fell 1.6%, as weak original equipment demand and a Q3 raw material hit trimmed the adjusted EBIT margin to 15.9%.",
+   "note": "Figures in EUR m as reported by Pirelli. stockanalysis.com had not yet loaded Q3 2026 and its earlier quarterly revenue differs from Pirelli's reported figures, so company figures are used; quarters Pirelli did not restate in the release are left empty.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "EUR m",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1696.6,
+        null,
+        1737.2,
+        1757.3,
+        1783.5
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+5.1%"
+     },
+     "note": "Q4 2025 revenue was not given in the Q3 release."
+    },
+    {
+     "type": "lines",
+     "title": "Adjusted EBIT margin",
+     "unit": "%",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Adjusted EBIT margin",
+       "values": [
+        16.3,
+        null,
+        16,
+        16,
+        15.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Q3 2026 revenue bridge and volumes",
+     "cols": [
+      "",
+      "Q3 2026",
+      "Nine months 2026"
+     ],
+     "rows": [
+      [
+       "Volume",
+       "-1.6%",
+       "-0.5%"
+      ],
+      [
+       "Price and mix",
+       "+4.6%",
+       ""
+      ],
+      [
+       "FX and hyperinflation",
+       "+2.1%",
+       ""
+      ],
+      [
+       "Organic growth",
+       "+3.0%",
+       "+2.7%"
+      ],
+      [
+       "High Value Car and Moto volume",
+       "about +1%",
+       "about +3%"
+      ],
+      [
+       "Replacement volume",
+       "+6%",
+       "+4%"
+      ],
+      [
+       "Original equipment volume",
+       "-7%",
+       "+1%"
+      ],
+      [
+       "Standard volume",
+       "-11%",
+       "-9%"
+      ]
+     ],
+     "note": "As reported by Pirelli; blank cells were not given."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue EUR 1,783.5m, +5.1%",
+     "text": "Organic growth of 3.0%: price and mix +4.6% and FX +2.1% outweighed volume -1.6%."
+    },
+    {
+     "lead": "Adjusted EBIT EUR 283.0m, +2.1%",
+     "text": "Margin 15.9%, down from 16.3% a year earlier and 16.0% in each of the first two quarters."
+    },
+    {
+     "lead": "Replacement up, original equipment down",
+     "text": "Replacement volume rose 6% with share gains in Europe, North America and China; original equipment fell 7% on weak car production and a high comparison base."
+    },
+    {
+     "lead": "Raw materials turned against Pirelli in Q3",
+     "text": "A EUR 29.6m raw material headwind in the quarter cancelled the first-half benefit, linked to Middle East conflict effects on raw materials, energy and transport; US tariffs added to other costs (EUR 42.1m over nine months)."
+    },
+    {
+     "lead": "Nine months: net profit EUR 430.2m, +7.4%",
+     "text": "Revenue EUR 5,278.0m (+1.6%), adjusted EBIT margin 15.9%, High Value share of sales 82% (79%)."
+    },
+    {
+     "lead": "China plants",
+     "text": "Pirelli will take 75% of both its Shenzhou and Yanzhou plants, with Hixih holding 25%, subject to Chinese approvals."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 targets confirmed, revenue at the top of the range",
+     "text": "Revenue about EUR 6.85-6.95bn (from 6.75-6.95bn) and adjusted EBIT margin about 16%."
+    },
+    {
+     "lead": "Mix offsets volume",
+     "text": "Volumes now about -0.5% (from about 0% to +1%), price and mix about +3% to +3.5% (from +2.5% to +3%)."
+    },
+    {
+     "lead": "Market",
+     "text": "Global car tyre demand now seen at about -2% for 2026 (from -3% to -1%). Q4: double-digit replacement growth expected in Europe, flat original equipment in North America, weak original equipment in China."
+    }
+   ],
+   "guidance": {
+    "title": "2026 guidance",
+    "cols": [
+     "",
+     "Previous (July)",
+     "New (November)"
+    ],
+    "rows": [
+     [
+      "Revenue",
+      "about EUR 6.75-6.95bn",
+      "about EUR 6.85-6.95bn"
+     ],
+     [
+      "Volumes",
+      "about 0% to +1%",
+      "about -0.5%"
+     ],
+     [
+      "Price and mix",
+      "about +2.5% to +3%",
+      "about +3% to +3.5%"
+     ],
+     [
+      "FX and perimeter",
+      "about -2.5% to -1.5%",
+      "about -1% to -0.5%"
+     ],
+     [
+      "Adjusted EBIT margin",
+      "about 16%",
+      "about 16%"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Pirelli (BIT PIRC) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/bit/PIRC/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Pirelli results to 30 September 2026 press release (Italian)",
+     "url": "https://euroborsa.it/public/euroborsa/Comunicati_Stampa/Pirelli/20261105_191404_1_.pdf"
+    },
+    {
+     "title": "Tyrepress: Pirelli reports 7.4% net profit growth",
+     "url": "https://www.tyrepress.com/2026/11/pirelli-reports-7-4-net-profit-growth-rebalances-ownership-of-hixih-joint-ventures/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "A EUR 29.6m Q3 raw material headwind wiped out the first-half benefit and cut the margin."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "challenges",
+     "why": "Original equipment demand in China weakened after incentives ended, while replacement in Europe drove growth."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "hankook-tire-and-technology",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "title": "Hankook Tire & Technology, Q3 2026",
+   "headline": "Record tyre sales of KRW 2.81 trillion on volume, FX and high-value products, but raw material and logistics costs cut tyre profit 2.6%; Hanon Systems' profit rose 27%.",
+   "note": "KRW bn. Hanon Systems (thermal management) has been consolidated since Q1 2025, so Q1 2025 onwards includes it. Q1 2025 to Q2 2026 from stockanalysis.com; Q3 2026 from Hankook's release, as stockanalysis.com had not yet loaded it.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Consolidated revenue",
+     "unit": "KRW bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        4964,
+        5370,
+        5413,
+        5456,
+        5314,
+        5682,
+        5465
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+1.0%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Consolidated operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Operating margin",
+       "values": [
+        7.1,
+        6.6,
+        10.8,
+        10,
+        9.5,
+        9.8,
+        11
+       ]
+      }
+     ],
+     "note": "Operating income / revenue."
+    },
+    {
+     "type": "table",
+     "title": "Q3 2026 by business",
+     "cols": [
+      "",
+      "Revenue (KRW bn)",
+      "Change",
+      "Operating profit (KRW bn)",
+      "Change",
+      "Margin"
+     ],
+     "rows": [
+      [
+       "Tyres",
+       "2,808.3",
+       "+3.7%",
+       "505.9",
+       "-2.6%",
+       "18.0%"
+      ],
+      [
+       "Hanon Systems",
+       "2,656.9",
+       "-1.8%",
+       "120.6",
+       "+26.6%",
+       "4.5%"
+      ],
+      [
+       "Consolidated",
+       "5,465.2",
+       "+1.0%",
+       "598.8",
+       "+2.1%",
+       "11.0%"
+      ]
+     ],
+     "note": "Segment operating profits sum to KRW 626.5bn, above the consolidated KRW 598.8bn; the release does not explain the gap. Consolidated changes computed against stockanalysis.com Q3 2025."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue KRW 5,465bn, +1.0%",
+     "text": "Tyres grew while Hanon Systems shrank slightly."
+    },
+    {
+     "lead": "Tyre revenue KRW 2,808bn, a quarterly record, +3.7%",
+     "text": "Driven by higher volume, a favourable exchange rate and more high-value products."
+    },
+    {
+     "lead": "Tyre operating profit KRW 505.9bn, -2.6%",
+     "text": "Higher raw material and logistics costs tied to Middle East tensions outweighed the better mix; tyre margin about 18%."
+    },
+    {
+     "lead": "Premium mix",
+     "text": "Over nine months, 18-inch and larger tyres were 49.4% of passenger car and light truck sales, and EV tyres 32.3% of original equipment sales."
+    },
+    {
+     "lead": "Hanon Systems profit KRW 120.6bn, +26.6%",
+     "text": "On sales of KRW 2,657bn, down 1.8%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance in the release",
+     "text": "Hankook points to further growth from premium and EV tyres and original equipment programmes with Porsche, Volkswagen and Ford."
+    },
+    {
+     "lead": "Watch point",
+     "text": "Whether pricing and mix can absorb the raw material and logistics costs that turned tyre profit down in Q3."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hankook Tire & Technology (KRX 161390) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/krx/161390/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Hankook Tire & Technology Q3 2026 results release",
+     "url": "https://www.hankooktire.com/au/en/company/media-list/media-detail.634163.html"
+    },
+    {
+     "title": "Tyrepress: Hankook reports solid third-quarter performance",
+     "url": "https://www.tyrepress.com/2026/11/hankook-reports-solid-third-quarter-performance-driven-by-high-value-tyre-sales/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw material and logistics costs cut tyre profit despite record tyre sales."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "A Korean maker set a quarterly tyre sales record with a rising share of large and EV tyres."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "sumitomo-rubber-industries",
+   "period": "Q3 2026",
+   "published": "2026-11-12",
+   "title": "Sumitomo Rubber Industries, Q3 2026",
+   "headline": "Group revenue reached a quarterly record, but raw material costs weighed on tyre earnings and Dunlop offtake in Europe reached only 62% of plan, prompting a cut to the European forecast.",
+   "note": "JPY bn; fiscal year is the calendar year. Partial: stockanalysis.com had not yet loaded Q3 2026 and the company's Q3 release could not be opened, so Q3 2026 figures are left empty and only the reported direction is given.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        287.8,
+        284.4,
+        289.4,
+        345.5,
+        302.2,
+        317.6,
+        null
+       ]
+      }
+     ],
+     "note": "Q3 2026 not yet available on stockanalysis.com. The company called it a record quarter."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        29.1,
+        29,
+        29.9,
+        33.5,
+        31,
+        31.7,
+        null
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        4.3,
+        5.2,
+        6.6,
+        11.9,
+        5,
+        7.3,
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Q1 2026 by segment (latest split read)",
+     "cols": [
+      "",
+      "Revenue (JPY bn)",
+      "Change",
+      "Business profit (JPY bn)",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Tire",
+       "259.9",
+       "+6.3%",
+       "14.8",
+       "+35.0%"
+      ],
+      [
+       "Sports",
+       "32.2",
+       "-0.8%",
+       "0.9",
+       "-47.4%"
+      ],
+      [
+       "Industrial and other",
+       "10.0",
+       "-6.6%",
+       "1.1",
+       "-22.6%"
+      ],
+      [
+       "Group",
+       "302.2",
+       "+5%",
+       "16.8",
+       "+18.8%"
+      ]
+     ],
+     "note": "From the European Rubber Journal report of Q1 2026 results; the Q3 split was not available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Record quarterly revenue",
+     "text": "The company reported its highest group revenue for a quarter; the figure could not be verified here."
+    },
+    {
+     "lead": "Raw materials hit tyre earnings",
+     "text": "Higher raw material costs weighed on the tyre business in Q3."
+    },
+    {
+     "lead": "Dunlop Europe at 62% of plan",
+     "text": "Dunlop-brand tyre sales in Europe, started in January 2026, reached only 62% of planned volume from July to September."
+    },
+    {
+     "lead": "Nine months up",
+     "text": "Group revenue and profit both rose year on year over January to September."
+    },
+    {
+     "lead": "Q2 2026 revenue JPY 317.6bn, +11.7%",
+     "text": "Operating margin 7.3%, up from 5.2% a year earlier, per stockanalysis.com."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "European forecast cut",
+     "text": "The full-year forecast for European replacement tyre sales was lowered after the Dunlop shortfall; the new figures could not be verified."
+    },
+    {
+     "lead": "Watch next",
+     "text": "The Q3 figures, any change to full-year group guidance, and whether Dunlop volumes in Europe catch up in Q4."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Sumitomo Rubber Industries (TYO 5110) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/5110/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Tyrepress: SRI cuts European tyre sales forecast after Dunlop offtake shortfall",
+     "url": "https://www.tyrepress.com/2026/11/sri-cuts-european-tyre-sales-forecast-after-dunlop-offtake-shortfall/"
+    },
+    {
+     "title": "European Rubber Journal: Sumitomo Rubber results up as Dunlop Europe launch boosts sales (Q1 2026)",
+     "url": "https://www.european-rubber-journal.com/article/2099206/sumitomo-rubber-higher-up-as-dunlop-europe-launch-boosts-sales"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Higher raw material costs weighed on tyre earnings in a record revenue quarter."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "tongkun-group",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "Tongkun Group, Q3 2026",
+   "headline": "Revenue rose 40.8% and net profit reached a record CNY 2.68bn, on better filament profitability and larger gains from its 20% stake in the Zhejiang Petrochemical refinery.",
+   "note": "CNY m. Chinese companies publish only a short Q3 report with no segments; detail on volumes and the refinery stake comes from a broker note on the report. Q3 2026 revenue and net profit are from the report as stockanalysis.com had not yet loaded the quarter, so the Q3 gross margin is left empty.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        19420,
+        24738,
+        23239,
+        26494,
+        23361,
+        29347,
+        32727
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+40.8%"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "Net profit and net margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Net profit attributable (CNY m)",
+      "values": [
+       610.6,
+       485.9,
+       452.1,
+       484.2,
+       1898,
+       2324,
+       2680
+      ]
+     },
+     "lines": [
+      {
+       "name": "Net margin (%)",
+       "values": [
+        3.1,
+        2,
+        1.9,
+        1.8,
+        8.1,
+        7.9,
+        8.2
+       ]
+      }
+     ],
+     "note": "Net profit includes investment income from the 20% stake in Zhejiang Petrochemical, about CNY 1.15bn in Q3 2026."
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        7.7,
+        5.7,
+        4.4,
+        4.5,
+        9.1,
+        10.7,
+        null
+       ]
+      }
+     ],
+     "note": "Gross profit / revenue from stockanalysis.com; Q3 2026 not yet available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 32.7bn, +40.8%",
+     "text": "Up 11.5% on the quarter; nine months CNY 85.4bn, +26.8%."
+    },
+    {
+     "lead": "Net profit CNY 2.68bn, +493%",
+     "text": "A quarterly record, up 15.3% on Q2. The company attributes the rise to better product profitability and higher gains from its Zhejiang Petrochemical stake."
+    },
+    {
+     "lead": "Filament sales 3.39m tonnes, +6.1%",
+     "text": "Production fell 7.9% to 3.02m tonnes, so Tongkun sold down stock while industry filament utilisation fell to 73.9% (-17.7 points)."
+    },
+    {
+     "lead": "Refinery stake: about CNY 1.15bn in Q3",
+     "text": "Nine-month investment income reached CNY 2.84bn (+272%), mainly from Zhejiang Petrochemical, on better overseas refined oil prices."
+    },
+    {
+     "lead": "Nine months: net profit CNY 6.90bn, +346%",
+     "text": "Operating cash flow CNY 5.94bn, +203%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the short Q3 report",
+     "text": "The report gives no outlook; the broker note keeps an Accumulate view with 2026 EPS of CNY 3.86."
+    },
+    {
+     "lead": "Watch point",
+     "text": "How much of the profit depends on refinery income versus filament spreads, as industry POY gross margin stayed thin at about CNY 278 per tonne."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tongkun Group (SHA 601233) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/601233/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Caiwen News: Tongkun nine-month revenue CNY 85.436bn, net profit +345.66% (Chinese)",
+     "url": "https://www.caiwennews.com/article/1677225.shtml"
+    },
+    {
+     "title": "Gelonghui: Tongkun Q3 report review, Guotai Haitong (Chinese)",
+     "url": "https://m.gelonghui.com/news/5348148"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "China's largest filament maker earned a record profit as the industry cut utilisation and spreads recovered."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Refined oil prices lifted refinery income, which made up a large share of Q3 profit."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 report (via press and broker summaries), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "xin-fengming-group",
+   "period": "Q3 2026",
+   "published": "2026-10-28",
+   "title": "Xin Fengming Group, Q3 2026",
+   "headline": "Revenue rose 34% and net profit multiplied sevenfold to CNY 1.17bn, as higher filament, PTA and staple prices and industry output cuts widened spreads despite weak domestic demand.",
+   "note": "CNY m. Chinese companies publish only a short Q3 report; volumes and prices come from a broker note on it. Gross margin here is from stockanalysis.com (8.8%); the broker note gives 8.3%. Inventory for Q3 2026 was not yet on stockanalysis.com.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        14557,
+        18934,
+        18051,
+        20014,
+        17530,
+        23161,
+        24236
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+34.3%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, operating and net margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        6.5,
+        5.7,
+        5.7,
+        2.8,
+        7.3,
+        8.6,
+        8.8
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        3.5,
+        2.3,
+        2.1,
+        -0.1,
+        4.2,
+        5.2,
+        6.9
+       ]
+      },
+      {
+       "name": "Net margin",
+       "values": [
+        2.1,
+        2.1,
+        0.9,
+        0.7,
+        2.1,
+        4.6,
+        4.8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       55,
+       34,
+       37,
+       28,
+       58,
+       44,
+       null
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.6,
+        10.7,
+        9.9,
+        13,
+        6.3,
+        8.3,
+        null
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Q3 2026 balance sheet not yet available."
+    },
+    {
+     "type": "table",
+     "title": "Q3 2026 volumes and prices",
+     "cols": [
+      "",
+      "Sales volume (kt)",
+      "Volume change",
+      "Price (CNY/t, ex tax)",
+      "Price change"
+     ],
+     "rows": [
+      [
+       "POY",
+       "1,310",
+       "-2%",
+       "7,653",
+       "+26%"
+      ],
+      [
+       "FDY",
+       "440",
+       "+6%",
+       "8,267",
+       "+31%"
+      ],
+      [
+       "DTY",
+       "240",
+       "-7%",
+       "9,209",
+       "+17%"
+      ],
+      [
+       "Staple fibre",
+       "330",
+       "-1%",
+       "7,050",
+       "+18%"
+      ],
+      [
+       "PTA (external sales)",
+       "1,030",
+       "+78%",
+       "5,517",
+       "+32%"
+      ]
+     ],
+     "note": "Year-on-year changes, from the Guosen broker note on the Q3 report."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 24.2bn, +34.3%",
+     "text": "Up 4.6% on the quarter; nine months CNY 64.9bn."
+    },
+    {
+     "lead": "Net profit CNY 1.17bn, +631%",
+     "text": "A quarterly record. Higher prices and wider processing spreads drove the year-on-year gain; higher volume drove the quarter-on-quarter gain."
+    },
+    {
+     "lead": "Prices up 17% to 32%",
+     "text": "Filament, staple and PTA prices all rose sharply on the year, while filament volumes were mixed."
+    },
+    {
+     "lead": "Industry discipline",
+     "text": "Filament utilisation in Jiangsu and Zhejiang fell to 74% (-18 points) and PTA makers cut output together, holding spreads up."
+    },
+    {
+     "lead": "Weak home demand, exports help",
+     "text": "The September peak season disappointed and apparel retail sales fell 3%, while filament exports rose 2% to 1.07m tonnes."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the short Q3 report",
+     "text": "The broker raised its 2026 net profit forecast to CNY 3.06bn from 2.62bn, expecting better supply and demand."
+    },
+    {
+     "lead": "Staple fibre push",
+     "text": "China's largest staple producer (1.4m tonnes) is developing hydroentangled and hollow grades and moving into northern China."
+    },
+    {
+     "lead": "Risks",
+     "text": "Project start-up delays, higher raw material prices and weaker downstream demand."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Xin Fengming Group (SHA 603225) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/603225/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Xin Fengming Group (SHA 603225) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/sha/603225/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Gelonghui: Xin Fengming Q3 profit at a record, Guosen (Chinese)",
+     "url": "https://m.gelonghui.com/news/5338739"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "Coordinated PTA output cuts kept spreads high and lifted PTA prices 32%."
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A leading Chinese staple maker is moving into hydroentangled grades for nonwovens."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 report (via a broker summary), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "hengyi-petrochemical",
+   "period": "Q3 2026",
+   "published": "2026-10-25",
+   "title": "Hengyi Petrochemical, Q3 2026",
+   "headline": "Revenue rose 47% and net profit reached CNY 2.1bn from almost nothing a year earlier, carried by the Brunei refinery at full load, though margins fell back from a very strong Q2.",
+   "note": "CNY m. Chinese companies publish only a short Q3 report with no segments; drivers come from a press summary of it.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        27168,
+        28792,
+        27925,
+        29642,
+        29948,
+        37361,
+        40996
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+46.8%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        4.6,
+        3.9,
+        4.7,
+        4.4,
+        12.9,
+        16.8,
+        9.3
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        5.5,
+        5.5,
+        5.5,
+        5.3,
+        13.8,
+        17.5,
+        9.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       55,
+       43,
+       50,
+       43,
+       65,
+       70,
+       57
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.6,
+        8.5,
+        7.3,
+        8.5,
+        5.6,
+        5.2,
+        6.4
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 41.0bn, +46.8%",
+     "text": "Up 9.7% on Q2; nine months CNY 108.3bn, +29.1%."
+    },
+    {
+     "lead": "Net profit CNY 2.11bn",
+     "text": "Against CNY 2.6m a year earlier, but down 46% from CNY 3.91bn in Q2. Nine months CNY 8.01bn."
+    },
+    {
+     "lead": "Brunei refinery at full load",
+     "text": "Unit profit per tonne stayed high on tight Southeast Asian fuel supply."
+    },
+    {
+     "lead": "Margin fell back",
+     "text": "Gross margin 9.3%, down from 16.8% in Q2 but double the 4.7% of Q3 2025."
+    },
+    {
+     "lead": "Polyester chain",
+     "text": "The company says capacity growth in PTA, bottle chip and filament has ended and supply and demand have improved; attributable capacity is 21.5m tonnes of PTA and 14.68m tonnes of polyester."
+    },
+    {
+     "lead": "Inventory 57 days",
+     "text": "Down from 70 days at June, though still above the 43 to 55 days of 2025."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the short Q3 report",
+     "text": "Brunei phase 2 (12m tonnes a year) is under construction and would lift refining capacity to 20m tonnes a year."
+    },
+    {
+     "lead": "Other projects",
+     "text": "A 2.4m tonne coal-to-ethylene glycol plant in Xinjiang, and two planned 300,000 tonne waste textile recycling projects in Jingzhou and Haining."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hengyi Petrochemical (SHE 000703) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/000703/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Hengyi Petrochemical (SHE 000703) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/she/000703/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Securities Star: Hengyi Petrochemical Q3 2026 report summary (Chinese)",
+     "url": "https://wap.stockstar.com/detail/IG2026102500006765"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "Hengyi says the PTA and polyester capacity cycle has ended and the balance has improved."
+    },
+    {
+     "slug": "textile-recycling-scales-slowly",
+     "stance": "supports",
+     "why": "Two 300,000 tonne waste textile recycling plants are only at the planning stage."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 report (via a press summary), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "sasa-polyester",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "title": "SASA Polyester, Q3 2026",
+   "headline": "Revenue rose 33% on much higher volumes, but the gross margin fell back to 7.9% from 18.3% in Q2 and heavy finance costs left a net loss of TRY 1.9bn.",
+   "note": "TRY m. SASA reports under inflation accounting (TMS 29), so each report restates earlier periods to current purchasing power; the quarterly figures here, from stockanalysis.com, mix reports and are not fully comparable across quarters. The Q3 2026 and Q3 2025 figures match the Q3 2026 filing.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "TRY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        12678,
+        18553,
+        18954,
+        14436,
+        17348,
+        23693,
+        25298
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+33.5%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        7.9,
+        9.4,
+        7.6,
+        2.3,
+        11.1,
+        18.3,
+        7.9
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        6.6,
+        12.9,
+        15.5,
+        11.3,
+        19.1,
+        24.3,
+        15.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Net profit and EBITDA",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Net profit (TRY m)",
+      "values": [
+       1990,
+       -14303,
+       -798,
+       -11879,
+       1854,
+       -1325,
+       -1910
+      ]
+     },
+     "lines": [
+      {
+       "name": "EBITDA (TRY m)",
+       "values": [
+        833,
+        2399,
+        2933,
+        1634,
+        3309,
+        5750,
+        3845
+       ]
+      }
+     ],
+     "note": "Large swings in net profit reflect finance costs and the inflation-accounting monetary gain."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue TRY 25.3bn, +33.5%",
+     "text": "Nine months TRY 66.3bn, +32%, on sales volume of 1.09m tonnes against 0.80m tonnes a year earlier."
+    },
+    {
+     "lead": "Product mix",
+     "text": "Nine-month sales were 536,341 tonnes of polyester chips, 276,646 tonnes of staple fibre and 92,021 tonnes of yarn."
+    },
+    {
+     "lead": "Gross margin 7.9%",
+     "text": "Gross profit TRY 1.99bn, up from 1.45bn a year earlier but less than half the TRY 4.34bn of Q2."
+    },
+    {
+     "lead": "Net loss TRY 1.91bn",
+     "text": "Wider than the TRY 0.80bn loss of Q3 2025. Nine-month finance expenses were TRY 36.3bn, largely offset by a TRY 32.0bn monetary gain."
+    },
+    {
+     "lead": "Nine months: EBITDA TRY 12.9bn, +86%",
+     "text": "EBITDA margin 19.5% (13.9%); net loss cut 89% to TRY 1.38bn."
+    },
+    {
+     "lead": "Balance sheet",
+     "text": "Current ratio improved to 0.62 from 0.37 and equity rose to 54% of assets."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the filing coverage read",
+     "text": "The filing summary gives no outlook or project update."
+    },
+    {
+     "lead": "Watch point",
+     "text": "Whether the Q2 margin peak can return as new capacity fills, and whether operating profit can cover finance costs."
+    }
+   ],
+   "sources": [
+    {
+     "title": "SASA Polyester (BIST SASA) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/ist/SASA/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "CNBC-e: SASA Q3 2026 results (Turkish)",
+     "url": "https://www.cnbce.com/sirket-bilancolari/sasa-bilancosunu-acikladi-9-aylik-zarar-geriledi-ucuncu-ceyrekte-yukseldi-h41159"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports",
+     "why": "Nine-month sales volume of chips, staple fibre and yarn rose 36% to 1.09m tonnes."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "The gross margin swung from 18.3% in Q2 to 7.9% in Q3 on similar revenue."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and SASA's Q3 2026 filing (via press summary), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "unifi",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "Unifi, July to September 2026",
+   "headline": "Sales fell 5.7% on weak Americas and Asia volumes, but price increases and cost savings lifted the gross margin to 9.8% and adjusted EBITDA to USD 6.1m.",
+   "note": "Unifi's fiscal year ends in June: Q3 2026 here is the first quarter of fiscal 2027 (July to September 2026). Published date is the earnings call; the Q1 release was not opened, so Q3 detail comes from the call transcript.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        146.6,
+        138.5,
+        135.7,
+        121.4,
+        130,
+        144.2,
+        127.9
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-5.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        -0.3,
+        -0.8,
+        2.5,
+        3,
+        7,
+        9.9,
+        9.8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Segments, July to September 2026",
+     "cols": [
+      "",
+      "Net sales",
+      "Gross profit"
+     ],
+     "rows": [
+      [
+       "Americas",
+       "-USD 8.2m on lower volume",
+       "USD 4.7m, up USD 6.4m"
+      ],
+      [
+       "Brazil",
+       "USD 32.5m, +14.4%",
+       "USD 2.4m, improved"
+      ],
+      [
+       "Asia",
+       "-USD 3.7m",
+       "+7.2%"
+      ],
+      [
+       "Group",
+       "USD 127.9m, -5.7%",
+       "USD 12.5m (9.8% margin)"
+      ]
+     ],
+     "note": "From the earnings call. In April to June 2026 net sales were Americas USD 84.4m, Brazil USD 33.9m and Asia USD 25.8m."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales USD 127.9m, -5.7%",
+     "text": "Americas and Asia volumes fell; Brazil grew 14.4% on better pricing and mix."
+    },
+    {
+     "lead": "Gross margin 9.8% vs 2.5%",
+     "text": "Cost savings and price increases to offset crude-linked raw material costs lifted gross profit to USD 12.5m from USD 3.4m."
+    },
+    {
+     "lead": "Adjusted EBITDA USD 6.1m, up USD 8.6m",
+     "text": "Net loss narrowed to USD 2m, an improvement of more than USD 9m."
+    },
+    {
+     "lead": "Balance sheet",
+     "text": "USD 60m sale of two North Carolina properties; USD 55.5m repaid the term loan in full. Net debt USD 64.8m before the sale."
+    },
+    {
+     "lead": "Beyond Apparel",
+     "text": "Growth in resin, carpet and military yarns (Fortisyn); auto programmes with two customers expected to add volume from fiscal 2028."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Fiscal 2027 outlook unchanged",
+     "text": "Sales and profitability expected to improve on fiscal 2026; capex of USD 7-9m for the rest of the year."
+    },
+    {
+     "lead": "October to December",
+     "text": "Stable Americas demand, Brazil similar to a year earlier, Asia still pressured. No numeric guidance."
+    },
+    {
+     "lead": "Near-shoring",
+     "text": "Management expects more demand from Central America in the January to June 2027 half, with retail apparel inventories low."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Unifi (NYSE UFI) quarterly income statement",
+     "url": "https://stockanalysis.com/stocks/ufi/financials/?p=quarterly"
+    },
+    {
+     "title": "Unifi fourth quarter fiscal 2026 results release",
+     "url": "https://investor.unifi.com/node/18281"
+    },
+    {
+     "title": "Unifi Q1 fiscal 2027 earnings call transcript (Mitrade)",
+     "url": "https://www.mitrade.com/insights/news/live-news/article-8-2220565-20261101"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "us-apparel-sourcing-leaves-china",
+     "stance": "supports",
+     "why": "Unifi expects near-shoring to Central America to lift demand in early 2027."
+    },
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports",
+     "why": "A US yarn maker is selling real estate and cutting its cost footprint while Americas volume falls."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and Unifi's Q1 fiscal 2027 earnings call, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "far-eastern-new-century",
+   "period": "Q3 2026",
+   "published": "2026-11-11",
+   "title": "Far Eastern New Century, Q3 2026",
+   "headline": "Revenue rose 13.6% and net profit 50%, as textiles grew in price and volume in the US, Vietnam and Taiwan and higher raw material costs were passed through.",
+   "note": "TWD m, consolidated (polyester, textiles, telecom and other holdings). The segment split for Q3 2026 was not available in the sources read.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "TWD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        63715,
+        60086,
+        61502,
+        68756,
+        61292,
+        69273,
+        69855
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+13.6%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        23.2,
+        19.9,
+        19.3,
+        19.1,
+        21.9,
+        19.8,
+        19.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        9.8,
+        6,
+        6.3,
+        6.7,
+        8,
+        7.5,
+        7.8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Net profit and net margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Net profit attributable (TWD m)",
+      "values": [
+       2331,
+       973,
+       2120,
+       2407,
+       3093,
+       2732,
+       3189
+      ]
+     },
+     "lines": [
+      {
+       "name": "Net margin (%)",
+       "values": [
+        3.7,
+        1.6,
+        3.4,
+        3.5,
+        5,
+        3.9,
+        4.6
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue TWD 69.9bn, +13.6%",
+     "text": "Nine months TWD 200.4bn, with gross profit of TWD 40.9bn."
+    },
+    {
+     "lead": "Operating profit TWD 5.45bn, +41.8%",
+     "text": "Operating margin 7.8%, up from 6.3% a year earlier."
+    },
+    {
+     "lead": "Net profit TWD 3.19bn, +50.5%",
+     "text": "Nine months TWD 9.01bn (+66.2%), EPS TWD 1.79, already above the whole of 2025."
+    },
+    {
+     "lead": "Textiles drove the quarter",
+     "text": "Prices and volumes rose in the US, Vietnam and Taiwan, and the company passed higher raw material costs into prices."
+    },
+    {
+     "lead": "Green products",
+     "text": "Sales of green products kept rising and the company names them as a main growth driver."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "The board approved up to TWD 10bn of unsecured bonds to add funding flexibility."
+    },
+    {
+     "lead": "Watch next",
+     "text": "The segment split for polyester and textiles, and whether the gross margin, flat at about 19.7%, can improve as raw material costs are passed on."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Far Eastern New Century (TWSE 1402) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tpe/1402/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Economic Daily News: Far Eastern New Century Q3 2026 results (Chinese)",
+     "url": "https://money.udn.com/money/story/5607/9872693"
+    },
+    {
+     "title": "ad-hoc-news: Far Eastern New Century nine-month net profit TWD 9.01bn (German)",
+     "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/far-eastern-new-century-aktie-9-01-mrd-taiwan-dollar-nettogewinn/70518854"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "us-apparel-sourcing-leaves-china",
+     "stance": "supports",
+     "why": "Textile sales grew in price and volume in the US and Vietnam."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "The company credits passing on higher raw material costs for its profit rise."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 results (via press reports), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "reliance-industries",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "Reliance Industries, July to September 2026",
+   "headline": "Oil-to-chemicals EBITDA rose 68% to a record on historic fuel cracks and a three-year-high polyester chain delta, even as Indian polyester demand fell 6%.",
+   "note": "Reliance's fiscal year ends in March: Q3 2026 here is the second quarter of fiscal 2027 (July to September 2026). Revenue chart is net revenue from stockanalysis.com (INR bn); segment figures are gross revenue in INR crore from the company release (1 crore = 10 m).",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Consolidated revenue",
+     "unit": "INR bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        2613.9,
+        2436.3,
+        2546.2,
+        2649.1,
+        2940.6,
+        3160.2,
+        3306
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+29.8%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Consolidated EBITDA margin",
+       "values": [
+        16.7,
+        17.4,
+        17.9,
+        16.4,
+        14.3,
+        16.3,
+        17.1
+       ]
+      },
+      {
+       "name": "O2C EBITDA margin",
+       "values": [
+        null,
+        null,
+        9.3,
+        null,
+        null,
+        8.4,
+        10.9
+       ]
+      }
+     ],
+     "note": "Consolidated from stockanalysis.com; O2C from the company release, which gives only the three quarters shown."
+    },
+    {
+     "type": "table",
+     "title": "Segments (INR crore)",
+     "cols": [
+      "",
+      "Q3 2025",
+      "Q2 2026",
+      "Q3 2026",
+      "Change"
+     ],
+     "rows": [
+      [
+       "O2C revenue",
+       "160,558",
+       "201,803",
+       "231,601",
+       "+44.2%"
+      ],
+      [
+       "O2C EBITDA",
+       "15,008",
+       "17,010",
+       "25,203",
+       "+67.9%"
+      ],
+      [
+       "Digital Services EBITDA",
+       "18,882",
+       "21,255",
+       "22,223",
+       "+17.7%"
+      ],
+      [
+       "Retail EBITDA",
+       "6,817",
+       "6,309",
+       "6,120",
+       ""
+      ],
+      [
+       "Oil and Gas EBITDA",
+       "5,002",
+       "4,973",
+       "4,901",
+       "-2.0%"
+      ]
+     ],
+     "note": "Retail EBITDA is after a INR 108 crore impairment; before it, INR 6,228 crore, -8.6%."
+    },
+    {
+     "type": "table",
+     "title": "Polyester chain, Q3 2026",
+     "cols": [
+      "",
+      "Q3 2026",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Polyester chain delta",
+       "USD 573/t",
+       "+33%"
+      ],
+      [
+       "PTA delta",
+       "",
+       "+52%"
+      ],
+      [
+       "PX delta",
+       "",
+       "+15%"
+      ],
+      [
+       "MEG delta",
+       "",
+       "lower"
+      ],
+      [
+       "Indian polyester demand",
+       "",
+       "-6.1%"
+      ],
+      [
+       "Indian PET demand",
+       "",
+       "+5.3%"
+      ]
+     ],
+     "note": "Year-on-year, from the company release."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "O2C EBITDA INR 25,203 crore, +67.9%",
+     "text": "Its best quarter ever; margin 10.9% vs 9.3%. Fuel cracks rose 3 to 3.7 times to historic highs."
+    },
+    {
+     "lead": "Polyester chain delta USD 573 per tonne, +33%",
+     "text": "The highest in three years, as PX supply limits cut Chinese PTA output; the PTA delta rose 52%."
+    },
+    {
+     "lead": "Weak polyester demand at home",
+     "text": "Indian polyester demand fell 6.1% and polymer demand 3.5%, while PET grew 5.3% on beverages."
+    },
+    {
+     "lead": "Exports INR 104,250 crore, +46.9%",
+     "text": "Redirected to the highest-netback markets; throughput 20.6m tonnes, -1.0%."
+    },
+    {
+     "lead": "Group EBITDA INR 62,409 crore, +23.9%",
+     "text": "Net profit INR 29,550 crore, +33.8%; Jio EBITDA +17.7%."
+    },
+    {
+     "lead": "Jio listed on 28 October",
+     "text": "Gross proceeds INR 30,188 crore, mostly used to prepay Jio's foreign borrowings."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "Management credits tight fuel markets, better petrochemical deltas and firm domestic demand, and stresses operational discipline."
+    },
+    {
+     "lead": "Headwinds named",
+     "text": "Higher crude premiums, elevated freight, special export duty costs and fuel retail under-recoveries."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Reliance Industries (NSE RELIANCE) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/nse/RELIANCE/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Reliance Industries Q2 FY2026-27 media release",
+     "url": "https://www.ril.com/sites/default/files/2026-10/30102026_Media%20Release_RIL_Q2_FY2026-27_Financial_and_Operational_Performance.pdf"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "The PTA delta rose 52% as Chinese PTA output fell on PX shortages."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Naphtha rose 43% and fuel cracks hit historic highs, swinging O2C profit."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "nike",
+   "period": "Q3 2026",
+   "published": "2026-10-01",
+   "title": "Nike, June to August 2026",
+   "headline": "Revenue fell 4% as Greater China, EMEA, digital and Converse declined, while a better gross margin and lower overhead kept profit close to last year; Nike still expects a high-single-digit revenue decline.",
+   "note": "Nike's fiscal year ends in May. Quarters are mapped to calendar quarters by their last two months: Q3 2026 here is Nike's first quarter of fiscal 2027 (June to August 2026), Q1 2025 is December 2024 to February 2025. Figures in USD.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        11269,
+        11097,
+        11720,
+        12427,
+        11279,
+        10972,
+        11213
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-4.3%",
+      "local": "-5% currency-neutral"
+     },
+     "note": "Nike does not give regional revenue figures in its release; only the total and channel split are shown here."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        41.5,
+        40.3,
+        42.2,
+        40.6,
+        40.5,
+        50.1,
+        42.8
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        7,
+        2.9,
+        7.9,
+        8.1,
+        6.9,
+        12.7,
+        7.9
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com. The Q2 2026 (March to May 2026) gross margin of 50.1% is far out of line with every other quarter and was not checked against Nike's own fourth-quarter release; treat it with caution."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       104,
+       103,
+       109,
+       96,
+       102,
+       125,
+       112
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.5,
+        3.5,
+        3.3,
+        3.8,
+        3.6,
+        2.9,
+        3.3
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Cost of revenue = revenue less gross profit. The Q2 2026 value depends on the unusual gross margin flagged above."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 11.2bn, -4% (-5% currency-neutral)",
+     "text": "Nike Brand revenue fell 4% to USD 11.0bn, mainly on declines in Greater China and EMEA, partly offset by growth in North America."
+    },
+    {
+     "lead": "Wholesale -1%, Nike Direct -8%",
+     "text": "Wholesale was USD 6.8bn; Nike Direct fell to USD 4.1bn, with Nike Brand Digital down 13% and Nike-owned stores down 5%."
+    },
+    {
+     "lead": "Converse USD 263m, -28%",
+     "text": "Converse declined in every territory."
+    },
+    {
+     "lead": "Gross margin 42.8%, +60 basis points",
+     "text": "Mainly lower warehousing and logistics costs. Demand creation rose 5% to USD 1.3bn on marketing for key sports events, while operating overhead fell 6%."
+    },
+    {
+     "lead": "Net income USD 0.7bn, -2%",
+     "text": "Diluted EPS USD 0.48; the tax rate rose to 22.7% from 21.1% on foreign tax audit settlements."
+    },
+    {
+     "lead": "Inventories USD 7.8bn, -3%",
+     "text": "Nike puts the fall down mainly to product mix. On our calculation inventory days rose to 112 from 109 a year earlier, because cost of revenue fell faster."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Fiscal 2027 revenue down high-single digits",
+     "text": "No guidance is given for the September to November quarter. The tax rate is expected in the mid-20% range."
+    },
+    {
+     "lead": "Adjusted EPS USD 1.15 to 1.35",
+     "text": "This excludes about USD 0.15 of restructuring costs from the Pace operating model programme."
+    },
+    {
+     "lead": "Pace: about USD 2.5bn of savings by fiscal 2031",
+     "text": "About USD 1.0bn of pre-tax charges, mainly employee-related, covering a modernised global supply chain, a new campus in India and a realignment to three geographies."
+    },
+    {
+     "lead": "Problem areas named",
+     "text": "The CEO said Nike has more work to do in Nike Sportswear, Jordan Brand and Greater China."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nike (NYSE NKE) quarterly income statement",
+     "url": "https://stockanalysis.com/stocks/nke/financials/?p=quarterly"
+    },
+    {
+     "title": "Nike (NYSE NKE) quarterly balance sheet",
+     "url": "https://stockanalysis.com/stocks/nke/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "NIKE, Inc. reports fiscal 2027 first quarter results",
+     "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-first-quarter-results"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "challenges",
+     "why": "Polyester's share may hold, but the largest buyer of polyester sportswear expects revenue to fall high-single digits this year, which caps volume growth."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and Nike's fiscal 2027 first-quarter release (June to August 2026), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "adidas",
+   "period": "Q3 2026",
+   "published": "2026-10-29",
+   "title": "adidas, Q3 2026",
+   "headline": "Record revenue of EUR 7.25bn, up 7% currency-neutral, and a 2.5-point gross margin gain from full-price sales and a EUR 200m tariff refund lifted operating profit 37%; the profit outlook rose to about EUR 2.5bn.",
+   "note": "Figures in EUR. Q1 2025 to Q2 2026 are from stockanalysis.com; Q3 2026 revenue, gross margin and operating profit are from adidas's Q3 2026 results as reported by FashionUnited, because stockanalysis.com did not yet show the quarter. adidas's own Q3 2026 release could not be opened, and the balance sheet was not checked, so inventory is left out.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "EUR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        6153,
+        5952,
+        6630,
+        6076,
+        6592,
+        6743,
+        7252
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+9.4%",
+      "local": "+7% currency-neutral"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        52.1,
+        51.7,
+        51.8,
+        50.8,
+        51.1,
+        52.5,
+        54.3
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        9.9,
+        9.2,
+        11.1,
+        2.6,
+        10.7,
+        8.5,
+        13.9
+       ]
+      }
+     ],
+     "note": "Q3 2026 gross margin includes a EUR 200m tariff refund."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue EUR 7,252m, a quarterly record",
+     "text": "Up 9% reported and 7% currency-neutral. All markets except Europe grew double digits, and direct-to-consumer sales grew 17% globally."
+    },
+    {
+     "lead": "Apparel +19% currency-neutral",
+     "text": "Led by Originals and Football. Footwear wholesale was flat as adidas kept sell-in conservative to protect full-price sales; footwear direct-to-consumer grew 6% on Running and Training."
+    },
+    {
+     "lead": "Performance +14%, Lifestyle +3%",
+     "text": "Performance was helped by club kits and marathon running; Lifestyle by adiSignature and designer collaborations."
+    },
+    {
+     "lead": "Gross margin 54.3%, +2.5 points",
+     "text": "Driven by stronger full-price sell-through and a EUR 200m tariff refund."
+    },
+    {
+     "lead": "Operating profit EUR 1,008m, +37% (13.9% margin)",
+     "text": "Net income from continuing operations rose 48% to EUR 711m. adidas also completed a EUR 1bn share buyback."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Operating profit about EUR 2.5bn",
+     "text": "Raised from about EUR 2.3bn for 2026."
+    },
+    {
+     "lead": "Currency-neutral sales growth 9% to 10%",
+     "text": "Nine-month currency-neutral sales were up 11% to EUR 20.6bn."
+    },
+    {
+     "lead": "Fourth quarter",
+     "text": "About EUR 100m is to be reinvested in operational leverage initiatives."
+    }
+   ],
+   "sources": [
+    {
+     "title": "adidas (ETR ADS) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/etr/ADS/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "FashionUnited: Adidas raises full-year profit outlook to 2.5 billion euros after record Q3",
+     "url": "https://fashionunited.com/news/business/adidas-raises-full-year-profit-outlook-to-2-5-billion-euros-after-record-q3/2026102975440"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports",
+     "why": "Apparel grew 19% currency-neutral, led by football kits and sportswear, which are largely polyester categories."
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports",
+     "why": "US tariffs weigh on adidas's costs enough that a EUR 200m tariff refund was one of the two drivers of its 2.5-point gross margin gain."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and adidas's Q3 2026 results as reported by FashionUnited, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "h-and-m-group",
+   "period": "Q3 2026",
+   "published": "2026-09-24",
+   "title": "H&M Group, June to August 2026",
+   "headline": "Sales grew only 1% in local currencies, but a one-off tariff effect and lower costs lifted operating profit 23%; stock-in-trade rose on goods in transit and a European logistics consolidation.",
+   "note": "H&M's fiscal year ends in November. Quarters are mapped to calendar quarters by their last two months: Q3 2026 here is H&M's third quarter (June to August 2026), Q4 2025 is September to November 2025 and Q1 2025 is December 2024 to February 2025. Figures in SEK. Chart figures are from stockanalysis.com and differ slightly from the release (operating profit SEK 6,141m there vs SEK 6,037m in the release).",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "SEK m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        55333,
+        56714,
+        57017,
+        59221,
+        49607,
+        54828,
+        57189
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+0.3%",
+      "local": "+1% in local currencies"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        49.1,
+        55.5,
+        52.9,
+        55.8,
+        50.7,
+        56.7,
+        54
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        2.3,
+        10.7,
+        8.9,
+        10.3,
+        3.2,
+        11,
+        10.7
+       ]
+      }
+     ],
+     "note": "Q3 2026 includes about 1.6 points of one-time positive effects from tariffs and goods imports."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       133,
+       140,
+       129,
+       123,
+       129,
+       134,
+       137
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        2.7,
+        2.6,
+        2.8,
+        3,
+        2.8,
+        2.7,
+        2.7
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Strong seasonality in cost of revenue moves the quarterly figure."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales SEK 57,189m, +1% in local currencies",
+     "text": "Flat in SEK (SEK 57,017m a year earlier), with about 2% fewer stores than a year ago."
+    },
+    {
+     "lead": "Gross margin 54.0% (52.9%)",
+     "text": "Includes about 1.6 points of one-time positive effects from tariffs and goods imports that had raised cost of goods sold in earlier quarters."
+    },
+    {
+     "lead": "Selling and admin costs -1%",
+     "text": "SEK 24,832m, also down 1% in local currencies."
+    },
+    {
+     "lead": "Operating profit SEK 6,037m (4,914), margin 10.6%",
+     "text": "Profit after tax SEK 4,098m, SEK 2.58 per share; operating cash flow up 19% to SEK 11,908m."
+    },
+    {
+     "lead": "Stock-in-trade SEK 39,355m (37,938)",
+     "text": "H&M attributes the rise to more goods in transit from global supply chain disruption and temporary effects of consolidating its European logistics network; it calls the composition good."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "September sales +1% in local currencies",
+     "text": "Expected sales growth for September 2026 compared with a year earlier."
+    },
+    {
+     "lead": "More in-season buying",
+     "text": "The CEO said H&M is gradually raising the share of in-season purchasing to react faster to demand, and sees further potential to increase sales."
+    },
+    {
+     "lead": "No cost guidance",
+     "text": "The report gives no fourth-quarter outlook for freight, currency, markdowns or purchasing costs."
+    }
+   ],
+   "sources": [
+    {
+     "title": "H&M (STO HM.B) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sto/HM.B/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "H&M (STO HM.B) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/sto/HM.B/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "H & M Hennes & Mauritz AB nine-month report 2026",
+     "url": "https://www.inderes.dk/releases/h-and-m-hennes-and-mauritz-ab-nine-month-report-2026"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports",
+     "why": "Tariffs on imported goods moved H&M's gross margin by about 1.6 points, first as a cost and now as a one-time reversal."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and H&M's nine-month report 2026, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "p-and-g",
+   "period": "Q3 2026",
+   "published": "2026-10-22",
+   "title": "Procter & Gamble, July to September 2026",
+   "headline": "Organic sales rose 4% on volume, but commodity costs and reinvestment cut the core gross margin 150 basis points; Baby, Feminine and Family Care grew 3% while its earnings fell 4%.",
+   "note": "P&G's fiscal year ends in June: Q3 2026 here is the first quarter of fiscal 2027 (July to September 2026), and the calendar quarters line up exactly with P&G's. Figures in USD.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        19776,
+        20889,
+        22386,
+        22208,
+        21235,
+        21204,
+        23276
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+4.0%",
+      "local": "+4.0% organic"
+     }
+    },
+    {
+     "type": "table",
+     "title": "Segments, July to September 2026",
+     "cols": [
+      "Segment",
+      "Net sales (USD m)",
+      "Organic growth",
+      "Volume",
+      "Price",
+      "Net earnings change"
+     ],
+     "rows": [
+      [
+       "Fabric and Home Care",
+       "8,205",
+       "+4.8%",
+       "+4.3%",
+       "-0.3%",
+       "+3%"
+      ],
+      [
+       "Baby, Feminine and Family Care",
+       "5,322",
+       "+3.0%",
+       "+2.3%",
+       "-1.2%",
+       "-4%"
+      ],
+      [
+       "Beauty",
+       "4,410",
+       "+5.4%",
+       "+2.2%",
+       "+0.7%",
+       "-1%"
+      ],
+      [
+       "Health Care",
+       "3,318",
+       "+2.7%",
+       "-2.9%",
+       "+2.8%",
+       "+9%"
+      ],
+      [
+       "Grooming",
+       "1,889",
+       "+4.5%",
+       "-0.4%",
+       "+3.5%",
+       "+3%"
+      ]
+     ],
+     "note": "From P&G's release. Earlier quarters by segment were not opened, so no segment trend is shown."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        51,
+        49.8,
+        51.5,
+        52,
+        50.2,
+        49.4,
+        50.5
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        23.8,
+        24.2,
+        26.8,
+        26.3,
+        23,
+        22.1,
+        27.1
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com. P&G's own release reports a Q3 2026 gross margin of 49.8% (down 160 basis points) and an operating margin of 25.5% (down 70 basis points); the definitions differ."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       70,
+       66,
+       66,
+       67,
+       68,
+       69,
+       67
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        5.2,
+        5.6,
+        5.5,
+        5.5,
+        5.4,
+        5.3,
+        5.4
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Cost of revenue = revenue less gross profit, from stockanalysis.com."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales USD 23.3bn, +4%; organic +4%",
+     "text": "Volume added 2 points, mix 1 point and price 0.4 points. Diluted EPS USD 1.97 and core EPS USD 2.00, both up 1%."
+    },
+    {
+     "lead": "Core gross margin -150 basis points",
+     "text": "Commodity costs took 140 basis points and product reinvestment another 140; productivity savings added 120 and lower tariff costs and recoveries 50."
+    },
+    {
+     "lead": "Baby, Feminine and Family Care: sales USD 5,322m, organic +3%",
+     "text": "Volume +2.3% and mix +1.8%, but price -1.2%. Net earnings fell 4% to USD 1,060m."
+    },
+    {
+     "lead": "Baby care up mid-single digits",
+     "text": "On unit volume growth, mainly in Greater China and North America, and premium mix, partly offset by lower pricing in North America."
+    },
+    {
+     "lead": "Feminine care and family care up low single digits",
+     "text": "Feminine care gained from mix and innovation-based pricing in North America but lost volume in Europe; family care grew volume despite merchandising spend."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Organic sales growth 1% to 3% maintained",
+     "text": "Including a 30 to 50 basis point headwind from discontinuations. All-in net sales growth 2% to 4%, including the Thorne acquisition from 1 October 2026."
+    },
+    {
+     "lead": "Core EPS in line to +3% maintained",
+     "text": "A range of USD 6.89 to 7.11; diluted EPS growth 1% to 5%."
+    },
+    {
+     "lead": "Commodity headwind about USD 1.4bn after tax",
+     "text": "From higher raw materials, energy and transportation. With interest, non-operating income and currency, the total headwind is USD 0.79 per share, about 11% of core EPS growth."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Procter & Gamble (NYSE PG) quarterly income statement",
+     "url": "https://stockanalysis.com/stocks/pg/financials/?p=quarterly"
+    },
+    {
+     "title": "Procter & Gamble (NYSE PG) quarterly balance sheet",
+     "url": "https://stockanalysis.com/stocks/pg/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "P&G announces fiscal year 2027 first quarter results",
+     "url": "https://us.pg.com/newsroom/news-releases/PG-Announces-Fiscal-Year-2027-First-Quarter-Results/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Commodity costs took 140 basis points off P&G's core gross margin and are a USD 1.4bn after-tax headwind for the year."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Baby, Feminine and Family Care cut price 1.2% and earned 4% less, giving P&G reason to press material suppliers, nonwovens included, on cost."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and P&G's fiscal 2027 first-quarter release (July to September 2026), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "essity",
+   "period": "Q3 2026",
+   "published": "2026-10-22",
+   "title": "Essity, Q3 2026",
+   "headline": "Net sales rose 4.1% but organic sales slipped 0.3%, and rising costs cut the adjusted EBITA margin to 13.1% from 14.6%; incontinence and feminine care gained share while tissue and professional hygiene lost volume.",
+   "note": "Figures in SEK. Stockanalysis.com did not yet show September 2026 inventory, so the latest inventory point is missing.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "SEK m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        34976,
+        34185,
+        34638,
+        34695,
+        33177,
+        35061,
+        36060
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+4.1%",
+      "local": "-0.3% organic"
+     },
+     "note": "Essity's release gives no business-area sales figures, only commentary."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        32.8,
+        33.4,
+        33.4,
+        33.7,
+        33.4,
+        32.6,
+        31.7
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        17,
+        17.3,
+        18.2,
+        18.4,
+        17.6,
+        17.1,
+        17
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com, reported basis. Essity's own adjusted EBITA margin (excluding items affecting comparability) was 13.1% in Q3 2026 against 14.6% a year earlier."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       72,
+       77,
+       76,
+       72,
+       80,
+       79,
+       null
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        5.1,
+        4.7,
+        4.8,
+        5.1,
+        4.6,
+        4.6,
+        null
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. September 2026 inventory not yet available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales SEK 36,060m, +4.1%; organic -0.3%",
+     "text": "Volume -0.1% and price and mix -0.2%. Prices were higher than in Q2 2026 in every business area."
+    },
+    {
+     "lead": "Adjusted EBITA SEK 4,725m, margin 13.1% (14.6%)",
+     "text": "Profitability held up against rising cost headwinds, with cost savings on plan. Reported EBITA fell to SEK 3,636m after items affecting comparability; profit for the period was SEK 2,346m (3,358)."
+    },
+    {
+     "lead": "Personal Care: share gains",
+     "text": "High growth and higher market shares in incontinence products and feminine care."
+    },
+    {
+     "lead": "Health and Medical grew",
+     "text": "Incontinence products and medical solutions, led by wound care, grew with good profitability."
+    },
+    {
+     "lead": "Consumer Tissue and Professional Hygiene lost volume",
+     "text": "Tissue sales fell on a smaller Latin American production footprint and earlier price cuts; Professional Hygiene volumes fell in base products and with smaller distributors."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "The CEO said sales development was below the company's aims and the focus is on turning strong market positions into profitable growth."
+    },
+    {
+     "lead": "Brazil feminine care deal",
+     "text": "Essity agreed to buy Kenvue's feminine care business in Brazil (Carefree, Sempre Livre and o.b.), with closing expected in Q2 2027."
+    },
+    {
+     "lead": "Consumer Tissue review",
+     "text": "Essity is now weighing a separation of Consumer Tissue against keeping it in the group."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Essity (STO ESSITY.B) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sto/ESSITY.B/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Essity (STO ESSITY.B) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/sto/ESSITY.B/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Essity interim report quarter 3 2026",
+     "url": "https://www.inderes.dk/releases/essity-interim-report-quarter-3-2026"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports",
+     "why": "Incontinence products grew in both Personal Care and Health and Medical while tissue volumes fell."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Rising cost headwinds cut the adjusted EBITA margin by 1.5 points despite cost savings on plan."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and Essity's Q3 2026 interim report, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "ontex-group",
+   "period": "Q3 2026",
+   "published": "2026-10-28",
+   "title": "Ontex Group, Q3 2026",
+   "headline": "Volumes fell 5% as baby and feminine care contracts were lost, and nonwovens, superabsorbent and transport costs rose faster than prices, halving adjusted EBITDA; Ontex cut its 2026 guidance again.",
+   "note": "Figures in EUR. Ontex publishes quarterly figures in its releases, while stockanalysis.com shows only half-years. Q1 2025 and Q4 2025 revenue and Q1 2025 and Q1 2026 adjusted EBITDA are worked out by subtracting reported quarters from reported half-years; Q4 2025 adjusted EBITDA is left out because the full-year figure was only available rounded. Ontex's own Q3 release was not opened: Q3 2026 figures come from a press report of it.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "EUR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        450.6,
+        429.7,
+        445.4,
+        435.9,
+        426.3,
+        428.5,
+        427.9
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-3.9%",
+      "local": "-4.4% like-for-like"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "Adjusted EBITDA and margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Adjusted EBITDA (EUR m)",
+      "values": [
+       50.5,
+       35.7,
+       50.6,
+       null,
+       38.6,
+       39.5,
+       25.9
+      ]
+     },
+     "lines": [
+      {
+       "name": "Adjusted EBITDA margin (%)",
+       "values": [
+        11.2,
+        8.3,
+        11.4,
+        null,
+        9.1,
+        9.2,
+        6.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Like-for-like growth by business",
+     "cols": [
+      "",
+      "Q2 2026",
+      "Q3 2026 volume"
+     ],
+     "rows": [
+      [
+       "Adult care",
+       "-0.6% (volume 0.0%)",
+       "Broadly stable"
+      ],
+      [
+       "Baby care",
+       "+1.7% (volume +3.4%)",
+       "-9%"
+      ],
+      [
+       "Feminine care",
+       "-6.6% (volume -4.1%)",
+       "-12%"
+      ],
+      [
+       "Group",
+       "-0.4% (volume +0.8%)",
+       "-5.1% (price and mix +0.7%)"
+      ]
+     ],
+     "note": "Q2 from Ontex's half-year release; Q3 volume changes as reported in the press."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue EUR 427.9m, -3.9% (-4.4% like-for-like)",
+     "text": "Volume -5.1%, price and mix +0.7%. Revenue has been flat on the quarter for three quarters running."
+    },
+    {
+     "lead": "Baby volume -9%, feminine -12%",
+     "text": "Mainly from lost contracts abroad. Adult care volume was broadly stable, with healthcare offsetting weaker retail."
+    },
+    {
+     "lead": "Adjusted EBITDA EUR 25.9m, -49%; margin 6.1% (11.4%)",
+     "text": "Raw material and transport costs, including nonwovens, superabsorbents, packaging and fuel, were about 10% above the start of the year, and price increases came through more slowly than expected."
+    },
+    {
+     "lead": "Leverage 3.75x (3.22x at end-June)",
+     "text": "Net financial debt EUR 535.8m. Ontex is negotiating a temporary covenant waiver with its revolving credit banks."
+    },
+    {
+     "lead": "Russia deconsolidated",
+     "text": "The Russian subsidiary, about 5% of revenue, was put under provisional administration on 15 October 2026 and leaves the group in Q4."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 adjusted EBITDA EUR 143-148m",
+     "text": "Cut from EUR 165-180m in July, which had itself replaced the February aim of about 10% growth on EUR 176m."
+    },
+    {
+     "lead": "Q4 adjusted EBITDA EUR 39-44m",
+     "text": "EUR 13-18m above Q3, as price increases catch up. Free cash flow guidance raised to between EUR -10m and EUR 0m."
+    },
+    {
+     "lead": "Focus to Value restructuring",
+     "text": "EUR 45m of savings in nine months (EUR 16m in Q3) toward EUR 240m by end-2028; more than 20% of white-collar roles outside manufacturing to go, and baby and feminine care capacity in North America and Europe to be cut back."
+    },
+    {
+     "lead": "Adult care becomes the growth driver",
+     "text": "In Europe, adult care leads; North America is reset to put profitability ahead of volume, and partnerships are being explored."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ontex Group (EBR ONTEX) income statement (half-yearly)",
+     "url": "https://stockanalysis.com/quote/ebr/ONTEX/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Ontex Q2 and H1 2026 results: shaping a new Ontex",
+     "url": "https://ontex.com/news/financial/shaping-a-new-ontex-with-fundamental-transformation-that-includes-restructuring-and-growth-plans-business-stabilizing-yet-outlook-revised-to-reflect-a-more-volatile-market-environment/"
+    },
+    {
+     "title": "Ideal Investisseur: Ontex lowers EBITDA forecast to EUR 143-148m, third-quarter EBITDA down 49%",
+     "url": "https://www.ideal-investisseur.fr/en/stock-news/ontex-lowers-ebitda-forecast-to-eur143-148m-third-quarter-ebitda-down-49/28017.html"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Nonwovens, superabsorbent and transport costs about 10% above January halved Ontex's quarterly EBITDA because prices lagged."
+    },
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports",
+     "why": "Adult care volume held while baby fell 9% and feminine 12%, and Ontex now makes adult care its main growth driver."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "A private-label and contract hygiene maker lost contracts and is cutting baby and feminine capacity while it negotiates a covenant waiver."
+    }
+   ],
+   "basis": "Half-year figures from stockanalysis.com, Ontex's Q2 2026 release and a press report of its Q3 2026 results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "suominen",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "title": "Suominen, Q3 2026",
+   "headline": "Net sales edged up 1.3% and comparable EBITDA rose to EUR 5.1m on higher output and lower fixed costs, but US line disruptions and a bigger raw material stock drained cash.",
+   "note": "Figures in EUR. Chart margins are from stockanalysis.com on a reported basis and differ from Suominen's comparable figures (Q3 2026 reported EBITDA EUR 3.5m in the release against EUR 2.78m on stockanalysis.com). September 2026 inventory was not yet available.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "EUR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        117.5,
+        99.8,
+        99.8,
+        95.3,
+        95.6,
+        105.6,
+        101.1
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+1.3%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin (reported)",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        7.1,
+        7,
+        6.1,
+        5.5,
+        4.3,
+        6.5,
+        6.9
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        2.8,
+        1.9,
+        2.6,
+        0.6,
+        -1.1,
+        1.5,
+        2.7
+       ]
+      }
+     ],
+     "note": "Suominen's comparable EBITDA margin was 5.0% in Q3 2026 against 3.4% a year earlier."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       40,
+       42,
+       41,
+       41,
+       42,
+       37,
+       null
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        9.1,
+        8.6,
+        8.9,
+        8.9,
+        8.8,
+        9.7,
+        null
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. September 2026 inventory not yet on stockanalysis.com; the release says raw material stock rose in Q3."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales EUR 101.1m, +1.3%",
+     "text": "Nine-month sales were EUR 302.3m, down 4.7%. Nonwoven demand was stable, in line with the first half."
+    },
+    {
+     "lead": "Comparable EBITDA EUR 5.1m, margin 5.0% (3.4%)",
+     "text": "Driven by higher production volume and lower fixed costs. Comparable operating profit turned positive at EUR 1.0m (EUR -0.7m)."
+    },
+    {
+     "lead": "Net loss EUR 3.1m (EUR -2.0m)",
+     "text": "Reported operating profit was EUR -0.5m."
+    },
+    {
+     "lead": "Operating cash flow EUR -8.5m (EUR +15.7m)",
+     "text": "About EUR 8.8m went into working capital, mainly a larger raw material stock and disruptions on two US production lines that hurt output and delivery reliability."
+    },
+    {
+     "lead": "New Alicante line delivering",
+     "text": "Commercial deliveries from a new sustainable nonwovens line in Spain started in September, with ramp-up through 2027. Use of non-plastic solutions kept growing."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 comparable EBITDA above 2025 (unchanged)",
+     "text": "Comparable EBITDA was EUR 12.6m in 2025; nine months of 2026 reached EUR 11.6m (EUR 10.7m)."
+    },
+    {
+     "lead": "Full Potential Program",
+     "text": "Launched in January 2026 with a target EBITDA margin of 10%; the CEO says the transformation is still in its early stages."
+    },
+    {
+     "lead": "Pricing to recover margin",
+     "text": "Management is pursuing price actions as raw material and energy costs keep swinging."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Suominen (HEL SUY1V) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/hel/SUY1V/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Suominen (HEL SUY1V) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/hel/SUY1V/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Suominen Corporation's interim report for January 1 to September 30, 2026",
+     "url": "https://www.inderes.dk/releases/suominen-corporations-interim-report-for-january-1-september-30-2026-continued-performance-improvement-in-the-third-quarter"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "plastic-free-wipes-rules-spread",
+     "stance": "supports",
+     "why": "Suominen reports growing adoption of non-plastic nonwovens and has started a new sustainable line in Spain."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw material and energy swings forced price actions and pushed raw material stock up."
+    },
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "challenges",
+     "why": "A Western nonwovens maker is adding a line in Europe rather than closing one."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and Suominen's interim report for January to September 2026, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "lenzing",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "title": "Lenzing, Q3 2026",
+   "headline": "Lenzing cut standard fibre output, so nine-month revenue fell 2.3%, but cost savings lifted the Q3 adjusted EBITDA margin to 17.3% from 13.3%; impairments on two plants it is closing deepened the net loss.",
+   "note": "Figures in EUR. Lenzing's release gives nine-month totals but no standalone Q3 revenue or EBITDA, and stockanalysis.com did not yet show Q3 2026 or Q1 2026 revenue, so those points are missing. Inventory was not checked.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "EUR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        690.2,
+        650.9,
+        630.9,
+        630.4,
+        null,
+        651.7,
+        null
+       ]
+      }
+     ],
+     "note": "Nine-month revenue was EUR 1,926.3m in 2026 against EUR 1,972.0m in 2025 (-2.3%)."
+    },
+    {
+     "type": "table",
+     "title": "Nine months to September",
+     "cols": [
+      "",
+      "9M 2025",
+      "9M 2026"
+     ],
+     "rows": [
+      [
+       "Revenue (EUR m)",
+       "1,972.0",
+       "1,926.3"
+      ],
+      [
+       "Adjusted EBITDA (EUR m)",
+       "352.7",
+       "353.0"
+      ],
+      [
+       "Adjusted EBITDA margin",
+       "17.9%",
+       "18.3%"
+      ],
+      [
+       "Q3 adjusted EBITDA margin",
+       "13.3%",
+       "17.3%"
+      ],
+      [
+       "Reported EBITDA (EUR m)",
+       "340.4",
+       "316.4"
+      ],
+      [
+       "Net result (EUR m)",
+       "-105.0",
+       "-130.3"
+      ],
+      [
+       "Free cash flow (EUR m)",
+       "110.9",
+       "24.7"
+      ]
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin (reported)",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        20.5,
+        19.8,
+        -0.6,
+        20.3,
+        15.7,
+        20.6,
+        null
+       ]
+      }
+     ],
+     "note": "From stockanalysis.com, reported basis; the Q3 2025 figure is negative as shown there and its cause was not checked."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue EUR 1,926.3m, -2.3%",
+     "text": "Lower volumes from the deliberate scaling back of standard fibre production, and lower pulp prices."
+    },
+    {
+     "lead": "Q3 adjusted EBITDA margin 17.3% (13.3%)",
+     "text": "Nine-month adjusted EBITDA was flat at EUR 353.0m, margin 18.3%; the CEO said the stable earnings show the measures are working."
+    },
+    {
+     "lead": "Net loss EUR 130.3m over nine months",
+     "text": "After EUR 136.1m of non-cash impairments on Heiligenkreuz and Grimsby. Excluding impairments and restructuring, the net result was EUR 42.4m (EUR -10.8m)."
+    },
+    {
+     "lead": "Plants closing and for sale",
+     "text": "Heiligenkreuz production is to end by the end of Q1 2027 and Grimsby by end-2027; the Indonesian plant is in a sale process."
+    },
+    {
+     "lead": "Net debt EUR 1,418.9m",
+     "text": "Up from EUR 1,350.1m at end-2025. A capital increase of about EUR 300m was completed in October 2026."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 adjusted EBITDA EUR 430-460m",
+     "text": "Above the EUR 425.6m of 2025."
+    },
+    {
+     "lead": "Further EUR 120m of savings by end-2027",
+     "text": "Including about 600 positions cut, mostly administrative, worth EUR 45m a year, and EUR 35m from energy and operating costs."
+    },
+    {
+     "lead": "Grow Nonwovens, Reset Textile",
+     "text": "Medium-term aims: back to revenue growth, EBITDA up EUR 150m, a 20-25% EBITDA margin and leverage below 2.5x. More portfolio and plant decisions are due by year-end."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lenzing (VIE LNZ) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/vie/LNZ/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "EQS-News: Lenzing verbessert Profitabilitaet in den ersten neun Monaten 2026",
+     "url": "https://www.deraktionaer.de/nachricht/eqs-news-lenzing-verbessert-profitabilitaet-in-den-ersten-neun-monaten-2026-deutsch-563641.html"
+    },
+    {
+     "title": "FashionUnited: Lenzing reports revenue decline and higher loss",
+     "url": "https://fashionunited.com/news/business/lenzing-reports-revenue-decline-and-higher-loss/2026110575566"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "western-fibre-capacity-retreats",
+     "stance": "supports",
+     "why": "Lenzing is closing Heiligenkreuz and Grimsby and cutting standard fibre output in Europe."
+    },
+    {
+     "slug": "european-cost-gap",
+     "stance": "supports",
+     "why": "Lenzing names high energy and chemical prices as a drag, and the two plants it is closing are in Austria and the UK."
+    },
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports",
+     "why": "The main cellulosic fibre rival is shrinking standard textile fibre and resetting its textile business."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and Lenzing's nine-month 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "nbond-nonwovens",
+   "period": "Q3 2026",
+   "published": "2026-10-31",
+   "title": "Hangzhou Nbond Nonwovens, Q3 2026",
+   "headline": "Revenue jumped 34% to a record CNY 912m, but the gross margin fell more than 5 points to 11.6% and net profit halved: Nbond is buying volume at thinner margins.",
+   "note": "Figures in CNY. The company's own Q3 report was not opened; the published date is that of a Stockstar summary of it, and recap figures for the nine months come from that summary. The company gave no reasons for the margin fall in what was read.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        608,
+        732,
+        682,
+        852,
+        707,
+        847,
+        912
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+33.8%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, operating and net margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        15.7,
+        14.1,
+        16.9,
+        11.3,
+        15.7,
+        11.2,
+        11.6
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        7.4,
+        5.4,
+        7.8,
+        1.3,
+        7.2,
+        1.1,
+        3.8
+       ]
+      },
+      {
+       "name": "Net margin",
+       "values": [
+        5,
+        4.8,
+        4.5,
+        2.5,
+        4.4,
+        2.6,
+        1.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       55,
+       44,
+       58,
+       36,
+       58,
+       52,
+       50
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.6,
+        8.4,
+        6.3,
+        10.2,
+        6.3,
+        7,
+        7.2
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Inventory rose to CNY 446m from CNY 363m a year earlier, but cost of revenue rose faster."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 912m, +33.8%",
+     "text": "The highest quarter in the period; nine-month revenue reached CNY 2.47bn, up 22%."
+    },
+    {
+     "lead": "Gross margin 11.6% (16.9%)",
+     "text": "Cost of revenue rose 42% against 34% revenue growth, so gross profit fell to CNY 105m from CNY 115m."
+    },
+    {
+     "lead": "Net profit CNY 14.8m, -52%",
+     "text": "Nine-month net profit attributable to shareholders was CNY 67.7m, down 29%; net margin fell to 1.6% in the quarter."
+    },
+    {
+     "lead": "Receivables up 37%",
+     "text": "Accounts receivable rose 37% on the year, faster than revenue."
+    },
+    {
+     "lead": "Inventory CNY 446m",
+     "text": "Up 23% on the year; inventory days improved to 50 from 58 because volumes grew faster."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance",
+     "text": "Chinese listed companies do not usually issue quarterly guidance, and none was found in what was read."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Whether the volume growth of 2026 can be held at a better gross margin, and whether receivables come down at year-end."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hangzhou Nbond Nonwovens (SHA 603238) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/603238/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Hangzhou Nbond Nonwovens (SHA 603238) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/sha/603238/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Stockstar: Nbond Nonwovens 2026 Q3 report brief (Chinese)",
+     "url": "https://wap.stockstar.com/detail/RB2026103100016097"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A Chinese spunlace and wipes maker grew revenue 34% while its gross margin fell more than 5 points, a sign of price competition downstream."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Volume is up sharply but profit per unit is down, and receivables are growing faster than sales."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a Stockstar summary of Nbond's Q3 2026 report, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "kao",
+   "period": "Q3 2026",
+   "published": null,
+   "title": "Kao, Q3 2026",
+   "headline": "Q3 sales rose 5.8% in yen and operating income about 12%, as price increases of 3.3% over nine months outweighed a small volume decline and raw material costs; full-year guidance was kept.",
+   "note": "Figures in JPY. Kao's fiscal year matches the calendar year. Kao's own release was not opened: results commentary comes from a Quartr summary of the Q3 2026 results, which gives no segment figures, so the hygiene and sanitary business (Merries, Laurier, Relief) could not be shown separately. The exact release date was not confirmed.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        389.9,
+        419.2,
+        423,
+        456.6,
+        413.2,
+        458.7,
+        447.4
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+5.8%",
+      "local": "+2.4% like-for-like"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        38,
+        39.1,
+        40.1,
+        40.9,
+        38.4,
+        41.1,
+        40.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        8,
+        9.1,
+        10.7,
+        11.6,
+        10.9,
+        11.1,
+        11.3
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       109,
+       103,
+       106,
+       99,
+       108,
+       107,
+       111
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.4,
+        3.5,
+        3.4,
+        3.7,
+        3.4,
+        3.4,
+        3.3
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Includes the Chemical business."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 net sales JPY 447.4bn, +5.8%",
+     "text": "Like-for-like growth was 2.4%. Over nine months sales reached JPY 1,319.3bn, up 7.1%, of which price +3.3%, volume -0.2% and currency +4.0%."
+    },
+    {
+     "lead": "Q3 operating income JPY 50.7bn, margin 11.3%",
+     "text": "Up from JPY 45.4bn and 10.7% a year earlier. Nine-month operating income rose 28% to JPY 146.5bn, including a JPY 11.5bn gain on a land sale."
+    },
+    {
+     "lead": "Gross margin up 1.1 points over nine months",
+     "text": "To 40.1%, on consumer-care momentum and better Chemical profitability."
+    },
+    {
+     "lead": "Raw materials cost JPY 16.5bn",
+     "text": "Against more than JPY 27.5bn of expected gains from Kao's earnings-power measures."
+    },
+    {
+     "lead": "Inventory 111 days",
+     "text": "Inventory rose to JPY 323.0bn from JPY 295.7bn a year earlier, faster than cost of sales."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 guidance unchanged",
+     "text": "Net sales JPY 1,800bn, operating income JPY 190bn and net income attributable to owners JPY 135bn."
+    },
+    {
+     "lead": "Weaker Q4 expected",
+     "text": "Q4 operating income is expected below last year, as delayed raw material costs in the Chemical business, overseas earnings-base initiatives and growth investments weigh."
+    },
+    {
+     "lead": "K27 plan",
+     "text": "Targets record operating income above JPY 211.7bn and return on invested capital of at least 11%."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Kao (TYO 4452) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/4452/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Kao (TYO 4452) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/tyo/4452/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Quartr: Kao Q3 2026 earnings summary",
+     "url": "https://quartr.com/events/kao-corporation-4452-q3-2026_FLdjIWYb"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw materials cost Kao JPY 16.5bn this year and delayed raw material costs are expected to cut Q4 profit."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Kao grew through price (+3.3%) with volume slightly down, and is relying on cost reduction to protect margin."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a Quartr summary of Kao's Q3 2026 results, compiled by Claude, 26 Nov 2026."
+  }
+ ]
+}
