@@ -86,7 +86,7 @@ export async function ensureResults(db) {
 export const forgetResults = () => { ready = new WeakSet(); };
 
 const parse = (s) => { try { return JSON.parse(s); } catch { return null; } };
-const order = (p) => { const m = /^Q([1-4]) (\d{4})$/.exec(p ?? ''); return m ? Number(m[2]) * 4 + Number(m[1]) : 0; };
+export const order = (p) => { const m = /^Q([1-4]) (\d{4})$/.exec(p ?? ''); if (m) return Number(m[2]) * 4 + Number(m[1]); const h = /^H([12]) (\d{4})$/.exec(p ?? ''); return h ? Number(h[2]) * 4 + Number(h[1]) * 2 : 0; };
 
 /** Every results block of one company, newest first. */
 export async function resultsFor(db, companyId) {

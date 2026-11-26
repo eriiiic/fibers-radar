@@ -628,3 +628,74 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   await post('/admin/companies/results/delete', { company: id, period: 'Q4 2026' });
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results WHERE company_id = ?`).bind(id).first()).c, 1);
 });
+
+test('results agent: reads the figures page and a release, writes one block with grounded text, and can be undone', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  const A = await import('../worker/companies/results-agent.js');
+  A.forgetAgent();
+  // The table as stockanalysis.com serves it: newest first, a TTM column, the period end row.
+  const qs = [['Q4 2026', 'Dec 31, 2026'], ['Q3 2026', 'Sep 30, 2026'], ['Q2 2026', 'Jun 30, 2026'], ['Q1 2026', 'Mar 31, 2026'], ['Q4 2025', 'Dec 31, 2025'], ['Q3 2025', 'Sep 30, 2025']];
+  const rev = [520000, 500000, 480000, 470000, 460000, 450000], op = [26000, 20000, 19000, 15000, 13800, 12000];
+  const row = (name, vals) => `<tr><td>${name}</td><td>9,999</td>${vals.map((x) => `<td>${typeof x === 'number' ? x.toLocaleString('en-US') : x}</td>`).join('')}</tr>`;
+  const page = `<html><body><p>Financials in millions KRW. Fiscal year is January - December.</p><table id="main-table"><thead><tr><th>Fiscal Quarter</th><th>TTM</th>${qs.map((q) => `<th>${q[0]}</th>`).join('')}</tr></thead><tbody>
+<tr><td>Period Ending</td><td>Dec 31, 2026</td>${qs.map((q) => `<td>${q[1]}</td>`).join('')}</tr>${row('Revenue', rev)}${row('Gross Profit', rev.map((v) => v * 0.1))}${row('Operating Income', op)}${row('Net Income', ['-', 9000, 8000, 7000, 6000, 5000])}</tbody></table></body></html>`;
+  const f = A.parseStatement(page);
+  assert.deepEqual(f.quarters, ['Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'], 'calendar quarters, oldest first, TTM left out');
+  assert.equal(f.currency, 'KRW');
+  assert.equal(f.net.at(-1), null, 'a dash stays empty');
+  const fb = A.figuresBlock(f);
+  assert.equal(fb.charts[0].unit, 'KRW bn');
+  assert.equal(fb.charts[0].series[0].values.at(-1), 520);
+  assert.equal(fb.charts[0].change.label, '+13%');
+  assert.equal(A.expectedQuarter(new Date('2026-11-26T00:00:00Z'), 35), 'Q3 2026');
+  assert.equal(A.expectedQuarter(new Date('2027-02-10T00:00:00Z'), 35), 'Q4 2026');
+  assert.ok(A.grounded('Revenue rose 13% to KRW 520bn', ' 13 520 '));
+  assert.ok(!A.grounded('Sales of 777 tonnes', ' 13 520 '));
+
+  const article = `<html><body><article><p>Huvis reported fourth quarter 2026 results on 10 February 2027. Revenue rose 13% from a year earlier to 520 billion won, helped by low-melt fibre exports to the United States and Europe.</p><p>Operating profit reached 26 billion won as polyester staple fibre spreads improved and the Chinese plant ran fuller than in the third quarter of the year.</p><p>The company expects first quarter 2027 sales of about 530 billion won and says feedstock prices remain the main risk for margins in the coming months.</p><p>Management said the new recycled fibre line in Jeonju will start in the second half of 2027 and add capacity for hygiene and automotive customers in Asia.</p></article></body></html>`;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.endsWith('/robots.txt')) return new Response('', { status: 404 });
+    if (s.includes('stockanalysis.com')) return new Response(page, { headers: { 'content-type': 'text/html' } });
+    if (s.includes('bing.com/news')) return new Response(`<?xml version="1.0"?><rss><channel><item><title>Huvis Q4 2026 results: revenue rises 13%</title><link>https://www.bing.com/news/apiclick.aspx?url=https%3a%2f%2fnews.example.com%2fhuvis-q4&amp;c=1</link><pubDate>Wed, 10 Feb 2027 08:00:00 GMT</pubDate></item></channel></rss>`, { headers: { 'content-type': 'application/rss+xml' } });
+    if (s.startsWith('https://news.example.com/')) return new Response(article, { headers: { 'content-type': 'text/html' } });
+    return new Response('', { status: 404 });
+  };
+  let asked = '';
+  const env = mkEnv({ TEST_NOW: '2027-02-20T00:00:00Z', AI: { run: async (_m, o) => { asked = o.messages[1].content; return { response: JSON.stringify({
+    headline: 'Huvis grew revenue 13% to KRW 520bn on low-melt exports while operating profit reached KRW 26bn.',
+    recap: [{ lead: 'Revenue KRW 520bn', text: 'Revenue rose 13% on a year earlier.' }, { lead: 'Operating profit KRW 26bn', text: 'Staple fibre spreads improved.' }, { lead: 'Invented 777 tonnes', text: 'Volumes reached 777 tonnes.' }],
+    outlook: [{ lead: 'First quarter sales of about KRW 530bn', text: 'Feedstock prices remain the main risk.' }],
+    published: '2027-02-10', trends: [{ slug: 'feedstock-cost-swings', stance: 'supports', why: 'Feedstock remains the main margin risk.' }, { slug: 'not-a-trend', stance: 'supports', why: 'x' }] }), usage: { prompt_tokens: 900, completion_tokens: 300 } }; } } });
+  try {
+    for (let i = 0; i < 60; i++) await applySeed(env.DB);
+    await call(env, '/companies');
+    const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+    const r = await post('/admin/companies/results-agent/run', { slug: 'huvis' });
+    assert.equal(r.status, 303);
+    assert.match(decodeURIComponent(r.headers.get('location')), /huvis: written and published/);
+    assert.match(asked, /low-melt fibre exports/, 'the release text reaches the model');
+    const row = await env.DB.prepare(`SELECT r.data, r.published FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.slug = 'huvis' AND r.period = 'Q4 2026'`).first();
+    const d = JSON.parse(row.data);
+    assert.equal(row.published, '2027-02-10');
+    assert.equal(d.recap.length, 2, 'the sentence with an invented figure is dropped');
+    assert.deepEqual(d.trends.map((t) => t.slug), ['feedstock-cost-swings']);
+    assert.ok(d.sources.some((s) => s.url === 'https://news.example.com/huvis-q4'), 'the release is a source, unwrapped from the news link');
+    assert.ok((await import('../worker/companies/results.js')).isComplete(d));
+    // Again: nothing newer on the page, nothing written.
+    assert.match(decodeURIComponent((await post('/admin/companies/results-agent/run', { slug: 'huvis' })).headers.get('location')), /no newer quarter/);
+    const html = await (await call(env, '/admin/companies/results-agent')).text();
+    assert.match(html, /Quarterly results agent/);
+    assert.match(html, /Written/);
+    // Undo removes the new quarter.
+    const pid = (await env.DB.prepare(`SELECT id FROM co_proposals WHERE kind = 'results' AND company = 'huvis'`).first()).id;
+    await post('/admin/companies/analysis/proposal', { id: String(pid), do: 'undo' });
+    assert.equal(await env.DB.prepare(`SELECT 1 AS x FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.slug = 'huvis' AND r.period = 'Q4 2026'`).first(), null);
+    // The month plan keeps results days apart from radar days by default.
+    await env.DB.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES ('work_days', '2,4,6', datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run();
+    const s = await A.agentSettings(env.DB);
+    assert.deepEqual(s.days, [0, 1, 3, 5]);
+    assert.ok(A.monthPlan(s, new Date('2026-12-01T00:00:00Z')).every((x) => !(x.radar && x.results)));
+  } finally { globalThis.fetch = realFetch; }
+});

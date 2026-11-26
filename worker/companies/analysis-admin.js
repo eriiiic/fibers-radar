@@ -13,8 +13,8 @@ const back = (m, hash = '') => redirect(`${HERE}?msg=${encodeURIComponent(m)}${h
 const f = (label, input, hint = '') => `<div class="field"><label>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label>${input}</div>`;
 const opts = (map, cur) => Object.entries(map).map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
 const when = (t) => (t ? `${esc(String(t).slice(0, 16).replace('T', ' '))} UTC` : '');
-const KIND = { profile: 'Profile and SWOT', insights: 'What it adds up to', report: 'New report', move: 'Key move' };
-const BY = { claude: 'Claude task', analysis: 'Site model' };
+const KIND = { profile: 'Profile and SWOT', insights: 'What it adds up to', report: 'New report', move: 'Key move', results: 'Quarterly results' };
+const BY = { claude: 'Claude task', analysis: 'Site model', agent: 'Results agent' };
 
 function show(p) {
   const d = p.data ?? {};
@@ -22,6 +22,7 @@ function show(p) {
   if (p.kind === 'profile') return `<div><strong>${esc(d.headline ?? '')}</strong></div><div class="muted" style="font-size:12px">${esc(POSTURES[d.posture] ?? '')}${d.signal ? `, ${esc(SIGNALS[d.signal])} for us` : ''}${p.before?.headline && p.before.headline !== d.headline ? `. Was: ${esc(p.before.headline)}` : ''}</div>
 <details style="font-size:12.5px"><summary>SWOT</summary>${['strengths', 'weaknesses', 'opportunities', 'threats'].map((k) => `<div><em>${k[0].toUpperCase()}${k.slice(1)}</em>${li(d[k]) || ' –'}</div>`).join('')}</details>`;
   if (p.kind === 'insights') return `<details style="font-size:12.5px"><summary>${(d.insights ?? []).length} insights</summary>${(d.insights ?? []).map((i) => `<p style="margin:.3rem 0"><strong>${esc(i.title)}</strong>${i.unit ? ` (${esc(i.unit)})` : ''}<br>${esc(i.text)}</p>`).join('')}</details>`;
+  if (p.kind === 'results') return `<div><strong>${esc(d.period ?? '')}</strong>: ${esc(d.headline ?? '')}</div><div class="muted" style="font-size:12px">${(d.recap ?? []).length} recap points, ${(d.outlook ?? []).length} outlook points${d.published ? `, released ${esc(d.published)}` : ''}</div>`;
   if (p.kind === 'report') return `<div><strong>${esc(d.kind === 'annual' ? 'Annual report' : 'Quarterly results')}, ${esc(d.period ?? '')}</strong>${d.url ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ''}</div><details style="font-size:12.5px"><summary>Figures and reading</summary>${li(d.figures)}${li(d.takeaways)}${d.outlook ? `<p>${esc(d.outlook)}</p>` : ''}</details>`;
   return `<div><strong>${esc(d.title ?? '')}</strong></div><div class="muted" style="font-size:12px">${esc(d.means ?? '')}${d.url ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ''}</div>`;
 }
@@ -81,7 +82,7 @@ ${f('Note on this change', `<input type="text" name="note" maxlength="200" style
 <button type="submit" class="sm primary">Save as version ${p.version + 1}</button> ${p.custom ? `<button type="submit" name="reset" value="1" class="sm">Reset to the built-in prompt</button>` : ''}</form>`,
       { id: `prompt-${role}`, sub: `${esc(r.what)} ${p.custom ? `Edited, version ${p.version}.` : 'Built-in prompt.'} The radar's charter is sent before it, and the list of fields after it.` });
   };
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="/admin/companies">Back to the list</a> · <a href="/admin/companies/strategy">Dashboard: insights and our profile</a> · <a href="/admin/radar/prompts">The radar's charter</a></p>${settings}${waitCard}${doneCard}${Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS).map(prompt).join('')}`;
+  const body = `${notice(url.searchParams.get('msg'))}<p><a href="/admin/companies">Back to the list</a> · <a href="/admin/companies/results-agent">Quarterly results agent</a> · <a href="/admin/companies/strategy">Dashboard: insights and our profile</a> · <a href="/admin/radar/prompts">The radar's charter</a></p>${settings}${waitCard}${doneCard}${Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS).map(prompt).join('')}`;
   return page(v, { title: 'Automatic analysis', sub: 'Customers and competitors: who writes the analysis, when, and with which prompts.', body, badges, periodic: false });
 }
 

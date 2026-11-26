@@ -232,6 +232,18 @@ All of this is site code in `worker/companies/`.
   on. Older quarters fold away below. The same trends list the quarter as evidence on the trend pages. Each block is
   JSON (format in `cleanResult` and in the research brief `fibers-seed/results/SCHEMA.md`): loaded from
   `results-*.json`, editable in `/admin/companies/edit`. Missing values stay empty and are never estimated.
+- **Quarterly results agent** (`results-agent.js`, admin `/admin/companies/results-agent`). Keeps every listed
+  company's results block current on Cloudflare alone. A company is due when its latest block is older than the last
+  calendar quarter that should be reported by now (quarter end plus a lag, 35 days by default). For a due company it
+  reads the quarterly income statement on stockanalysis.com (the address in its results sources) as an HTML table,
+  with no AI, and maps each column to a calendar quarter by its period end. It then looks for the results release:
+  first a radar item that names the company and its results, else Bing News RSS. One Workers AI call writes the
+  headline, recap, outlook and radar links from the figures and the release. Any sentence with a number that is not
+  in that material is dropped. Without a release or AI budget, the block is written from the figures and shows as
+  "Figures only". The result is a proposal of kind `results`, published at once or after approval, and undoable.
+  It runs on its own weekdays, by default the days the radar does not scout, at most a few companies a day and one
+  per Cron tick, so the neuron spending is spread over the month. The admin page shows the month as a calendar.
+  robots.txt is honoured for every page. Log table `co_results_log`.
 - **Monthly refresh** (`refresh.js`, on a day set in the admin). Radar signals that name a listed company become key
   moves, worded by one AI call or by plain rules when no AI is available. High-impact moves can be sent back to the
   radar's reading queue, so the radar's own analyst judges them. The landscape never writes a radar signal itself.
@@ -241,7 +253,7 @@ All of this is site code in `worker/companies/`.
   keeps what it replaces. It is applied at once or waits for approval (set in the admin), and an applied one can be
   undone. Outside writers can add rows to the same table, and the site checks and applies them the same way. This
   instance uses a scheduled Claude task for that, because finding new reports needs the open web. Kinds:
-  `profile`, `insights`, `report`, `move`.
+  `profile`, `insights`, `report`, `move`, `results`.
 
 ---
 

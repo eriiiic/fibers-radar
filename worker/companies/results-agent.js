@@ -1,0 +1,329 @@
+// The quarterly results agent: keeps the results block of every listed company up to date, on Cloudflare only.
+//
+//   Figures   The company's quarterly income statement on stockanalysis.com (the address kept in its results sources),
+//             read as an HTML table, no AI. Quarters are mapped to calendar quarters by their period end.
+//   Release   The company's own results release or a press report of it: first a radar item that names the company
+//             and its results, else Bing News (RSS, no key). robots.txt is honoured for every page.
+//   Writing   One Workers AI call turns the figures and the release into the headline, recap, outlook and radar links.
+//             Any sentence with a number that is not in the figures or the release is dropped. Without budget or
+//             release the block is written from the figures alone and shows as "Figures only".
+//   Schedule  On the days set (by default the days the Fibers radar does not scout), a few companies a day, inside
+//             the radar's daily neuron cap, so that the spending is spread over the month. A company is due when its
+//             latest block is older than the last calendar quarter that should be reported by now.
+//   Output    A proposal of kind "results" (co_proposals), published at once or after approval, and undoable.
+import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
+import { num as setting, radarSettings } from '../admin-kit/radar-db.js';
+import { articleText, fetchFeed, getText, mayRead, textOf } from '../admin-kit/radar-feeds.js';
+import { listCompanies } from './db.js';
+import { matcher } from './refresh.js';
+import { cleanResult, ensureResults, order, resultsFor } from './results.js';
+
+export const AGENT_DEFAULTS = { co_res_agent: 'on', co_res_days: '0,1,3,5', co_res_per_day: '2', co_res_auto: 'on', co_res_lag: '35' };
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const DAY_NAMES = DAY;
+const LOG = `CREATE TABLE IF NOT EXISTS co_results_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL DEFAULT (datetime('now')), company TEXT,
+  period TEXT, outcome TEXT NOT NULL, note TEXT)`;
+// How long a company waits before it is tried again, by the outcome of the last try (days).
+const WAIT = { written: 20, figures: 20, nothing: 10, source: 7, error: 3, budget: 0 };
+
+let ready = new WeakSet();
+async function ensure(db) {
+  if (ready.has(db)) return;
+  await ensureResults(db);
+  await db.prepare(LOG).run();
+  ready.add(db);
+}
+/** Tests only. */
+export const forgetAgent = () => { ready = new WeakSet(); };
+
+const days = (s) => String(s ?? '').split(/[\s,]+/).map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
+export async function agentSettings(db) {
+  const rows = (await db.prepare(`SELECT key, value FROM radar_settings WHERE key LIKE 'co_res_%'`).all()).results;
+  const s = { ...AGENT_DEFAULTS, ...Object.fromEntries(rows.filter((r) => r.value !== null && r.value !== '').map((r) => [r.key, r.value])) };
+  const rs = await radarSettings(db);
+  const radarDays = days(rs.work_days ?? '');
+  // Not set: the days the radar does not scout, so that the two never share a day's neurons.
+  const set = rows.some((r) => r.key === 'co_res_days' && r.value);
+  const mine = set ? days(s.co_res_days) : radarDays.length && radarDays.length < 7 ? [0, 1, 2, 3, 4, 5, 6].filter((d) => !radarDays.includes(d)) : days(AGENT_DEFAULTS.co_res_days);
+  return { ...s, on: s.co_res_agent !== 'off', auto: s.co_res_auto !== 'off', days: mine, perDay: Math.min(6, Math.max(1, Number(s.co_res_per_day) || 2)),
+    lag: Math.min(90, Math.max(10, Number(s.co_res_lag) || 35)), radarDays, budget: setting(rs, 'daily_neurons') };
+}
+
+/** The last calendar quarter that companies should have reported by `now`, given a lag after the quarter end. */
+export function expectedQuarter(now = new Date(), lag = 35) {
+  const t = new Date(now.getTime() - lag * 864e5);
+  const q = Math.floor(t.getUTCMonth() / 3); // the quarter that t is in has not ended; the one before has
+  return q === 0 ? `Q4 ${t.getUTCFullYear() - 1}` : `Q${q} ${t.getUTCFullYear()}`;
+}
+/** Calendar quarter of a period end date ("2026-09-30" or "Sep 30, 2026"). */
+export function calQuarter(end) {
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(end) ? `${end}T00:00:00Z` : `${end} UTC`);
+  if (Number.isNaN(d.getTime())) return null;
+  return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`;
+}
+
+// ---- Figures: stockanalysis.com ------------------------------------------------------------------------------------
+
+const cells = (tr) => [...tr.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((m) => textOf(m[1]).replace(/\s+/g, ' ').trim());
+const value = (s) => { const t = String(s ?? '').replace(/,/g, '').replace(/^\((.*)\)$/, '-$1').trim(); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null; };
+const ROWS = { revenue: /^(total )?revenues?$|^operating revenue$|^net sales$/i, gross: /^gross profit$/i, op: /^operating income$/i, net: /^net income$/i, ebitda: /^ebitda$/i };
+/**
+ * The quarterly income statement table of a stockanalysis.com page: unit, currency, and per calendar quarter
+ * (oldest first) the revenue, gross profit, operating income, net income and EBITDA. Null when no table is found.
+ */
+export function parseStatement(html) {
+  const table = [...String(html).matchAll(/<table\b[\s\S]*?<\/table>/gi)].map((m) => m[0]).find((t) => /revenue/i.test(t) && /(period ending|fiscal quarter|Q[1-4] \d{4})/i.test(t));
+  if (!table) return null;
+  const rows = [...table.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map((m) => cells(m[0])).filter((r) => r.length > 2);
+  if (!rows.length) return null;
+  const ending = rows.find((r) => /^period ending$/i.test(r[0])) ?? null;
+  const head = rows[0];
+  const cols = [];
+  for (let i = 1; i < head.length; i++) {
+    const end = ending?.[i] ?? '';
+    const q = (end && calQuarter(end)) || (/^Q[1-4] \d{4}$/.test(head[i]) ? head[i] : null);
+    if (q && !/ttm|current/i.test(head[i])) cols.push({ i, q, end });
+  }
+  if (!cols.length) return null;
+  const pick = (re) => rows.find((r) => re.test(r[0]));
+  const series = Object.fromEntries(Object.entries(ROWS).map(([k, re]) => { const r = pick(re); return [k, cols.map((c) => (r ? value(r[c.i]) : null))]; }));
+  const text = textOf(String(html).slice(0, 400000));
+  const u = /(?:financials|figures) (?:are )?in (thousands|millions|billions) ([A-Z]{3})/i.exec(text);
+  const scale = (u?.[1] ?? 'millions').toLowerCase();
+  // Newest first on the page: keep one column per calendar quarter, oldest first.
+  const seen = new Set();
+  const keep = [];
+  cols.forEach((c, n) => { if (!seen.has(c.q)) { seen.add(c.q); keep.push(n); } });
+  keep.sort((a, b) => order(cols[a].q) - order(cols[b].q));
+  return {
+    currency: u?.[2]?.toUpperCase() ?? '',
+    scale,
+    quarters: keep.map((n) => cols[n].q),
+    ends: keep.map((n) => cols[n].end),
+    ...Object.fromEntries(Object.keys(ROWS).map((k) => [k, keep.map((n) => series[k][n])])),
+  };
+}
+
+const r1 = (v) => (v === null ? null : Math.round(v * 10) / 10);
+const pct = (a, b) => (a === null || b === null || !b ? null : r1((a / b) * 100));
+/** Charts and a plain recap from parsed figures: the last 7 quarters of revenue and the margins. */
+export function figuresBlock(f) {
+  const n = f.quarters.length, from = Math.max(0, n - 7);
+  const big = Math.max(...f.revenue.filter((v) => v !== null).map(Math.abs), 0);
+  // Show large figures in billions: 12,345 millions reads better as 12.3 bn.
+  const inBn = f.scale === 'millions' && big >= 10000;
+  const unit = `${f.currency ? `${f.currency} ` : ''}${inBn ? 'bn' : f.scale === 'thousands' ? 'k' : f.scale === 'billions' ? 'bn' : 'm'}`;
+  const sc = (v) => (v === null ? null : inBn ? r1(v / 1000) : r1(v));
+  const ps = f.quarters.slice(from);
+  const rev = f.revenue.slice(from).map(sc);
+  const last = ps.length - 1, yoy = last >= 4 ? last - 4 : -1;
+  const change = yoy >= 0 && rev[last] !== null && rev[yoy] ? (rev[last] / rev[yoy] - 1) * 100 : null;
+  const charts = [{ type: 'bars', title: 'Revenue', unit, periods: ps, series: [{ name: 'Revenue', values: rev }],
+    ...(change !== null ? { change: { from: ps[yoy], to: ps[last], label: `${change >= 0 ? '+' : ''}${r1(change)}%` } } : {}) }];
+  const margins = [['Gross margin', 'gross'], ['Operating margin', 'op'], ['EBITDA margin', 'ebitda']]
+    .map(([name, k]) => ({ name, values: ps.map((_, i) => pct(f[k][from + i], f.revenue[from + i])) })).filter((s) => s.values.some((v) => v !== null));
+  if (margins.length) charts.push({ type: 'lines', title: margins.map((m) => m.name.replace(' margin', '').toLowerCase()).join(', ').replace(/^./, (c) => c.toUpperCase()) + ' margin', unit: '%', periods: ps, series: margins });
+  const opm = margins.find((m) => m.name === 'Operating margin')?.values;
+  const figs = { period: ps[last], unit, revenue: rev[last], revenueYoY: change === null ? null : r1(change), revenueYearAgo: yoy >= 0 ? rev[yoy] : null,
+    operatingMargin: opm?.[last] ?? null, operatingMarginYearAgo: yoy >= 0 ? opm?.[yoy] ?? null : null, netIncome: sc(f.net[from + last]) };
+  return { charts, figs };
+}
+
+// ---- Release: radar items, then Bing News ------------------------------------------------------------------------
+
+const RESULT_WORDS = /\b(results?|quarter|quarterly|Q[1-4]|nine[- ]month|half[- ]year|interim|earnings|profit|net sales|revenue)\b/i;
+const unwrapBing = (u) => { try { const x = new URL(u); return x.hostname.endsWith('bing.com') && x.searchParams.get('url') ? x.searchParams.get('url') : u; } catch { return u; } };
+/** Candidate pages about the company's latest results, newest first. */
+export async function findRelease(db, c, since) {
+  const re = matcher(c.name);
+  const out = [];
+  const items = (await db.prepare(`SELECT url, title, published_at FROM radar_items WHERE COALESCE(published_at, collected_at) >= ? ORDER BY COALESCE(published_at, collected_at) DESC LIMIT 400`).bind(since).all().catch(() => ({ results: [] }))).results;
+  for (const it of items) if (re?.test(it.title) && RESULT_WORDS.test(it.title)) out.push({ url: it.url, title: it.title, from: 'radar' });
+  if (out.length < 2) {
+    const q = `"${c.name.replace(/\s*\(.*\)$/, '')}" results quarter`;
+    const feed = await fetchFeed(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss`);
+    for (const it of feed.items ?? []) {
+      if (it.published && it.published < since) continue;
+      if (re && !re.test(it.title)) continue;
+      if (!RESULT_WORDS.test(it.title)) continue;
+      out.push({ url: unwrapBing(it.url), title: it.title, from: 'news' });
+    }
+  }
+  return out.slice(0, 4);
+}
+
+// ---- Writing -----------------------------------------------------------------------------------------------------
+
+export const AGENT_PROMPT = `You write the quarterly results block of one company on a dashboard about the customers and competitors of a polyester fibres business (tyre cord, airbag and seatbelt yarn; apparel and home textile fibre; hygiene nonwovens fibre). You are given the figures of its latest quarters and, when found, the text of its results release or a press report of it.
+- headline: what happened in the quarter and why, one sentence of at most 35 words.
+- recap: 3 to 5 items, each with lead (a short phrase with the key figure) and text (one or two sentences), from the release first, else from the figures.
+- outlook: 1 to 3 items with lead and text: what management says about the coming quarters, with guidance figures exactly as printed. If the release gives no outlook, return an empty list.
+- published: the release date as YYYY-MM-DD if the text gives it, else "".
+- trends: 1 to 3 items with slug (one of the radar trends listed), stance (supports or challenges) and why (one sentence on how this quarter bears on the trend).
+Plain English, full sentences, no dashes as punctuation. Use only the figures and text given; never invent or convert a figure. No advice on shares. Reply with JSON only.`;
+const item = { type: 'object', additionalProperties: false, required: ['lead', 'text'], properties: { lead: { type: 'string' }, text: { type: 'string' } } };
+const SCHEMA = { type: 'object', additionalProperties: false, required: ['headline', 'recap', 'outlook', 'published', 'trends'], properties: {
+  headline: { type: 'string' }, recap: { type: 'array', items: item }, outlook: { type: 'array', items: item }, published: { type: 'string' },
+  trends: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['slug', 'stance', 'why'], properties: { slug: { type: 'string' }, stance: { type: 'string', enum: ['supports', 'challenges'] }, why: { type: 'string' } } } } } };
+
+/** Numbers written in a sentence (at least two characters, commas removed). */
+const numbers = (s) => [...String(s).matchAll(/\d[\d,.]*\d/g)].map((m) => m[0].replace(/,/g, '').replace(/\.0+$/, ''));
+/** Keeps a sentence only when each of its numbers is found in the material given to the model. */
+export const grounded = (text, corpus) => numbers(text).every((n) => corpus.includes(n) || corpus.includes(String(Number(n))) || /^20\d\d$/.test(n));
+const corpusOf = (...parts) => ` ${parts.join(' ').replace(/,/g, '')} `;
+
+const fmtN = (v) => (v === null || v === undefined ? '' : Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : String(v));
+/** The block from figures alone: used without budget, without a release, or when the model fails. */
+function plainText(figs) {
+  const rec = [];
+  if (figs.revenue !== null) rec.push({ lead: `Revenue ${figs.unit} ${fmtN(figs.revenue)}`, text: `Revenue in ${figs.period} was ${figs.unit} ${fmtN(figs.revenue)}${figs.revenueYoY !== null ? `, ${figs.revenueYoY >= 0 ? 'up' : 'down'} ${Math.abs(figs.revenueYoY)}% on a year earlier` : ''}.` });
+  if (figs.operatingMargin !== null) rec.push({ lead: `Operating margin ${figs.operatingMargin}%`, text: `The operating margin was ${figs.operatingMargin}%${figs.operatingMarginYearAgo !== null ? `, against ${figs.operatingMarginYearAgo}% a year earlier` : ''}.` });
+  if (figs.netIncome !== null) rec.push({ lead: `Net income ${figs.unit} ${fmtN(figs.netIncome)}`, text: `Net income was ${figs.unit} ${fmtN(figs.netIncome)} in the quarter.` });
+  const head = figs.revenue !== null ? `${figs.period} revenue ${figs.revenueYoY === null ? 'was' : figs.revenueYoY >= 0 ? `rose ${figs.revenueYoY}% to` : `fell ${Math.abs(figs.revenueYoY)}% to`} ${figs.unit} ${fmtN(figs.revenue)}${figs.operatingMargin !== null ? `, with an operating margin of ${figs.operatingMargin}%` : ''}.` : `${figs.period} figures are in; the company's commentary was not read yet.`;
+  return { headline: head, recap: rec };
+}
+
+async function trendsList(db) {
+  return (await db.prepare(`SELECT slug, name FROM radar_trends WHERE status = 'live' ORDER BY name`).all().catch(() => ({ results: [] }))).results;
+}
+const log = (db, c, period, outcome, note) => db.prepare(`INSERT INTO co_results_log (company, period, outcome, note) VALUES (?, ?, ?, ?)`).bind(c, period ?? null, outcome, String(note ?? '').slice(0, 300)).run();
+
+const saUrl = (r) => (r?.sources ?? []).map((s) => s.url).find((u) => /stockanalysis\.com\/.+income-statement/i.test(u ?? '') || /stockanalysis\.com\/stocks\/[^/]+\/financials/i.test(u ?? ''));
+const quarterly = (u) => { const x = new URL(u); x.searchParams.set('p', 'quarterly'); return x.href; };
+
+/** The listed companies, their latest block, its figures page, and when each is due. Most overdue first. */
+export async function agentQueue(db, s, now = new Date()) {
+  await ensure(db);
+  const want = order(expectedQuarter(now, s.lag));
+  const tried = Object.fromEntries((await db.prepare(`SELECT company, outcome, MAX(at) AS at FROM co_results_log GROUP BY company`).all()).results.map((r) => [r.company, r]));
+  const out = [];
+  for (const c of await listCompanies(db)) {
+    if (!c.listed) continue;
+    const latest = (await resultsFor(db, c.id))[0] ?? null;
+    const url = saUrl(latest);
+    const behind = !latest || order(latest.period) < want;
+    const t = tried[c.slug];
+    const wait = t ? WAIT[t.outcome] ?? 3 : 0;
+    const next = t ? new Date(Date.parse(`${t.at.replace(' ', 'T')}Z`) + wait * 864e5) : null;
+    out.push({ id: c.id, slug: c.slug, name: c.name, latest: latest?.period ?? null, url, due: Boolean(url) && behind && (!next || next <= now), behind, last: t ?? null, next });
+  }
+  return out.sort((a, b) => Number(b.due) - Number(a.due) || order(a.latest) - order(b.latest) || a.name.localeCompare(b.name));
+}
+
+/**
+ * Brings one company's results up to date. Returns { outcome, note, proposal }. Outcomes: written (figures and
+ * text), figures (figures only), nothing (no newer quarter on the page), source (the figures page could not be
+ * read), budget (no AI budget left and nothing else to do), error.
+ */
+export async function runOne(env, slug, o = {}) {
+  const db = env.DB;
+  await ensure(db);
+  const { getCompany } = await import('./db.js');
+  const c = await getCompany(db, 'slug', slug);
+  if (!c) return { outcome: 'error', note: 'Unknown company.' };
+  const latest = (await resultsFor(db, c.id))[0] ?? null;
+  const url = saUrl(latest);
+  if (!url) { await log(db, slug, null, 'source', 'No stockanalysis.com page is known for this company.'); return { outcome: 'source', note: 'No figures page known.' }; }
+  let f = null, why = '';
+  try {
+    const u = quarterly(url);
+    if (!(await mayRead(db, u))) why = 'robots.txt of stockanalysis.com does not allow this page';
+    else {
+      const r = await getText(u, 'text/html', 1_500_000, 15000);
+      if (!r.text) why = `HTTP ${r.status}`;
+      else { f = parseStatement(r.text); if (!f) why = 'no quarterly table found on the page'; }
+    }
+  } catch (e) { why = String(e?.message ?? e).slice(0, 160); }
+  if (!f) { await log(db, slug, null, 'source', why); return { outcome: 'source', note: why }; }
+  const { charts, figs } = figuresBlock(f);
+  if (!o.force && latest && order(figs.period) <= order(latest.period)) { await log(db, slug, figs.period, 'nothing', `Newest quarter on the page is ${figs.period}.`); return { outcome: 'nothing', note: `Still ${figs.period}.` }; }
+
+  // The release: from the end of the quarter on.
+  const qEnd = f.ends.at(-1) && !Number.isNaN(Date.parse(f.ends.at(-1))) ? new Date(Date.parse(f.ends.at(-1))).toISOString().slice(0, 10) : new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  let release = null;
+  for (const cand of await findRelease(db, c, qEnd).catch(() => [])) {
+    if (!(await mayRead(db, cand.url).catch(() => false))) continue;
+    const r = await getText(cand.url, 'text/html', 600_000, 12000, (next) => mayRead(db, next.href)).catch(() => null);
+    const text = r?.text ? articleText(r.text, 8000) : '';
+    if (text.length >= 500) { release = { ...cand, url: r.url || cand.url, text }; break; }
+  }
+
+  const trends = await trendsList(db);
+  const base = plainText(figs);
+  let words = { headline: base.headline, recap: base.recap, outlook: [], published: '', trends: [] }, ai = '';
+  if (env.AI && (release || o.aiWithoutRelease)) {
+    try {
+      const rs = await radarSettings(db);
+      const { modelSetup } = await import('./analysis.js');
+      const m = await modelSetup(db, 'profile');
+      const user = `Company: ${c.name} (${c.role}). Radar trends you may link (slug: name): ${trends.map((t) => `${t.slug}: ${t.name}`).join('; ')}.\n\nFigures (${figs.unit}; margins in %):\n${JSON.stringify({ quarters: charts[0].periods, revenue: charts[0].series[0].values, margins: charts[1]?.series ?? [], latest: figs })}\n\n${release ? `Release or report (${release.title}, ${release.url}):\n${release.text}` : 'No release was found.'}`;
+      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user, maxTokens: 1400,
+        validate: (d) => (String(d?.headline ?? '').trim().length > 20 && Array.isArray(d?.recap) ? null : 'no headline or recap') });
+      const corpus = corpusOf(JSON.stringify(figs), JSON.stringify(charts), release?.text ?? '');
+      const keep = (a) => (Array.isArray(a) ? a : []).filter((x) => x?.lead && x?.text && grounded(`${x.lead} ${x.text}`, corpus));
+      const live = new Set(trends.map((t) => t.slug));
+      const recap = keep(r.data.recap);
+      words = {
+        headline: grounded(r.data.headline, corpus) ? r.data.headline : base.headline,
+        recap: recap.length >= 2 ? recap.slice(0, 6) : base.recap,
+        outlook: release ? keep(r.data.outlook).slice(0, 4) : [],
+        published: /^\d{4}-\d{2}-\d{2}$/.test(r.data.published ?? '') && r.data.published >= qEnd && r.data.published <= (o.now ?? new Date()).toISOString().slice(0, 10) ? r.data.published : '',
+        trends: (Array.isArray(r.data.trends) ? r.data.trends : []).filter((t) => live.has(t?.slug)).slice(0, 3),
+      };
+    } catch (e) {
+      ai = e instanceof BudgetError ? `AI budget: ${e.message}` : `The model could not be used (${String(e?.message ?? e).slice(0, 120)})`;
+    }
+  }
+  const today = (o.now ?? new Date()).toISOString().slice(0, 10);
+  const entry = cleanResult({
+    period: figs.period, published: words.published || null, title: `${c.name}, ${figs.period}`, headline: words.headline,
+    note: `Quarters are calendar quarters, matched by the period end date on stockanalysis.com.${release ? '' : ' No results release was read, so there is no outlook.'}`,
+    charts, recap: words.recap, outlook: words.outlook, trends: words.trends,
+    sources: [{ title: `${c.name} quarterly income statement`, url: quarterly(url) }, ...(release && /^https:/.test(release.url) ? [{ title: release.title, url: release.url }] : [])],
+    basis: `Quarterly figures from stockanalysis.com${release ? ' and the release or report linked' : ''}, written by the site's results agent (Workers AI), ${today}.`,
+  });
+  if (!entry) { await log(db, slug, figs.period, 'error', 'The block could not be built.'); return { outcome: 'error', note: 'Block not built.' }; }
+  const outcome = release && words.outlook.length && !ai ? 'written' : 'figures';
+  const { proposeResults } = await import('./analysis.js');
+  const pid = await proposeResults(db, slug, entry, `${figs.period} from stockanalysis.com${release ? ` and ${release.from === 'radar' ? 'a radar item' : 'the news'}` : ''}.${ai ? ` ${ai}.` : ''}`, o.auto ?? (await agentSettings(db)).auto);
+  await log(db, slug, figs.period, outcome, `${release ? `Release: ${release.url}` : 'No release found'}${ai ? `. ${ai}` : ''}`);
+  return { outcome, note: ai || (release ? release.url : 'no release found'), proposal: pid };
+}
+
+/** Today's tries: blocks written, and all attempts (a failed read costs no neurons, so up to three times as many). */
+async function today(db) {
+  const r = await db.prepare(`SELECT SUM(outcome IN ('written', 'figures')) AS w, COUNT(*) AS n FROM co_results_log WHERE at >= date('now')`).first();
+  return { written: Number(r?.w ?? 0), tries: Number(r?.n ?? 0) };
+}
+
+/** One Cron tick: on a results day, at most one company, until the day's count is reached. */
+export async function resultsTick(env, now = new Date()) {
+  const db = env.DB;
+  const out = { ran: false, note: '' };
+  try {
+    await ensure(db);
+    const s = await agentSettings(db);
+    if (!s.on || !s.days.includes(now.getUTCDay())) return out;
+    const t = await today(db);
+    if (t.written >= s.perDay || t.tries >= s.perDay * 3) return out;
+    const next = (await agentQueue(db, s, now)).find((x) => x.due);
+    if (!next) return out;
+    out.ran = true;
+    const r = await runOne(env, next.slug);
+    out.note = `${next.slug}: ${r.outcome}${r.note ? ` (${r.note})` : ''}`;
+  } catch (e) {
+    out.note = `Results agent failed: ${String(e?.message ?? e).slice(0, 200)}`;
+  }
+  return out;
+}
+
+/** The days of a month and what runs on each: radar scouting, results agent, both, or neither. */
+export function monthPlan(s, now = new Date()) {
+  const y = now.getUTCFullYear(), m = now.getUTCMonth();
+  const n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(Date.UTC(y, m, i + 1)), wd = d.getUTCDay();
+    return { day: i + 1, wd, radar: s.radarDays.length ? s.radarDays.includes(wd) : true, results: s.on && s.days.includes(wd), today: i + 1 === now.getUTCDate() };
+  });
+}
+export const agentLog = async (db, limit = 30) => { await ensure(db); return (await db.prepare(`SELECT * FROM co_results_log ORDER BY id DESC LIMIT ?`).bind(limit).all()).results; };
