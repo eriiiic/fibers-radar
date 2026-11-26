@@ -716,7 +716,7 @@ h1, h2, h3 { font-weight: 700; }
 .ws-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ws-surface) 55%, transparent); }
 .ws-table tr[hidden] { display: none; }
 .ws-table thead th { position: sticky; top: 0; background: var(--color-base-100); }
-.ws-table td:nth-child(5) { white-space: normal; min-width: 14rem; max-width: 30rem; }
+.ws-table td:nth-child(7) { white-space: normal; min-width: 14rem; max-width: 30rem; }
 .ws-table td:nth-child(3) { white-space: normal; min-width: 7rem; }
 .co-scroll:focus-visible, .dash-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .co-reading__h { margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 600; }
@@ -1001,4 +1001,78 @@ h1, h2, h3 { font-weight: 700; }
 .co-res--part { background: color-mix(in srgb, var(--rs-4) 28%, transparent); color: var(--color-base-content, inherit); }
 .ws-all__key { margin: 0; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
 .ws-all__key .co-res + .co-res, .ws-all__key .co-res:not(:first-child) { margin-left: .6rem; }
-.ws-table td:nth-child(7) { white-space: nowrap; }
+.ws-table td:nth-child(5), .ws-table td:nth-child(6) { white-space: nowrap; }
+
+/* Direction cues on the companies list and a company page (glance.js, companies-dash.js): an arrow always travels with
+   a number or a word; green and red tell the company's own direction, the signal tag tells what it means for us. */
+:root { --am: #8a5a00; --am-bg: #fbefd2; --key-row: #eef5fb; }
+:root[data-theme="dark"] { --am: #f3c260; --am-bg: #3a2d10; --key-row: #0d2540; }
+.ar { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ch { display: inline-flex; align-items: center; gap: .15rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch--up { color: var(--rs-up); } .ch--down { color: var(--rs-dn); } .ch--flat { color: var(--ol-even); }
+.ch__vs { color: var(--rd-ink-faint, inherit); font-weight: 400; }
+.sp { display: inline-block; vertical-align: middle; flex: none; }
+.sp rect { fill: color-mix(in srgb, var(--rs-4) 75%, transparent); }
+.sp rect.is-last { fill: var(--rs-1); }
+.tc--up .sp rect.is-last { fill: var(--rs-up); } .tc--down .sp rect.is-last { fill: var(--rs-dn); }
+.sp--line path { fill: none; stroke: var(--rs-1); stroke-width: 1.8; stroke-linejoin: round; } .sp--line circle { fill: var(--rs-1); }
+.tc { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.sg { display: inline-flex; align-items: center; gap: .3rem; padding: .08rem .55rem .08rem .35rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; line-height: 1.5; }
+.sg svg { flex: none; } .sg .ic-m { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; fill: none; } .sg .ic-d { fill: #fff; }
+.sg--threat { background: var(--ol-head-bg); color: var(--ol-head); } .sg--threat .ic-f { fill: var(--st-threat); }
+.sg--opportunity { background: var(--ol-tail-bg); color: var(--ol-tail); } .sg--opportunity .ic-f { fill: var(--rs-up); }
+.sg--watch { background: var(--am-bg); color: var(--am); } .sg--watch .ic-f { fill: var(--st-watch); } .sg--watch .ic-d { fill: #5a3d00; }
+.pz { display: inline-flex; align-items: center; gap: .25rem; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.pz--grow { color: var(--rs-up); } .pz--retrench { color: var(--rs-dn); } .pz--pivot { color: var(--am); } .pz--defend, .pz--outsource { color: var(--ol-even); }
+.rl { display: inline-flex; gap: 2px; align-items: center; color: var(--rs-1); }
+.rl i { width: .42rem; height: .42rem; border-radius: 50%; border: 1px solid currentColor; display: inline-block; }
+.rl i.on { background: currentColor; }
+.ky { display: inline-block; margin-left: .4rem; padding: 0 .4rem; border-radius: 4px; background: var(--rs-1); color: var(--color-base-100, #fff); font-size: .68rem; font-weight: 700; letter-spacing: .02em; vertical-align: .1em; }
+.ws-all__key .ky { margin: 0 .2rem 0 0; }
+.fu { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.ws-table tbody tr.is-key, .dash-table tbody tr.is-key { background: var(--key-row); }
+.ws-table tbody tr.is-key th, .dash-table tbody tr.is-key th { font-weight: 700; }
+.ws-hl { display: block; max-width: 26rem; margin-top: .15rem; font-size: .8rem; font-weight: 400; line-height: 1.35; color: var(--rd-ink-faint, inherit); white-space: normal; }
+.ws-legend { margin-top: .6rem; font-size: .8rem; }
+.ws-checks { display: inline-flex; flex-wrap: wrap; gap: 0 1rem; }
+.ws-sub { display: block; font-size: .8rem; color: var(--rd-ink-faint, inherit); }
+.ws-table .fu { min-width: 10.5rem; }
+.dash-table td { vertical-align: middle; }
+.dash-table tr.is-us { font-weight: 600; }
+
+/* Key companies: one card each, tinted whole by the signal. */
+.dash-keys { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; }
+.dash-keyc { border-radius: var(--radius-box); background: var(--ol-even-bg); }
+.dash-keyc--threat { background: var(--ol-head-bg); } .dash-keyc--opportunity { background: var(--ol-tail-bg); } .dash-keyc--watch { background: var(--am-bg); }
+.dash-keyc__b { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: .4rem; width: 100%; height: 100%; padding: .75rem .85rem; cursor: pointer; border-radius: inherit; color: var(--color-base-content); }
+.dash-keyc__b:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+.dash-keyc__b:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.dash-keyc__top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.dash-keyc__n { font-size: 1rem; }
+.dash-keyc__tags, .dash-keyc__nums { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; font-size: .82rem; }
+.dash-keyc .sg { background: color-mix(in srgb, var(--color-base-100) 70%, transparent); }
+.dash-keyc__h { font-size: .84rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* At a glance, above a company's latest results: four tinted tiles. */
+.gl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .65rem; margin: .4rem 0 .3rem; }
+.gl__t { position: relative; border-radius: var(--radius-box); padding: .8rem .95rem .85rem; background: var(--ol-even-bg); color: var(--color-base-content); }
+.gl--up { background: var(--ol-tail-bg); } .gl--down { background: var(--ol-head-bg); } .gl--turn { background: var(--am-bg); }
+.gl__k { margin: 0; font-size: .8rem; color: var(--rd-ink-faint, inherit); padding-right: 4.8rem; }
+.gl__v { margin: .2rem 0 .15rem; display: flex; align-items: center; gap: .3rem; font-size: 1.45rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.gl__v .ar { width: 20px; height: 20px; }
+.gl--up .gl__v .ar { color: var(--rs-up); } .gl--down .gl__v .ar { color: var(--rs-dn); } .gl--turn .gl__v .ar { color: var(--am); }
+.gl__v--tags { font-size: 1rem; flex-wrap: wrap; gap: .4rem .7rem; }
+.gl__v--tags .sg { background: color-mix(in srgb, var(--color-base-100) 70%, transparent); font-size: .85rem; }
+.gl__c { margin: 0; font-size: .84rem; line-height: 1.4; }
+.gl__h { margin: .4rem 0 0; font-size: .84rem; line-height: 1.4; }
+.gl__sp { position: absolute; top: .8rem; right: .9rem; }
+.gl__note { margin: 0 0 1rem; font-size: .76rem; color: var(--rd-ink-faint, inherit); }
+.rs-list--tone { list-style: none; padding-left: 0; }
+.rs-list--tone li { position: relative; padding-left: 1.35rem; }
+.rs-list--tone li:not(.rs-t)::before { content: ''; position: absolute; left: .4rem; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .6; }
+.rs-tn { position: absolute; left: 0; top: .22em; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke: var(--ol-even); }
+.rs-t--up .rs-tn { stroke: var(--rs-up); } .rs-t--down .rs-tn { stroke: var(--rs-dn); }
+
+.sg .dash-ico__mark { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; fill: none; } .sg .dash-ico__dot { fill: #fff; }
+.sg--threat .dash-ico__fill { fill: var(--st-threat); } .sg--opportunity .dash-ico__fill { fill: var(--rs-up); } .sg--watch .dash-ico__fill { fill: var(--st-watch); } .sg--watch .dash-ico__dot { fill: #5a3d00; }
+.dash-table .fu { flex-wrap: nowrap; }

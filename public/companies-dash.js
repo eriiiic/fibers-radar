@@ -94,12 +94,14 @@
   var mxCard = h('section', { class: 'dash-card dash-mx', 'aria-labelledby': 'mx-h' });
   var panel = h('div', { class: 'dash-panel', 'aria-live': 'polite' });
   var hmCard = h('section', { class: 'dash-card dash-hm', 'aria-labelledby': 'hm-h' });
+  var keyCard = h('section', { class: 'dash-card dash-key', 'aria-labelledby': 'key-h' });
   var tblCard = h('section', { class: 'dash-card dash-tbl', 'aria-labelledby': 'tbl-h' });
   root.appendChild(h('div', { class: 'ws-pos' }, [h('div', { class: 'ws-pos__stand' }, [h('h2', { class: 'ws-h', text: 'Where we stand' }), kpis]), mxCard, actCard]));
   root.appendChild(hmCard);
   slotMoves.appendChild(h('div', { class: 'dash-row dash-row--feed' }, [swotCard, drillCard]));
   slotMoves.appendChild(h('div', { class: 'dash-row dash-row--radar' }, [trCard, tlCard]));
   slotMoves.appendChild(foot);
+  slotCos.appendChild(keyCard);
   slotCos.appendChild(tblCard);
 
   // The side panel: one profile panel for every company, docked right (a full-screen sheet on a phone).
@@ -158,24 +160,25 @@
   });
 
   // The full list (server table): live filter from the search box, "with a report read", sorting by column.
-  var allT = document.getElementById('ws-all'), readOnly = document.getElementById('ws-read'), allSort = { col: -1, dir: 1 };
+  var allT = document.getElementById('ws-all'), readOnly = document.getElementById('ws-read'), keyOnly = document.getElementById('ws-keyonly'), allSort = { col: -1, dir: 1 };
   function filterAll(text) {
     if (!allT) return;
     var v = String(text || '').trim().toLowerCase(), shown = 0;
     [].forEach.call(allT.tBodies[0].rows, function (r) {
-      var ok = (!v || r.getAttribute('data-name').indexOf(v) >= 0) && (v || !readOnly || !readOnly.checked || +r.getAttribute('data-reports') > 0);
+      var ok = (!v || r.getAttribute('data-name').indexOf(v) >= 0) && (v || !readOnly || !readOnly.checked || +r.getAttribute('data-reports') > 0) && (v || !keyOnly || !keyOnly.checked || r.getAttribute('data-key') === '1');
       r.hidden = !ok; if (ok) shown++;
     });
     var em = document.querySelector('.ws-empty'); if (em) em.hidden = shown > 0;
   }
-  if (readOnly) readOnly.addEventListener('change', function () { filterAll(find ? find.value : ''); });
+  [readOnly, keyOnly].forEach(function (x) { if (x) x.addEventListener('change', function () { filterAll(find ? find.value : ''); }); });
   if (allT) {
     allT.querySelectorAll('thead .dash-sort').forEach(function (b) {
       b.addEventListener('click', function () {
-        var col = +b.getAttribute('data-col');
-        allSort.dir = allSort.col === col ? -allSort.dir : (col === 5 ? -1 : 1); allSort.col = col;
+        var col = +b.getAttribute('data-col'), isNum = b.hasAttribute('data-num');
+        allSort.dir = allSort.col === col ? -allSort.dir : (isNum ? -1 : 1); allSort.col = col;
         var rows = [].slice.call(allT.tBodies[0].rows);
-        rows.sort(function (x, y) { var a = x.cells[col].textContent.trim(), c = y.cells[col].textContent.trim(); return (col === 5 ? (+a - +c) : a.localeCompare(c)) * allSort.dir; });
+        var val = function (r) { var c = r.cells[col]; return c.hasAttribute('data-v') ? c.getAttribute('data-v') : c.textContent.trim(); };
+        rows.sort(function (x, y) { var a = val(x), c = val(y); return (isNum ? (+a - +c) : a.localeCompare(c)) * allSort.dir; });
         rows.forEach(function (r) { allT.tBodies[0].appendChild(r); });
         allT.querySelectorAll('thead th').forEach(function (th, i) { if (i === col) th.setAttribute('aria-sort', allSort.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
       });
@@ -731,12 +734,57 @@
     hmCard.appendChild(leg);
   }
 
+  // --- Arrows, trend drawings and tags, the same as the server-drawn list (glance.js) --------------------------------
+  var AR = { up: 'M5 15 15 5M8 5h7v7', down: 'M5 5l10 10M15 8v7H8', flat: 'M3 10h13M12 6l4 4-4 4', turn: 'M15 7a6 6 0 1 0 1 5M15 3v4h-4', out: 'M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8' };
+  var PDIR = { grow: 'up', defend: 'flat', retrench: 'down', pivot: 'turn', outsource: 'out' };
+  function arrowEl(d) { var g = s('svg', { class: 'ar ar--' + d, viewBox: '0 0 20 20', width: 14, height: 14, 'aria-hidden': 'true' }); g.appendChild(s('path', { d: AR[d] || AR.flat })); return g; }
+  function dirOf(v, flat) { return v > flat ? 'up' : v < -flat ? 'down' : 'flat'; }
+  function chg(v, unit, flat) { if (v == null) return null; var d = dirOf(v, flat); return h('span', { class: 'ch ch--' + d }, [arrowEl(d), pct(v).replace('%', '') + unit]); }
+  function postureTag(p) { return POSTURE[p] ? h('span', { class: 'pz pz--' + p }, [arrowEl(PDIR[p]), POSTURE[p]]) : null; }
+  function sigTag(k) { return SIGNAL[k] ? h('span', { class: 'sg sg--' + k }, [icon(k), SIGNAL[k]]) : null; }
+  function relDots(n) { if (!n) return null; var r = h('span', { class: 'rl', title: 'Relevance to us: ' + n + ' of 5' }, [h('span', { class: 'sr', text: 'Relevance ' + n + ' of 5' })]); for (var i = 1; i <= 5; i++) r.appendChild(h('i', { class: i <= n ? 'on' : null })); return r; }
+  function spark(vals) {
+    var v = (vals || []).map(function (x) { return x == null ? null : +x; }), nums = v.filter(function (x) { return x != null; });
+    if (nums.length < 2) return null;
+    var w = 72, H = 22, n = v.length, lo = Math.min.apply(null, [0].concat(nums)), hi = Math.max.apply(null, nums), span = hi - lo || 1, bw = w / n;
+    var g = s('svg', { class: 'sp sp--bars', viewBox: '0 0 ' + w + ' ' + H, width: w, height: H, 'aria-hidden': 'true' });
+    v.forEach(function (x, i) { if (x == null) return; var y0 = H - 1 - ((Math.max(x, 0) - lo) / span) * (H - 3), y1 = H - 1 - ((Math.min(x, 0) - lo) / span) * (H - 3); g.appendChild(s('rect', { x: (i * bw + bw * 0.15).toFixed(1), y: y0.toFixed(1), width: (bw * 0.7).toFixed(1), height: Math.max(1, y1 - y0).toFixed(1), class: i === n - 1 ? 'is-last' : null })); });
+    return g;
+  }
+  function trendCell(c, withPeriod) {
+    var r = c.q && c.q.rev; if (!r) return null;
+    var d = r.chg == null ? '' : dirOf(r.chg, 1);
+    return h('span', { class: 'tc' + (d ? ' tc--' + d : ''), title: 'Revenue to ' + r.p + (r.vs ? ', change on ' + r.vs : '') }, [spark(r.spark), r.chg == null ? null : chg(r.chg, '%', 1), withPeriod ? h('span', { class: 'ch__vs', text: r.p }) : null]);
+  }
+  function isKey(c) { return c.p && c.p.relevance >= 4; }
+  var SIGW = { threat: 3, opportunity: 2, watch: 1 };
+
+  // --- Key companies: the most relevant to us, as tinted cards ----------------------------------------------------------
+  function drawKey() {
+    keyCard.textContent = '';
+    var key = profiled().filter(isKey).sort(function (a, b) { return (b.p.relevance - a.p.relevance) || ((SIGW[b.p.signal] || 0) - (SIGW[a.p.signal] || 0)) || ((b.p.usd || 0) - (a.p.usd || 0)); });
+    keyCard.hidden = !key.length;
+    if (!key.length) return;
+    var nT = key.filter(function (c) { return c.p.signal === 'threat'; }).length, nO = key.filter(function (c) { return c.p.signal === 'opportunity'; }).length;
+    keyCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h2', { id: 'key-h', class: 'ws-h', text: 'Key companies for us' }), h('span', { class: 'rd-faint', text: key.length + ' rated 4 or 5 of 5 for relevance: ' + nT + ' threats, ' + nO + ' opportunities. Click a card for the profile.' })]));
+    var shown = state.keyAll ? key : key.slice(0, 8);
+    keyCard.appendChild(h('ul', { class: 'dash-keys' }, shown.map(function (c) {
+      var g = c.p.growth;
+      return h('li', { class: 'dash-keyc dash-keyc--' + (c.p.signal || 'none') }, [h('button', { type: 'button', class: 'dash-keyc__b', 'aria-label': c.name + ', open the profile', onclick: function () { select(c.slug, true); } }, [
+        h('span', { class: 'dash-keyc__top' }, [h('strong', { class: 'dash-keyc__n', text: c.name }), relDots(c.p.relevance)]),
+        h('span', { class: 'dash-keyc__tags' }, [sigTag(c.p.signal), postureTag(c.p.posture), h('span', { class: 'rd-faint', text: ROLE[c.role] || '' })]),
+        h('span', { class: 'dash-keyc__nums' }, [g != null ? h('span', null, [chg(g, '%', 1), h('span', { class: 'ch__vs', text: ' last year' })]) : null, trendCell(c, true)]),
+        c.p.headline ? h('span', { class: 'dash-keyc__h', text: c.p.headline }) : null])]);
+    })));
+    if (key.length > 8) keyCard.appendChild(h('p', { class: 'dash-act__more' }, [h('button', { type: 'button', class: 'dash-link', text: state.keyAll ? 'Show fewer' : 'Show all ' + key.length, onclick: function () { state.keyAll = !state.keyAll; drawKey(); } })]));
+  }
+
   // --- Table view ----------------------------------------------------------------------------------------------------
-  var TCOLS = [['name', 'Company'], ['role', 'Role'], ['usd', 'Revenue', 1], ['growth', 'Growth', 1], ['margin', 'Margin', 1], ['posture', 'Posture'], ['signal', 'Signal'], ['relevance', 'Relevance', 1]];
+  var TCOLS = [['name', 'Company'], ['role', 'Role'], ['usd', 'Revenue', 1], ['growth', 'Growth', 1], ['margin', 'Margin', 1], ['trend', 'Latest quarter', 1], ['posture', 'Posture'], ['signal', 'For us']];
   function drawTable() {
     tblCard.textContent = '';
-    tblCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h2', { id: 'tbl-h', class: 'ws-h', text: 'Profiled companies' }), h('span', { class: 'rd-faint', text: profiled().length + ' with figures and a reading. Sort by any column; a name opens the profile.' })]));
-    var val = function (c, k) { return k === 'name' ? c.name : k === 'role' ? c.role : c.p[k]; };
+    tblCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h2', { id: 'tbl-h', class: 'ws-h', text: 'Profiled companies' }), h('span', { class: 'rd-faint', text: profiled().length + ' with figures and a reading. Shaded rows are the key companies. Sort by any column; a name opens the profile.' })]));
+    var val = function (c, k) { return k === 'name' ? c.name : k === 'role' ? c.role : k === 'trend' ? (c.q && c.q.rev ? c.q.rev.chg : null) : k === 'signal' ? ((SIGW[c.p.signal] || 0) * 10 + (c.p.relevance || 0) || null) : c.p[k]; };
     var rows = profiled().slice().sort(function (a, b) {
       var x = val(a, state.tsort), y = val(b, state.tsort);
       if (x == null) return 1; if (y == null) return -1;
@@ -746,12 +794,16 @@
     var t = h('table', { class: 'co-table dash-table' });
     t.appendChild(h('thead', null, [h('tr', null, TCOLS.map(function (c) {
       var on = state.tsort === c[0];
-      return h('th', { scope: 'col', class: c[2] && c[0] !== 'relevance' ? 'num' : null, 'aria-sort': on ? (state.tdir > 0 ? 'ascending' : 'descending') : null }, [h('button', { type: 'button', class: 'dash-sort', 'aria-pressed': String(on), text: c[1] + (on ? (state.tdir > 0 ? ' ↑' : ' ↓') : ''), onclick: function () { if (on) state.tdir = -state.tdir; else { state.tsort = c[0]; state.tdir = c[2] ? -1 : 1; } drawTable(); } })]);
+      return h('th', { scope: 'col', class: c[2] && ['relevance', 'trend'].indexOf(c[0]) < 0 ? 'num' : null, 'aria-sort': on ? (state.tdir > 0 ? 'ascending' : 'descending') : null }, [h('button', { type: 'button', class: 'dash-sort', 'aria-pressed': String(on), text: c[1] + (on ? (state.tdir > 0 ? ' ↑' : ' ↓') : ''), onclick: function () { if (on) state.tdir = -state.tdir; else { state.tsort = c[0]; state.tdir = c[2] || c[0] === 'signal' ? -1 : 1; } drawTable(); } })]);
     }))]));
     t.appendChild(h('tbody', null, rows.map(function (c) {
-      return h('tr', null, [h('th', { scope: 'row' }, [c.slug === 'us' ? c.name : h('a', { href: '/companies/' + c.slug, text: c.name })]), h('td', { text: c.slug === 'us' ? 'Us' : ROLE[c.role] }), h('td', { class: 'num', text: usd(c.p.usd) }), h('td', { class: 'num', title: c.p.growth_label || '', text: pct(c.p.growth) }), h('td', { class: 'num', title: c.p.margin_label || '', text: pctPlain(c.p.margin) }), h('td', { text: POSTURE[c.p.posture] || '' }), h('td', { text: SIGNAL[c.p.signal] || '' }), h('td', { text: c.p.relevance ? c.p.relevance + ' of 5' : '' })]);
+      var isUs = c.slug === 'us';
+      return h('tr', { class: isUs ? 'is-us' : isKey(c) ? 'is-key' : null }, [h('th', { scope: 'row' }, [isUs ? c.name : h('a', { href: '/companies/' + c.slug, text: c.name }), !isUs && isKey(c) ? h('span', { class: 'ky', text: 'Key' }) : null]), h('td', { text: isUs ? 'Us' : c.role === 'both' ? 'Both' : ROLE[c.role] }), h('td', { class: 'num', text: usd(c.p.usd) }),
+        h('td', { class: 'num', title: c.p.growth_label || '' }, [c.p.growth == null ? 'n/a' : chg(c.p.growth, '%', 1)]), h('td', { class: 'num', title: c.p.margin_label || '', text: pctPlain(c.p.margin) }),
+        h('td', null, [trendCell(c)]), h('td', null, [postureTag(c.p.posture)]), h('td', null, [h('span', { class: 'fu' }, [sigTag(c.p.signal), relDots(c.p.relevance)])])]);
     })));
     tblCard.appendChild(h('div', { class: 'dash-scroll', tabindex: '0', role: 'region', 'aria-label': 'Profiled companies' }, [t]));
+    tblCard.appendChild(h('p', { class: 'rd-faint dash-note', text: 'Growth and margin: the latest full year or the latest period reported. For us: the signal and the relevance to us, 1 to 5. Latest quarter: revenue for the last quarters in the company\'s own currency, and the change on the same quarter a year before.' }));
   }
   function drawFoot() {
     var a = D.asOf || {};
@@ -784,7 +836,7 @@
     var c = pick(state.sel);
     if (state.role) state.mx = state.role;
     if (state.sel !== 'us' && (!c || (c.role !== 'us' && !roleOk(c.role)))) state.sel = 'us';
-    drawKpis(); drawAct(); drawSwot(); drawDrill(); drawTrends(); drawTimeline(); drawMatrix(); drawPanel(); drawHeatmap(); drawTable(); drawFoot();
+    drawKpis(); drawAct(); drawSwot(); drawDrill(); drawTrends(); drawTimeline(); drawMatrix(); drawPanel(); drawHeatmap(); drawKey(); drawTable(); drawFoot();
   }
   var q0 = new URLSearchParams(location.search);
   if (['customer', 'competitor'].indexOf(q0.get('role')) >= 0) state.role = q0.get('role');
