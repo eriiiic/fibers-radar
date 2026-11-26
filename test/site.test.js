@@ -181,7 +181,7 @@ test('seed: applied once, in one transaction, and the pages then show the editio
 test('companies: the list is seeded once, shown per business unit, and editable in the admin', async () => {
   const { forgetCompanies } = await import('../worker/companies/db.js');
   const co = (await import('../worker/companies/seed.json', { with: { type: 'json' } })).default;
-  forgetSeed(); forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
+  forgetSeed(); forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
   const env = mkEnv();
   const get = (p, h = {}) => worker.fetch(new Request(B + p, { headers: h }), env, ctx);
   const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { ...auth, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
@@ -246,13 +246,13 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   await post('/admin/companies/delete', { id: String(c.id) });
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_reports WHERE company_id = ?`).bind(c.id).first()).c, 0);
   // A second start does not load the list again.
-  forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
+  forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
   await get('/companies');
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c, n);
 });
 
 test('seed: company reports become evidence on the trends, with no orphan link', async () => {
-  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy();
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
   const env = mkEnv();
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
   const one = (sql) => env.DB.prepare(sql).first();
@@ -281,7 +281,8 @@ test('companies dashboard: profiles, moves and insights are seeded once, drawn f
   const cf = (await import('../worker/companies/customer-figures.json', { with: { type: 'json' } })).default;
   const ci = (await import('../worker/companies/competitor-intel.json', { with: { type: 'json' } })).default;
   const both = ci.profiles.filter((p) => cf.profiles.some((q) => q.slug === p.slug)).length; // customers that also compete keep one profile
-  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length + cf.profiles.length + ci.profiles.length - both);
+  const rs = (await import('../worker/companies/results-1.json', { with: { type: 'json' } })).default;
+  assert.equal(d.companies.filter((c) => c.p).length, st.profiles.length + cf.profiles.length + ci.profiles.length - both + Object.keys(rs.profiles).length);
   const nb = d.companies.find((c) => c.slug === 'nbond-nonwovens');
   assert.ok(nb.p.headline && nb.p.margin != null, 'a customer that competes gets the competitor reading over its figures');
   assert.ok(d.companies.find((c) => c.slug === 'kimberly-clark').p.margin != null, 'missing margins are filled');
@@ -536,7 +537,7 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
 });
 
 test('open: no page asks for a password, not even the admin; admin forms must still come from the site', async () => {
-  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
   const env = mkEnv({ ADMIN_PASSWORD: '' });
   const anon = (p, h = {}) => worker.fetch(new Request(B + p, { headers: { 'x-test-anon': '1', ...h } }), env, ctx);
   for (const p of ['/radar', '/companies', '/companies?bu=automotive', '/robots.txt', '/admin/radar', '/admin/companies', '/admin/status.json']) {
@@ -571,4 +572,37 @@ test('compare: Indorama Ventures beside chosen competitors, a column each, with 
   const five = await (await get('/companies/compare?c=kordsa,toray,alpek,hyosung-tnc,hyosung-advanced-materials')).text();
   assert.equal((five.match(/class="cmp-col/g) ?? []).length, 5, 'at most four beside us');
   forgetCompanies(); forgetStrategy();
+});
+
+test('results: the analyst-style quarterly block on a company page, its trends on the radar, and its editor', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const get = (p) => worker.fetch(new Request(B + p), env, ctx);
+  const rs = (await import('../worker/companies/results-1.json', { with: { type: 'json' } })).default;
+  const html = await (await get('/companies/toray')).text();
+  assert.match(html, /class="rs" aria-labelledby="rs-h"/);
+  assert.match(html, /Q3 revenue up 12\.9% year on year in yen/);
+  assert.match(html, /<svg viewBox="0 0 360 200" class="rs-svg" role="img" aria-label="Revenue by segment">/);
+  assert.match(html, />\+6\.4%<\/text>/, 'the year-on-year bracket');
+  assert.match(html, /\(\+12\.9% in JPY\)/);
+  assert.match(html, /<h3 class="rs-tab">On the radar<\/h3>/);
+  assert.match(html, /href="\/radar\/feedstock-cost-swings"/);
+  assert.match(html, /<h3 class="rs-tab">Evidence<\/h3>/);
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length);
+  const nl = await env.DB.prepare(`SELECT listed, ticker FROM co_companies WHERE slug = 'nan-liu-enterprises'`).first();
+  assert.deepEqual([nl.listed, nl.ticker], [1, 'TWSE:6504']);
+  // A missing plant split stays empty: the bar is drawn from its total, never guessed.
+  assert.match(await (await get('/companies/nan-liu-enterprises')).text(), /The Q3 2026 split by plant is not published yet/);
+  // The trend page shows the quarter as evidence.
+  const tr = await (await get('/radar/hygiene-brands-squeeze-suppliers')).text();
+  assert.match(tr, /Quarterly results Q3 2026/);
+  // The editor: save a new period as JSON, then delete it.
+  const id = (await env.DB.prepare(`SELECT id FROM co_companies WHERE slug = 'huvis'`).first()).id;
+  const post = (p, body) => worker.fetch(new Request(B + p, { method: 'POST', headers: { origin: B, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }), env, ctx);
+  assert.equal((await post('/admin/companies/results/save', { company: id, json: '{not json' })).status, 303);
+  await post('/admin/companies/results/save', { company: id, json: JSON.stringify({ period: 'Q4 2026', headline: 'Test quarter.', charts: [{ type: 'bars', title: 'Revenue', unit: 'USD m', periods: ['Q4 2025', 'Q4 2026'], series: [{ name: 'Revenue', values: [1, 2] }] }] }) });
+  assert.match(await (await get('/companies/huvis')).text(), /Test quarter\.[\s\S]*<details class="rs rs--past">/, 'the newest period opens, older ones fold');
+  await post('/admin/companies/results/delete', { company: id, period: 'Q4 2026' });
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results WHERE company_id = ?`).bind(id).first()).c, 1);
 });

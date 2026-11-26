@@ -1,0 +1,1750 @@
+{
+ "note": "Quarterly results in the layout of the Indorama Ventures analyst team's deck of 26 Nov 2026 (Nonwoven fibres and nonwovens, Q3 2026). Figures transcribed from that deck; sources are the public filings behind them.",
+ "results": [
+  {
+   "slug": "schouw-and-co",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "title": "Fibertex Nonwovens and Fibertex Personal Care, Q3 2026",
+   "headline": "Fibertex Nonwovens turned volume growth into a sharp profit increase, while Personal Care's price-driven revenue growth did not lift earnings as volumes fell.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Fibertex Nonwovens revenue",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        84,
+        91,
+        87,
+        85,
+        99,
+        107,
+        103
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+17.9%",
+      "local": "+22% in DKK"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Fibertex Personal Care revenue",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        65,
+        67,
+        66,
+        67,
+        62,
+        73,
+        77
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+16.7%",
+      "local": "+21% in DKK"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Fibertex Nonwovens",
+       "values": [
+        7.4,
+        9.8,
+        9.4,
+        9.5,
+        10.0,
+        12.0,
+        13.0
+       ]
+      },
+      {
+       "name": "Fibertex Personal Care",
+       "values": [
+        11.0,
+        11.3,
+        12.9,
+        11.9,
+        11.6,
+        12.4,
+        10.5
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Working capital days and turns",
+     "cols": [
+      "",
+      "Q3 2025",
+      "Q3 2026"
+     ],
+     "rows": [
+      [
+       "Fibertex Nonwovens: days",
+       "92",
+       "89"
+      ],
+      [
+       "Fibertex Nonwovens: turns",
+       "4.0x",
+       "4.1x"
+      ],
+      [
+       "Fibertex Personal Care: days",
+       "75",
+       "83"
+      ],
+      [
+       "Fibertex Personal Care: turns",
+       "4.9x",
+       "4.4x"
+      ]
+     ],
+     "note": "Working capital days = segment working capital / (quarterly revenue x 4) x 365. Inventory is not disclosed by segment."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Fibertex Nonwovens: volume-led growth",
+     "text": "Sales volume +5%, revenue +18% in USD (+22% in DKK) and EBITDA +69% in DKK. Its markets are hygiene, automotive, construction and filtration."
+    },
+    {
+     "lead": "Drivers",
+     "text": "Wipes, US and European hygiene, automotive, construction, filtration and MedTech, with stronger US profitability."
+    },
+    {
+     "lead": "Margin",
+     "text": "EBITDA margin up 3.6 points to 13.0%, on higher activity and operational improvements."
+    },
+    {
+     "lead": "Fibertex Personal Care: price up, volume down",
+     "text": "Revenue +17% in USD (+21% in DKK), EBITDA -2% in DKK. Its markets are baby diapers, feminine care and adult incontinence."
+    },
+    {
+     "lead": "Drivers",
+     "text": "Higher raw material prices passed through to selling prices. Denmark and the German and US printing businesses held earnings; volumes in Denmark and Malaysia were slightly below expectations."
+    },
+    {
+     "lead": "Margin",
+     "text": "EBITDA margin down 2.4 points to 10.5%: pass-through inflated revenue but not earnings."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Fibertex Nonwovens",
+     "text": "Growth led by the US and the ramp-up of new capacity; the Czech spunlace line is due late 2026. Guidance raised: revenue DKK 2.6-2.7bn (from 2.5-2.7bn), EBITDA DKK 280-300m (from 230-260m). Risks: European demand, high raw material prices."
+    },
+    {
+     "lead": "Fibertex Personal Care",
+     "text": "Stable European demand, volume expectations unchanged. EBITDA guidance raised to DKK 170-190m (from 160-180m); revenue unchanged at DKK 1.7-1.9bn. Risks: Asian spunbond overcapacity and pricing pressure, raw material volatility."
+    },
+    {
+     "lead": "Read-across",
+     "text": "Both businesses raised EBITDA guidance: the staple-fibre side on real activity, the spunmelt side on price with lower volume."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Schouw & Co interim report, third quarter of 2026",
+     "url": "https://via.ritzau.dk/files/90446/15273417/601657/en"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "Personal Care names Asian spunbond overcapacity and pricing pressure as its main risk."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw material increases were passed into prices, lifting revenue but not earnings."
+    },
+    {
+     "slug": "plastic-free-wipes-rules-spread",
+     "stance": "supports",
+     "why": "Wipes lead Fibertex Nonwovens' growth, and its new Czech spunlace line serves them."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "toray",
+   "period": "Q3 2026",
+   "published": "2026-11-10",
+   "title": "Toray Industries, July to September 2026",
+   "headline": "Q3 revenue up 12.9% year on year in yen. Fibers and Textiles drive a sequential rebound, margins expand and full-year guidance is raised.",
+   "note": "Toray's fiscal year ends in March. Q3 2026 here is the second quarter of the year to March 2027 (July to September 2026). Fibers and Textiles includes fibres, nonwovens, airbag, ultra-microfibre and the integrated business from fibre to garments.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue by segment",
+     "unit": "USD m",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Fibers and Textiles",
+       "values": [
+        1664,
+        1784,
+        1921,
+        1551,
+        1599,
+        1844
+       ]
+      },
+      {
+       "name": "Performance Chemicals",
+       "values": [
+        1526,
+        1508,
+        1439,
+        1422,
+        1545,
+        1594
+       ]
+      },
+      {
+       "name": "Carbon Fiber composites",
+       "values": [
+        464,
+        463,
+        494,
+        550,
+        552,
+        594
+       ]
+      },
+      {
+       "name": "Water Treatment and Healthcare",
+       "values": [
+        248,
+        278,
+        278,
+        289,
+        251,
+        251
+       ]
+      },
+      {
+       "name": "Others",
+       "values": [
+        230,
+        280,
+        243,
+        381,
+        231,
+        306
+       ]
+      }
+     ],
+     "totals": [
+      4133,
+      4313,
+      4374,
+      4193,
+      4177,
+      4590
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+6.4%",
+      "local": "+12.9% in JPY"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Operating profit margin",
+     "unit": "%",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Fibers and Textiles",
+       "values": [
+        6.3,
+        7.5,
+        6.6,
+        5.4,
+        6.9,
+        7.7
+       ]
+      },
+      {
+       "name": "Consolidated",
+       "values": [
+        4.9,
+        6.1,
+        5.4,
+        5.5,
+        7.1,
+        7.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       98,
+       101,
+       100,
+       95,
+       99,
+       97
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.7,
+        3.6,
+        3.7,
+        3.8,
+        3.7,
+        3.8
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 4,590m (JPY 720.7bn), +12.9% in yen",
+     "text": "The highest of the last six quarters. All main segments grew: Fibers and Textiles USD 1,844m (JPY 289.6bn, +9.6%), Performance Chemicals USD 1,594m (JPY 250.3bn, +12.2%), Carbon Fiber USD 594m (JPY 93.4bn, +36.2%)."
+    },
+    {
+     "lead": "Core operating profit USD 324m (JPY 50.9bn), +31%",
+     "text": "Margin up from 6.1% to 7.1%, helped by a better gross margin (20.6%, +0.3 points) and lower selling and admin costs as a share of sales (13.6% vs 14.5%)."
+    },
+    {
+     "lead": "Segment margins",
+     "text": "Fibers and Textiles 7.7% (7.5% a year ago); Performance Chemicals 7.5% (6.8%), profit +24%; Carbon Fiber 9.2% (7.0%), profit +78%."
+    },
+    {
+     "lead": "Net profit USD 241m (JPY 37.9bn), +91%",
+     "text": "Includes a one-off USD 100m (JPY 15.7bn) gain from losing control of subsidiaries, partly offset by a USD 59m (JPY 9.2bn) impairment."
+    },
+    {
+     "lead": "Inventory 97 days, 3.8 turns",
+     "text": "Better than 99 days last quarter, but still in the 95 to 100 day range."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Guidance raised on 10 November",
+     "text": "Revenue JPY 2,850bn (from 2,830bn), up 10% on last year; core operating profit JPY 180bn (from 160bn), up 27%; net profit JPY 110bn (from 90bn), up 38%."
+    },
+    {
+     "lead": "Analyst model",
+     "text": "Core operating profit JPY 182.9bn (USD 1.16bn) and net profit JPY 115bn (USD 734m), slightly above guidance."
+    }
+   ],
+   "guidance": {
+    "title": "Full-year guidance (dollars at JPY 157)",
+    "cols": [
+     "",
+     "Old",
+     "New",
+     "Change vs last year (yen)"
+    ],
+    "rows": [
+     [
+      "Revenue",
+      "USD 18.0bn (JPY 2,830bn)",
+      "USD 18.2bn (JPY 2,850bn)",
+      "+10%"
+     ],
+     [
+      "Core operating profit",
+      "USD 1.02bn (JPY 160bn)",
+      "USD 1.15bn (JPY 180bn)",
+      "+27%"
+     ],
+     [
+      "Net profit",
+      "USD 573m (JPY 90bn)",
+      "USD 701m (JPY 110bn)",
+      "+38%"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Toray consolidated financial results, six months to 30 September 2026",
+     "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261110/20261109570079.pdf"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Toray passed the 2026 raw material rise into prices and widened its fibre margin."
+    },
+    {
+     "slug": "airbag-textiles-move-to-asia",
+     "stance": "supports",
+     "why": "Its airbag and industrial textiles grow from plants across Asia while Europe stays weak."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "nan-liu-enterprises",
+   "period": "Q3 2026",
+   "published": "2026-11-13",
+   "title": "Nan Liu Enterprise, Q3 2026",
+   "headline": "Revenue held steady, but a lower gross margin and higher selling expenses pushed operating income negative and net income into a loss.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue by plant",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Taiwan",
+       "values": [
+        20,
+        21,
+        18,
+        19,
+        17,
+        19,
+        null
+       ]
+      },
+      {
+       "name": "Pinghu (China)",
+       "values": [
+        25,
+        29,
+        29,
+        29,
+        28,
+        30,
+        null
+       ]
+      },
+      {
+       "name": "India",
+       "values": [
+        5,
+        5,
+        6,
+        6,
+        5,
+        6,
+        null
+       ]
+      }
+     ],
+     "totals": [
+      50,
+      56,
+      53,
+      54,
+      50,
+      55,
+      52
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-1.4%",
+      "local": "+3% in TWD"
+     },
+     "note": "The Q3 2026 split by plant is not published yet."
+    },
+    {
+     "type": "combo",
+     "title": "EBITDA and margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "EBITDA (USD m)",
+      "values": [
+       5.2,
+       6.1,
+       5.4,
+       6.2,
+       5.8,
+       4.7,
+       3.6
+      ]
+     },
+     "lines": [
+      {
+       "name": "EBITDA margin (%)",
+       "values": [
+        10.4,
+        11.0,
+        10.2,
+        11.4,
+        11.6,
+        8.6,
+        6.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Gross margin, operating costs and operating income",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Operating income (USD m)",
+      "values": [
+       1.1,
+       1.5,
+       1.3,
+       2.3,
+       2.1,
+       1.0,
+       -0.4
+      ]
+     },
+     "lines": [
+      {
+       "name": "Gross margin (%)",
+       "values": [
+        11.8,
+        11.8,
+        12.9,
+        14.3,
+        13.8,
+        13.1,
+        10.5
+       ]
+      },
+      {
+       "name": "Operating costs (% of revenue)",
+       "values": [
+        9.7,
+        9.1,
+        10.3,
+        10.0,
+        9.5,
+        11.2,
+        11.4
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       57,
+       58,
+       62,
+       64,
+       67,
+       68,
+       68
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.4,
+        6.3,
+        5.9,
+        5.7,
+        5.5,
+        5.3,
+        5.4
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 52m",
+     "text": "-1.4% year on year in USD but +3% in TWD (TWD 1,662m); -4% on the quarter."
+    },
+    {
+     "lead": "Gross margin 10.5%, the lowest in the period",
+     "text": "Down 2.3 points on the year and 2.5 on the quarter, as cost of sales reached 89.5% of revenue."
+    },
+    {
+     "lead": "Operating loss USD 0.4m",
+     "text": "Operating costs rose to 11.4% of revenue from 10.3% (TWD 189m vs 167m, +13%), driven by a 55% jump in selling expenses."
+    },
+    {
+     "lead": "EBITDA USD 3.6m, margin 6.9%",
+     "text": "Down from USD 5.4m and 10.2% a year earlier."
+    },
+    {
+     "lead": "Net loss USD 2.6m (EPS TWD -1.15)",
+     "text": "Non-operating items turned negative, and TWD 42m of tax was booked despite a pre-tax loss."
+    },
+    {
+     "lead": "Inventory 68 days",
+     "text": "Up from 58 in mid-2025; turns slowed to 5.4x from 6.3x."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Margin recovery is the question",
+     "text": "Higher volumes help, but the Q3 cost and selling-expense increases have no stated cause yet."
+    },
+    {
+     "lead": "Growth drivers named by management (December 2025 investor conference)",
+     "text": "India capacity expansion, and new Pinghu orders from a Korean medical customer and P&G Canada."
+    },
+    {
+     "lead": "Watch next",
+     "text": "November and December monthly revenue, the next investor conference (last year's was on 11 December), and plant-level revenue once published."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nan Liu Enterprise (TWSE 6504) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tpe/6504/financials/income-statement/?p=quarterly"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "A spunlace maker selling to hygiene brands saw its gross margin fall to its lowest in two years."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Cost of sales reached 89.5% of revenue as input costs rose faster than prices."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "kimberly-clark",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "title": "Kimberly-Clark, Q3 2026",
+   "headline": "Organic sales fell 1.4% on lower pricing and disruption in China, while adjusted operating profit held and the standalone 2026 outlook was reaffirmed after the Kenvue deal closed.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue by segment",
+     "unit": "USD m",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "North America",
+       "values": [
+        2730,
+        2714,
+        2641,
+        2651,
+        2698,
+        2738
+       ]
+      },
+      {
+       "name": "International Personal Care",
+       "values": [
+        1433,
+        1436,
+        1439,
+        1512,
+        1491,
+        1396
+       ]
+      }
+     ],
+     "totals": [
+      4163,
+      4150,
+      4080,
+      4163,
+      4189,
+      4134
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-0.4%"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "Adjusted operating profit and margin",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Adjusted operating profit (USD m)",
+      "values": [
+       713,
+       683,
+       629,
+       732,
+       757,
+       677
+      ]
+     },
+     "lines": [
+      {
+       "name": "Adjusted operating margin (%)",
+       "values": [
+        17.1,
+        16.5,
+        15.4,
+        17.6,
+        18.1,
+        16.4
+       ]
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "Organic sales growth",
+     "unit": "%",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Organic growth",
+       "values": [
+        3.8,
+        2.4,
+        2.0,
+        2.5,
+        -0.2,
+        -1.4
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       54,
+       53,
+       51,
+       51,
+       54,
+       55
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.7,
+        6.9,
+        7.1,
+        7.2,
+        6.8,
+        6.7
+       ]
+      }
+     ],
+     "note": "Inventory days = period-end inventory / last-12-months cost of goods x 365."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Sales",
+     "text": "Net sales USD 4.1bn, -0.4%. Organic sales -1.4%, mainly lower pricing (-1.1%); volume slightly down (-0.3%)."
+    },
+    {
+     "lead": "China",
+     "text": "A social media disruption cut about 270 basis points from company sales and about 530 from adjusted operating profit."
+    },
+    {
+     "lead": "North America",
+     "text": "Organic sales +0.4% with volume +2.0%, despite about 130 basis points lost to retailers reducing stock. Heavier promotions pulled price down 1.8%. Operating profit +2.7%."
+    },
+    {
+     "lead": "International Personal Care",
+     "text": "Organic sales -4.6%, including about 770 basis points from China. Operating profit -33% on China and higher input costs."
+    },
+    {
+     "lead": "Gross margin 35.5%, -130 basis points",
+     "text": "Lower pricing and higher input costs outweighed productivity savings."
+    },
+    {
+     "lead": "Operating profit",
+     "text": "Adjusted USD 677m, -0.9%. GAAP USD 516m, -17%, after USD 106m of Kenvue deal costs and USD 55m of restructuring."
+    },
+    {
+     "lead": "Earnings per share",
+     "text": "Adjusted EPS from continuing operations USD 1.70, +17% on lower interest and tax. GAAP EPS USD 5.37 includes a gain of about USD 1.4bn from closing the IFP joint venture with Suzano on 1 July."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Kenvue",
+     "text": "Acquisition completed on 2 November 2026. The outlook below is for Kimberly-Clark alone and does not yet include Kenvue."
+    },
+    {
+     "lead": "Organic sales about +0.7%",
+     "text": "Category growth of about 1.7%, less about one point from China."
+    },
+    {
+     "lead": "Reported sales",
+     "text": "Expected to lose about 50 basis points from the exit of US private-label diapers, offset by about 100 basis points of currency tailwind."
+    },
+    {
+     "lead": "Profit",
+     "text": "Adjusted operating profit up mid-single digits; adjusted EPS from continuing operations up high-single digits; adjusted EPS attributable to Kimberly-Clark down low-single digits at constant currency."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Kimberly-Clark third quarter 2026 results (SEC exhibit 99.1)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000055785/000162828026070514/kmbq32026ex-991.htm"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Price down 1.1% and gross margin down 130 basis points: a brand short of margin heading into 2027 tenders."
+    },
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports",
+     "why": "North American volume grew while international baby care fell; Depend and Poise sit in the growing part."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "unicharm",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "title": "Unicharm, Q3 2026",
+   "headline": "Q3 sales hit a record on price pass-through and pet care growth, but the adjusted EBITDA margin fell 3 points to 15% as raw material costs surged. China feminine care appears to have bottomed.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue by business",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Personal care",
+       "values": [
+        1251,
+        1351,
+        1277,
+        1300,
+        1203,
+        1266,
+        1233
+       ]
+      },
+      {
+       "name": "Pet care",
+       "values": [
+        250,
+        266,
+        254,
+        274,
+        250,
+        265,
+        286
+       ]
+      },
+      {
+       "name": "Other",
+       "values": [
+        23,
+        24,
+        23,
+        28,
+        22,
+        25,
+        24
+       ]
+      }
+     ],
+     "totals": [
+      1524,
+      1641,
+      1554,
+      1602,
+      1476,
+      1556,
+      1542
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-0.8%",
+      "local": "+5.3% in JPY"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Revenue by region",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Japan",
+       "values": [
+        539,
+        605,
+        523,
+        622,
+        495,
+        570,
+        512
+       ]
+      },
+      {
+       "name": "Asia",
+       "values": [
+        634,
+        678,
+        671,
+        623,
+        619,
+        619,
+        623
+       ]
+      },
+      {
+       "name": "Other regions",
+       "values": [
+        351,
+        359,
+        360,
+        357,
+        362,
+        368,
+        407
+       ]
+      }
+     ],
+     "totals": [
+      1524,
+      1641,
+      1554,
+      1602,
+      1476,
+      1556,
+      1542
+     ],
+     "note": "Other regions: mainly North America, Saudi Arabia, Brazil and the Netherlands."
+    },
+    {
+     "type": "combo",
+     "title": "Adjusted EBITDA and margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Adjusted EBITDA (USD m)",
+      "values": [
+       313,
+       270,
+       281,
+       146,
+       276,
+       272,
+       233
+      ]
+     },
+     "lines": [
+      {
+       "name": "Adjusted EBITDA margin (%)",
+       "values": [
+        21,
+        16,
+        18,
+        9,
+        19,
+        18,
+        15
+       ]
+      }
+     ],
+     "note": "Adjusted EBITDA = operating profit plus depreciation and amortisation, per Bloomberg."
+    },
+    {
+     "type": "table",
+     "title": "Growth in yen, Q3 2026 vs Q3 2025",
+     "cols": [
+      "",
+      "Q3 2025",
+      "Q3 2026",
+      "Takeaway"
+     ],
+     "rows": [
+      [
+       "Personal care",
+       "-2.6%",
+       "+2.4%",
+       "Back to growth, profit down: Japan's ~7% price rise cost mid-4% volume; competitors followed."
+      ],
+      [
+       "Pet care",
+       "+2.1%",
+       "+19.7%",
+       "Fastest-growing: North American pet food and Asia; core operating income -6% on upfront investment."
+      ],
+      [
+       "Other care",
+       "+2.8%",
+       "+9.0%",
+       "Small; profit fell (JPY 52m vs 189m)."
+      ],
+      [
+       "Japan",
+       "-7.7%",
+       "+3.7%",
+       "Price increases stick; volume down mid-single digits."
+      ],
+      [
+       "Asia",
+       "+1.1%",
+       "-1.5%",
+       "Weak China and stiff competition; new products since July build into Q4."
+      ],
+      [
+       "Rest of world",
+       "+4.9%",
+       "+19.9%",
+       "Fastest growth, led by North American pet food and Egypt."
+      ]
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Price pass-through sticks in Japan",
+     "text": "Competitors followed with their own increases."
+    },
+    {
+     "lead": "Growth engines",
+     "text": "Pet care and North America."
+    },
+    {
+     "lead": "China feminine care has bottomed",
+     "text": "Sell-out expected to turn positive in November and December; Q4 sell-in expected up about 40%."
+    },
+    {
+     "lead": "Margin",
+     "text": "Adjusted EBITDA USD 233m, margin 15%, down 3 points on the year as raw material costs surged."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 guidance unchanged",
+     "text": "Sales JPY 1,015bn and core operating income JPY 113bn; nine months reached 72% of sales and 79% of profit."
+    },
+    {
+     "lead": "2027",
+     "text": "Management targets high-single-digit sales growth and will offset costs by pricing new product launches higher."
+    },
+    {
+     "lead": "Priorities",
+     "text": "Wellness care in Japan, pet care in North America and Asia, and baby and feminine care across ASEAN."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Unicharm third-quarter report: analysts' view",
+     "url": "https://www.webull.com/news/15901681363108864"
+    },
+    {
+     "title": "Unicharm Q3 2026 results commentary (Japanese)",
+     "url": "https://kabu.tagu-blog.com/unicharm-8113-q3-2026-raw-materials-dividend-22/"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw material costs cut three points of margin despite a 7% price rise in Japan."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "A brand that lost margin and plans to price new launches higher will press its suppliers in 2027."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "magnera",
+   "period": "Q3 2026",
+   "published": "2026-11-18",
+   "title": "Magnera, July to September 2026",
+   "headline": "Adjusted EBITDA up 8% on Project CORE savings and merger synergies; guidance for the year to September 2027 points to further growth.",
+   "note": "Magnera's fiscal year ends in September: Q3 2026 here is the fourth quarter of its fiscal 2026. Q1 to Q4 2025 include the Glatfelter merger (closed November 2024), so growth from Q1 2026 reflects the underlying business.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue by segment",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Americas",
+       "values": [
+        473,
+        473,
+        467,
+        440,
+        437,
+        476,
+        483
+       ]
+      },
+      {
+       "name": "Rest of world",
+       "values": [
+        351,
+        366,
+        372,
+        352,
+        359,
+        381,
+        368
+       ]
+      }
+     ],
+     "totals": [
+      824,
+      839,
+      839,
+      792,
+      796,
+      857,
+      851
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+1.4%"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Adjusted EBITDA by segment",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Americas",
+       "values": [
+        64,
+        61,
+        60,
+        58,
+        58,
+        71,
+        65
+       ]
+      },
+      {
+       "name": "Rest of world",
+       "values": [
+        25,
+        30,
+        30,
+        35,
+        32,
+        28,
+        32
+       ]
+      }
+     ],
+     "totals": [
+      89,
+      91,
+      90,
+      93,
+      90,
+      99,
+      97
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "Adjusted EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Americas",
+       "values": [
+        13.5,
+        12.9,
+        12.8,
+        13.2,
+        13.3,
+        14.9,
+        13.5
+       ]
+      },
+      {
+       "name": "Rest of world",
+       "values": [
+        7.1,
+        8.2,
+        8.1,
+        9.9,
+        8.9,
+        7.3,
+        8.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       60,
+       59,
+       59,
+       63,
+       63
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        6.0,
+        6.2,
+        6.1,
+        5.8,
+        5.8
+       ]
+      }
+     ],
+     "note": "Calculated from last-12-months cost of goods and period-end inventory; not company-reported."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 851m, +1.4%",
+     "text": "The merger effect ended in Q4 2025, so growth now reflects the underlying business."
+    },
+    {
+     "lead": "Americas +3.4%",
+     "text": "Price turned positive (+4%) as higher raw material costs were passed through, plus about 1% from currency; volume -2% on softer healthcare demand."
+    },
+    {
+     "lead": "Rest of world -1.1%",
+     "text": "A 6.5% price increase was offset by a 6% volume decline in weak European markets and a small divestiture; organic growth roughly flat."
+    },
+    {
+     "lead": "Adjusted EBITDA USD 97m, +8% (11.4% margin)",
+     "text": "Better price-cost spread from Project CORE and synergies: Americas USD 65m (13.5%, +0.6 points), rest of world USD 32m (8.7%, +0.6 points)."
+    },
+    {
+     "lead": "Inventory 63 days",
+     "text": "Up 2.7 days on the year; turns 5.8x vs 6.0x. Inventory +5% to USD 499m with flat cost of goods."
+    },
+    {
+     "lead": "Fiscal 2026",
+     "text": "Sales USD 3.3bn (+3%), adjusted EBITDA USD 378m (+7%), free cash flow USD 115m, USD 122m of debt repaid."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Fiscal 2027 guidance",
+     "text": "Adjusted EBITDA USD 390-410m, about +6% at the midpoint vs USD 378m in fiscal 2026."
+    },
+    {
+     "lead": "Cash",
+     "text": "Operating cash flow USD 195-215m, net capital spending about USD 85m, free cash flow USD 110-130m (constant currency)."
+    },
+    {
+     "lead": "Priorities",
+     "text": "Profitable growth, more Project CORE productivity savings, and debt reduction."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Magnera reports fourth quarter and fiscal year results (SEC exhibit 99.1)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000041719/000114036126044950/ef20086010_ex99-1.htm"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "nonwovens-producers-consolidate",
+     "stance": "supports",
+     "why": "Profit grows from merger synergies and cost cuts while volume falls."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Resin cost was passed through: price +4% in the Americas and +6.5% elsewhere."
+    },
+    {
+     "slug": "european-cost-gap",
+     "stance": "supports",
+     "why": "Volume fell 6% outside the Americas on weak European markets."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via Bloomberg and FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  },
+  {
+   "slug": "huvis",
+   "period": "Q3 2026",
+   "published": "2026-11-13",
+   "title": "Huvis, Q3 2026",
+   "headline": "Higher pricing and stronger domestic sales lifted revenue, but cost pressure pushed Huvis to an operating loss of USD 6.4m.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        163,
+        166,
+        150,
+        149,
+        149,
+        154,
+        171
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+14.3%",
+      "local": "+10% in KRW"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Operating costs",
+     "unit": "USD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Operating costs",
+       "values": [
+        13,
+        13,
+        11,
+        2,
+        11,
+        12,
+        12
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+2.9%",
+      "local": "-1% in KRW"
+     },
+     "note": "Q4 2025 operating costs were unusually low (KRW 2.8bn, USD 2m)."
+    },
+    {
+     "type": "lines",
+     "title": "EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "EBITDA margin",
+       "values": [
+        5.0,
+        3.8,
+        3.3,
+        7.7,
+        2.6,
+        4.4,
+        -1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       62,
+       65,
+       69,
+       65,
+       62,
+       63,
+       63
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        5.9,
+        5.6,
+        5.3,
+        5.6,
+        5.9,
+        5.8,
+        5.8
+       ]
+      }
+     ],
+     "note": "Based on average inventory and annualised quarterly cost of goods."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 171m, +14.3% (+10% in KRW)",
+     "text": "The highest quarter in the last seven, on higher pricing and stronger domestic sales."
+    },
+    {
+     "lead": "Cost of sales grew faster than revenue",
+     "text": "+16% in KRW: gross margin fell to about 3% from about 8% a year ago."
+    },
+    {
+     "lead": "Operating costs flat",
+     "text": "USD 12m (+2.9%): not what hurt profit."
+    },
+    {
+     "lead": "EBITDA margin -1.0%",
+     "text": "Down from 3.3% in Q3 2025 and 4.4% in Q2 2026. Net income negative, against a Q3 2025 result that included a one-off gain."
+    },
+    {
+     "lead": "Inventory 63 days (5.8 turns)",
+     "text": "In line with Q2 2026 and better than the 69-day peak of Q3 2025."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Revenue",
+     "text": "Momentum should carry into Q4."
+    },
+    {
+     "lead": "Margin is the watch point",
+     "text": "Pricing still lags cost, so the next price round decides whether EBITDA turns positive."
+    },
+    {
+     "lead": "Moving to differentiated products against cheap Chinese supply",
+     "text": "October: ITMF award for Eco-Ever LM, a recycled low-melt fibre with about 56% lower CO2. November: agreement with HINEND to develop aerospace and defence materials."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Huvis (KRX 079980) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/krx/079980/financials/income-statement/?p=quarterly"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A Korean polyester staple and low-melt maker cannot price above cost against Chinese supply."
+    },
+    {
+     "slug": "recycled-claims-need-proof",
+     "stance": "supports",
+     "why": "Huvis competes with a recycled low-melt fibre sold on a measured CO2 cut."
+    }
+   ],
+   "basis": "Quarterly figures in USD from company filings (via FinancialFilings), compiled by the Indorama Ventures analyst team, 26 Nov 2026."
+  }
+ ],
+ "companies": [
+  {
+   "slug": "nan-liu-enterprises",
+   "listed": 1,
+   "ticker": "TWSE:6504",
+   "size": "Revenue about USD 211m over the four quarters to September 2026 (Taiwan, Pinghu in China, India)"
+  },
+  {
+   "slug": "huvis",
+   "size": "Revenue about USD 623m over the four quarters to September 2026"
+  }
+ ],
+ "profiles": {
+  "nan-liu-enterprises": {
+   "usd": 0.21,
+   "usd_label": "Revenue about USD 211m, four quarters to September 2026",
+   "growth": 3,
+   "growth_label": "Revenue in TWD, Q3 2026",
+   "margin": 6.9,
+   "margin_label": "EBITDA margin, Q3 2026",
+   "posture": "defend",
+   "relevance": 3,
+   "signal": "watch",
+   "headline": "Revenue steady but margin at a two-year low and a Q3 net loss; India capacity and new P&G Canada orders are its bets.",
+   "strengths": [
+    "Plants in Taiwan, China and India; new orders from P&G Canada and a Korean medical customer."
+   ],
+   "weaknesses": [
+    "Gross margin 10.5%, the lowest in two years; Q3 operating loss."
+   ],
+   "opportunities": [
+    "A spunlace maker adding India capacity: a possible fibre customer close to our Asian plants."
+   ],
+   "threats": [
+    "Selling at thin margins into the same hygiene brands we supply."
+   ]
+  },
+  "huvis": {
+   "usd": 0.62,
+   "usd_label": "Revenue about USD 623m, four quarters to September 2026",
+   "growth": 10,
+   "growth_label": "Revenue in KRW, Q3 2026",
+   "margin": -1.0,
+   "margin_label": "EBITDA margin, Q3 2026",
+   "posture": "pivot",
+   "relevance": 3,
+   "signal": "watch",
+   "headline": "Revenue up on price, but costs rose faster: EBITDA turned negative and Huvis is moving to recycled low-melt and defence materials.",
+   "strengths": [
+    "Price increases and domestic sales lifted revenue 10% in KRW."
+   ],
+   "weaknesses": [
+    "Gross margin about 3%; EBITDA margin -1.0% in Q3 2026."
+   ],
+   "opportunities": [
+    "A weak Korean competitor in staple and low-melt fibre."
+   ],
+   "threats": [
+    "Pushes recycled low-melt (Eco-Ever LM) into the same hygiene and bedding uses as ours."
+   ]
+  }
+ }
+}

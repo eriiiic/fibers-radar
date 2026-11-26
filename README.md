@@ -225,6 +225,13 @@ All of this is site code in `worker/companies/`.
   The direction is one of `up`, `flat`, `down` or `mixed`. The page works out whether each one is a tailwind or a
   headwind (more demand or higher prices help, more capacity hurts). Watch lines that start with a date (`Q2 2027`,
   `H1 2027`, `Mid-2027`, `Late 2027`, `September 2027`, `19 May 2027`, `Monthly`) go on an 18-month timeline.
+- **Quarterly results** (`results.js`, table `co_results`). The company page opens with the latest quarter in the
+  layout of the analyst team's decks: a one-line headline, charts of seven quarters (revenue by segment with the
+  year-on-year change, margins, inventory days and turns) drawn as inline SVG, the recap, the outlook and guidance, the
+  evidence (the filings and the stockanalysis.com pages the figures come from) and the radar trends the quarter bears
+  on. Older quarters fold away below. The same trends list the quarter as evidence on the trend pages. Each block is
+  JSON (format in `cleanResult` and in the research brief `fibers-seed/results/SCHEMA.md`): loaded from
+  `results-*.json`, editable in `/admin/companies/edit`. Missing values stay empty and are never estimated.
 - **Monthly refresh** (`refresh.js`, on a day set in the admin). Radar signals that name a listed company become key
   moves, worded by one AI call or by plain rules when no AI is available. High-impact moves can be sent back to the
   radar's reading queue, so the radar's own analyst judges them. The landscape never writes a radar signal itself.
@@ -273,6 +280,7 @@ Landscape (created in `companies/db.js`, `strategy.js` and `analysis.js`):
 | `co_insights` | Insights, across the business or per unit |
 | `co_strategy` | Single values, such as our own profile (`own`) |
 | `co_proposals` | Proposed changes, with status, `before` value and author |
+| `co_results` | Quarterly results block per company and period (JSON) |
 
 ---
 
@@ -291,6 +299,7 @@ in steps of 40 to 60 statements, so it fits the per-request query limits, and is
 | `co_seed_1` to `co_seed_4` | `companies/seed.json`, `customers-2.json`, `landscape-3.json` | Companies, reports, readings, updates |
 | `co_seed_2` and the strategy keys (`co_why_1`, `co_scores_2`, `co_profiles_3`, `co_intel_1`) | `companies/strategy.json`, `why-1.json`, `customer-figures.json`, `competitor-intel.json` | Profiles, scores, moves, insights, own profile |
 | `co_insights_2` | `companies/insights-2.json` | Rewritten insights, applied as an undoable proposal |
+| `co_results_1` | `companies/results-1.json` | Quarterly results from the analyst deck of 26 Nov 2026, plus the company facts and profiles they complete |
 | `co_outlook_1`, `co_outlook_2` | `companies/outlook-1.json`, `outlook-2.json` | The 18-month outlook per unit (version 2 only replaces version 1 text that was not edited) |
 
 `worker/seed/*.json` files are arrays of `{ "sql": "...", "params": [...] }`. Rows carry their own ids so that later
