@@ -301,6 +301,7 @@ in steps of 40 to 60 statements, so it fits the per-request query limits, and is
 | `co_insights_2` | `companies/insights-2.json` | Rewritten insights, applied as an undoable proposal |
 | `co_results_1` | `companies/results-1.json` | Quarterly results from the analyst deck of 26 Nov 2026, plus the company facts and profiles they complete |
 | `co_results_2` | `companies/results-2.json` | Q3 2026 results for 30 more listed peers and key accounts, from company releases and stockanalysis.com quarterly statements |
+| `co_results_3` | `companies/results-3.json` | Latest quarterly results for more listed customers and competitors , first batch |
 | `co_outlook_1`, `co_outlook_2` | `companies/outlook-1.json`, `outlook-2.json` | The 18-month outlook per unit (version 2 only replaces version 1 text that was not edited) |
 
 `worker/seed/*.json` files are arrays of `{ "sql": "...", "params": [...] }`. Rows carry their own ids so that later

@@ -590,8 +590,9 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   assert.match(html, /href="\/radar\/feedstock-cost-swings"/);
   assert.match(html, /<h3 class="rs-tab">Evidence<\/h3>/);
   const rs2 = (await import('../worker/companies/results-2.json', { with: { type: 'json' } })).default;
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length);
-  for (const r of rs2.results) {
+  const rs3 = (await import('../worker/companies/results-3.json', { with: { type: 'json' } })).default;
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length + rs3.results.length);
+  for (const r of [...rs2.results, ...rs3.results]) {
     const res = await get(`/companies/${r.slug}`);
     assert.equal(res.status, 200, r.slug);
     assert.match(await res.text(), /class="rs" aria-labelledby="rs-h"/, `${r.slug} shows its results`);
