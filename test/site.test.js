@@ -235,12 +235,12 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   const c = await env.DB.prepare(`SELECT * FROM co_companies WHERE slug = 'test-tyres-and-co'`).first();
   assert.equal(c.units, '["automotive"]');
   assert.equal((await get(`/admin/companies/edit?id=${c.id}`, auth)).status, 200);
-  r = await post('/admin/companies/report/save', { company: String(c.id), kind: 'annual', period: 'FY2025', figures: 'Revenue: EUR 1bn, +2% | reported\nVolume: 10m tyres', takeaways: 'Volumes flat.', supports: 'tyre-demand-moves-east' });
+  r = await post('/admin/companies/report/save', { company: String(c.id), kind: 'annual', period: 'FY2025', figures: 'Revenue: EUR 1bn, +2% | reported\nVolume: 10m tyres', takeaways: 'Volumes flat.', supports: 'airbag-textiles-move-to-asia' });
   assert.equal(r.status, 303);
   html = await (await get('/companies/test-tyres-and-co')).text();
   assert.match(html, /EUR 1bn, \+2%/);
   assert.match(html, /Volumes flat\./);
-  assert.match(await (await get('/radar/tyre-demand-moves-east')).text(), /Test Tyres &amp; Co/);
+  assert.match(await (await get('/radar/airbag-textiles-move-to-asia')).text(), /Test Tyres &amp; Co/);
   await post('/admin/companies/toggle', { id: String(c.id) });
   assert.equal((await get('/companies/test-tyres-and-co')).status, 404);
   await post('/admin/companies/delete', { id: String(c.id) });
@@ -589,7 +589,13 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   assert.match(html, /<h3 class="rs-tab">On the radar<\/h3>/);
   assert.match(html, /href="\/radar\/feedstock-cost-swings"/);
   assert.match(html, /<h3 class="rs-tab">Evidence<\/h3>/);
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length);
+  const rs2 = (await import('../worker/companies/results-2.json', { with: { type: 'json' } })).default;
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length);
+  for (const r of rs2.results) {
+    const res = await get(`/companies/${r.slug}`);
+    assert.equal(res.status, 200, r.slug);
+    assert.match(await res.text(), /class="rs" aria-labelledby="rs-h"/, `${r.slug} shows its results`);
+  }
   const nl = await env.DB.prepare(`SELECT listed, ticker FROM co_companies WHERE slug = 'nan-liu-enterprises'`).first();
   assert.deepEqual([nl.listed, nl.ticker], [1, 'TWSE:6504']);
   // A missing plant split stays empty: the bar is drawn from its total, never guessed.
