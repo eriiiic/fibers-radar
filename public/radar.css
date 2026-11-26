@@ -994,3 +994,11 @@ h1, h2, h3 { font-weight: 700; }
 .rs-basis { font-size: .78rem; color: color-mix(in srgb, var(--color-base-content) 65%, transparent); margin: .8rem 0 0; }
 .rs--past { margin: 0 0 1.4rem; }
 .rs--past summary { cursor: pointer; font-weight: 600; }
+
+/* Quarterly results status on the all-companies table: whole-pill tints, no stripes. */
+.co-res { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.co-res--full { background: color-mix(in srgb, var(--rs-up) 16%, transparent); color: var(--rs-up); }
+.co-res--part { background: color-mix(in srgb, var(--rs-4) 28%, transparent); color: var(--color-base-content, inherit); }
+.ws-all__key { margin: 0; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+.ws-all__key .co-res + .co-res, .ws-all__key .co-res:not(:first-child) { margin-left: .6rem; }
+.ws-table td:nth-child(7) { white-space: nowrap; }

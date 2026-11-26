@@ -90,6 +90,20 @@ export async function resultsFor(db, companyId) {
   return rows.map((r) => ({ ...parse(r.data), added_by: r.added_by })).filter((r) => r.period).sort((a, b) => order(b.period) - order(a.period) || String(b.published ?? '').localeCompare(String(a.published ?? '')));
 }
 
+/** A company's latest results count as complete when its own release (or a press report of it, or the analyst team's deck) was read and dated, not only the stockanalysis.com figures. */
+export const isComplete = (r) => Boolean(r?.published) && ((r.sources ?? []).some((x) => !/stockanalysis\.com/i.test(x.url ?? '')) || /analyst team/i.test(r.basis ?? '')) && (r.outlook ?? []).length > 0;
+
+/** The latest results period of each company, by company id, with whether it is complete. */
+export async function resultsStatus(db) {
+  const rows = (await db.prepare(`SELECT company_id, period, data FROM co_results`).all().catch(() => ({ results: [] }))).results;
+  const out = new Map();
+  for (const r of rows) {
+    const d = parse(r.data) ?? {}, cur = out.get(r.company_id);
+    if (!cur || order(r.period) > order(cur.period)) out.set(r.company_id, { period: r.period, complete: isComplete(d) });
+  }
+  return out;
+}
+
 /** The latest results that name a radar trend, in the shape of a report row (for the trend pages). */
 export async function resultsForTrend(db, slug) {
   const rows = (await db.prepare(`SELECT r.period, r.data, c.name AS company, c.slug AS company_slug, c.role FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.active = 1 AND r.data LIKE ? ORDER BY COALESCE(r.published, '') DESC LIMIT 12`).bind(`%"slug":"${slug}"%`).all()).results;
