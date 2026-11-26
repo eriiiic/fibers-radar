@@ -592,8 +592,9 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   const rs2 = (await import('../worker/companies/results-2.json', { with: { type: 'json' } })).default;
   const rs3 = (await import('../worker/companies/results-3.json', { with: { type: 'json' } })).default;
   const rs4 = (await import('../worker/companies/results-4.json', { with: { type: 'json' } })).default;
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length + rs3.results.length + rs4.results.length);
-  for (const r of [...rs2.results, ...rs3.results, ...rs4.results]) {
+  const rs5 = (await import('../worker/companies/results-5.json', { with: { type: 'json' } })).default;
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length + rs3.results.length + rs4.results.length + rs5.results.length);
+  for (const r of [...rs2.results, ...rs3.results, ...rs4.results, ...rs5.results]) {
     const res = await get(`/companies/${r.slug}`);
     assert.equal(res.status, 200, r.slug);
     assert.match(await res.text(), /class="rs" aria-labelledby="rs-h"/, `${r.slug} shows its results`);

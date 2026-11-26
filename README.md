@@ -303,6 +303,7 @@ in steps of 40 to 60 statements, so it fits the per-request query limits, and is
 | `co_results_2` | `companies/results-2.json` | Q3 2026 results for 30 more listed peers and key accounts, from company releases and stockanalysis.com quarterly statements |
 | `co_results_3` | `companies/results-3.json` | Latest quarterly results for more listed customers and competitors , first batch |
 | `co_results_4` | `companies/results-4.json` | The same, second batch (a seed listed with `replace` overwrites the same company and period, used to upgrade figures-only entries) |
+| `co_results_5` | `companies/results-5.json` | The same, third batch |
 | `co_outlook_1`, `co_outlook_2` | `companies/outlook-1.json`, `outlook-2.json` | The 18-month outlook per unit (version 2 only replaces version 1 text that was not edited) |
 
 `worker/seed/*.json` files are arrays of `{ "sql": "...", "params": [...] }`. Rows carry their own ids so that later
