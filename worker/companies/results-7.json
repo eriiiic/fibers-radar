@@ -1,0 +1,4652 @@
+{
+ "note": "Upgrades for 25 figures-only entries: release dates, company or press sources and management outlook. Loaded with replace, so the same company and period is overwritten.",
+ "results": [
+  {
+   "slug": "nokian-tyres",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "title": "Nokian Tyres, Q3 2026",
+   "headline": "Nokian Tyres lifted Q3 operating profit 73% on net sales up 4.4%, as pricing, product mix and efficiency gains in passenger car and heavy tyres raised the segments margin to 13.1%; guidance was raised.",
+   "note": "Figures in EUR m. Fiscal year is the calendar year. Quarterly charts from stockanalysis.com; business unit figures and guidance from the company's interim report of 27 October 2026. Nokian makes car, truck and heavy tyres and runs the Vianor tyre chain.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "EUR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        269.5,
+        343.7,
+        344.1,
+        416.3,
+        279.6,
+        379.9,
+        359.1
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+4.4%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        8.8,
+        21.9,
+        21.6,
+        25.9,
+        19.1,
+        26.1,
+        26.2
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        -5.1,
+        10.6,
+        12.7,
+        14.6,
+        1.9,
+        15.5,
+        17
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        -13.3,
+        4.3,
+        6.4,
+        8.3,
+        -6.4,
+        9.2,
+        10.5
+       ]
+      }
+     ],
+     "note": "Calculated from stockanalysis.com revenue, gross profit, EBITDA and operating income. The business is seasonal: the first quarter is the weakest."
+    },
+    {
+     "type": "table",
+     "title": "Q3 2026 by business unit",
+     "cols": [
+      "Business unit",
+      "Net sales Q3 2026",
+      "Net sales Q3 2025",
+      "Segment operating profit Q3 2026",
+      "Segment operating profit Q3 2025"
+     ],
+     "rows": [
+      [
+       "Passenger Car Tyres",
+       "EUR 247.1m",
+       "EUR 234.0m",
+       "EUR 50.8m (20.5%)",
+       "EUR 38.9m (16.6%)"
+      ],
+      [
+       "Heavy Tyres",
+       "EUR 56.7m",
+       "EUR 55.4m",
+       "EUR 8.7m (15.3%)",
+       "EUR 5.0m (9.0%)"
+      ],
+      [
+       "Vianor, own operations",
+       "EUR 77.2m",
+       "EUR 74.9m",
+       "EUR -6.8m (-8.8%)",
+       "EUR -6.4m (-9.0%)"
+      ]
+     ],
+     "note": "From the company's January to September 2026 interim report."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Net sales EUR 359.1m, +4.4%",
+     "text": "Up from EUR 344.1m a year earlier, or 2.9% in comparable currencies."
+    },
+    {
+     "lead": "Segments operating profit EUR 47.0m, +45%",
+     "text": "The segments operating margin rose to 13.1% from 9.4%; reported operating profit rose 73.5% to EUR 37.9m, a 10.5% margin."
+    },
+    {
+     "lead": "Passenger Car Tyres margin 20.5%",
+     "text": "Net sales rose to EUR 247.1m and segment operating profit to EUR 50.8m from EUR 38.9m; the CEO said this unit led the earnings improvement."
+    },
+    {
+     "lead": "Heavy Tyres margin 15.3%",
+     "text": "Net sales grew to EUR 56.7m and segment operating profit rose to EUR 8.7m from EUR 5.0m."
+    },
+    {
+     "lead": "Value over volume",
+     "text": "Management credits stronger pricing, product mix and efficiency gains, plus new Hakkapeliitta 01 and Snowproof 3P winter tyres launched in the quarter."
+    },
+    {
+     "lead": "EPS EUR 0.17",
+     "text": "Against EUR 0.04 a year earlier; year-to-date earnings per share turned positive for the first time since 2021."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Margin guidance raised",
+     "text": "For 2026, net sales are expected to grow compared to the previous year and the segments operating profit margin to be at the higher end of the 9-10% range, up from 8-10% given in July."
+    },
+    {
+     "lead": "Flat tyre markets",
+     "text": "Tyre demand in Nokian Tyres' markets is expected to remain flat in 2026, with trade, tariff and Middle East uncertainty adding volatility."
+    },
+    {
+     "lead": "Lower capital spending",
+     "text": "Capital expenditure will be lower this year because the multi-year investment phase is now complete."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nokian Tyres (HEL TYRES) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/hel/TYRES/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Nokian Tyres plc Interim Report January-September 2026: Strong profitability improvement continued in the third quarter (Inderes)",
+     "url": "https://www.inderes.fi/en/releases/nokian-tyres-plc-interim-report-january-september-2026-strong-profitability-improvement-continued-in-the-third-quarter"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "challenges",
+     "why": "A European tyre maker grew sales and margins in flat Western markets by focusing on premium winter and heavy tyres rather than volume."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "challenges",
+     "why": "Cost of sales fell 1.7% while revenue rose 4.4%, so Nokian saw input-cost relief rather than pressure in Q3."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 interim report, compiled by Claude, 26 Nov 2026.",
+   "guidance": {
+    "title": "2026 segments operating profit margin guidance",
+    "cols": [
+     "Given",
+     "Guidance"
+    ],
+    "rows": [
+     [
+      "17 July 2026",
+      "8-10% of net sales"
+     ],
+     [
+      "27 October 2026",
+      "At the higher end of the 9-10% range"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "yokohama-rubber",
+   "period": "Q3 2026",
+   "published": "2026-11-13",
+   "title": "Yokohama Rubber, Q3 2026",
+   "headline": "Yokohama Rubber set third-quarter records for revenue (JPY 327.5bn, +9.9%) and business profit (JPY 51.5bn) on strong replacement and off-highway tyre sales, and kept its record full-year forecast.",
+   "note": "Fiscal year is the calendar year, so Q3 2026 is July to September 2026. Figures in JPY. Quarterly charts from stockanalysis.com; nine-month figures and forecast from the company's results of 13 November 2026 as summarised by Quartr and TipRanks. Business profit is the company's own measure, before one-off items. Inventory is not charted: stockanalysis.com shows no Q3 2026 inventory.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        275.1,
+        304.1,
+        298,
+        357.8,
+        319.7,
+        335.6,
+        327.5
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+9.9%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        33.2,
+        35.1,
+        36.3,
+        39.4,
+        38.7,
+        38.6,
+        38.8
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        14.1,
+        17.3,
+        18.9,
+        23,
+        23.7,
+        31.3,
+        20.5
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        7.5,
+        11.2,
+        12.3,
+        18.1,
+        17.2,
+        24.9,
+        13.8
+       ]
+      }
+     ],
+     "note": "Q2 2026 operating profit includes a gain on the sale of an Israeli property, partly offset by a charge for closing the Salem, Virginia plant."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 revenue JPY 327.5bn, a quarterly record",
+     "text": "Up 9.9% from JPY 298.0bn a year earlier. Nine-month revenue rose 10.2% to JPY 966,866m."
+    },
+    {
+     "lead": "Q3 business profit JPY 51.5bn, a record",
+     "text": "Before purchase price amortisation it was JPY 55.1bn, up 30.6%, a 16.8% margin."
+    },
+    {
+     "lead": "Nine-month business profit +46.3%",
+     "text": "Business profit reached JPY 147,389m and the margin rose to 15.2% from 11.5%; operating profit rose 69.0% to JPY 154,917m."
+    },
+    {
+     "lead": "Q3 net profit JPY 23.4bn, -23.4%",
+     "text": "Profit attributable to owners fell despite operating profit up 22.9% to JPY 45.2bn; nine-month net profit still rose 45.2% to JPY 96,006m."
+    },
+    {
+     "lead": "Replacement and off-highway tyres led",
+     "text": "The company pointed to strong replacement tyre sales, off-highway tyre volumes and high-value products, plus better profitability in its MB industrial products business. North American replacement sales rose 8% in flat demand."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 forecast unchanged",
+     "text": "Revenue JPY 1,320,000m, business profit JPY 192,500m, operating profit JPY 199,500m and profit attributable to owners JPY 117,000m, with an annual dividend of JPY 223 per share."
+    },
+    {
+     "lead": "Segment forecasts",
+     "text": "Tires revenue JPY 790.0bn and business profit JPY 137.0bn; off-highway tyres JPY 413.0bn and JPY 41.9bn; MB JPY 107.0bn and JPY 12.5bn."
+    },
+    {
+     "lead": "Assumptions",
+     "text": "USD 1 = JPY 155, EUR 1 = JPY 175, TSR20 natural rubber at 247 cents and WTI crude at USD 91."
+    },
+    {
+     "lead": "Capacity coming",
+     "text": "The Hangzhou, China plant opened in March and is expected to make about seven million tyres in 2027; the Mexico plant is due to start production in Q1 2027."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yokohama Rubber (TYO 5101) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/5101/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Yokohama Rubber (TYO 5101) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/tyo/5101/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Quartr: The Yokohama Rubber Company (5101) Q3 2026 summary",
+     "url": "https://quartr.com/events/the-yokohama-rubber-company-limited-5101-q3-2026_FYNMmhQO"
+    },
+    {
+     "title": "TipRanks: Yokohama Rubber reports nine-month 2026 results",
+     "url": "https://www.tipranks.com/news/company-announcements/yokohama-rubber-reports-nine-month-2026-results"
+    },
+    {
+     "title": "Modern Tire Dealer: Yokohama reports record sales, North American momentum",
+     "url": "https://www.moderntiredealer.com/suppliers/news/55418864/yokohama-reports-record-sales"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "Yokohama is adding tyre capacity in Hangzhou, China, which opened ahead of schedule, and in Mexico from 2027."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "The forecast rests on stated natural rubber and crude oil assumptions (TSR20 at 247 cents, WTI at USD 91), showing how exposed tyre margins are to feedstock."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 results as summarised by Quartr and TipRanks, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "hyosung-tnc",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "Hyosung TNC, Q3 2026",
+   "headline": "Hyosung TNC nearly doubled Q3 operating profit to KRW 110.2bn on revenue up 6.1%, as spandex supply and demand kept recovering, though profit fell 42% from a strong second quarter.",
+   "note": "Group figures in KRW bn. Q1 2025 to Q2 2026 from stockanalysis.com; Q3 2026 revenue and operating profit from the company's results of 30 October 2026 as reported by Sat Economy, because stockanalysis.com had not yet added the quarter, so the Q3 2026 gross margin is not shown. The report gives no Q3 segment split. Hyosung TNC makes spandex, nylon and polyester yarn, plus trading and chemicals.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "KRW bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1953,
+        1889,
+        2010,
+        1843,
+        2094,
+        2416,
+        2133
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+6.1%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        8.6,
+        8.6,
+        7.3,
+        8.3,
+        8.7,
+        12.1,
+        null
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        4,
+        3.9,
+        2.8,
+        2.4,
+        4.1,
+        7.8,
+        5.2
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com figures to Q2 2026; the Q3 2026 operating margin is from the press report and gross profit was not given."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue KRW 2,133.1bn, +6.1%",
+     "text": "Up from KRW 2,009.8bn a year earlier but down from KRW 2,416.2bn in the second quarter."
+    },
+    {
+     "lead": "Operating profit KRW 110.2bn, +96.7%",
+     "text": "The operating margin rose to 5.2% from 2.8% a year earlier, but fell from 7.8% in Q2 2026, when operating profit was KRW 188.8bn."
+    },
+    {
+     "lead": "Net profit KRW 55.8bn",
+     "text": "Reported as up 256.6% year on year."
+    },
+    {
+     "lead": "Nine months: operating profit +86.3%",
+     "text": "Revenue for January to September rose 13.5% to KRW 6,643.5bn and operating profit to KRW 385.2bn."
+    },
+    {
+     "lead": "Spandex recovery drove margins",
+     "text": "The gain came mainly from better supply and demand for spandex in the core textile business, with margins rather than revenue doing most of the work."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No numeric guidance",
+     "text": "No forecast for Q4 2026 or 2027 was given in the report of the results."
+    },
+    {
+     "lead": "Spread decides earnings",
+     "text": "Results depend on keeping the gap between spandex selling prices and raw material costs stable; quarterly profit remains volatile despite the recovery."
+    },
+    {
+     "lead": "Higher-value fibres",
+     "text": "The company is pursuing more sales of higher-value fibres and stronger cost competitiveness."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hyosung TNC quarterly income statement (stockanalysis.com)",
+     "url": "https://stockanalysis.com/quote/krx/298020/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Sat Economy: Hyosung TNC Q3 operating profit up 97% as spandex profitability recovery continues",
+     "url": "https://sateconomy.co.kr/news/view/1065616402521281"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges",
+     "why": "Spandex margins recovered through 2026 for the largest non-Chinese producer, suggesting the earlier Chinese spandex glut has eased."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "The company says earnings hinge on the spread between spandex prices and raw material costs."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 results as reported by Sat Economy, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "nan-ya-plastics",
+   "period": "Q3 2026",
+   "published": "2026-10-12",
+   "title": "Nan Ya Plastics, Q3 2026",
+   "headline": "Nan Ya Plastics posted record Q3 net profit of TWD 38.8bn as AI-driven electronic materials reached 58% of revenue, while polyester shrank to 13.5% of sales on a thin 5.4% margin.",
+   "note": "Whole-group figures in TWD m. Q1 2025 to Q2 2026 from stockanalysis.com. Q3 2026 revenue and operating income, segment shares and margins, and the fourth-quarter outlook come from a summary of the company's Q3 2026 investor presentation filed on Taiwan's MOPS (2Slides); net profit, EPS and the report date (12 October 2026) from the Economic Daily News. Q3 2026 gross profit was not on the pages opened. Much of the net profit is equity income from Nanya Technology.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue, whole group",
+     "unit": "TWD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        65552,
+        65716,
+        64177,
+        64467,
+        68596,
+        83647,
+        95600
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+49.0%"
+     },
+     "note": "Q3 2026 is TWD 95.60bn as given in the investor presentation summary."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        7.1,
+        8.6,
+        8.3,
+        9.3,
+        11.9,
+        18.9,
+        null
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        0.1,
+        2,
+        1.6,
+        2.1,
+        5.5,
+        13.6,
+        19.2
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com to Q2 2026; Q3 2026 operating margin computed from operating income of TWD 18.31bn on revenue of TWD 95.60bn."
+    },
+    {
+     "type": "combo",
+     "title": "Operating income and net income",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Operating income (TWD m)",
+      "values": [
+       36,
+       1302,
+       1036,
+       1329,
+       3742,
+       11357,
+       18310
+      ]
+     },
+     "lines": [
+      {
+       "name": "Net income (TWD m)",
+       "values": [
+        453,
+        -4116,
+        3256,
+        4925,
+        14255,
+        26753,
+        38830
+       ]
+      }
+     ],
+     "note": "Net income includes large equity-method income from Nanya Technology (TWD 23.56bn in Q3 2026)."
+    },
+    {
+     "type": "table",
+     "title": "Q3 2026 by segment",
+     "cols": [
+      "Segment",
+      "Share of revenue",
+      "Operating margin"
+     ],
+     "rows": [
+      [
+       "Electronic materials",
+       "58.1%",
+       "30.9%"
+      ],
+      [
+       "Chemicals",
+       "16.2%",
+       "0.6%"
+      ],
+      [
+       "Polyester",
+       "13.5%",
+       "5.4%"
+      ],
+      [
+       "Plastics",
+       "10.4%",
+       "0.2%"
+      ]
+     ],
+     "note": "From the summary of the Q3 2026 investor presentation; figures unaudited."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue TWD 95.6bn, +49%",
+     "text": "Up from TWD 83.6bn in Q2 2026 and TWD 64.2bn a year earlier."
+    },
+    {
+     "lead": "Operating income TWD 18.3bn",
+     "text": "Up from TWD 11.4bn in Q2; electronic materials operating profit nearly doubled on the quarter, with a 30.9% margin."
+    },
+    {
+     "lead": "Net profit TWD 38.8bn, a quarterly record",
+     "text": "EPS TWD 4.90; nine-month EPS TWD 10.07. Non-operating income of TWD 28.91bn made up 61% of pre-tax profit, mostly from Nanya Technology."
+    },
+    {
+     "lead": "Electronic materials 58% of sales",
+     "text": "AI-driven demand for electronic materials and IC substrates now dominates the group, which was long known for plastics and polyester."
+    },
+    {
+     "lead": "Polyester 13.5% of revenue, 5.4% margin",
+     "text": "Polyester remains profitable but small, and chemicals (0.6%) and plastics (0.2%) barely broke even."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Q4 expected above Q3",
+     "text": "Management expects fourth-quarter consolidated revenue and overall results to exceed the third quarter; October revenue was the highest in nearly 55 months."
+    },
+    {
+     "lead": "Polyester under pressure",
+     "text": "High fibre feedstock prices and US holiday shutdowns weigh on polyester volumes, while polyester film benefits from AI server demand."
+    },
+    {
+     "lead": "Electronic materials",
+     "text": "Demand for electronic materials and substrates is strong, with prices and volumes both rising, and top-tier materials are moving into supply and qualification."
+    },
+    {
+     "lead": "Chemicals and plastics",
+     "text": "Chemicals end-demand has not clearly recovered and customers order short term; year-end public infrastructure and housing should support plastics."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nan Ya Plastics (TWSE:1303) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tpe/1303/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Economic Daily News: Nan Ya Q3 profit up 10.9 times",
+     "url": "https://money.udn.com/money/story/5607/9811261"
+    },
+    {
+     "title": "2Slides: Nan Ya Plastics Q3 2026 earnings presentation summary",
+     "url": "https://2slides.com/et/gallery/nan-ya-plastics-q3-2026-earnings-presentation"
+    },
+    {
+     "title": "Uanalyze: Formosa Plastics and Nan Ya expect Q4 above Q3",
+     "url": "https://uanalyze.com.tw/articles/7163358582"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Nan Ya names high fibre feedstock prices as a drag on polyester volumes into Q4."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 results as reported by the Economic Daily News and a summary of its investor presentation, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "century-enka",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "title": "Century Enka, Q3 2026",
+   "headline": "Century Enka grew July to September revenue 37% on 13% higher volumes, but crude-linked raw material, power and LNG costs cut the EBITDA margin to 5.9% from 15.3% in the June quarter.",
+   "note": "Fiscal year ends in March; Q3 2026 here is July to September 2026 (Q2 of fiscal 2027), and each fiscal quarter is mapped to the calendar quarter it covers. Consolidated figures in INR m (1 crore = 10 million). Q1 2025 to Q2 2026 from stockanalysis.com; Q3 2026 revenue, EBITDA and net profit from press reports of the results declared on 27 October 2026, as stockanalysis.com had not yet added the quarter. Century Enka makes nylon filament yarn and nylon tyre cord fabric.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "INR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        4440,
+        4015,
+        4087,
+        4117,
+        4835,
+        5543,
+        5582
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+36.6%"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "EBITDA and margin",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "EBITDA (INR m)",
+      "values": [
+       90,
+       198,
+       317,
+       409,
+       546,
+       851,
+       328
+      ]
+     },
+     "lines": [
+      {
+       "name": "EBITDA margin (%)",
+       "values": [
+        2,
+        4.9,
+        7.8,
+        9.9,
+        11.3,
+        15.3,
+        5.9
+       ]
+      }
+     ],
+     "note": "EBITDA as reported by stockanalysis.com to Q2 2026; Q3 2026 is the reported operating profit of INR 32.84 crore."
+    },
+    {
+     "type": "table",
+     "title": "July to September 2026 by product",
+     "cols": [
+      "Product",
+      "Sales",
+      "Change on a year earlier"
+     ],
+     "rows": [
+      [
+       "Filament yarn",
+       "INR 293 crore",
+       "+39%"
+      ],
+      [
+       "Tyre cord fabric",
+       "INR 251 crore",
+       "+37%"
+      ]
+     ],
+     "note": "From a report of the earnings call; the two lines do not add up to total revenue."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue INR 558 crore, +37%",
+     "text": "Revenue from operations was INR 558.23 crore against INR 408.7 crore a year earlier, on total volume of 20,162 tonnes, up 13%."
+    },
+    {
+     "lead": "EBITDA INR 33 crore, margin 5.9%",
+     "text": "Up 4% on the year but far below the June quarter, as raw material prices rose significantly quarter on quarter."
+    },
+    {
+     "lead": "Net profit INR 18.5 crore, -17%",
+     "text": "Profit after tax fell from INR 22.33 crore; the net margin was 3.3% against 5.5%."
+    },
+    {
+     "lead": "Costs squeezed the margin",
+     "text": "Management cited crude-linked raw materials, the end of cheaper opening inventory, higher grid power tariffs at Bharuch and elevated LNG prices."
+    },
+    {
+     "lead": "Imports weigh on both products",
+     "text": "Nylon tyre cord fabric demand stayed healthy but imports hit volumes; festive demand lifted filament yarn volumes, while cheap Chinese imports capped its margins."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Polyester tyre cord from Q4 FY27",
+     "text": "Commercial sales of polyester tyre cord fabric are expected to begin in January to March 2027, the fourth quarter of fiscal 2027."
+    },
+    {
+     "lead": "Power cost relief",
+     "text": "Expanded hybrid power capacity is expected to bring cost benefits from the same quarter."
+    },
+    {
+     "lead": "Risks flagged",
+     "text": "Management named geopolitics, crude prices, inflation, interest rates, the rupee and a weak monsoon as risks to demand and volumes; no numeric guidance was given."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Century Enka (NSE:CENTENKA) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/nse/CENTENKA/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Univest: Century Enka Q2 results FY27, PAT INR 18 crore",
+     "url": "https://univest.in/blogs/century-enka-q2-results-fy27-pat-18-crore"
+    },
+    {
+     "title": "Multibagg: Century Enka Q2 profit fell 17% as costs rose (earnings call)",
+     "url": "https://www.multibagg.ai/market-pulse/articles/century-enka-q2-margin-pressure-concall-cmvvyl38f00u52klz8ebrzvgq"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Crude-linked raw material, power and LNG costs cut the EBITDA margin from 15.3% to 5.9% in one quarter."
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "Competitively priced Chinese filament yarn imports constrained margins, and imports also hit tyre cord fabric volumes."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "An Indian nylon tyre cord maker is entering polyester tyre cord fabric from early 2027, adding competition for Indorama Ventures in Asia."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q2 FY27 results and earnings call, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "jk-tyre-and-industries",
+   "period": "Q3 2026",
+   "published": "2026-10-23",
+   "title": "JK Tyre & Industries, Q3 2026",
+   "headline": "Record revenue of INR 4,850 crore, up 20% on a 65% jump in domestic original-equipment sales, but high rubber, oil-based input and freight costs cut net profit to INR 60 crore.",
+   "note": "JK Tyre's fiscal year ends in March: Q3 2026 here is the second quarter of fiscal 2027 (July to September 2026), and each fiscal quarter is mapped to the calendar quarter it covers. Consolidated figures in INR; 1 crore = 10 million. Charts are from stockanalysis.com, whose Q3 2026 revenue (INR 48.4bn) is slightly below the INR 4,850 crore in the press report. The board approved the results on 23 October 2026.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "INR bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        37.6,
+        38.7,
+        40.1,
+        42.2,
+        42.2,
+        39.5,
+        48.4
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+20.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        33.4,
+        36.7,
+        39,
+        39.2,
+        35.3,
+        29.9,
+        29.7
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        9.4,
+        10.1,
+        13,
+        13.1,
+        12.4,
+        6,
+        6.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "EBITDA",
+     "unit": "INR bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "EBITDA",
+       "values": [
+        3.5,
+        3.9,
+        5.2,
+        5.5,
+        5.2,
+        2.4,
+        3.3
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-36.5%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Record revenue INR 4,850 crore, +20%",
+     "text": "The highest quarterly revenue in the company's history; stockanalysis.com shows a 23% jump on the June quarter."
+    },
+    {
+     "lead": "Domestic OE sales +65%",
+     "text": "Total domestic sales rose 32%, helped by vehicle demand after the GST 2.0 tax changes."
+    },
+    {
+     "lead": "Materials 70.3% of revenue",
+     "text": "Direct material expenses were INR 3,401 crore; natural rubber and crude-oil-based inputs stayed high and container freight was elevated by West Asian disruption."
+    },
+    {
+     "lead": "Net profit INR 60 crore",
+     "text": "Profit before tax was INR 94 crore. On stockanalysis.com figures the EBITDA margin was 6.9%, against 13.0% a year earlier."
+    },
+    {
+     "lead": "Mexico back to profit",
+     "text": "The Mexican subsidiary JK Tornel had revenue of INR 479 crore and EBITDA of INR 23 crore, which management called a turnaround."
+    },
+    {
+     "lead": "Raw materials +9% on the quarter",
+     "text": "Average raw material cost rose about 9% from the June quarter, after a 22% rise in that quarter; average selling price rose 7%. Consolidated EBITDA was INR 343 crore, a 7.1% margin, up from 6.8%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Optimistic on demand",
+     "text": "Chairman Raghupati Singhania called the performance broad-based across markets and product segments and said the company remains optimistic on demand, with healthy customer traction across segments."
+    },
+    {
+     "lead": "Capex about INR 500 crore",
+     "text": "About INR 500 crore of capital spending is planned for the rest of the fiscal year, after about INR 1,400 crore of projects recently completed."
+    },
+    {
+     "lead": "Cost pressure persists",
+     "text": "No numeric margin or volume guidance was given; management is relying on product mix, calibrated pricing and internal efficiencies to offset raw material and freight costs."
+    }
+   ],
+   "sources": [
+    {
+     "title": "JK Tyre & Industries (NSE:JKTYRE) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/nse/JKTYRE/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Autocar Professional: JK Tyre reports INR 60 crore profit on revenue of INR 4,850 crore in Q2 FY27",
+     "url": "https://www.autocarpro.in/news/jk-tyre-reports-rs-60-cr-profit-on-revenue-of-rs-4850-cr-in-q2-fy27-135424"
+    },
+    {
+     "title": "InvestyWise: JK Tyre Q2 FY27 record turnover of INR 4,850 crore, EBITDA up 28% (earnings call)",
+     "url": "https://www.investywise.com/jk-tyre-industries-ltd-q2-fy27-earnings-conference-call-transcript/"
+    },
+    {
+     "title": "Multibagg: JK Tyre Q2 FY27 results date",
+     "url": "https://www.multibagg.ai/market-pulse/articles/jk-tyre-q2-fy27-results-cmvkwhe70000k2ls0sv4l1bri"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Materials took 70.3% of revenue and the EBITDA margin roughly halved despite record sales."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "Domestic original-equipment sales rose 65% and total domestic sales 32% on Indian vehicle demand."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q2 FY27 results and earnings call, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "toyo-tire",
+   "period": "Q3 2026",
+   "published": "2026-11-16",
+   "title": "Toyo Tire, Q3 2026",
+   "headline": "Third-quarter operating income edged above last year as North American sales rose, but US tariffs and higher costs cut nine-month profit and the full-year forecast was lowered.",
+   "note": "Fiscal year is the calendar year. Chart figures in JPY from stockanalysis.com. Yen results and forecast figures come from Quartr's summary of the Q3 2026 results, dated 16 November 2026, the same day as the Modern Tire Dealer report; North American figures are from that report, which converts yen to US dollars. stockanalysis.com quarterly revenue for 2026 sums to more than the nine-month net sales, so the chart and the recap growth rates differ slightly.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        135.5,
+        147.9,
+        151.9,
+        159.6,
+        142.1,
+        153.2,
+        159.6
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+5.1%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        40.7,
+        40.4,
+        38.1,
+        38.8,
+        39,
+        36,
+        39.2
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        16.5,
+        17.4,
+        15.7,
+        15.8,
+        13.2,
+        11,
+        15.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Operating income",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Operating income",
+       "values": [
+        22.4,
+        25.8,
+        23.9,
+        25.3,
+        18.7,
+        16.9,
+        24.1
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+0.8%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month net sales JPY 443,772m, +1.9%",
+     "text": "Third-quarter net sales were JPY 159.6bn, up JPY 7.7bn on a year earlier, with the tyre segment up 2% over nine months."
+    },
+    {
+     "lead": "Nine-month operating income JPY 61,626m, -14.5%",
+     "text": "Net income attributable to owners fell 8.6% to JPY 48,504m. Tyre segment operating margin fell to 14.9% from 17.6%."
+    },
+    {
+     "lead": "Tariffs cost about USD 48m",
+     "text": "US tariffs cut nine-month operating income by about USD 47.8m, alongside higher production, freight, raw material and selling costs; a favourable yen partly offset them."
+    },
+    {
+     "lead": "Q3 operating income JPY 24.1bn, slightly up",
+     "text": "Up JPY 0.2bn on a year earlier, a 15.1% operating margin on stockanalysis.com figures."
+    },
+    {
+     "lead": "North America: sales up, volumes down",
+     "text": "North America made 71% of nine-month sales. Q3 sales rose 8.5% and Q3 operating income about 46%, although North American replacement unit volumes fell 3% in the quarter and 5% over nine months, with wide light-truck tyres strong."
+    },
+    {
+     "lead": "Europe replacement volumes down 7%",
+     "text": "European replacement tyre volumes fell 7% in Q3 2026, after falls of 52% in Q1 and 39% in Q2, against a weak prior-year base."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Full-year forecast cut",
+     "text": "Net sales JPY 610.0bn (from JPY 638.0bn) and operating income JPY 82.0bn (from JPY 90.0bn); ordinary income JPY 73.0bn and net income JPY 59.0bn. That implies Q4 operating income of JPY 20.4bn, down JPY 4.9bn on a year earlier."
+    },
+    {
+     "lead": "North America",
+     "text": "Sales forecast cut by about USD 137m to about USD 2.68bn, still up 4.8% in yen; operating income about USD 89.9m, down 21.1%. Replacement units are expected up 4% in Q4 and down 3% for the year."
+    },
+    {
+     "lead": "Q4 cost pressure",
+     "text": "Management expects raw material and freight cost pressure to continue in Q4, with sales-related factors improving. The Americas business was reorganised under a new headquarters from 1 October; the annual dividend forecast was raised to JPY 153 per share from JPY 135."
+    }
+   ],
+   "guidance": {
+    "title": "2026 forecast",
+    "cols": [
+     "Measure",
+     "Previous",
+     "November 2026"
+    ],
+    "rows": [
+     [
+      "Net sales",
+      "JPY 638.0bn",
+      "JPY 610.0bn"
+     ],
+     [
+      "Operating income",
+      "JPY 90.0bn",
+      "JPY 82.0bn"
+     ],
+     [
+      "Annual dividend",
+      "JPY 135",
+      "JPY 153"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "title": "Toyo Tire (TYO:5105) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/5105/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Modern Tire Dealer: Toyo's North American sales rise despite lower tire volumes",
+     "url": "https://www.moderntiredealer.com/suppliers/news/55419086/toyos-north-american-sales-rise-despite-lower-tire-volumes"
+    },
+    {
+     "title": "Tyrepress: Toyo's European replacement tyre sales decline eases in Q3 2026",
+     "url": "https://www.tyrepress.com/2026/11/254117/"
+    },
+    {
+     "title": "Quartr: Toyo Tire Corporation, Q3 2026 results summary",
+     "url": "https://quartr.com/companies/toyo-tire-corporation_20152"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports",
+     "why": "US tariffs took about USD 48m from Toyo's nine-month operating income, showing how trade barriers reshape tyre, and so tyre cord, supply chains."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Management expects raw material and freight costs to keep pressing on margins in Q4."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press summaries of the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "hengli-petrochemical",
+   "period": "Q3 2026",
+   "published": "2026-10-28",
+   "title": "Hengli Petrochemical, Q3 2026",
+   "headline": "Hengli's Q3 revenue was flat year on year but net profit rose 55%, as wider refining and PTA spreads lifted margins and nine-month profit doubled.",
+   "note": "Hengli publishes cumulative nine-month figures; Q3 2026 revenue and net profit are the single-quarter figures stated with its Q3 report. Q1 2025 to Q2 2026 are from stockanalysis.com (total revenue). Gross profit for Q3 2026 was not available on the pages opened. Figures in CNY m.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        57042,
+        46892,
+        53517,
+        43616,
+        49202,
+        49038,
+        52853
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-1.2%"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Net profit attributable to shareholders",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net profit",
+       "values": [
+        2051,
+        999,
+        1972,
+        2052,
+        3910,
+        3296,
+        3050
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+54.7%"
+     },
+     "note": "Q3 2026 company figure is CNY 3.05bn, up 54.64%."
+    },
+    {
+     "type": "lines",
+     "title": "Gross and net margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        10.6,
+        12,
+        17.9,
+        9,
+        14,
+        13.2,
+        null
+       ]
+      },
+      {
+       "name": "Net margin",
+       "values": [
+        3.6,
+        2.1,
+        3.7,
+        4.7,
+        7.9,
+        6.7,
+        5.8
+       ]
+      }
+     ],
+     "note": "Computed from the values shown. Q3 2026 gross margin not available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 revenue CNY 52.9bn, down 1.2%",
+     "text": "Nine-month revenue was CNY 151.1bn, down about 4%, with lower volumes partly offset by higher prices."
+    },
+    {
+     "lead": "Q3 net profit CNY 3.05bn, up 54.6%",
+     "text": "The quarter was slightly below Q1 and Q2 2026 but well above a year earlier."
+    },
+    {
+     "lead": "Nine-month net profit CNY 10.26bn, doubled",
+     "text": "Up 104.2%, with net profit after non-recurring items of CNY 7.90bn, up 88.7%."
+    },
+    {
+     "lead": "Margins roughly doubled",
+     "text": "Net margin rose to about 6.8% from about 3.2% for the period, and weighted return on equity to 14.45% from 7.79%."
+    },
+    {
+     "lead": "Lower leverage",
+     "text": "The debt-to-asset ratio fell to 71.88% from 76.41%."
+    },
+    {
+     "lead": "PTA: higher prices, lower volumes",
+     "text": "In the first half of 2026 average PTA prices rose 19.41% while PTA revenue fell 14.34%, implying sharply lower PTA sales volumes."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "From scale to capability",
+     "text": "Hengli says competition among China's large private refiners is shifting from capacity expansion to industrial-chain coordination, refined operations and new-materials value creation."
+    },
+    {
+     "lead": "Higher value from the same feedstock",
+     "text": "Management says the next phase of competition will test how well refiners turn the same feedstock into higher value-added products, more durable profits and better-quality cash flow."
+    },
+    {
+     "lead": "No numeric guidance",
+     "text": "The Q3 report gives no figures for the fourth quarter."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hengli Petrochemical (SHA:600346) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/600346/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "10jqka (Shanghai Securities News): Hengli Petrochemical nine-month 2026 results",
+     "url": "https://stock.10jqka.com.cn/20261028/c681207019.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "Higher PTA prices and spreads helped Hengli double its nine-month profit despite lower volumes."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Hengli's margins swing with refining and PTA spreads more than with volumes."
+    },
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "Hengli is steering from capacity growth toward new materials and higher value-added products along the chain."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "rongsheng-petrochemical",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "title": "Rongsheng Petrochemical, Q3 2026",
+   "headline": "Rongsheng's Q3 net profit rose tenfold to CNY 2.9bn as processing spreads recovered and overseas fuel markets were strong, even though revenue fell about 19%.",
+   "note": "Rongsheng publishes cumulative nine-month figures; Q3 2026 revenue is nine-month revenue (CNY 193,599m) minus Q1 and Q2 from stockanalysis.com. Q3 2026 net profit is the company's stated single-quarter figure. Q3 2026 gross profit was not on the pages opened. Figures in CNY m.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        74975,
+        73654,
+        79185,
+        80808,
+        60629,
+        68777,
+        64193
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-18.9%"
+     }
+    },
+    {
+     "type": "bars",
+     "title": "Net profit attributable to shareholders",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net profit",
+       "values": [
+        588,
+        14,
+        286,
+        -40,
+        2815,
+        2295,
+        2904
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+914.1%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        13.9,
+        12.4,
+        12.4,
+        10,
+        19.7,
+        11.3,
+        null
+       ]
+      }
+     ],
+     "note": "Gross profit / revenue from stockanalysis.com. Q3 2026 not available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 net profit CNY 2.90bn, up 914%",
+     "text": "Also up 26.5% on Q2, the best quarter in the seven shown."
+    },
+    {
+     "lead": "Nine-month net profit CNY 8.02bn, up 802%",
+     "text": "Nine-month revenue was CNY 193.6bn, and operating cash flow CNY 27.1bn, up 14.5%."
+    },
+    {
+     "lead": "Spreads recovered",
+     "text": "The company credits a better petrochemical cycle, strong overseas refined-product markets, flexible production and sales, and a clear recovery in processing spreads for its main products."
+    },
+    {
+     "lead": "Revenue down about 19%",
+     "text": "Q3 revenue of about CNY 64.2bn was below a year earlier, so the profit gain came from margin, not volume."
+    },
+    {
+     "lead": "Sweating existing assets",
+     "text": "Technical upgrades and process optimisation at the integrated complex aim to lift output and flexibility without new capacity; a CNY 1.7bn employee share plan was put in place."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Chain advantage growing",
+     "text": "Management says its full-industry-chain advantages are becoming more pronounced as crude prices trend higher, and describes a continuing positive development trend."
+    },
+    {
+     "lead": "Diversified crude buying",
+     "text": "A diversified crude procurement strategy is meant to balance cost and supply security."
+    },
+    {
+     "lead": "SABIC new-materials project",
+     "text": "Rongsheng is partnering with SABIC on a planned strategic investment in advanced new materials projects, which would bring in international technology and process know-how."
+    },
+    {
+     "lead": "No numeric guidance",
+     "text": "The Q3 report gives no figures for the fourth quarter."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Rongsheng Petrochemical (SHE:002493) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/002493/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "10jqka (Shanghai Securities News): Rongsheng Petrochemical nine-month 2026 results",
+     "url": "https://stock.10jqka.com.cn/20261027/c681155925.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Profit rose tenfold on recovering processing spreads while revenue fell."
+    },
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "One of China's largest PX and PTA producers says spreads on its main products recovered clearly in 2026."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 release, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "xiamen-yanjan-new-material",
+   "period": "Q3 2026",
+   "title": "Xiamen Yanjan New Material, Q3 2026",
+   "headline": "Yanjan lifted nine-month net profit about 40% on revenue up 4.6% and a wider gross margin, standing out among Chinese hygiene material makers, though a stronger yuan caused exchange losses in Q3.",
+   "note": "Figures in CNY m. Quarterly figures from stockanalysis.com; Chinese A-share companies report cumulative figures, and Q3 2026 equals the nine months less the half year (the three quarters add up to the reported nine-month revenue of CNY 1.355bn). Report details from the company's Q3 2026 report (announcement 2026-056) of 27 October 2026, as carried by Stockstar.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        436.3,
+        406.92,
+        451.89,
+        447.55,
+        475.85,
+        415.97,
+        463.2
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+2.5%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        14.2,
+        15.6,
+        19.5,
+        17.2,
+        19.5,
+        16.8,
+        19.2
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        10.3,
+        13.5,
+        13.7,
+        12.6,
+        16.8,
+        12.9,
+        15
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures."
+    },
+    {
+     "type": "bars",
+     "title": "Operating income",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Operating income",
+       "values": [
+        17.07,
+        24.44,
+        34.16,
+        24.71,
+        48.51,
+        21.77,
+        37.93
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+11.0%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue CNY 1,355m, +4.6%",
+     "text": "Yanjan makes nonwovens and perforated films for hygiene products; Q3 revenue was CNY 463.2m, up 2.5%."
+    },
+    {
+     "lead": "Nine-month net profit CNY 61.4m, +40.1%",
+     "text": "Profit attributable to shareholders was CNY 52.4m, up 79.8%; the company credits revenue growth."
+    },
+    {
+     "lead": "Gross margin up about 2 points",
+     "text": "Nine-month gross margin was about 18.6% against 16.5% a year earlier; Q3 gross margin was 19.2% against 19.5%."
+    },
+    {
+     "lead": "Exchange losses in Q3",
+     "text": "Q3 financial expenses rose 37.3%, mainly from exchange losses as the yuan appreciated, against exchange gains a year earlier; other income also fell as a prior-year compensation payment was not repeated."
+    },
+    {
+     "lead": "Against the trend",
+     "text": "Fastmarkets notes that spunlace peers Jinchun and Nbond saw profits fall sharply on new capacity and price competition, while Yanjan's supply to P&G, Kimberly-Clark, Hengan and Vinda protected margins."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Investigation impact expected to fade",
+     "text": "The company says the adverse effects of a joint investigation by four government ministries are expected to be gradually removed."
+    },
+    {
+     "lead": "Edge in differentiation",
+     "text": "Market sources quoted by Fastmarkets point to certifications, differentiated materials and long-term supply agreements as what sets Yanjan apart from the spunlace price war."
+    },
+    {
+     "lead": "No numeric guidance",
+     "text": "The Q3 report gives no figures for the fourth quarter."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Xiamen Yanjan New Material (SHE:300658) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/300658/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Fastmarkets: China hygiene earnings diverge as material producer profits fall",
+     "url": "https://www.fastmarkets.com/insights/china-hygiene-earnings-diverge-as-material-producer-profits-fall/"
+    },
+    {
+     "title": "Stockstar: Yanjan (300658) Q3 2026 report",
+     "url": "https://wap.stockstar.com/detail/SN2026102700036792"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "challenges",
+     "why": "Yanjan grew profits while commodity spunlace makers suffered, showing that qualified suppliers to global brands can escape the overcapacity squeeze."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "challenges",
+     "why": "Long-term supply to P&G, Kimberly-Clark, Hengan and Vinda raised Yanjan's earnings rather than squeezing them."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 report as carried by Stockstar, with Fastmarkets context, compiled by Claude, 26 Nov 2026.",
+   "published": "2026-10-27"
+  },
+  {
+   "slug": "anhui-jinchun-nonwoven",
+   "period": "Q3 2026",
+   "title": "Anhui Jinchun Nonwoven, Q3 2026",
+   "headline": "Jinchun grew Q3 revenue 38% on higher spunlace sales, but a thinner gross margin, lower fair value gains and higher costs led to a CNY 10m loss; a degradable spunlace line is starting up.",
+   "note": "Figures in CNY m. Quarterly figures from stockanalysis.com; Chinese A-share companies report cumulative figures, and Q3 2026 equals the nine months less the half year (the three quarters add up to the reported nine-month revenue of CNY 1.003bn). Q3 2025 net income included gains well above operating profit. The published date is that of the 10jqka report, which says the Q3 report was disclosed that day.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        254.05,
+        281.99,
+        258.99,
+        314.83,
+        299.25,
+        345.63,
+        357.94
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+38.2%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        7.5,
+        10.5,
+        13.6,
+        12.4,
+        12.4,
+        13.6,
+        9.2
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        -0.9,
+        4.1,
+        6.5,
+        6.5,
+        4.2,
+        7.2,
+        1.7
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        3.49,
+        12.34,
+        59.27,
+        12.84,
+        2.94,
+        28.54,
+        -10.09
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue CNY 1,003m, +26.1%",
+     "text": "Q3 revenue rose 38.2% to CNY 357.9m, driven by spunlace nonwovens, the main product."
+    },
+    {
+     "lead": "Nine-month net profit CNY 21.4m, -71.5%",
+     "text": "The fall came mainly from lower fair value gains; net profit after non-recurring items rose 75.5% to CNY 27.9m."
+    },
+    {
+     "lead": "Q3 net loss CNY 10.1m",
+     "text": "Against a CNY 59.3m profit a year earlier; the gross margin fell to 9.2% from 13.6% on the stockanalysis.com figures."
+    },
+    {
+     "lead": "Receivables up 129%",
+     "text": "Receivables rose to CNY 253.6m as the company gave longer credit terms to some customers, and prepayments for raw materials rose more than eightfold; nine-month operating cash flow was CNY -121.3m."
+    },
+    {
+     "lead": "Price war",
+     "text": "Market sources cited by Fastmarkets blame new spunlace capacity and intense price competition; peer Nbond's Q3 net profit also fell 52% on revenue up 34%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Degradable spunlace line starting",
+     "text": "A 12,000-tonne wet-process degradable spunlace nonwoven project finished construction at the end of September 2026 and entered commissioning, adding degradable capacity once running."
+    },
+    {
+     "lead": "Capacity overhang",
+     "text": "With new spunlace capacity still ramping in China, market sources point to continued price pressure."
+    },
+    {
+     "lead": "No numeric guidance",
+     "text": "The Q3 report gives no figures for the fourth quarter."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AnHui Jinchun Nonwoven (SHE:300877) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/300877/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Fastmarkets: China hygiene earnings diverge as material producer profits fall",
+     "url": "https://www.fastmarkets.com/insights/china-hygiene-earnings-diverge-as-material-producer-profits-fall/"
+    },
+    {
+     "title": "10jqka: Jinchun nine-month revenue up 26.14%, net profit down 71.52%",
+     "url": "https://stock.10jqka.com.cn/20261024/c681051512.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "New Chinese spunlace capacity and price competition cut Jinchun's gross margin to 9% even as its revenue rose 38%."
+    },
+    {
+     "slug": "plastic-free-wipes-rules-spread",
+     "stance": "supports",
+     "why": "Jinchun is adding 12,000 tonnes of degradable spunlace capacity, aimed at wipes that avoid plastic fibres."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q3 2026 report (10jqka, Fastmarkets), compiled by Claude, 26 Nov 2026.",
+   "published": "2026-10-24"
+  },
+  {
+   "slug": "chongqing-baiya-sanitary-products",
+   "period": "Q3 2026",
+   "title": "Chongqing Baiya Sanitary Products, Q3 2026",
+   "headline": "Baiya swung to a CNY 42m third-quarter loss as revenue fell 4.6%, blaming channel destocking in its core provinces and heavy upfront spending to enter new markets outside south-west China.",
+   "note": "Figures in CNY m. Quarterly figures from stockanalysis.com; Chinese A-share companies report cumulative figures, and Q3 2026 equals the nine months less the half year (the three quarters add up to the reported nine-month revenue of CNY 2.689bn). The published date is that of the 10jqka report of the Q3 results; the exact disclosure date was not on the pages opened.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        995.44,
+        768.46,
+        858.79,
+        869.77,
+        1055,
+        815.15,
+        818.93
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-4.6%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross margin and selling, general and administrative cost ratio",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        53.3,
+        53,
+        55.6,
+        54.9,
+        58.5,
+        56.2,
+        52
+       ]
+      },
+      {
+       "name": "SG&A as % of revenue",
+       "values": [
+        36.4,
+        41.8,
+        45.2,
+        55.8,
+        40.5,
+        47.3,
+        52.2
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        15.2,
+        8.4,
+        7.8,
+        -5.5,
+        15.3,
+        4.9,
+        -3.1
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        130.61,
+        57.43,
+        56.53,
+        -36.59,
+        143.7,
+        35.28,
+        -41.82
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue CNY 2.69bn, +2.5%",
+     "text": "Attributable net profit fell 43.9% to CNY 137m."
+    },
+    {
+     "lead": "Q3 net loss CNY 41.8m",
+     "text": "Against a CNY 56.5m profit a year earlier, on revenue down 4.6% to CNY 819m."
+    },
+    {
+     "lead": "Channel destocking",
+     "text": "The company cites changing channel structures, tougher competition and channel inventory adjustments; Q3 offline revenue fell 5.1% to CNY 466m, while nine-month offline revenue rose 1.3% to CNY 1,646m."
+    },
+    {
+     "lead": "Outside the core provinces +33.7% in Q3",
+     "text": "Revenue outside its core provinces rose 29.3% over nine months; online revenue rose 6.3% to CNY 992m. Lower offline sales cut scale benefits while market-entry spending has not yet paid off."
+    },
+    {
+     "lead": "Gross margin 52.0%",
+     "text": "Down from 55.6% a year earlier, while SG&A rose to 52% of revenue, on the stockanalysis.com figures."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Channel restructuring",
+     "text": "Management plans to restructure channels, keep expanding into markets outside its home region, improve spending efficiency and coordinate online and offline channels to gradually improve results."
+    },
+    {
+     "lead": "Strategy unchanged",
+     "text": "The company says it is keeping its strategy and working to strengthen its brand and products."
+    },
+    {
+     "lead": "No numeric guidance",
+     "text": "The Q3 report gives no figures for the fourth quarter."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Chongqing Baiya Sanitary Products (SHE:003006) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/003006/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Fastmarkets: China hygiene earnings diverge as material producer profits fall",
+     "url": "https://www.fastmarkets.com/insights/china-hygiene-earnings-diverge-as-material-producer-profits-fall/"
+    },
+    {
+     "title": "10jqka: Baiya nine-month revenue CNY 2.689bn, net profit CNY 137m, down 43.9%",
+     "url": "https://stock.10jqka.com.cn/20261024/c681051977.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "A Chinese feminine care and diaper brand under margin pressure from destocking and expansion costs is likely to push hard on material costs."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q3 2026 report (10jqka, Fastmarkets), compiled by Claude, 26 Nov 2026.",
+   "published": "2026-10-24"
+  },
+  {
+   "slug": "hangzhou-haoyue-personal-care",
+   "period": "Q3 2026",
+   "title": "Hangzhou Haoyue Personal Care, Q3 2026",
+   "headline": "Haoyue grew nine-month revenue 8% on contract manufacturing for Unicharm, Kao and Babycare, but third-quarter growth slowed to 1.8% and its gross margin fell more than three points from a year earlier.",
+   "note": "Figures in CNY m. Quarterly figures from stockanalysis.com; Chinese A-share companies report cumulative figures, and Q3 2026 equals the nine months less the half year (the three quarters add up to the reported nine-month revenue of CNY 2.937bn). Report details from Sina Finance's summary of the Q3 2026 report published on 27 October 2026.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        911.07,
+        848.89,
+        958.49,
+        1037,
+        974.68,
+        986.38,
+        975.59
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+1.8%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        34.7,
+        30.7,
+        29.8,
+        29.9,
+        33.2,
+        25.8,
+        27.2
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        12.3,
+        6.9,
+        7.2,
+        3.6,
+        11.1,
+        5.6,
+        7.5
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        90.61,
+        57.87,
+        54.88,
+        28.62,
+        83.51,
+        70.34,
+        46.31
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-15.6%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Nine-month revenue CNY 2.94bn, +8.0%",
+     "text": "Haoyue makes contract (ODM) products for Unicharm, Kao and Babycare alongside its own brands."
+    },
+    {
+     "lead": "Q3 revenue CNY 976m, +1.8%",
+     "text": "Growth slowed sharply from the first half."
+    },
+    {
+     "lead": "Gross margin 27.2% in Q3",
+     "text": "Down from 29.8% a year earlier and 33.2% in Q1 2026, on the stockanalysis.com figures."
+    },
+    {
+     "lead": "Nine-month recurring net profit CNY 200m, +3.1%",
+     "text": "Q3 net income fell to CNY 46m from CNY 55m."
+    },
+    {
+     "lead": "Cash flow CNY 477m",
+     "text": "Operating cash flow rose about sevenfold, mainly on higher cash receipts from sales."
+    },
+    {
+     "lead": "Own brands moving up",
+     "text": "Its Jieting feminine care brand is pursuing higher prices on patented technology and expanding beyond Central China and Shandong; the focus in contract work is easy-to-wear period pants and premium baby pull-ups."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "ODM plus own brands",
+     "text": "Management plans to keep its dual strategy, targeting baby pant exports, growth in adult incontinence products and upgraded pant-style sanitary napkins."
+    },
+    {
+     "lead": "Own nonwovens",
+     "text": "The Hefei nonwoven fabric base is moving forward as the company extends into upstream raw materials, bringing part of its material supply in house."
+    },
+    {
+     "lead": "Southeast Asia",
+     "text": "The Thai subsidiary is growing through e-commerce and major local retailers, reaching into Laos and Myanmar. No numeric guidance was given."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hangzhou Haoyue Personal Care (SHA:605009) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/605009/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Fastmarkets: China hygiene earnings diverge as material producer profits fall",
+     "url": "https://www.fastmarkets.com/insights/china-hygiene-earnings-diverge-as-material-producer-profits-fall/"
+    },
+    {
+     "title": "Sina Finance: Haoyue Q3 2026 report, steady revenue and much stronger cash flow",
+     "url": "https://k.sina.cn/article_1655754620_62b0cf7c00101kou2.html"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A diaper contract maker is building its own nonwoven plant in Hefei, adding Chinese capacity in the materials Indorama Ventures sells."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Sales to global brands grew, but Haoyue's gross margin fell three points from a year earlier, suggesting brands are keeping contract prices tight."
+    },
+    {
+     "slug": "hygiene-shifts-to-adult-care",
+     "stance": "supports",
+     "why": "Haoyue names adult incontinence products as a growth target alongside baby pant exports."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press summaries of the company's Q3 2026 report (Sina Finance, Fastmarkets), compiled by Claude, 26 Nov 2026.",
+   "published": "2026-10-27"
+  },
+  {
+   "slug": "zhejiang-hailide-new-material",
+   "period": "Q3 2026",
+   "published": "2026-10-29",
+   "title": "Zhejiang Hailide New Material, Q3 2026",
+   "headline": "Hailide's revenue rose 10% on the quarter but stayed 3% below last year, and gross margin fell back to 19.7% from 26.2% in Q2; nine-month net profit edged up 0.6%.",
+   "note": "Chinese A-share company: the exchange report gives nine-month figures, so Q3 here is nine months minus the first half (as derived by stockanalysis.com). Figures in CNY m. The Q3 report was released on the evening of 29 October 2026 (STNN); the report summary opened gives no segment detail (tyre cord, industrial yarn, PVC film and flooring) or management commentary. Q3 2026 inventory was not yet on stockanalysis.com.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1453,
+        1468,
+        1494,
+        1419,
+        1310,
+        1318,
+        1449
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-3.0%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        18.5,
+        20.4,
+        19.6,
+        17.4,
+        21.6,
+        26.2,
+        19.7
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        17.9,
+        19.1,
+        16.7,
+        14.7,
+        19.5,
+        22.8,
+        17.4
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        11.5,
+        12.3,
+        10.5,
+        7.6,
+        11.8,
+        15.3,
+        10.5
+       ]
+      }
+     ],
+     "note": "EBITDA as reported by stockanalysis.com."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       76,
+       80,
+       74,
+       70,
+       89,
+       101,
+       null
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        4.8,
+        4.6,
+        4.9,
+        5.2,
+        4.1,
+        3.6,
+        null
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Q3 2026 inventory not yet available."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 1,449m, -3.0% year on year",
+     "text": "Up 9.9% on Q2 2026 (CNY 1,318m), the first quarter above CNY 1.4bn since Q4 2025. Nine-month revenue was CNY 4,077m, 7.7% below the same period of 2025."
+    },
+    {
+     "lead": "Gross margin 19.7%",
+     "text": "Close to the 19.6% of Q3 2025 but well below the 26.2% of Q2 2026, as cost of revenue rose faster than sales on the quarter (CNY 1,163m vs 972m)."
+    },
+    {
+     "lead": "Operating income CNY 152m, margin 10.5%",
+     "text": "Down from CNY 202m in Q2 2026 and CNY 158m a year earlier. EBITDA CNY 252m, margin 17.4%."
+    },
+    {
+     "lead": "Nine-month net profit CNY 417m, +0.6%",
+     "text": "Profit attributable to shareholders edged up on revenue of CNY 4,077m, down 7.66%; basic EPS was CNY 0.37, up 2.78%. Q3 net income on stockanalysis.com was CNY 122m, up 2.7%."
+    },
+    {
+     "lead": "Inventory 101 days at June 2026",
+     "text": "Up from 70 days at end-2025 and 80 days a year earlier; the September figure was not yet available."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the report",
+     "text": "The Q3 report, as summarised, gives no guidance or management commentary on the fourth quarter."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Whether the Q2 margin peak was a one-off, and whether the September balance sheet shows inventory coming down from 101 days."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Zhejiang Hailide New Material (SHE:002206) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/she/002206/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Zhejiang Hailide New Material (SHE:002206) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/she/002206/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "STNN: Hailide nine-month 2026 net profit about CNY 417m",
+     "url": "https://m.stnn.cc/detail/6ae359d08f9d2b19dd00c943.html"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "A Chinese tyre cord and industrial yarn maker kept nine-month profit flat with margins near 20%, while Western peers retreat."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Gross margin swung from 26.2% to 19.7% in one quarter as cost of revenue rose 20% on the quarter against 10% revenue growth."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a press report of the company's Q3 2026 report (STNN), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "haiyang-technology",
+   "period": "Q3 2026",
+   "published": "2026-10-29",
+   "title": "Haiyang Technology, Q3 2026",
+   "headline": "Revenue grew 15% on the year to CNY 1,113m, but the gross margin slipped to 7.9% and net income fell 11%, as cost of revenue grew faster than sales.",
+   "note": "Chinese A-share company: the exchange report gives nine-month figures, so Q3 here is nine months minus the first half (as derived by stockanalysis.com). Figures in CNY m. Haiyang makes nylon 6 chips, yarns and tyre cord fabric. The Q3 report was disclosed on 29 October 2026 (10jqka); the summary opened gives no product detail, reasons or outlook, and inventory is not shown.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        1245,
+        1113,
+        968,
+        950,
+        979,
+        1242,
+        1113
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+15.0%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        8.6,
+        9.9,
+        9.4,
+        7.9,
+        9.6,
+        10.8,
+        7.9
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        6.3,
+        7.2,
+        5.2,
+        5.3,
+        6.3,
+        7.4,
+        5.3
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        3.9,
+        4.4,
+        2,
+        2.1,
+        3.1,
+        4.7,
+        2.5
+       ]
+      }
+     ],
+     "note": "EBITDA as reported by stockanalysis.com."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        31.6,
+        47.3,
+        14.2,
+        21.8,
+        15.7,
+        49,
+        12.7
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-11.2%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 1,113m, +15.0% year on year",
+     "text": "Down 10.4% from CNY 1,242m in Q2 2026. Nine-month revenue CNY 3,334m, level with 2025 (CNY 3,326m)."
+    },
+    {
+     "lead": "Gross margin 7.9%",
+     "text": "Down from 9.4% a year earlier and 10.8% in Q2 2026, matching the low of Q4 2025."
+    },
+    {
+     "lead": "Operating income CNY 28m, margin 2.5%",
+     "text": "Up from CNY 20m a year ago but less than half of Q2 2026 (CNY 59m). EBITDA CNY 59m, margin 5.3%."
+    },
+    {
+     "lead": "Nine-month net profit CNY 77.3m, -16.9%",
+     "text": "Profit attributable to shareholders fell on revenue of CNY 3,334m, up 0.25%; net profit after non-recurring items fell 19.4% to CNY 72.6m and basic EPS was CNY 0.43. Q3 net income was CNY 12.7m, down 11.2%."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance in the report",
+     "text": "The Q3 report, as summarised, gives no guidance or management commentary on the fourth quarter."
+    },
+    {
+     "lead": "Thin margins",
+     "text": "With a gross margin below 10% in every quarter shown, small moves in caprolactam and nylon chip prices decide whether the year ends up or down."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Haiyang Technology (SHA:603382) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/603382/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "10jqka: Haiyang Technology nine-month 2026 net profit CNY 77.31m, down 16.94%",
+     "url": "https://stock.10jqka.com.cn/20261029/c681261034.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Revenue rose 15% but cost of revenue rose 17%, cutting the gross margin to 7.9%."
+    },
+    {
+     "slug": "tyre-demand-moves-east",
+     "stance": "supports",
+     "why": "A Chinese nylon tyre cord fabric and yarn maker grew revenue 15% on the year."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a press report of the company's Q3 2026 report (10jqka), compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "shenma-industrial",
+   "period": "Q3 2026",
+   "published": "2026-10-29",
+   "title": "Shenma Industrial, Q3 2026",
+   "headline": "The nylon 66 tyre cord and airbag yarn maker fell back to a CNY 114m quarterly loss as revenue slipped 4% and gross margin halved from the June quarter, after a profitable first half.",
+   "note": "Chinese A-share companies publish cumulative nine-month figures: Q3 here is nine months minus the half year, as derived on stockanalysis.com. Figures in CNY. Shenma makes nylon 66, not polyester, tyre cord and airbag yarn. The Q3 report was released on the evening of 29 October 2026 (STNN). The sources read give no reasons for the third-quarter loss or company outlook; the drivers below come from a July article on the half-year forecast.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        3235,
+        3372,
+        3157,
+        2815,
+        3116,
+        3295,
+        3029
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-4.1%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        8.9,
+        6,
+        9,
+        3,
+        10.5,
+        14.9,
+        6.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        0.7,
+        -1.2,
+        4,
+        -13.1,
+        0.9,
+        7.9,
+        -2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Net profit attributable",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net profit",
+       "values": [
+        -73,
+        -55,
+        -24,
+        -183,
+        -31,
+        94,
+        -114
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 3.03bn, -4.1%",
+     "text": "Nine-month revenue fell 3.3% to CNY 9.44bn."
+    },
+    {
+     "lead": "Net loss CNY 114m",
+     "text": "Against a CNY 24m loss a year earlier and a CNY 94m profit in the June quarter; the recurring loss was CNY 113m."
+    },
+    {
+     "lead": "Gross margin 6.7%",
+     "text": "Down from 14.9% in the June quarter; the nine-month gross margin was 10.8%."
+    },
+    {
+     "lead": "Nine months: loss narrowed 67%",
+     "text": "The nine-month net loss was CNY 50.6m; finance costs were CNY 218m and the debt ratio 60.3%."
+    },
+    {
+     "lead": "First half had turned profitable",
+     "text": "Higher nylon 66 prices, helped by costlier butadiene-based adiponitrile at rivals, gave a first-half profit of about CNY 66m; Shenma can switch between two adiponitrile routes to manage cost."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No company guidance",
+     "text": "Analysts cited in July named crude oil and feedstock prices, new Chinese nylon 66 capacity and the pace of auto and textile demand recovery as the main swing factors."
+    },
+    {
+     "lead": "Stable high-end orders",
+     "text": "Orders for high-end industrial yarn and airbag yarn are described as stable, and Shenma supplies tyre cord fabric to makers including Michelin and Bridgestone."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Shenma Industry (SHA:600810) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/600810/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Sohu (Stockstar): Shenma Industry Q3 2026 report in charts",
+     "url": "https://www.sohu.com/a/1094655284_115377"
+    },
+    {
+     "title": "10jqka (Beijing Business Today): Shenma H1 2026 profit forecast",
+     "url": "https://stock.10jqka.com.cn/20260713/c678144206.shtml"
+    },
+    {
+     "title": "STNN: Shenma nine-month 2026 net profit about CNY -50.56m",
+     "url": "https://m.stnn.cc/detail/6ae346218f9d2b19dd00baf2.html"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "New Chinese nylon 66 capacity is named as a main swing factor, and the first-half profit was lost again in Q3."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Nylon 66 prices and Shenma's first-half profit rose with butadiene-based adiponitrile costs, and the margin fell back as the cycle turned."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press summaries of the company's Q3 2026 report and H1 2026 forecast, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "shandong-linglong-tyre",
+   "period": "Q3 2026",
+   "published": "2026-10-30",
+   "title": "Shandong Linglong Tyre, Q3 2026",
+   "headline": "Revenue rose 8.4% with higher tyre prices, but exchange losses swung the quarter to a small net loss and cut nine-month profit by 95%.",
+   "note": "Chinese A-share companies publish cumulative nine-month figures: Q3 here is nine months minus the half year, as derived on stockanalysis.com. Figures in CNY. The Q3 report was released on 30 October 2026 (STNN); the company's own explanations come from its nine-month profit warning of 14 October 2026, as reported by Changjiang Business News.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        5697,
+        6115,
+        6349,
+        6481,
+        6057,
+        6676,
+        6885
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+8.4%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        14.9,
+        11.7,
+        22.1,
+        11.6,
+        17.1,
+        12.8,
+        14.4
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        5.2,
+        1.2,
+        12,
+        -1.4,
+        5.9,
+        1.9,
+        4.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Net profit attributable",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net profit",
+       "values": [
+        341,
+        514,
+        313,
+        202,
+        17,
+        85,
+        -37
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 6.89bn, +8.4%",
+     "text": "Tyre revenue rose 8.3% to CNY 6.83bn; nine-month revenue rose 8.0% to CNY 19.62bn."
+    },
+    {
+     "lead": "Price +4.4%, raw materials +15.2%",
+     "text": "The average selling price per tyre rose 4.4% on the year, but the cost of the four main raw materials rose 15.2%."
+    },
+    {
+     "lead": "25.8 million tyres made, 24.0 million sold",
+     "text": "The report gives a 3.8% year-on-year rise without making clear whether it refers to output or sales."
+    },
+    {
+     "lead": "Net loss CNY 37m",
+     "text": "Against a CNY 313m profit a year earlier. Exchange losses this year, after large gains last year, raised finance costs by about CNY 1.06bn in the nine months."
+    },
+    {
+     "lead": "Nine-month net profit CNY 64m, -94.5%",
+     "text": "The recurring result was a CNY 125m loss; operating cash flow rose 38% to CNY 1.89bn."
+    },
+    {
+     "lead": "Company blames four factors",
+     "text": "In its profit warning Linglong cited exchange losses of about CNY 437m against a CNY 622m gain a year earlier; higher natural rubber, synthetic rubber and carbon black prices; trade barriers and Middle East shipping disruption hitting overseas prices and freight; and weaker domestic car OE demand."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Price rises from October",
+     "text": "More than 60 Chinese tyre makers issued price increases of 2% to 5%, mostly from 1 October; how far Linglong passes on costs will shape Q4 2026 and 2027 results. No numeric guidance was given."
+    },
+    {
+     "lead": "Overseas pressure",
+     "text": "The company says global trade barriers have intensified competition abroad; overseas revenue fell to 33.07% of the total in the first half of 2026 from 48.41% in 2025."
+    },
+    {
+     "lead": "Egypt plant planned",
+     "text": "Linglong plans a plant in Egypt costing about USD 270m, adding to its overseas production."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Shandong Linglong Tyre (SHA:601966) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/601966/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Eastmoney (Shenzhen Commercial Daily): Linglong Tyre Q3 2026 report",
+     "url": "https://wap.eastmoney.com/a/202611023918482765.html"
+    },
+    {
+     "title": "Eastmoney (Securities Times): Tyre industry Q3 results under pressure",
+     "url": "https://finance.eastmoney.com/a/202611023919152948.html"
+    },
+    {
+     "title": "STNN: Linglong Tyre nine-month 2026 net profit about CNY 64.05m",
+     "url": "https://m.stnn.cc/detail/6ae454988f9d2b19dd083519.html"
+    },
+    {
+     "title": "Sina Finance (Changjiang Business News): Linglong's first nine-month recurring loss in nearly ten years, exchange loss CNY 437m",
+     "url": "https://finance.sina.com.cn/roll/2026-10-19/doc-inivtiqs0756921.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Main raw material costs rose 15.2% against a 4.4% rise in tyre prices."
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports",
+     "why": "Linglong says global trade barriers intensified overseas competition, and its overseas share of revenue fell from 48% to 33%; it is adding an Egyptian plant."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press summaries of the company's Q3 2026 report, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "joyson-safety-systems",
+   "period": "Q3 2026",
+   "published": "2026-10-27",
+   "title": "Joyson Electronic (Joyson Safety Systems parent), Q3 2026",
+   "headline": "Revenue fell 11% on slower global car demand and a stronger yuan, and higher chip and raw material prices nearly halved net profit, even as new orders kept rising.",
+   "note": "Figures are for Ningbo Joyson Electronic, the listed parent of Joyson Safety Systems, in CNY; the sources read give no separate figures for the safety (airbag and seatbelt) business. Chinese A-share companies publish cumulative nine-month figures: Q3 here is nine months minus the half year. Q1 2025 to Q2 2026 come from stockanalysis.com; Q3 2026 revenue (CNY 13,796m), gross margin and net profit (CNY 219m) come from press reports of the Q3 report of 27 October 2026, shown rounded, because stockanalysis.com had not yet added the quarter.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        14576,
+        15771,
+        15497,
+        15338,
+        13815,
+        14276,
+        13800
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-11.0%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and net margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        17.9,
+        16.8,
+        20.3,
+        15,
+        17.7,
+        16.7,
+        17.1
+       ]
+      },
+      {
+       "name": "Net margin",
+       "values": [
+        2.3,
+        2.3,
+        2.7,
+        1.4,
+        2.9,
+        2.4,
+        1.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Net profit attributable",
+     "unit": "CNY m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net profit",
+       "values": [
+        340,
+        367,
+        413,
+        216,
+        402,
+        337,
+        220
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-46.7%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 13.8bn, -11.0%",
+     "text": "Down 3.4% on the June quarter, on slowing global car demand and the yuan's rise, which cut translated revenue; nine-month revenue fell 8.6% to CNY 41.89bn."
+    },
+    {
+     "lead": "Gross margin 17.1%, -1.6 points",
+     "text": "Higher prices for memory chips, other electronic components and some raw materials squeezed margins."
+    },
+    {
+     "lead": "Net profit CNY 220m, -47%",
+     "text": "Net margin 1.6%; R&D rose to 6.5% of revenue, up 1.0 point. Nine-month net profit fell 14.5% to CNY 0.96bn."
+    },
+    {
+     "lead": "New orders CNY 61.5bn",
+     "text": "Lifetime value of projects won in the first nine months, led by Chinese carmakers and EV start-ups, whose share of orders is rising."
+    },
+    {
+     "lead": "European restructuring",
+     "text": "Cost cuts and a reorganisation of the European organisation continued."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Passing on costs",
+     "text": "To offset higher raw material and component prices, Joyson is negotiating solutions with domestic and overseas customers; no numeric guidance was given."
+    },
+    {
+     "lead": "Growth from exports and overseas carmakers",
+     "text": "The company points to demand from overseas carmakers and Chinese brands' export models as growth drivers, and describes its results as resilient despite weaker global car demand."
+    },
+    {
+     "lead": "New businesses",
+     "text": "Intelligent driving products are moving into mass production, intelligent-agent (robotics) products are in mass delivery, and energy management is expanding into data centres and eVTOL aircraft."
+    },
+    {
+     "lead": "Broker view",
+     "text": "Changjiang Securities expects profitability to improve as supply chains and efficiency improve, and flags weaker car sales and price wars as risks."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ningbo Joyson Electronic (SHA:600699) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/sha/600699/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Gelonghui (Changjiang Securities note): Joyson Electronic Q3 2026 review",
+     "url": "https://m.gelonghui.com/news/5344521"
+    },
+    {
+     "title": "10jqka: Joyson nine-month 2026 net profit down 14.51% as global car demand slows",
+     "url": "https://stock.10jqka.com.cn/20261027/c681148654.shtml"
+    },
+    {
+     "title": "Sina Finance: Joyson wins CNY 61.5bn of new global orders in the first nine months",
+     "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuvcq6548555.shtml"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "airbag-textiles-move-to-asia",
+     "stance": "supports",
+     "why": "Joyson's new orders are led by Chinese carmakers while it restructures in Europe, shifting safety-textile demand towards Asian supply."
+    },
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Higher component and raw material prices cut the gross margin 1.6 points."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports and a broker note on the company's Q3 2026 report, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "texhong-international",
+   "period": "H1 2026",
+   "published": "2026-08-27",
+   "title": "Texhong International, first half 2026",
+   "headline": "Texhong lifted first-half revenue 6.4% to CNY 11.7bn and nearly doubled attributable profit to CNY 813m, as fuller overseas mills and flexible cotton buying raised the yarn gross margin to 17.3%.",
+   "note": "Texhong reports half-years only; H1 2026 (January to June 2026) is its latest period, and there is no Q3 2026 figure. Figures in CNY m. Half-year tables from stockanalysis.com; yarn detail from press reports of the interim results announced on 27 August 2026 (Tencent News).",
+   "charts": [
+    {
+     "type": "table",
+     "title": "Half-year revenue and profit (CNY m)",
+     "cols": [
+      "",
+      "H1 2024",
+      "H2 2024",
+      "H1 2025",
+      "H2 2025",
+      "H1 2026"
+     ],
+     "rows": [
+      [
+       "Revenue",
+       "11,244",
+       "11,786",
+       "11,034",
+       "11,682",
+       "11,739"
+      ],
+      [
+       "Gross profit",
+       "1,480",
+       "1,384",
+       "1,566",
+       "1,572",
+       "1,977"
+      ],
+      [
+       "Operating income",
+       "736",
+       "567",
+       "786",
+       "784",
+       "1,134"
+      ],
+      [
+       "Net income",
+       "273",
+       "287",
+       "419",
+       "494",
+       "813"
+      ]
+     ],
+     "note": "Revenue +6.4% in H1 2026 versus H1 2025."
+    },
+    {
+     "type": "table",
+     "title": "Gross and operating margin (%)",
+     "cols": [
+      "",
+      "H1 2024",
+      "H2 2024",
+      "H1 2025",
+      "H2 2025",
+      "H1 2026"
+     ],
+     "rows": [
+      [
+       "Gross margin",
+       "13.2",
+       "11.7",
+       "14.2",
+       "13.5",
+       "16.8"
+      ],
+      [
+       "Operating margin",
+       "6.5",
+       "4.8",
+       "7.1",
+       "6.7",
+       "9.7"
+      ]
+     ],
+     "note": "Computed from the half-year figures above."
+    },
+    {
+     "type": "table",
+     "title": "Yarn, first half 2026",
+     "cols": [
+      "Measure",
+      "H1 2026",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Yarn sales",
+       "About CNY 9.3bn (79.6% of revenue)",
+       "+8.4%"
+      ],
+      [
+       "Yarn volume",
+       "About 415,000 tonnes",
+       "+7.7%"
+      ],
+      [
+       "Average yarn price",
+       "",
+       "+0.7%"
+      ],
+      [
+       "Yarn gross margin",
+       "17.3%",
+       "from 13.9%"
+      ]
+     ],
+     "note": "From press reports of the interim results."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue CNY 11.7bn, +6.4%",
+     "text": "Up from CNY 11,034m in the first half of 2025 and roughly level with the second half of 2025."
+    },
+    {
+     "lead": "Attributable profit CNY 813m, +94%",
+     "text": "Net profit including minorities was CNY 829.2m, up 78.9%; basic EPS was CNY 0.89."
+    },
+    {
+     "lead": "Yarn volume +7.7%",
+     "text": "Yarn sales of about CNY 9.3bn, 79.6% of revenue, rose 8.4% on about 415,000 tonnes sold and an average price up 0.7%."
+    },
+    {
+     "lead": "Yarn gross margin 17.3% from 13.9%",
+     "text": "The company credits higher orders and capacity use, especially at overseas plants, and flexible raw material purchasing; group gross margin was 16.8%."
+    },
+    {
+     "lead": "Operating profit CNY 1,005m",
+     "text": "Up from CNY 661m a year earlier, as reported."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Multi-region capacity",
+     "text": "Management points to flexible allocation of capacity across regions, R&D spending and a shift toward green and functional yarns as its strategy; no numeric guidance was reported."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Full-year 2026 results, due around March 2027, will show whether the wider yarn margin held in the second half."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Texhong International (HKEX 2678) income statement",
+     "url": "https://stockanalysis.com/quote/hkg/2678/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Tencent News: Texhong interim results, profit attributable CNY 813m, up 94%",
+     "url": "https://news.qq.com/rain/a/20260827A0BET000"
+    },
+    {
+     "title": "Tencent News: Texhong interim net profit up 78.9% to CNY 829m",
+     "url": "https://news.qq.com/rain/a/20260827A0CF8P00?id=20260827A0CF8P00&path=a&app=news&suid=&redirect_pc=1"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "us-apparel-sourcing-leaves-china",
+     "stance": "supports",
+     "why": "Texhong spins much of its yarn in Vietnam, a beneficiary of sourcing moving out of China, and its margins widened in 2026."
+    }
+   ],
+   "basis": "Half-year figures from stockanalysis.com and press reports of the company's 2026 interim results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "ginni-filaments",
+   "period": "Q3 2026",
+   "published": "2026-11-02",
+   "title": "Ginni Filaments, Q3 2026",
+   "headline": "Ginni Filaments grew July to September revenue 6.5% to INR 101.2 crore on a 13% rise in textiles, but a weaker consumer products result and higher expenses cut net profit 9%.",
+   "note": "Fiscal year ends in March; Q3 2026 here is the second quarter of fiscal 2027 (July to September 2026), and each fiscal quarter is mapped to the calendar quarter it covers. Figures in INR m (1 crore = 10 million). stockanalysis.com shows no data for January to March 2025. The board approved the results on 2 November 2026; segment figures come from press reports of the filing, which carry no management commentary. Ginni reports two segments, textiles and consumer products.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "INR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        null,
+        1015,
+        950.34,
+        820.18,
+        901.04,
+        1029,
+        1012
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+6.5%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        null,
+        57.8,
+        54.1,
+        55,
+        49.2,
+        55.5,
+        56.5
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        null,
+        24.1,
+        17.7,
+        20,
+        13.4,
+        14.9,
+        15.3
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        null,
+        20.5,
+        15.3,
+        15.6,
+        11,
+        12.7,
+        13.3
+       ]
+      }
+     ],
+     "note": "Gross margin is after cost of revenue as reported by stockanalysis.com (materials), before other operating costs."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "INR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        null,
+        106.1,
+        102.56,
+        90.44,
+        71.28,
+        90.53,
+        93.34
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-9.0%"
+     },
+     "note": "Q2 2025 net income includes a loss of INR 41.41m from discontinued operations."
+    },
+    {
+     "type": "table",
+     "title": "Segments, July to September",
+     "cols": [
+      "Segment",
+      "Revenue Q3 2026",
+      "Revenue Q3 2025",
+      "Result Q3 2026",
+      "Result Q3 2025"
+     ],
+     "rows": [
+      [
+       "Textiles",
+       "INR 64.96 crore",
+       "INR 57.45 crore",
+       "INR 7.32 crore",
+       "INR 7.37 crore"
+      ],
+      [
+       "Consumer products",
+       "INR 55.14 crore",
+       "INR 54.78 crore",
+       "INR 6.12 crore",
+       "INR 7.17 crore"
+      ]
+     ],
+     "note": "Segment revenue before inter-segment eliminations, so it adds up to more than group revenue."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue INR 1,012m, +6.5%",
+     "text": "Up from INR 950m a year earlier, though 1.7% below the INR 1,029m of the previous quarter."
+    },
+    {
+     "lead": "Textiles revenue +13.1%",
+     "text": "Textiles revenue rose to INR 64.96 crore with a flat segment result of INR 7.32 crore; consumer products revenue rose 0.7% to INR 55.14 crore but its result fell 14.7% to INR 6.12 crore."
+    },
+    {
+     "lead": "Gross margin 56.5%",
+     "text": "The highest of the last seven quarters, up from 54.1% a year earlier and 55.5% in the previous quarter."
+    },
+    {
+     "lead": "Operating income INR 134m, -7.8%",
+     "text": "Operating margin fell to 13.3% from 15.3% a year earlier, as costs below gross profit grew faster than sales; it improved slightly on the previous quarter's 12.7%."
+    },
+    {
+     "lead": "EBITDA INR 155m, -7.6%",
+     "text": "EBITDA margin was 15.3%, against 17.7% a year earlier and a recent peak of 24.1% in April to June 2025."
+    },
+    {
+     "lead": "Net profit INR 9.33 crore, -9.1%",
+     "text": "Down from INR 10.26 crore a year earlier; total expenses rose 8.9% to INR 89.45 crore, faster than revenue, and EPS was INR 1.09."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance",
+     "text": "The results filing, as reported, carries no management commentary or guidance."
+    },
+    {
+     "lead": "Half-year profit down",
+     "text": "For April to September the consumer products result fell to INR 8.35 crore from INR 13.97 crore and textiles to INR 18.10 crore from INR 21.39 crore, so the second half starts from a weaker base."
+    },
+    {
+     "lead": "Margin trend",
+     "text": "Operating margin has recovered for two quarters from the 11.0% low of January to March 2026 but remains well below the 20.5% of April to June 2025."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ginni Filaments (NSE GINNIFILA) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/nse/GINNIFILA/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Free Press Journal: Ginni Filaments Q2 revenue climbs 6.5% to INR 101.21 crore, rising costs drag profit down 9%",
+     "url": "https://www.freepressjournal.in/business/ginni-filaments-q2-revenue-climbs-65-to-10121-crore-rising-costs-drag-profit-down-9"
+    },
+    {
+     "title": "Multibagg: Ginni Filaments profit falls 9% as expenses outpace sales",
+     "url": "https://www.multibagg.ai/market-pulse/articles/ginni-filaments-profit-falls-september-announcement-cmvzxrfc200822vpeal6un9p7"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "challenges",
+     "why": "Gross margin held at a seven-quarter high of 56.5%, so the profit decline came from operating costs rather than raw materials."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q2 FY27 results, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "suryaamba-spinning-mills",
+   "period": "Q3 2026",
+   "title": "Suryaamba Spinning Mills, Q3 2026",
+   "headline": "Suryaamba returned to profit in July to September as revenue rose 12.8% on the June quarter and the operating margin recovered to 7.0%, though sales were still 3.6% below a year earlier.",
+   "note": "Fiscal year ends in March; Q3 2026 here is July to September 2026 (fiscal Q2 2027), and each fiscal quarter is mapped to the calendar quarter it covers. Figures in INR m (1 crore = 10 million). Q1 2025 to Q2 2026 from stockanalysis.com; Q3 2026 from the results approved by the board on 14 November 2026, as reported by MarketsMojo, because stockanalysis.com had not yet added the quarter. The Q3 2026 gross margin is not available.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "INR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        551.65,
+        525.31,
+        576.45,
+        493.11,
+        475.38,
+        492.65,
+        555.5
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-3.6%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and EBITDA margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        37.7,
+        39.3,
+        37.1,
+        41.3,
+        40.9,
+        38.9,
+        null
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        6.7,
+        6.8,
+        5.4,
+        6.9,
+        6.8,
+        2.1,
+        7
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures to Q2 2026; Q3 2026 is the reported operating profit before other income (PBDIT) of INR 3.91 crore. Gross margin here is revenue less material costs."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "INR m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        8.37,
+        6.1,
+        7.93,
+        9.23,
+        7.16,
+        -5.53,
+        13
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+64%"
+     }
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue INR 55.55 crore, -3.6%",
+     "text": "Up 12.8% from INR 49.27 crore in the June quarter but below INR 57.64 crore a year earlier."
+    },
+    {
+     "lead": "Operating margin 7.0%",
+     "text": "Operating profit before other income was INR 3.91 crore, against margins of 2.1% in the June quarter and 5.5% a year earlier."
+    },
+    {
+     "lead": "Net profit INR 1.30 crore",
+     "text": "Back from a loss of INR 0.55 crore in the June quarter and up from INR 0.79 crore a year earlier; PAT margin 2.3%."
+    },
+    {
+     "lead": "Lower costs helped",
+     "text": "Employee costs fell to INR 7.30 crore from INR 7.55 crore a year earlier and interest to INR 0.71 crore from INR 0.81 crore."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance",
+     "text": "No management commentary or guidance was published with the results on the pages opened."
+    },
+    {
+     "lead": "Watch next",
+     "text": "Whether the margin recovery holds while revenue remains below 2025 levels."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Suryaamba Spinning Mills (BOM:533101) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/bom/533101/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "MarketsMojo: Suryaamba Spinning Mills Q2 FY27, return to profitability masks persistent revenue decline",
+     "url": "https://www.marketsmojo.com/news/result-analysis/suryaamba-spinning-mills-q2-fy27-return-to-profitability-masks-persistent-revenue-decline-4262725"
+    },
+    {
+     "title": "Investywise: Suryaamba Spinning Mills approves Q2 FY27 unaudited financial results",
+     "url": "https://www.investywise.com/?p=137489"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A small Indian yarn spinner's sales stayed below 2025 levels and margins remain thin, consistent with downstream yarn markets under pressure from cheap supply."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and a press report of the company's Q2 FY27 results, compiled by Claude, 26 Nov 2026.",
+   "published": "2026-11-14"
+  },
+  {
+   "slug": "century-synthetic-fiber",
+   "period": "Q3 2026",
+   "title": "Century Synthetic Fiber, Q3 2026",
+   "headline": "Century Synthetic Fiber lifted third-quarter revenue 27% but posted a third straight loss, as idle machines at its new Unitex plant, lower yarn prices and a fourfold rise in interest costs hit earnings.",
+   "note": "Figures in VND bn from stockanalysis.com. The published date is that of the Doanh nhân Pháp luật report of the Q3 financial statements; the statements' own release date was not on a page opened. Outlook from the company's earnings call of 6 November 2026, as reported by Vietstock. Century Synthetic Fiber makes polyester filament yarn, about half of it recycled.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "VND bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        376.4,
+        333.4,
+        319,
+        324.3,
+        268.3,
+        394.7,
+        404
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+26.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        20.8,
+        19.4,
+        22.9,
+        17.7,
+        13.3,
+        11.7,
+        10.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        16.5,
+        14.8,
+        18,
+        11.7,
+        4.4,
+        5.7,
+        5
+       ]
+      }
+     ],
+     "note": "Computed from stockanalysis.com quarterly figures."
+    },
+    {
+     "type": "bars",
+     "title": "Net income",
+     "unit": "VND bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net income",
+       "values": [
+        35.6,
+        -6.6,
+        10.4,
+        10.6,
+        -34.4,
+        -41.1,
+        -34.4
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue VND 404bn, +26.7%",
+     "text": "The company attributes about VND 85bn of the increase to higher sales volumes. Nine-month revenue rose 3.7% to over VND 1,067bn."
+    },
+    {
+     "lead": "Gross profit -40.7%",
+     "text": "Some machines at the Unitex subsidiary stood idle for lack of orders, and their costs went straight into cost of goods sold; lower selling prices also squeezed margins."
+    },
+    {
+     "lead": "Interest VND 53.4bn",
+     "text": "Interest expense more than quadrupled from VND 12.4bn, and total financial expenses reached over VND 54.1bn."
+    },
+    {
+     "lead": "Net loss VND 34.4bn",
+     "text": "Against a VND 10.3bn profit a year earlier, the third loss-making quarter in a row. The nine-month loss was over VND 110bn, against a profit of about VND 39.4bn."
+    },
+    {
+     "lead": "Recycled yarn half of sales",
+     "text": "Recycled yarn made up 50.6% of nine-month revenue, and Vietnam 76% of sales (71.4% in 2025), with the US about 6.9%. Nine-month recycled yarn output reached only 28% of plan, against 78% for primary yarn."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Small Q4 profit targeted",
+     "text": "Management targets a return to a profit of about VND 10bn in Q4, which would still leave a full-year loss of about VND 100bn against a 2026 plan of VND 128.5bn pre-tax profit."
+    },
+    {
+     "lead": "Volumes up 28% in Q4",
+     "text": "Q4 sales volume is expected to rise 28% on Q3 and revenue 19%, with prices only slightly lower and a gross margin of 17.8%; about one third of Q4 target orders were secured by early November."
+    },
+    {
+     "lead": "Inventory down",
+     "text": "Inventory fell 23% from end-June, and the company expects a further cut of about 20% by year-end."
+    },
+    {
+     "lead": "US trade risk",
+     "text": "Management flagged an additional 12.5% US tariff on Vietnam linked to a forced-labour investigation and a possible Section 301 investigation covering Vietnam."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Century Synthetic Fiber (HOSE:STK) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/hose/STK/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Doanh nhân Pháp luật: Sợi Thế Kỷ (STK) doanh thu quý tăng 26,7% nhưng báo lỗ quý thứ 3 liên tiếp",
+     "url": "https://doanhnhan.baophapluat.vn/soi-the-ky-stk-doanh-thu-quy-tang-26-7-nhung-bao-lo-quy-thu-3-lien-tiep.html"
+    },
+    {
+     "title": "Vietstock: Sợi Thế Kỷ đặt mục tiêu có lãi trở lại trong quý 4",
+     "url": "https://vietstock.vn/2026/11/soi-the-ky-dat-muc-tieu-co-lai-tro-lai-trong-quy-4-737-1512883.htm"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A Vietnamese polyester filament yarn maker faced lower selling prices and idle new capacity for lack of orders."
+    },
+    {
+     "slug": "recycled-pet-loses-its-premium",
+     "stance": "supports",
+     "why": "Recycled yarn is half of the company's sales, yet recycled output reached only 28% of plan by September, suggesting weak demand for the recycled product."
+    },
+    {
+     "slug": "trade-walls-around-polyester",
+     "stance": "supports",
+     "why": "Management names a new 12.5% US tariff on Vietnam and a possible Section 301 case as risks, while exports shrink and Vietnam rises to 76% of sales."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press reports of the company's Q3 2026 results and earnings call, compiled by Claude, 26 Nov 2026.",
+   "published": "2026-10-28"
+  },
+  {
+   "slug": "shinkong-synthetic-fibers",
+   "period": "Q3 2026",
+   "published": "2026-11-12",
+   "title": "Shinkong Synthetic Fibers, Q3 2026",
+   "headline": "Shinkong Synthetic Fibers grew Q3 revenue 9.7% and held a 21% operating margin, helped by recycled polyester for World Cup jerseys, and roughly doubled nine-month profit.",
+   "note": "Group figures in TWD m from stockanalysis.com; the company does not split them by fibre and plastics there. The board approved the Q3 2026 financial report on 12 November 2026 (exchange announcement, via Yahoo Finance Taiwan); drivers come from a Central News Agency report of 16 November 2026. No management guidance was found.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "TWD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        10220,
+        9771,
+        10480,
+        8952,
+        9954,
+        12034,
+        11493
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+9.7%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        23.7,
+        23.7,
+        31.8,
+        28.3,
+        29.6,
+        34.5,
+        32.9
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        11.5,
+        11.4,
+        19.4,
+        13.8,
+        17.2,
+        22.9,
+        21
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       75,
+       86,
+       86,
+       89,
+       81,
+       85,
+       81
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        4.8,
+        4.2,
+        4.2,
+        4.1,
+        4.5,
+        4.3,
+        4.5
+       ]
+      }
+     ],
+     "note": "Inventory days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "World Cup jerseys",
+     "text": "Its eco-friendly polyester chips are used in Nike's supply chain, and it supplied eco-friendly fibre for the jerseys of 12 national teams at the World Cup, including Brazil, France and England."
+    },
+    {
+     "lead": "Revenue TWD 11.5bn, +9.7%",
+     "text": "Up from TWD 10.5bn a year earlier, but down 4.5% from the TWD 12.0bn of the second quarter."
+    },
+    {
+     "lead": "Gross margin 32.9%",
+     "text": "Gross profit was TWD 3.8bn, up from 31.8% of sales a year earlier and below the 34.5% of the second quarter."
+    },
+    {
+     "lead": "Operating profit TWD 2.4bn, +18%",
+     "text": "Operating margin reached 21.0%, against 19.4% a year earlier; costs grew more slowly than revenue."
+    },
+    {
+     "lead": "Net profit to owners TWD 1,245m, -2%",
+     "text": "Down about 2% on the year and 1.7% on the quarter, with EPS of TWD 0.78, so the operating gain did not reach the bottom line."
+    },
+    {
+     "lead": "Inventory down to 81 days",
+     "text": "Inventory fell to TWD 6.9bn at the end of September from TWD 7.4bn in June, about 81 days of cost of revenue against 86 a year earlier."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance found",
+     "text": "The announcement and press reports opened give no guidance for the fourth quarter."
+    },
+    {
+     "lead": "Event demand fades",
+     "text": "With the World Cup over, Q4 will show how much of the 2026 margin gain came from one-off jersey demand."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Shinkong Synthetic Fibers quarterly income statement (stockanalysis.com)",
+     "url": "https://stockanalysis.com/quote/tpe/1409/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Shinkong Synthetic Fibers quarterly balance sheet (stockanalysis.com)",
+     "url": "https://stockanalysis.com/quote/tpe/1409/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Yahoo Finance Taiwan: Shinkong Synthetic Fibers Q3 2026 consolidated financial report submitted to the board",
+     "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E6%96%B0%E7%BA%96115%E5%B9%B4%E5%BA%A6%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%90%88%E4%BD%B5%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%E6%A5%AD%E7%B6%93%E6%8F%90%E5%A0%B1%E8%91%A3%E4%BA%8B%E6%9C%83-083532920.html"
+    },
+    {
+     "title": "Central News Agency: World Cup boost, Far Eastern New Century and Shinkong nine-month profits beat all of last year",
+     "url": "https://www.cna.com.tw/news/afe/202611160138.aspx"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "asian-pta-overcapacity",
+     "stance": "challenges",
+     "why": "Group gross margin of 32.9% and operating margin of 21.0% show no squeeze, though the group mix includes businesses outside fibre."
+    },
+    {
+     "slug": "polyester-keeps-taking-share",
+     "stance": "supports",
+     "why": "Recycled polyester fibre went into the World Cup jerseys of 12 national teams supplied through Nike's chain."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 exchange announcement and press reports, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "formosa-taffeta",
+   "period": "Q3 2026",
+   "published": "2026-11-06",
+   "title": "Formosa Taffeta, Q3 2026",
+   "headline": "Revenue fell 5% on the year and 15% on the quarter, and the gross margin dropped to 8.8%, pushing the operating line to a loss; non-operating income kept net income positive.",
+   "note": "Figures in TWD m. Formosa Taffeta makes nylon and polyester fabrics, tyre cord and airbag fabrics, plus a fuel retail business. Quarterly figures from stockanalysis.com; nine-month figures from the company's exchange filing of its Q3 2026 financial report, approved by the board on 6 November 2026 (via MoneyDJ on Yahoo Finance Taiwan). The filing gives no segment split or management commentary.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Revenue",
+     "unit": "TWD m",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        7688,
+        7246,
+        6506,
+        6105,
+        6979,
+        7231,
+        6162
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "-5.3%"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross, EBITDA and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        11.3,
+        11.4,
+        11.3,
+        10.7,
+        11.2,
+        11,
+        8.8
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "values": [
+        7.5,
+        7.5,
+        5.8,
+        6.4,
+        6.8,
+        5.7,
+        2.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        3.6,
+        3.8,
+        1.4,
+        1.6,
+        2.8,
+        2,
+        -1.4
+       ]
+      }
+     ],
+     "note": "EBITDA as reported by stockanalysis.com."
+    },
+    {
+     "type": "combo",
+     "title": "Operating income and net income",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Operating income (TWD m)",
+      "values": [
+       273,
+       279,
+       93,
+       97,
+       199,
+       143,
+       -89
+      ]
+     },
+     "lines": [
+      {
+       "name": "Net income (TWD m)",
+       "values": [
+        187,
+        -34,
+        332,
+        381,
+        337,
+        504,
+        242
+       ]
+      }
+     ],
+     "note": "Net income includes non-operating items, mainly investment income; the gap to operating income is not explained on the source page."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue TWD 6,162m, -5.3% year on year",
+     "text": "Down 14.8% from TWD 7,231m in Q2 2026 and the second-lowest quarter of the seven shown. Nine-month revenue TWD 20,372m, -5.0%."
+    },
+    {
+     "lead": "Gross margin 8.8%, the lowest in the period",
+     "text": "Down from 11.3% a year earlier and 11.0% in Q2 2026; it had held between 10.7% and 11.4% for six quarters."
+    },
+    {
+     "lead": "Operating loss TWD 89m",
+     "text": "The first operating loss in the period, against a TWD 93m profit in Q3 2025. EBITDA fell to TWD 169m, a 2.7% margin."
+    },
+    {
+     "lead": "Net income TWD 242m, -27.1%",
+     "text": "Non-operating income kept the bottom line positive. Nine-month net income TWD 1,083m, more than double the TWD 485m of 2025, which included a Q2 2025 loss."
+    },
+    {
+     "lead": "Nine months: profit from outside operations",
+     "text": "The filing shows nine-month operating profit of TWD 253m against pre-tax profit of TWD 1,126m, so about TWD 873m came from non-operating items; nine-month gross profit was TWD 2,113m and EPS TWD 0.64."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance",
+     "text": "The Q3 filing contains no management commentary, outlook or segment detail."
+    },
+    {
+     "lead": "Watch next",
+     "text": "October and November monthly revenue, and whether the Q3 margin drop came from textiles, tyre cord and airbag fabric, or the fuel business."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Formosa Taffeta (TPE:1434) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tpe/1434/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Yahoo Finance Taiwan (MoneyDJ): Formosa Taffeta nine-month consolidated profit TWD 1.083bn, EPS TWD 0.64",
+     "url": "https://tw.stock.yahoo.com/news/%E7%A6%8F%E6%87%8B%E5%89%8D%E4%B8%89%E5%AD%A3%E5%90%88%E4%BD%B5%E7%8D%B2%E5%88%A910-83%E5%84%84%E5%85%83-%E6%AF%8F%E8%82%A1%E7%A8%85%E5%BE%8C0-64%E5%85%83-072900157.html"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "chinese-overcapacity-moves-downstream",
+     "stance": "supports",
+     "why": "A Taiwanese fabric and industrial textile maker lost money at the operating line as its gross margin fell to 8.8%."
+    },
+    {
+     "slug": "airbag-textiles-move-to-asia",
+     "stance": "challenges",
+     "why": "Being in Asia did not protect this airbag and tyre cord fabric maker: revenue fell 5% and operations turned loss-making."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and the company's Q3 2026 exchange filing as carried by MoneyDJ, compiled by Claude, 26 Nov 2026."
+  },
+  {
+   "slug": "kao",
+   "period": "Q3 2026",
+   "published": "2026-11-05",
+   "title": "Kao, Q3 2026",
+   "headline": "Q3 sales rose 5.8% in yen and operating income about 12%, as price increases of 3.3% over nine months outweighed a small volume decline and raw material costs; full-year guidance was kept.",
+   "note": "Figures in JPY. Kao's fiscal year matches the calendar year. Results were released on 5 November 2026; commentary comes from Quartr's summary of the results and an Investing.com report of the same day, neither of which gives segment figures, so the hygiene and sanitary business (Merries, Laurier, Relief) could not be shown separately.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Net sales",
+     "unit": "JPY bn",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Net sales",
+       "values": [
+        389.9,
+        419.2,
+        423,
+        456.6,
+        413.2,
+        458.7,
+        447.4
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+5.8%",
+      "local": "+2.4% like-for-like"
+     }
+    },
+    {
+     "type": "lines",
+     "title": "Gross and operating margin",
+     "unit": "%",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "values": [
+        38,
+        39.1,
+        40.1,
+        40.9,
+        38.4,
+        41.1,
+        40.7
+       ]
+      },
+      {
+       "name": "Operating margin",
+       "values": [
+        8,
+        9.1,
+        10.7,
+        11.6,
+        10.9,
+        11.1,
+        11.3
+       ]
+      }
+     ]
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q1 2025",
+      "Q2 2025",
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       109,
+       103,
+       106,
+       99,
+       108,
+       107,
+       111
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.4,
+        3.5,
+        3.4,
+        3.7,
+        3.4,
+        3.4,
+        3.3
+       ]
+      }
+     ],
+     "note": "Days = period-end inventory / (quarterly cost of revenue x 4) x 365; turns = 365 / days. Includes the Chemical business."
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Q3 net sales JPY 447.4bn, +5.8%",
+     "text": "Like-for-like growth was 2.4%. Over nine months sales reached JPY 1,319.3bn, up 7.1%, of which price +3.3%, volume -0.2% and currency +4.0%."
+    },
+    {
+     "lead": "Q3 operating income JPY 50.7bn, margin 11.3%",
+     "text": "Up from JPY 45.4bn and 10.7% a year earlier. Nine-month operating income rose 28% to JPY 146.5bn, including a JPY 11.5bn gain on a land sale."
+    },
+    {
+     "lead": "Consumer real sales +2%, price +3.7 points",
+     "text": "In Q3, consumer business real net sales rose 2%, with price increases adding 3.7 points and lower volumes taking off 1.7 points. Operating income beat the analyst consensus of JPY 45.8bn."
+    },
+    {
+     "lead": "Gross margin up 1.1 points over nine months",
+     "text": "To 40.1%, on consumer-care momentum and better Chemical profitability."
+    },
+    {
+     "lead": "Raw materials cost JPY 16.5bn",
+     "text": "Against more than JPY 27.5bn of expected gains from Kao's earnings-power measures."
+    },
+    {
+     "lead": "Inventory 111 days",
+     "text": "Inventory rose to JPY 323.0bn from JPY 295.7bn a year earlier, faster than cost of sales."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "2026 guidance unchanged",
+     "text": "Net sales JPY 1,800bn, operating income JPY 190bn and net income attributable to owners JPY 135bn."
+    },
+    {
+     "lead": "Weaker Q4 expected",
+     "text": "Holding guidance implies Q4 operating income about 12% below last year, which Kao attributes to rising costs, including delayed raw material costs in the Chemical business, and structural reform expenses booked in the quarter."
+    },
+    {
+     "lead": "Stockpiling effect over",
+     "text": "Management said the drag from households running down stockpiles built after the deterioration in the Middle East ended in Q3 and is not expected to continue into Q4."
+    },
+    {
+     "lead": "K27 plan",
+     "text": "Targets record operating income above JPY 211.7bn and return on invested capital of at least 11%."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Kao (TYO 4452) quarterly income statement",
+     "url": "https://stockanalysis.com/quote/tyo/4452/financials/income-statement/?p=quarterly"
+    },
+    {
+     "title": "Kao (TYO 4452) quarterly balance sheet",
+     "url": "https://stockanalysis.com/quote/tyo/4452/financials/balance-sheet/?p=quarterly"
+    },
+    {
+     "title": "Quartr: Kao Q3 2026 earnings summary",
+     "url": "https://quartr.com/events/kao-corporation-4452-q3-2026_FLdjIWYb"
+    },
+    {
+     "title": "Investing.com Japan: Kao Q3 operating profit JPY 50.7bn beats forecasts",
+     "url": "https://jp.investing.com/news/earnings/article-93CH-1744115"
+    }
+   ],
+   "trends": [
+    {
+     "slug": "feedstock-cost-swings",
+     "stance": "supports",
+     "why": "Raw materials cost Kao JPY 16.5bn this year and delayed raw material costs are expected to cut Q4 profit."
+    },
+    {
+     "slug": "hygiene-brands-squeeze-suppliers",
+     "stance": "supports",
+     "why": "Kao grew through price (+3.3%) with volume slightly down, and is relying on cost reduction to protect margin."
+    }
+   ],
+   "basis": "Quarterly figures from stockanalysis.com and press summaries of Kao's Q3 2026 results (Quartr, Investing.com), compiled by Claude, 26 Nov 2026."
+  }
+ ]
+}

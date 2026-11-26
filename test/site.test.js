@@ -594,7 +594,14 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   const rs4 = (await import('../worker/companies/results-4.json', { with: { type: 'json' } })).default;
   const rs5 = (await import('../worker/companies/results-5.json', { with: { type: 'json' } })).default;
   const rs6 = (await import('../worker/companies/results-6.json', { with: { type: 'json' } })).default;
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, rs.results.length + rs2.results.length + rs3.results.length + rs4.results.length + rs5.results.length + rs6.results.length);
+  // results-7 upgrades earlier entries: same company and period is replaced, a newer period adds a row.
+  const rs7 = (await import('../worker/companies/results-7.json', { with: { type: 'json' } })).default;
+  const keys = new Set([rs, rs2, rs3, rs4, rs5, rs6].flatMap((f) => f.results.map((r) => `${r.slug}|${r.period}`)));
+  const added = rs7.results.filter((r) => !keys.has(`${r.slug}|${r.period}`)).length;
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, keys.size + added);
+  const up = rs7.results.find((r) => keys.has(`${r.slug}|${r.period}`));
+  const row = await env.DB.prepare(`SELECT r.published FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.slug = ? AND r.period = ?`).bind(up.slug, up.period).first();
+  assert.equal(row.published, up.published, 'the upgrade replaced the figures-only entry');
   for (const r of [...rs2.results, ...rs3.results, ...rs4.results, ...rs5.results, ...rs6.results]) {
     const res = await get(`/companies/${r.slug}`);
     assert.equal(res.status, 200, r.slug);
