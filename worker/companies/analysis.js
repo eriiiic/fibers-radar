@@ -15,6 +15,7 @@ import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
 import { num, parse, prompts, radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
 import { UNITS } from '../radar/packs.js';
 import { cleanReport, getCompany, listCompanies, upsertReport } from './db.js';
+import { cleanResult, saveResult } from './results.js';
 import insights2 from './insights-2.json' with { type: 'json' };
 import { MOVE_KINDS, POSTURES, SIGNALS, allMoves, cleanInsight, cleanMove, cleanProfile, ensureStrategy, getProfile, insertMove, insights, saveProfile } from './strategy.js';
 
@@ -264,7 +265,21 @@ export async function applyProposal(db, id) {
     await db.batch([insertMove(db, c.slug, m, r.added_by ?? 'analysis'), decide(db, id, 'applied')]);
     return '';
   }
+  if (r.kind === 'results') {
+    const x = cleanResult(d);
+    if (!x) return fail('No period.');
+    const prev = await db.prepare(`SELECT data FROM co_results WHERE company_id = ? AND period = ?`).bind(c.id, x.period).first();
+    await db.batch([saveResult(db, c.slug, x, r.added_by ?? 'agent'), decide(db, id, 'applied', null, prev ? parse(prev.data, null) : { none: x.period })]);
+    return '';
+  }
   return fail('Unknown kind.');
+}
+/** A results block written by the results agent, as a proposal; published at once when `auto`. Returns its id. */
+export async function proposeResults(db, slug, entry, why, auto) {
+  await ensureAnalysis(db);
+  const pid = (await db.prepare(`INSERT INTO co_proposals (kind, company, data, why, added_by) VALUES ('results', ?, ?, ?, 'agent') RETURNING id`).bind(slug, JSON.stringify(entry), String(why ?? '').replace(/\s+/g, ' ').trim().slice(0, 300) || null).first())?.id;
+  if (auto) await applyProposal(db, pid);
+  return pid;
 }
 export async function dismissProposal(db, id) {
   await ensureAnalysis(db);
@@ -285,6 +300,11 @@ export async function undoProposal(db, id) {
     const c = await getCompany(db, 'slug', r.company);
     if (!c) return 'The company is not on the list.';
     await saveProfile(db, c.id, cleanProfile({ ...((await getProfile(db, c.id)) ?? {}), ...before })).run();
+  } else if (r.kind === 'results') {
+    const c = await getCompany(db, 'slug', r.company);
+    if (!c) return 'The company is not on the list.';
+    if (before.none) await db.prepare(`DELETE FROM co_results WHERE company_id = ? AND period = ?`).bind(c.id, before.none).run();
+    else await saveResult(db, c.slug, before, 'restored').run();
   } else return 'Nothing to put back.';
   await decide(db, id, 'undone').run();
   return '';

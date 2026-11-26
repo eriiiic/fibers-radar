@@ -5,7 +5,8 @@
 //   GET  /companies, /companies/<slug>   customers and competitors: what their reports say (worker/companies/)
 //   *    /admin, /admin/*       the radar's back office (open: no password since 2026-11-25, Eric's choice)
 //   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition),
-//                               and once a month the refresh of the companies dashboard (worker/companies/refresh.js)
+//                               and once a month the refresh of the companies dashboard (worker/companies/refresh.js),
+//                               and on its own days the quarterly results agent (worker/companies/results-agent.js)
 //
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
@@ -17,6 +18,7 @@ import { runRadar } from './admin-kit/radar-pipeline.js';
 import { applySeed } from './seed.js';
 import { refreshCompanies } from './companies/refresh.js';
 import { analysisTick } from './companies/analysis.js';
+import { resultsTick } from './companies/results-agent.js';
 
 const NOINDEX = 'noindex, nofollow, noarchive';
 
@@ -73,6 +75,9 @@ export default {
       // Every tick: a little of the open analysis run (company profiles, then the insights), inside the same AI budget.
       const a = await analysisTick(env);
       if (a.calls || a.applied || a.note) console.log(JSON.stringify({ msg: 'companies analysis', ...a }));
+      // On the results days: one listed company's quarterly results brought up to date (figures page, release, one AI call).
+      const q = await resultsTick(env);
+      if (q.ran || q.note) console.log(JSON.stringify({ msg: 'results agent', ...q }));
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
   },
 };
