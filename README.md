@@ -232,6 +232,11 @@ All of this is site code in `worker/companies/`.
   on. Older quarters fold away below. The same trends list the quarter as evidence on the trend pages. Each block is
   JSON (format in `cleanResult` and in the research brief `fibers-seed/results/SCHEMA.md`): loaded from
   `results-*.json`, editable in `/admin/companies/edit`. Missing values stay empty and are never estimated.
+- **Admin section** (`admin-nav.js`). The Economic analysis pages share one menu (Setup and workflows, Companies,
+  Dashboard data, Automatic analysis, Results agent) with counts of what waits for approval. `/admin/companies/setup`
+  draws the three pipelines (key moves, profiles and insights, quarterly results) with each step's state and a link
+  to where it is set, the week's turns between the radar, the results agent and the Claude task, a setup checklist and
+  where to change what. Long forms, prompts and lists fold away.
 - **Direction cues** (`glance.js`). Above the latest results, four tinted tiles: revenue and its change on the same
   quarter a year before, the margin (operating first, then EBIT, EBITDA, gross) and its change in points, the
   outlook's tone, and what the company means for us (signal, posture, relevance). Each outlook line carries an arrow

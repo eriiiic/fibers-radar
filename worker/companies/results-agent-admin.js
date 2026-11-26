@@ -2,7 +2,7 @@
 // (radar days and results days, so the neuron spending stays spread), what is due, and what it did.
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { setRadarSetting } from '../admin-kit/radar-db.js';
-import { page } from '../admin/ui.js';
+import { coPage, sectionCounts } from './admin-nav.js';
 import { AGENT_PROMPT, DAY_NAMES, agentLog, agentQueue, agentSettings, expectedQuarter, monthPlan, runOne } from './results-agent.js';
 
 const HERE = '/admin/companies/results-agent';
@@ -55,8 +55,8 @@ ${f('Publish', `<select name="co_res_auto"><option value="on"${s.auto ? ' select
   const logRows = (await agentLog(db, 30)).map((r) => `<tr><td class="nowrap">${when(r.at)}</td><td><a href="/companies/${esc(r.company ?? '')}" target="_blank" rel="noopener">${esc(r.company ?? '')}</a></td><td>${esc(r.period ?? '')}</td><td>${pill(...(OUT[r.outcome] ?? [r.outcome, 'mid']))}</td><td class="muted" style="font-size:12px;max-width:420px;overflow-wrap:anywhere">${esc(r.note ?? '')}</td></tr>`).join('');
   const logCard = card('What it did', tbl('<th>When</th><th>Company</th><th>Quarter</th><th>Outcome</th><th>Note</th>', logRows || empty(5, 'Nothing yet.')), { flush: true });
   const promptCard = card('Its instructions', `<pre style="white-space:pre-wrap;font-size:12.5px;margin:0">${esc(AGENT_PROMPT)}</pre>`, { sub: 'Any sentence with a number that is not in the figures or the release is dropped before saving.' });
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="/admin/companies">Back to the list</a> · <a href="/admin/companies/analysis">Automatic analysis</a> · <a href="/admin/radar/runs">Model calls</a></p>${settings}${queueCard}${logCard}${promptCard}`;
-  return page(v, { title: 'Quarterly results agent', sub: 'Keeps every listed company\'s results block up to date, spread over the month.', body, badges, periodic: false });
+  const body = `${notice(url.searchParams.get('msg'))}${settings}${queueCard}${logCard}${promptCard}`;
+  return coPage(v, 'agent', await sectionCounts(db), { title: 'Quarterly results agent', sub: 'Keeps every listed company\'s results block up to date, spread over the month.', body, badges, periodic: false });
 }
 
 export async function resultsAgentSave(req, env) {

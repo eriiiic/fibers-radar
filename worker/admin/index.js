@@ -10,6 +10,7 @@ import { isAdmin as kitIsAdmin, plainPage } from '../admin-kit/index.js';
 import { companiesPage, companyDelete, companyEditPage, companySave, companyToggle, insightDelete, insightSave, moveApprove, moveDelete, moveSave, moveToRadar, refreshNow, refreshSave, ownSave, profileSave, readingSave, reportDelete, reportSave, resultsDelete, resultsSave, strategyPage } from '../companies/admin.js';
 import { analysisPage, analysisProgress, analysisPromptSave, analysisRun, analysisSave, proposalDecide } from '../companies/analysis-admin.js';
 import { resultsAgentPage, resultsAgentRun, resultsAgentSave } from '../companies/results-agent-admin.js';
+import { setupPage } from '../companies/admin-nav.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 
 /** One sign-in for the whole site, admin and public pages alike: the browser asks for the password once. */
@@ -33,7 +34,7 @@ const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
   '/admin/radar/prompts': promptsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
-  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage,
+  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage, '/admin/companies/setup': setupPage,
 };
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 

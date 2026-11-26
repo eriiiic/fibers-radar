@@ -21,8 +21,11 @@ export const { page } = createAdmin({
         { path: '/admin/radar/settings', label: 'Radar settings', icon: 'settings' },
       ] },
       { title: 'Economic analysis', items: [
-        { path: '/admin/companies', label: 'Customers and competitors', icon: 'contacts', exact: String(v?.path ?? '').startsWith('/admin/companies/analysis') },
+        { path: '/admin/companies/setup', label: 'Setup and workflows', icon: 'settings' },
+        { path: '/admin/companies', label: 'Customers and competitors', icon: 'contacts', exact: /^\/admin\/companies\/(analysis|results-agent|setup|strategy)/.test(String(v?.path ?? '')) },
+        { path: '/admin/companies/strategy', label: 'Dashboard data', icon: 'assessment' },
         { path: '/admin/companies/analysis', label: 'Automatic analysis', icon: 'ai' },
+        { path: '/admin/companies/results-agent', label: 'Results agent', icon: 'campaign' },
       ] },
     ];
   },

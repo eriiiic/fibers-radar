@@ -1,12 +1,13 @@
 // /admin/companies: the editable list of customers and competitors, their reports and the reading per business unit.
-import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
+import { card, empty, esc, kpi, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { page } from '../admin/ui.js';
+import { coPage, sectionCounts } from './admin-nav.js';
 import { UNITS } from '../radar/packs.js';
 import { KINDS, ROLES, TIERS, cleanCompany, cleanReport, getCompany, insertCompany, listCompanies, outlooks, readings, updateCompany, upsertReport } from './db.js';
 import { AXES, MOVE_KINDS, POSTURES, SIGNALS, cleanInsight, cleanMove, cleanOwn, cleanProfile, ensureStrategy, getOwn, getProfile, insertMove, insights, movesFor, radarItemsByUrl, saveOwn, saveProfile, updateMove } from './strategy.js';
 import { nextRefresh, refreshCompanies, refreshSettings, sendToRadar } from './refresh.js';
 import { parse, setRadarSetting } from '../admin-kit/radar-db.js';
-import { cleanResult, ensureResults, resultsFor, saveResult } from './results.js';
+import { cleanResult, ensureResults, resultsFor, resultsStatus, saveResult } from './results.js';
 
 const LIST = '/admin/companies';
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
@@ -45,19 +46,30 @@ export async function companiesPage(env, url, v, badges) {
   const chip = (href, label, on, count) => `<a class="btn sm${on ? ' primary' : ''}" href="${href}">${esc(label)}${count == null ? '' : ` (${count})`}</a>`;
   const filters = `<p style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${chip(q({ bu: '' }), 'All units', !unit, all.length)}${UNITS.map((u) => chip(q({ bu: u.slug }), u.short, unit === u.slug, all.filter((c) => c.units.includes(u.slug)).length)).join('')}
 <span style="width:12px"></span>${chip(q({ role: '' }), 'Customers and competitors', !role)}${chip(q({ role: 'customer' }), 'Customers', role === 'customer')}${chip(q({ role: 'competitor' }), 'Competitors', role === 'competitor')}</p>`;
-  const table = tbl('<th style="min-width:260px">Company</th><th>Role</th><th>Units</th><th>Country</th><th>Ticker</th><th>Reports read</th><th></th>',
-    rows.map((c) => `<tr${c.active ? '' : ' class="muted"'}><td><a href="${LIST}/edit?id=${c.id}"><strong>${esc(c.name)}</strong></a><div class="muted" style="font-size:12px;max-width:420px">${esc(c.what ?? '')}</div></td>
+  await ensureResults(db);
+  const status = await resultsStatus(db);
+  const profiled = new Set((await db.prepare(`SELECT company_id FROM co_profiles`).all()).results.map((r) => r.company_id));
+  const resCell = (r) => (r ? `${pill(r.complete ? 'Complete' : 'Figures only', r.complete ? 'ok' : 'mid')} <span class="muted" style="font-size:12px">${esc(r.period)}</span>` : '<span class="muted">–</span>');
+  const table = tbl('<th style="min-width:240px">Company</th><th>Role</th><th>Units</th><th>Country</th><th>Profile</th><th>Quarterly results</th><th>Reports</th><th></th>',
+    rows.map((c) => `<tr data-q="${esc(`${c.name} ${c.country ?? ''} ${c.ticker ?? ''}`.toLowerCase())}"${c.active ? '' : ' class="muted"'}><td><a href="${LIST}/edit?id=${c.id}"><strong>${esc(c.name)}</strong></a>${c.active ? '' : ' <span class="muted" style="font-size:12px">hidden</span>'}<div class="muted co-clamp" style="font-size:12px" title="${esc(c.what ?? '')}">${esc(c.what ?? '')}</div></td>
 <td>${pill(esc(ROLES[c.role] ?? c.role), ROLE_TONE[c.role] ?? '')}${c.tier === 'indirect' ? ' <span class="muted" style="font-size:12px">indirect</span>' : ''}</td>
-<td>${c.units.map((u) => esc(UNITS.find((x) => x.slug === u)?.short ?? u)).join(', ') || '–'}</td><td>${esc(c.country ?? '–')}</td><td class="nowrap">${esc(c.ticker ?? (c.listed ? 'listed' : 'not listed'))}</td>
+<td>${c.units.map((u) => esc(UNITS.find((x) => x.slug === u)?.short ?? u)).join(', ') || '–'}</td><td>${esc(c.country ?? '–')}<div class="muted" style="font-size:12px">${esc(c.ticker ?? (c.listed ? 'listed' : 'not listed'))}</div></td>
+<td>${profiled.has(c.id) ? pill('Yes', 'ok') : '<span class="muted">–</span>'}</td><td class="nowrap">${resCell(status.get(c.id))}</td>
 <td>${c.reports ? `${c.reports}<div class="muted" style="font-size:12px">latest ${esc(c.latest?.period ?? '')}</div>` : '–'}</td>
 <td class="nowrap"><a class="btn sm" href="${LIST}/edit?id=${c.id}">Edit</a>
-<form method="post" action="${LIST}/toggle" class="inline"><input type="hidden" name="id" value="${c.id}"><button class="sm" type="submit">${c.active ? 'Hide' : 'Show'}</button></form></td></tr>`).join('') || empty(7, 'No company matches.'));
-  const add = card('Add a company', `<form method="post" action="${LIST}/save">${companyFields()}<button type="submit" class="sm primary">Add the company</button></form>`, { sub: 'It appears on the public page at once. Reports are added on the company\'s own page.' });
+<form method="post" action="${LIST}/toggle" class="inline"><input type="hidden" name="id" value="${c.id}"><button class="sm" type="submit">${c.active ? 'Hide' : 'Show'}</button></form></td></tr>`).join('') || empty(8, 'No company matches.'));
+  const find = `<div class="co-find"><label for="co-q" class="muted" style="font-size:12.5px">Find</label><input type="search" id="co-q" placeholder="Name, country or ticker" autocomplete="off"><span class="muted" id="co-qn" style="font-size:12.5px">${rows.length} shown</span></div>
+<script>(function(){var q=document.getElementById('co-q'),n=document.getElementById('co-qn');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;document.querySelectorAll('tr[data-q]').forEach(function(r){var ok=!v||r.getAttribute('data-q').indexOf(v)>=0;r.hidden=!ok;if(ok)k++});n.textContent=k+' shown'})})();</script>`;
+  const add = `<details class="co-fold" id="add"><summary>Add a company <span>It appears on the public page at once; reports are added on its own page.</span></summary>${card('Add a company', `<form method="post" action="${LIST}/save">${companyFields()}<button type="submit" class="sm primary">Add the company</button></form>`)}</details>`;
   const read = await readings(db);
   const look = await outlooks(db);
-  const reading = card('The economic reading per business unit', `<form method="post" action="${LIST}/reading">${UNITS.map((u) => f(`${u.title}: outlook, next 18 months`, area(`outlook_${u.slug}`, look[u.slug], 9), 'first line: the overall call; then lines "Demand: ...", "Supply: ...", "Prices and margins: ..."; lines starting with "- " are the dates to watch') + f(u.title, area(`reading_${u.slug}`, read[u.slug], 7), 'what the reports say together; blank lines make paragraphs')).join('')}<button type="submit" class="sm primary">Save the readings</button></form>`, { sub: 'Shown under Readings on the public page for each business unit: the outlook first, then the reading.' });
-  const body = `${notice(url.searchParams.get('msg'))}${card(`Customers and competitors (${rows.length})`, filters + table, { flush: false, actions: `<a class="btn sm" href="${LIST}/strategy">Dashboard: insights and our profile</a> <a class="btn sm" href="${LIST}/analysis">Automatic analysis</a> <a class="btn sm" href="/companies" target="_blank" rel="noopener">Open the public page</a>` })}${add}${reading}`;
-  return page(v, { title: 'Customers and competitors', sub: 'Who buys from the Fibers business, who competes with it, and what their reports say.', body, badges, periodic: false });
+  const readingCard = card('The economic reading per business unit', `<form method="post" action="${LIST}/reading">${UNITS.map((u) => f(`${u.title}: outlook, next 18 months`, area(`outlook_${u.slug}`, look[u.slug], 9), 'first line: the overall call; then lines "Demand: ...", "Supply: ...", "Prices and margins: ..."; lines starting with "- " are the dates to watch') + f(u.title, area(`reading_${u.slug}`, read[u.slug], 7), 'what the reports say together; blank lines make paragraphs')).join('')}<button type="submit" class="sm primary">Save the readings</button></form>`, { sub: 'Shown under Readings on the public page for each business unit: the outlook first, then the reading.' });
+  const reading = `<details class="co-fold" id="readings"><summary>The economic reading per business unit <span>The 18-month outlook and the reading, one per unit</span></summary>${readingCard}</details>`;
+  const n = await sectionCounts(db);
+  const nRes = rows.filter((c) => status.has(c.id)).length, nFull = rows.filter((c) => status.get(c.id)?.complete).length;
+  const sum = `<div class="co-sum">${kpi('In this view', rows.length, `${rows.filter((c) => c.listed).length} listed`)}${kpi('With a profile', rows.filter((c) => profiled.has(c.id)).length, 'on the dashboard')}${kpi('With quarterly results', nRes, `${nFull} complete`)}${kpi('Reports read', rows.reduce((t, c) => t + c.reports, 0))}</div>`;
+  const body = `${notice(url.searchParams.get('msg'))}${sum}${card(`Customers and competitors (${rows.length})`, filters + find + table, { flush: false, actions: '<a class="btn sm primary" href="#add" onclick="document.getElementById(\'add\').open=true">Add a company</a>' })}${add}${reading}`;
+  return coPage(v, 'list', n, { title: 'Customers and competitors', sub: 'Who buys from the Fibers business, who competes with it, and what their reports say.', body, badges, periodic: false });
 }
 
 const lines = (s) => String(s ?? '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
@@ -114,8 +126,9 @@ ${f('Radar trends it bears on', `<select name="trends" multiple size="5" style="
   const cur = res.find((x) => x.period === rp) ?? res[0];
   const resCard = `<div id="results">${card(`Quarterly results (${res.length})`, `${res.length ? tbl('<th>Period</th><th>Headline</th><th>Charts</th><th></th>', res.map((x) => `<tr><td class="nowrap"><strong>${esc(x.period)}</strong><div class="muted" style="font-size:12px">${esc(x.added_by ?? '')}</div></td><td style="font-size:12px;max-width:460px">${esc(x.headline)}</td><td>${x.charts.length}</td><td class="nowrap"><a class="btn sm" href="${here}&results=${encodeURIComponent(x.period)}#results">Edit</a> <form method="post" action="${LIST}/results/delete" class="inline" data-confirm="Delete these results?"><input type="hidden" name="company" value="${c.id}"><input type="hidden" name="period" value="${esc(x.period)}"><button type="submit" class="sm">Delete</button></form></td></tr>`).join('')) : empty('No quarterly results yet.')}
 <form method="post" action="${LIST}/results/save"><input type="hidden" name="company" value="${c.id}">${f('Results as JSON', area('json', cur ? JSON.stringify(Object.fromEntries(Object.entries(cur).filter(([k]) => k !== 'added_by')), null, 1) : '', 18, '{"period":"Q3 2026","headline":"…","charts":[…],"recap":[…],"outlook":[…],"sources":[…],"trends":[…]}'), 'the format is in README.md; saving the same period replaces it')}<button type="submit" class="sm primary">Save the results</button></form>`)}</div>`;
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a></p>${details}${prof}${resCard}${moveList}${moveForm}${reports}${addReport}`;
-  return page(v, { title: c.name, sub: `${ROLES[c.role]}${c.country ? `, ${c.country}` : ''}`, body, badges, periodic: false });
+  const jump = `<nav class="co-jump" aria-label="On this page"><a href="#co-details">Details</a><a href="#co-profile">Strategic profile</a><a href="#results">Quarterly results (${res.length})</a><a href="#co-moves">Key moves (${moves.length})</a><a href="#co-reports">Reports read (${c.reports.length})</a><a href="/companies/${esc(c.slug)}" target="_blank" rel="noopener">Public page</a></nav>`;
+  const body = `${notice(url.searchParams.get('msg'))}${jump}<div id="co-details">${details}</div><div id="co-profile">${prof}</div>${resCard}<div id="co-moves">${moveList}</div>${moveForm}<div id="co-reports">${reports}</div>${addReport}`;
+  return coPage(v, 'list', await sectionCounts(db), { title: c.name, sub: `${ROLES[c.role]}${c.country ? `, ${c.country}` : ''}`, body, badges, periodic: false, crumbs: [['Economic analysis', `${LIST}/setup`], ['Companies', LIST]] });
 }
 
 export async function companySave(req, env) {
@@ -288,7 +301,7 @@ ${UNITS.map((u) => { const b = own.bu?.[u.slug] ?? {}; return `<div class="form2
 ${f('Day of the month', text('co_refresh_day', String(rs.day), { type: 'number', max: 2 }), '1 to 28, UTC')}
 ${sw('co_refresh_auto', 'Show new moves at once', 'Off: they wait below for your approval')}
 ${sw('co_refresh_feed', 'Send high-impact moves to the radar', 'their source joins the radar\'s reading queue; the analyst decides if it is a signal')}</div>
-<button type="submit" class="sm primary">Save</button></form>`, { sub: 'Runs by itself with the radar\'s Cron, inside the radar\'s daily AI budget. No paid service.', actions: `<form method="post" action="${LIST}/refresh" class="inline"><button class="sm" type="submit">Refresh now</button></form>` });
+<button type="submit" class="sm primary">Save</button></form>`, { id: 'refresh', sub: 'Runs by itself with the radar\'s Cron, inside the radar\'s daily AI budget. No paid service.', actions: `<form method="post" action="${LIST}/refresh" class="inline"><button class="sm" type="submit">Refresh now</button></form>` });
   const onRadar = await radarItemsByUrl(db);
   const all = (await db.prepare(`SELECT m.*, c.name AS company, c.id AS cid FROM co_moves m JOIN co_companies c ON c.id = m.company_id WHERE m.status != 'dismissed' ORDER BY (m.status = 'proposed') DESC, COALESCE(m.date, '') DESC, m.id DESC`).all()).results;
   const waiting = all.filter((m) => m.status === 'proposed');
@@ -297,11 +310,15 @@ ${sw('co_refresh_feed', 'Send high-impact moves to the radar', 'their source joi
 <td class="nowrap">${m.status === 'proposed' ? approveBtn(m, STRAT) : ''}${radarBtn(m, onRadar, STRAT)}<a class="btn sm" href="${LIST}/edit?id=${m.cid}&move=${m.id}#move">Edit</a> <form method="post" action="${LIST}/move/delete" class="inline" data-confirm="Delete this move?"><input type="hidden" name="id" value="${m.id}"><input type="hidden" name="company" value="${m.cid}"><input type="hidden" name="back" value="${STRAT}"><button class="sm danger" type="submit">${m.status === 'proposed' ? 'Dismiss' : 'Delete'}</button></form></td></tr>`;
   const head = '<th>Move</th><th>Date</th><th>Impact for us</th><th></th>';
   const waitCard = waiting.length ? card(`Waiting for approval (${waiting.length})`, tbl(head, waiting.map(moveRow).join('')), { flush: true, sub: 'Found by the monthly refresh. Approve to show on the dashboard, or dismiss.' }) : '';
-  const allCard = card(`All key moves (${all.length - waiting.length})`, tbl(head, all.filter((m) => m.status !== 'proposed').map(moveRow).join('') || empty(4, 'No move yet.')), { flush: true, sub: 'Add a move on the company\'s own page.' });
+  const live = all.filter((m) => m.status !== 'proposed');
+  const allCard = card(`All key moves (${live.length})`, tbl(head, live.slice(0, 25).map(moveRow).join('') || empty(4, 'No move yet.')) + (live.length > 25 ? `<details class="co-fold" style="margin:10px 12px"><summary>The ${live.length - 25} older moves</summary>${tbl(head, live.slice(25).map(moveRow).join(''))}</details>` : ''), { id: 'moves', flush: true, sub: 'Newest first. Add a move on the company\'s own page.' });
   const due = (await db.prepare(`SELECT c.id, c.name, MAX(r.published) AS latest FROM co_companies c JOIN co_profiles p ON p.company_id = c.id LEFT JOIN co_reports r ON r.company_id = c.id WHERE c.active = 1 GROUP BY c.id HAVING latest IS NULL OR latest < date('now', '-120 days') ORDER BY latest`).all()).results;
   const dueCard = due.length ? card(`Reports due (${due.length})`, `<p style="margin-top:0">These profiled companies have no report read in the last four months. The <a href="${LIST}/analysis">automatic analysis</a> looks for their new reports when the Claude task runs; you can also add one by hand on the company's page.</p><p>${due.map((d) => `<a class="btn sm" style="margin:0 6px 6px 0" href="${LIST}/edit?id=${d.id}">${esc(d.name)}${d.latest ? ` (${esc(d.latest)})` : ''}</a>`).join('')}</p>`) : '';
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="${LIST}">Back to the list</a> · <a href="${LIST}/analysis">Automatic analysis: prompts and runs</a></p>${refresh}${waitCard}${dueCard}${list}${iform}${ownCard}${allCard}`;
-  return page(v, { title: 'Dashboard: insights and our profile', sub: 'Company profiles and key moves are edited on each company\'s page.', body, badges, periodic: false });
+  const n2 = await sectionCounts(db);
+  const jump = `<nav class="co-jump" aria-label="On this page"><a href="#refresh">Monthly refresh</a>${waiting.length ? `<a href="#waiting">Waiting for approval (${waiting.length})</a>` : ''}<a href="#insights">Insights (${ins.length})</a><a href="#own">Our own profile</a><a href="#moves">Key moves (${live.length})</a></nav>`;
+  const fold = (id, title, hint, inner) => `<details class="co-fold" id="${id}"${url.searchParams.get(id === 'insight' ? 'insight' : '_') ? ' open' : ''}><summary>${title} <span>${hint}</span></summary>${inner}</details>`;
+  const body = `${notice(url.searchParams.get('msg'))}${jump}${refresh}${waitCard ? `<div id="waiting">${waitCard}</div>` : ''}${due.length ? `<details class="co-fold" id="due"><summary>Reports due (${due.length}) <span>profiled companies with no report read in the last four months</span></summary>${dueCard}</details>` : ''}<div id="insights">${list}</div>${fold('insight', it.id ? 'Edit the insight' : 'Add an insight', 'shown in "What it adds up to"', iform)}${fold('own', 'Our own profile', 'the "Us" diamond on the matrix and our row on the heatmap', ownCard)}${allCard}`;
+  return coPage(v, 'strategy', n2, { title: 'Dashboard data', sub: 'Insights, our own profile, the monthly refresh and the key moves. Company profiles and moves are edited on each company\'s page.', body, badges, periodic: false });
 }
 export async function insightSave(req, env) {
   await ensureStrategy(env.DB);
