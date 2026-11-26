@@ -2,7 +2,7 @@
 // prompts, and what it proposed. The radar has the same three things under Prompts, Settings and Runs.
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { setRadarSetting } from '../admin-kit/radar-db.js';
-import { page } from '../admin/ui.js';
+import { coPage, sectionCounts } from './admin-nav.js';
 import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, nextTaskStart, openRun, promptFor, runProgress, saveAnalysisPrompt, staleProfiles, taskDue, undoProposal } from './analysis.js';
 import { nextRefresh, refreshCompanies, refreshSettings } from './refresh.js';
 import { POSTURES, SIGNALS } from './strategy.js';
@@ -82,8 +82,13 @@ ${f('Note on this change', `<input type="text" name="note" maxlength="200" style
 <button type="submit" class="sm primary">Save as version ${p.version + 1}</button> ${p.custom ? `<button type="submit" name="reset" value="1" class="sm">Reset to the built-in prompt</button>` : ''}</form>`,
       { id: `prompt-${role}`, sub: `${esc(r.what)} ${p.custom ? `Edited, version ${p.version}.` : 'Built-in prompt.'} The radar's charter is sent before it, and the list of fields after it.` });
   };
-  const body = `${notice(url.searchParams.get('msg'))}<p><a href="/admin/companies">Back to the list</a> · <a href="/admin/companies/results-agent">Quarterly results agent</a> · <a href="/admin/companies/strategy">Dashboard: insights and our profile</a> · <a href="/admin/radar/prompts">The radar's charter</a></p>${settings}${waitCard}${doneCard}${Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS).map(prompt).join('')}`;
-  return page(v, { title: 'Automatic analysis', sub: 'Customers and competitors: who writes the analysis, when, and with which prompts.', body, badges, periodic: false });
+  const roles = Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS);
+  const prompts = `<details class="co-fold" id="prompts"${/prompt|version/i.test(url.searchParams.get('msg') ?? '') ? ' open' : ''}><summary>Prompts (${roles.length}) <span>${roles.map((r) => esc(ANALYSIS_ROLES[r].label)).join(', ')}. The radar's charter is sent before each; <a href="/admin/radar/prompts">edit the charter</a></span></summary>${roles.map(prompt).join('')}</details>
+<script>(function(){var h=location.hash;if(/^#prompt-/.test(h)){var d=document.getElementById('prompts');if(d){d.open=true;var t=document.querySelector(h);if(t)t.scrollIntoView()}}})();</script>`;
+  const flowStep = (t, w, cls = '') => `<li class="co-step${cls ? ` ${cls}` : ''}"><b>${t}</b><span>${w}</span></li>`;
+  const flow = `<ol class="co-steps" style="margin-bottom:14px">${claude ? flowStep('Daily start', `the Claude task checks for work at ${esc(nextTaskStart().toISOString().slice(11, 16))} UTC`, `is-ai${s.co_ai_task === 'off' ? ' is-off' : ''}`) + flowStep('New reports', s.co_ai_reports === 'off' ? 'off' : 'reads reports on the web', `is-ai${s.co_ai_reports === 'off' ? ' is-off' : ''}`) : flowStep('Site model', 'Workers AI, a few profiles per Cron tick', 'is-ai')}${flowStep('Profiles and SWOT', s.co_ai_profiles === 'off' ? 'off' : 'rewrites what changed', `is-ai${s.co_ai_profiles === 'off' ? ' is-off' : ''}`)}${flowStep('Insights', s.co_ai_insights === 'off' ? 'off' : 'What it adds up to', `is-ai${s.co_ai_insights === 'off' ? ' is-off' : ''}`)}${flowStep('Proposals', s.co_ai_auto === 'on' ? 'published at once, undo below' : `${waiting.length} waiting for you`, s.co_ai_auto === 'on' ? '' : 'is-you')}${flowStep('Dashboard', 'public page', 'is-out')}</ol>`;
+  const body = `${notice(url.searchParams.get('msg'))}${flow}${settings}${waitCard}${doneCard}${prompts}`;
+  return coPage(v, 'analysis', await sectionCounts(db), { title: 'Automatic analysis', sub: 'Who writes profiles, insights and new reports, when, and with which prompts. The quarterly results agent has its own page.', body, badges, periodic: false });
 }
 
 /** GET /admin/companies/analysis/progress: the progress bar's markup, for the page to refresh it. JSON, never cached. */

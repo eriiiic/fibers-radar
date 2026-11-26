@@ -741,3 +741,23 @@ test('direction cues: the at-a-glance strip on a company page, tone arrows on th
   assert.match(list, /id="ws-keyonly"/);
   assert.doesNotMatch(list, /—/);
 });
+
+test('admin: the economic analysis section has a setup page with its workflows, and one menu across its pages', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const get = async (p) => (await worker.fetch(new Request(B + p), env, ctx)).text();
+  const setup = await get('/admin/companies/setup');
+  assert.match(setup, /<h1>Setup and workflows<\/h1>/);
+  assert.match(setup, /Key moves, every month/);
+  assert.match(setup, /Quarterly results, spread over the month/);
+  assert.match(setup, /class="co-week"/);
+  assert.match(setup, /<ul class="checks">/);
+  for (const p of ['/admin/companies', '/admin/companies/strategy', '/admin/companies/analysis', '/admin/companies/results-agent', '/admin/companies/setup']) {
+    const html = await get(p);
+    assert.match(html, /<nav class="co-tabs" aria-label="Economic analysis">/, p);
+    assert.match(html, new RegExp(`<a href="${p}" class="on" aria-current="page">`), p);
+  }
+  assert.match(await get('/admin/companies/analysis'), /<details class="co-fold" id="prompts">/);
+  assert.match(await get('/admin/companies'), /id="co-q"/);
+});
