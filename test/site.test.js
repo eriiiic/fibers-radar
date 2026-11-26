@@ -597,6 +597,11 @@ test('results: the analyst-style quarterly block on a company page, its trends o
     assert.equal(res.status, 200, r.slug);
     assert.match(await res.text(), /class="rs" aria-labelledby="rs-h"/, `${r.slug} shows its results`);
   }
+  // The all-companies table labels each company's results as complete or figures only.
+  const home = await (await get('/companies')).text();
+  assert.match(home, /<span class="co-res co-res--full"[^>]*>Complete<\/span> <span class="rd-faint">Q3 2026<\/span>/);
+  assert.match(home, /co-res--part[^>]*>Figures only<\/span>/);
+  assert.match(home, /With a report or results/);
   const nl = await env.DB.prepare(`SELECT listed, ticker FROM co_companies WHERE slug = 'nan-liu-enterprises'`).first();
   assert.deepEqual([nl.listed, nl.ticker], [1, 'TWSE:6504']);
   // A missing plant split stays empty: the bar is drawn from its total, never guessed.

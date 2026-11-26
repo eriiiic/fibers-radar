@@ -4,7 +4,7 @@ import seed from './seed.json' with { type: 'json' };
 import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, outlooks, readings } from './db.js';
 import { dashboardData, ensureStrategy } from './strategy.js';
 import { comparePage } from './compare.js';
-import { ensureResults, resultsBlock, resultsFor } from './results.js';
+import { ensureResults, resultsBlock, resultsFor, resultsStatus } from './results.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
@@ -29,13 +29,17 @@ const TABS = [['position', 'Position'], ['moves', 'Moves'], ['companies', 'Compa
 const ROLE_NAME = { customer: 'Customer', competitor: 'Competitor', both: 'Both' };
 
 /** Every company in view as one compact, sortable table (the dashboard script adds sorting and the search filter). */
-function allTable(list) {
+const resultsCell = (r) => (r ? `<span class="co-res co-res--${r.complete ? 'full' : 'part'}" title="${r.complete ? 'Figures, the company\'s own commentary and outlook' : 'Figures only so far, from stockanalysis.com'}">${r.complete ? 'Complete' : 'Figures only'}</span> <span class="rd-faint">${esc(r.period)}</span>` : '<span class="rd-faint">None yet</span>');
+
+function allTable(list, res = new Map()) {
   const rows = list.slice().sort((a, b) => (b.reports - a.reports) || a.name.localeCompare(b.name));
+  const nFull = list.filter((c) => res.get(c.id)?.complete).length, nPart = list.filter((c) => res.has(c.id) && !res.get(c.id).complete).length;
   const unitNames = (c) => c.units.map((u) => UNITS.find((x) => x.slug === u)?.short ?? u).join(', ');
   return `<section class="ws-all" aria-labelledby="all-h"><div class="ws-all__head"><h2 id="all-h">All companies tracked <span class="rd-faint">${list.length}</span></h2>
-<label class="ws-check"><input type="checkbox" id="ws-read" checked> With a report read</label></div>
-<div class="co-scroll" tabindex="0" role="region" aria-label="All companies tracked"><table class="co-table ws-table" id="ws-all"><thead><tr>${['Company', 'Role', 'Units', 'Country', 'Latest report', 'Reports'].map((t, i) => `<th scope="col"${i === 5 ? ' class="num"' : ''}><button type="button" class="dash-sort" data-col="${i}">${t}</button></th>`).join('')}</tr></thead><tbody>
-${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${c.reports}"><th scope="row"><a href="/companies/${esc(c.slug)}" data-slug="${esc(c.slug)}">${esc(c.name)}</a></th><td>${esc(ROLE_NAME[c.role] ?? c.role)}</td><td>${esc(unitNames(c))}</td><td>${esc(c.country ?? '')}</td><td>${c.latest ? `${esc(c.latest.period)}${figure(c.latest) ? `: ${figure(c.latest)}` : ''}` : `<span class="rd-faint">${esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>`}</td><td class="num">${c.reports}</td></tr>`).join('\n')}
+<p class="ws-all__key"><span class="co-res co-res--full">Complete</span> ${nFull} with full quarterly results <span class="co-res co-res--part">Figures only</span> ${nPart} with figures only</p>
+<label class="ws-check"><input type="checkbox" id="ws-read" checked> With a report or results</label></div>
+<div class="co-scroll" tabindex="0" role="region" aria-label="All companies tracked"><table class="co-table ws-table" id="ws-all"><thead><tr>${['Company', 'Role', 'Units', 'Country', 'Latest report', 'Reports', 'Quarterly results'].map((t, i) => `<th scope="col"${i === 5 ? ' class="num"' : ''}><button type="button" class="dash-sort" data-col="${i}">${t}</button></th>`).join('')}</tr></thead><tbody>
+${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${c.reports + (res.has(c.id) ? 1 : 0)}"><th scope="row"><a href="/companies/${esc(c.slug)}" data-slug="${esc(c.slug)}">${esc(c.name)}</a></th><td>${esc(ROLE_NAME[c.role] ?? c.role)}</td><td>${esc(unitNames(c))}</td><td>${esc(c.country ?? '')}</td><td>${c.latest ? `${esc(c.latest.period)}${figure(c.latest) ? `: ${figure(c.latest)}` : ''}` : `<span class="rd-faint">${esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>`}</td><td class="num">${c.reports}</td><td>${resultsCell(res.get(c.id))}</td></tr>`).join('\n')}
 </tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p></section>`;
 }
 
@@ -142,7 +146,7 @@ async function homePage(db, bu) {
   const body = all.length ? `<div class="ws" id="ws">${bar}
 ${pane('position', `<div class="dash" id="co-dash"><noscript><p>The dashboard needs JavaScript. The full list is under Companies below.</p></noscript></div>`)}
 ${pane('moves', '<div class="ws-slot" id="slot-moves"></div>')}
-${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list)}`)}
+${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list, await resultsStatus(db))}`)}
 ${pane('readings', `<div class="co-readings${bu ? '' : ' co-readings--all'}">${reading || '<p class="rd-faint">No reading written yet for this view.</p>'}</div>`)}
 ${pane('numbers', `${ownBlock(bu)}${how}`)}
 </div><script type="application/json" id="co-dash-data">${data}</script><script src="/companies-dash.js" defer></script>` : '<p>The list is being researched. It appears here once the first companies are added.</p>';
