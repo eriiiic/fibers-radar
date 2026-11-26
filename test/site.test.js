@@ -699,3 +699,45 @@ test('results agent: reads the figures page and a release, writes one block with
     assert.ok(A.monthPlan(s, new Date('2026-12-01T00:00:00Z')).every((x) => !(x.radar && x.results)));
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('direction cues: the at-a-glance strip on a company page, tone arrows on the outlook, key companies first on the list', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  const R = await import('../worker/companies/results.js');
+  // Tone from the lead of an outlook line; facts and open questions get none.
+  assert.equal(R.toneOf({ lead: 'Guidance raised on 10 November' }), 'up');
+  assert.equal(R.toneOf({ lead: '2026 guidance cut' }), 'down');
+  assert.equal(R.toneOf({ lead: '2026 guidance confirmed' }), 'flat');
+  assert.equal(R.toneOf({ lead: 'No numeric guidance' }), 'none');
+  assert.equal(R.toneOf({ lead: 'Margin recovery is the question' }), '');
+  assert.equal(R.toneOf({ lead: 'Capex below EUR 150m' }), '');
+  // The glance only uses numbers already in the block: the change on the same quarter a year before.
+  const g = R.glance(R.cleanResult({ period: 'Q3 2026', charts: [
+    { type: 'bars', title: 'Revenue', unit: 'CNY m', periods: ['Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'], series: [{ name: 'Revenue', values: [10000, 11000, 9000, 9500, 12000] }] },
+    { type: 'lines', title: 'Margins', unit: '%', periods: ['Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'], series: [{ name: 'Gross margin', values: [20, 21, 19, 18, 22] }, { name: 'Operating margin', values: [8, 9, 7, 6, 7.5] }] },
+  ], outlook: [{ lead: 'Full-year forecast raised', text: 'x' }] }));
+  assert.equal(g.rev.chg, 20); assert.equal(g.rev.vs, 'Q3 2025'); assert.equal(g.rev.v, 12000);
+  assert.equal(g.mg.name, 'Operating margin'); assert.equal(g.mg.chg, -0.5);
+  assert.equal(g.tone.t, 'up');
+  assert.equal(R.money(12000, 'CNY m'), 'CNY 12bn'); assert.equal(R.money(72.25, 'JPY bn'), 'JPY 72.3bn');
+
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const get = (p) => worker.fetch(new Request(B + p), env, ctx);
+  const html = await (await get('/companies/toray')).text();
+  assert.match(html, /<div class="gl" aria-label="At a glance">/);
+  assert.match(html, /Revenue, Q3 2026<\/p><p class="gl__v">USD 4\.6bn<\/p>/);
+  assert.match(html, /\+6\.4%<\/span><span class="ch__vs"> on Q3 2025/);
+  assert.match(html, /<p class="gl__k">Outlook<\/p><p class="gl__v">.*Positive/);
+  assert.match(html, /class="rs-list rs-list--tone"/);
+  assert.match(html, /class="rs-t rs-t--up"/);
+  // The list: key companies (relevance 4 or 5) first and shaded, with the signal, posture and revenue trend.
+  const list = await (await get('/companies?tab=companies')).text();
+  const body = list.slice(list.indexOf('id="ws-all"'));
+  const first = /<tr [^>]*>/.exec(body.slice(body.indexOf('<tbody>')))[0];
+  assert.match(first, /data-key="1" class="is-key"/);
+  assert.match(body, /<span class="sg sg--threat">/);
+  assert.match(body, /<span class="pz pz--retrench">/);
+  assert.match(body, /<span class="tc tc--(up|down|flat)"/);
+  assert.match(list, /id="ws-keyonly"/);
+  assert.doesNotMatch(list, /—/);
+});

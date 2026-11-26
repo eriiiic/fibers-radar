@@ -232,6 +232,13 @@ All of this is site code in `worker/companies/`.
   on. Older quarters fold away below. The same trends list the quarter as evidence on the trend pages. Each block is
   JSON (format in `cleanResult` and in the research brief `fibers-seed/results/SCHEMA.md`): loaded from
   `results-*.json`, editable in `/admin/companies/edit`. Missing values stay empty and are never estimated.
+- **Direction cues** (`glance.js`). Above the latest results, four tinted tiles: revenue and its change on the same
+  quarter a year before, the margin (operating first, then EBIT, EBITDA, gross) and its change in points, the
+  outlook's tone, and what the company means for us (signal, posture, relevance). Each outlook line carries an arrow
+  for its tone, read from its lead by plain word rules (`toneOf`), never by a model. The changes come only from the
+  numbers in the block (`glance` in `results.js`). On `/companies`, the Companies tab opens with the key companies
+  (relevance 4 or 5) as cards tinted by their signal, and both tables show arrows for growth and posture, the signal
+  tag, relevance dots and a small revenue trend for the last quarters; key rows are shaded and listed first.
 - **Quarterly results agent** (`results-agent.js`, admin `/admin/companies/results-agent`). Keeps every listed
   company's results block current on Cloudflare alone. A company is due when its latest block is older than the last
   calendar quarter that should be reported by now (quarter end plus a lag, 35 days by default). For a due company it

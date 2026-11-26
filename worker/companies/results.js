@@ -103,7 +103,7 @@ export async function resultsStatus(db) {
   const out = new Map();
   for (const r of rows) {
     const d = parse(r.data) ?? {}, cur = out.get(r.company_id);
-    if (!cur || order(r.period) > order(cur.period)) out.set(r.company_id, { period: r.period, complete: isComplete(d) });
+    if (!cur || order(r.period) > order(cur.period)) out.set(r.company_id, { period: r.period, complete: isComplete(d), g: glance(d) });
   }
   return out;
 }
@@ -208,25 +208,136 @@ function chartFigure(c) {
   return `<figure class="rs-fig${c.type === 'table' ? ' rs-fig--wide' : ''}"><figcaption>${esc(c.title)}${unit}${local}</figcaption>${body}${key}${c.note ? `<p class="rs-note">${esc(c.note)}</p>` : ''}</figure>`;
 }
 
-const bullets = (items) => `<ul class="rs-list">${items.map((x) => `<li>${x.lead ? `<strong>${esc(x.lead)}${x.text ? '.' : ''}</strong> ` : ''}${esc(x.text)}</li>`).join('')}</ul>`;
+const TONE_AR = { up: ['M5 15 15 5M8 5h7v7', 'Positive'], down: ['M5 5l10 10M15 8v7H8', 'Negative'], flat: ['M3 10h13M12 6l4 4-4 4', 'Steady'], none: ['M4 10h12', 'No guidance'] };
+const toneMark = (t) => (TONE_AR[t] ? `<svg class="rs-tn" viewBox="0 0 20 20" width="14" height="14" role="img" aria-label="${TONE_AR[t][1]}"><path d="${TONE_AR[t][0]}"/></svg>` : '');
+const bullets = (items, tone = false) => `<ul class="rs-list${tone ? ' rs-list--tone' : ''}">${items.map((x) => { const t = tone ? toneOf(x) : ''; return `<li${t ? ` class="rs-t rs-t--${t}"` : ''}>${toneMark(t)}${x.lead ? `<strong>${esc(x.lead)}${x.text ? '.' : ''}</strong> ` : ''}${esc(x.text)}</li>`; }).join('')}</ul>`;
 const ext = (url, label) => `<a href="${esc(url)}" rel="nofollow noopener noreferrer" target="_blank">${label}</a>`;
 
 /** The results block on a company page; `names` maps live trend slugs to names. Older periods fold away. */
-export function resultsBlock(all, names, fmtDay = (d) => d) {
+export function resultsBlock(all, names, fmtDay = (d) => d, lead = '') {
   if (!all?.length) return '';
   const one = (r, open) => {
     const tr = (r.trends ?? []).filter((t) => names.has(t.slug));
     const inner = `<p class="rs-head">${esc(r.headline)}</p>${r.note ? `<p class="rs-fnote">${esc(r.note)}</p>` : ''}
 <div class="rs-grid"><div class="rs-charts">${r.charts.map(chartFigure).join('')}</div>
 <div class="rs-side">${r.recap.length ? `<section class="rs-box"><h3 class="rs-tab">Results, ${esc(r.period)}</h3>${bullets(r.recap)}</section>` : ''}
-${r.outlook.length || r.guidance ? `<section class="rs-box"><h3 class="rs-tab">Outlook</h3>${r.outlook.length ? bullets(r.outlook) : ''}${r.guidance ? `<p class="rs-gt">${esc(r.guidance.title)}</p>${table(r.guidance)}` : ''}</section>` : ''}
+${r.outlook.length || r.guidance ? `<section class="rs-box"><h3 class="rs-tab">Outlook</h3>${r.outlook.length ? bullets(r.outlook, true) : ''}${r.guidance ? `<p class="rs-gt">${esc(r.guidance.title)}</p>${table(r.guidance)}` : ''}</section>` : ''}
 ${tr.length ? `<section class="rs-box rs-radar"><h3 class="rs-tab">On the radar</h3><ul class="rs-list">${tr.map((t) => `<li><a href="${trendUrl(esc(t.slug))}">${esc(names.get(t.slug))}</a>${t.stance === 'challenges' ? ' <span class="rd-faint">(cuts against)</span>' : ''}${t.why ? `: ${esc(t.why)}` : ''}</li>`).join('')}</ul></section>` : ''}
 ${r.sources.length ? `<section class="rs-box rs-ev"><h3 class="rs-tab">Evidence</h3><ul class="rs-list">${r.sources.map((s) => `<li>${ext(s.url, esc(s.title))}</li>`).join('')}</ul></section>` : ''}
 </div></div>${r.basis ? `<p class="rs-basis">${esc(r.basis)}</p>` : ''}`;
     const when = r.published ? `<span class="rd-faint"> published ${esc(fmtDay(r.published))}</span>` : '';
     return open
-      ? `<section class="rs" aria-labelledby="rs-h"><h2 id="rs-h">${esc(r.title || `Results, ${r.period}`)}${when}</h2>${inner}</section>`
+      ? `<section class="rs" aria-labelledby="rs-h"><h2 id="rs-h">${esc(r.title || `Results, ${r.period}`)}${when}</h2>${lead}${inner}</section>`
       : `<details class="rs rs--past"><summary>${esc(r.title || r.period)}${when}</summary>${inner}</details>`;
   };
   return all.map((r, i) => one(r, i === 0)).join('');
+}
+
+// ---- At a glance: the latest quarter's revenue and margin against a year before, and the tone of the outlook. ----
+
+const GUIDE_NONE = /\bno (numeric |company )?guidance|\bnot available|\bno forecast|\bguidance not given/i;
+const TONE_DOWN = /\bcut\b|\blower(ed)?\b|\bwithdraw|\bweak|\bdeclin|\bpressure|\bheadwind|\bthin\b|\bsoft(er|ness)?\b|\bslow|\bdowngrad|\bfall|\bdrop|\breduced\b|\bcaution|\buncertain|\blimited visibility|\bsqueez|\bdeteriorat|\bdelay/i;
+const TONE_UP = /\braised?\b|\braising\b|\bupgrad|\btop of the range|\bbeat\b|\brecover|\brebound|\bimprov|\bgrowth\b|\bgrowing\b|\bdouble-digit|\bexpan|\bhigher\b|\bstronger|\brelief|\bincrease|\baccelerat|\bupturn|\bupside/i;
+const TONE_FLAT = /\bconfirm|\bmaintain|\breiterat|\bunchanged|\bkept\b|\bon track|\bstable|\bsteady|\bin line\b/i;
+const GUIDE_WORD = /guidance|forecast|target|outlook|plan\b|expects?|view\b/i;
+
+/** The tone of one outlook line, from its lead: 'up', 'down', 'flat', 'none' (no guidance given) or '' (a fact, no tone). */
+export function toneOf(item) {
+  const s = String(item?.lead || '').trim() || String(item?.text ?? '').split(/(?<=\.)\s/)[0];
+  if (GUIDE_NONE.test(s)) return 'none';
+  if (/\bquestion\b|\bwhether\b|\bwatch\b|\bif\b|\bnot reviewed/i.test(s)) return '';
+  if (TONE_DOWN.test(s)) return 'down';
+  if (TONE_UP.test(s)) return 'up';
+  if (TONE_FLAT.test(s)) return 'flat';
+  return '';
+}
+
+const lastIdx = (a) => { for (let i = a.length - 1; i >= 0; i--) if (a[i] !== null && a[i] !== undefined) return i; return -1; };
+/** The value a year before the last one (same quarter or half), else the one before it. */
+function against(periods, vals) {
+  const i = lastIdx(vals);
+  if (i < 0) return null;
+  const o = order(periods[i]);
+  const j = o ? periods.findIndex((p) => order(p) === o - 4) : -1;
+  if (j >= 0 && vals[j] !== null) return { i, j, base: 'year' };
+  const k = lastIdx(vals.slice(0, i));
+  return k >= 0 ? { i, j: k, base: 'previous' } : { i, j: -1, base: '' };
+}
+
+/**
+ * The latest quarter at a glance, from a results block's own charts: revenue (the first revenue bars) and its change on
+ * a year before, the margin (operating first, then EBIT, EBITDA, gross) and its change in points, and the outlook's tone.
+ * Only numbers already in the block are used; nothing is estimated.
+ */
+export function glance(r) {
+  if (!r) return null;
+  const charts = r.charts ?? [];
+  const out = { period: r.period };
+  const bars = charts.find((c) => c.type === 'bars' && /revenue|sales|turnover/i.test(c.title)) ?? charts.find((c) => c.type === 'bars' && !/profit|income|ebit/i.test(c.title));
+  if (bars) {
+    const tot = bars.periods.map((_, i) => bars.totals?.[i] ?? (bars.series.some((s) => s.values[i] !== null) ? bars.series.reduce((a, s) => a + (s.values[i] ?? 0), 0) : null));
+    const a = against(bars.periods, tot);
+    if (a) {
+      out.rev = { unit: bars.unit || '', v: tot[a.i], p: bars.periods[a.i], spark: tot.slice(Math.max(0, a.i - 6), a.i + 1) };
+      if (a.j >= 0 && tot[a.j] > 0) { out.rev.chg = Math.round(((tot[a.i] - tot[a.j]) / tot[a.j]) * 1000) / 10; out.rev.base = a.base; out.rev.vs = bars.periods[a.j]; }
+    }
+  }
+  const RANK = [/operating/i, /\bebit\b(?!da)|ebit margin/i, /ebitda/i, /consolidated|group|total/i, /gross/i, /net/i];
+  const lines = charts.filter((c) => c.type === 'lines' && /margin/i.test(c.title));
+  let best = null;
+  for (const c of lines) {
+    const tr = RANK.findIndex((re) => re.test(c.title));
+    for (const s of c.series) {
+      const nr = RANK.findIndex((re) => re.test(s.name));
+      const score = nr >= 0 ? nr : tr >= 0 ? tr + (c.series.length > 1 ? 0.5 : 0) : 99;
+      if (lastIdx(s.values) >= 0 && (!best || score < best.score)) best = { score, c, s };
+    }
+  }
+  if (best) {
+    const a = against(best.c.periods, best.s.values);
+    const name = /margin/i.test(best.s.name) ? best.s.name : best.c.series.length === 1 ? best.c.title : `${best.c.title} (${best.s.name})`;
+    out.mg = { name, v: best.s.values[a.i], spark: best.s.values.slice(Math.max(0, a.i - 6), a.i + 1) };
+    if (a.j >= 0) { out.mg.chg = Math.round((best.s.values[a.i] - best.s.values[a.j]) * 10) / 10; out.mg.base = a.base; out.mg.vs = best.c.periods[a.j]; }
+  }
+  const tones = (r.outlook ?? []).map((x) => ({ x, t: toneOf(x) }));
+  const up = tones.filter((t) => t.t === 'up').length, dn = tones.filter((t) => t.t === 'down').length;
+  const lead = tones.find((t) => t.t && t.t !== 'none' && GUIDE_WORD.test(`${t.x.lead} ${t.x.text}`.slice(0, 160)));
+  let tone = lead?.t ?? (up > dn ? 'up' : dn > up ? 'down' : up ? 'mixed' : tones.some((t) => t.t === 'flat') ? 'flat' : tones.some((t) => t.t === 'none') ? 'none' : '');
+  if (lead && ((lead.t === 'up' && dn > up) || (lead.t === 'down' && up > dn))) tone = 'mixed';
+  if (tone) out.tone = { t: tone, up, dn, why: (lead ?? tones.find((t) => t.t === tone) ?? tones.find((t) => t.t))?.x.lead || '' };
+  return out.rev || out.mg || out.tone ? out : null;
+}
+
+/** A money value in the chart's unit ("CNY m", "JPY bn"), shortened: 12,345 CNY m reads "CNY 12.3bn". */
+export function money(v, unit) {
+  if (v === null || v === undefined) return '';
+  const m = /^([A-Z]{3})\s*(m|bn)$/.exec(String(unit ?? '').trim());
+  if (!m) return `${fmt(v)}${unit ? ` ${unit}` : ''}`;
+  let [, cur, u] = m, x = v;
+  if (u === 'm' && Math.abs(x) >= 1000) { x /= 1000; u = 'bn'; }
+  if (u === 'bn' && Math.abs(x) >= 1000) { x /= 1000; u = 'tn'; }
+  const s = Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-US') : (Math.round(x * 10) / 10).toLocaleString('en-US');
+  return `${cur} ${s}${u}`;
+}
+
+/** A small trend drawing: bars (revenue) or a line (margin), the last value marked. Decorative: the numbers sit beside it. */
+export function sparkSvg(vals, kind = 'bars', cls = '') {
+  const v = (vals ?? []).map((x) => (x === null || x === undefined ? null : Number(x)));
+  const nums = v.filter((x) => x !== null);
+  if (nums.length < 2) return '';
+  const w = 72, h = 22, n = v.length;
+  const lo = kind === 'bars' ? Math.min(0, ...nums) : Math.min(...nums), hi = Math.max(...nums);
+  const span = hi - lo || 1;
+  const y = (x) => h - 1 - ((x - lo) / span) * (h - 3);
+  let out = '';
+  if (kind === 'bars') {
+    const bw = w / n;
+    v.forEach((x, i) => { if (x === null) return; const yy = y(Math.max(x, 0)); out += `<rect x="${(i * bw + bw * 0.15).toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw * 0.7).toFixed(1)}" height="${Math.max(1, y(Math.min(x, 0)) - yy).toFixed(1)}"${i === n - 1 ? ' class="is-last"' : ''}/>`; });
+  } else {
+    const xx = (i) => (n === 1 ? w / 2 : 3 + (i * (w - 6)) / (n - 1));
+    const d = v.reduce((acc, x, i) => (x === null ? acc : `${acc}${acc && v[i - 1] !== null ? 'L' : 'M'}${xx(i).toFixed(1)} ${y(x).toFixed(1)}`), '');
+    const li = lastIdx(v);
+    out = `<path d="${d}"/><circle cx="${xx(li).toFixed(1)}" cy="${y(v[li]).toFixed(1)}" r="2.4"/>`;
+  }
+  return `<svg class="sp sp--${kind}${cls ? ` ${cls}` : ''}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false">${out}</svg>`;
 }

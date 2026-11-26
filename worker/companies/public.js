@@ -2,9 +2,10 @@
 // business unit, from the annual and quarterly reports read. Rendered into the same shell as the radar's pages.
 import seed from './seed.json' with { type: 'json' };
 import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, outlooks, readings } from './db.js';
-import { dashboardData, ensureStrategy } from './strategy.js';
+import { dashboardData, ensureStrategy, getProfile } from './strategy.js';
 import { comparePage } from './compare.js';
-import { ensureResults, resultsBlock, resultsFor, resultsStatus } from './results.js';
+import { ensureResults, glance, resultsBlock, resultsFor, resultsStatus } from './results.js';
+import { glanceStrip, isKey, postureTag, relDots, signalTag, trendCell } from './glance.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
@@ -31,16 +32,26 @@ const ROLE_NAME = { customer: 'Customer', competitor: 'Competitor', both: 'Both'
 /** Every company in view as one compact, sortable table (the dashboard script adds sorting and the search filter). */
 const resultsCell = (r) => (r ? `<span class="co-res co-res--${r.complete ? 'full' : 'part'}" title="${r.complete ? 'Figures, the company\'s own commentary and outlook' : 'Figures only so far, from stockanalysis.com'}">${r.complete ? 'Complete' : 'Figures only'}</span> <span class="rd-faint">${esc(r.period)}</span>` : '<span class="rd-faint">None yet</span>');
 
-function allTable(list, res = new Map()) {
-  const rows = list.slice().sort((a, b) => (b.reports - a.reports) || a.name.localeCompare(b.name));
+const SIG_ORDER = { threat: 3, opportunity: 2, watch: 1 };
+function allTable(list, res = new Map(), profs = new Map()) {
+  const rel = (c) => Number(profs.get(c.id)?.relevance) || 0;
+  const rows = list.slice().sort((a, b) => (isKey(profs.get(b.id)) - isKey(profs.get(a.id))) || (rel(b) - rel(a)) || (b.reports - a.reports) || a.name.localeCompare(b.name));
   const nFull = list.filter((c) => res.get(c.id)?.complete).length, nPart = list.filter((c) => res.has(c.id) && !res.get(c.id).complete).length;
+  const nKey = list.filter((c) => isKey(profs.get(c.id))).length;
   const unitNames = (c) => c.units.map((u) => UNITS.find((x) => x.slug === u)?.short ?? u).join(', ');
+  const COLS = [['Company'], ['Role'], ['Units and country'], ['For us', 1], ['Revenue trend', 1], ['Quarterly results'], ['Latest report'], ['Reports', 1]];
+  const row = (c) => {
+    const p = profs.get(c.id), r = res.get(c.id), g = r?.g, key = isKey(p);
+    const forUs = p && (p.signal || p.posture) ? `<span class="fu">${signalTag(p.signal)}${relDots(p.relevance)}${postureTag(p.posture)}</span>` : '';
+    return `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${c.reports + (r ? 1 : 0)}"${key ? ' data-key="1" class="is-key"' : ''}><th scope="row"><a href="/companies/${esc(c.slug)}" data-slug="${esc(c.slug)}">${esc(c.name)}</a>${key ? ' <span class="ky" title="Relevance 4 or 5 of 5">Key</span>' : ''}${p?.headline && key ? `<span class="ws-hl">${esc(p.headline)}</span>` : ''}</th><td>${esc(ROLE_NAME[c.role] ?? c.role)}</td><td>${esc(unitNames(c))}${c.country ? `<span class="ws-sub">${esc(c.country)}</span>` : ''}</td>
+<td data-v="${(SIG_ORDER[p?.signal] ?? 0) * 10 + rel(c)}">${forUs}</td><td data-v="${g?.rev?.chg ?? -9999}">${trendCell(g)}</td><td>${resultsCell(r)}</td><td>${c.latest ? `${esc(c.latest.period)}${figure(c.latest) ? `: ${figure(c.latest)}` : ''}` : `<span class="rd-faint">${esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>`}</td><td class="num">${c.reports}</td></tr>`;
+  };
   return `<section class="ws-all" aria-labelledby="all-h"><div class="ws-all__head"><h2 id="all-h">All companies tracked <span class="rd-faint">${list.length}</span></h2>
-<p class="ws-all__key"><span class="co-res co-res--full">Complete</span> ${nFull} with full quarterly results <span class="co-res co-res--part">Figures only</span> ${nPart} with figures only</p>
-<label class="ws-check"><input type="checkbox" id="ws-read" checked> With a report or results</label></div>
-<div class="co-scroll" tabindex="0" role="region" aria-label="All companies tracked"><table class="co-table ws-table" id="ws-all"><thead><tr>${['Company', 'Role', 'Units', 'Country', 'Latest report', 'Reports', 'Quarterly results'].map((t, i) => `<th scope="col"${i === 5 ? ' class="num"' : ''}><button type="button" class="dash-sort" data-col="${i}">${t}</button></th>`).join('')}</tr></thead><tbody>
-${rows.map((c) => `<tr data-name="${esc(c.name.toLowerCase())}" data-reports="${c.reports + (res.has(c.id) ? 1 : 0)}"><th scope="row"><a href="/companies/${esc(c.slug)}" data-slug="${esc(c.slug)}">${esc(c.name)}</a></th><td>${esc(ROLE_NAME[c.role] ?? c.role)}</td><td>${esc(unitNames(c))}</td><td>${esc(c.country ?? '')}</td><td>${c.latest ? `${esc(c.latest.period)}${figure(c.latest) ? `: ${figure(c.latest)}` : ''}` : `<span class="rd-faint">${esc(c.size ?? (c.listed ? 'No report read yet' : 'Not listed'))}</span>`}</td><td class="num">${c.reports}</td><td>${resultsCell(res.get(c.id))}</td></tr>`).join('\n')}
-</tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p></section>`;
+<p class="ws-all__key"><span class="ky">Key</span> ${nKey} most relevant to us, listed first <span class="co-res co-res--full">Complete</span> ${nFull} with full quarterly results <span class="co-res co-res--part">Figures only</span> ${nPart} with figures only</p>
+<span class="ws-checks"><label class="ws-check"><input type="checkbox" id="ws-keyonly"> Key companies only</label><label class="ws-check"><input type="checkbox" id="ws-read" checked> With a report or results</label></span></div>
+<div class="co-scroll" tabindex="0" role="region" aria-label="All companies tracked"><table class="co-table ws-table" id="ws-all"><thead><tr>${COLS.map(([t, n], i) => `<th scope="col"${i === 7 ? ' class="num"' : ''}><button type="button" class="dash-sort" data-col="${i}"${n ? ' data-num="1"' : ''}>${t}</button></th>`).join('')}</tr></thead><tbody>
+${rows.map(row).join('\n')}
+</tbody></table></div><p class="rd-faint ws-empty" hidden>No company matches.</p><p class="rd-faint ws-legend">Revenue trend: the last quarters of revenue in the company's own currency, and the change on the same quarter a year before. For us: the signal, the company's posture and its relevance to us, Claude's reading of its reports.</p></section>`;
 }
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -140,13 +151,19 @@ async function homePage(db, bu) {
   const tabs = `<div class="ws-tabs" role="tablist" aria-label="Views">${TABS.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>`;
   const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${units}${roles}${find}<a class="ws-reset" href="/companies">Reset</a></div>${tabs}</div>`;
   const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
-  const data = JSON.stringify(await dashboardData(db, all, bu)).replace(/</g, '\\u003c');
+  const status = await resultsStatus(db);
+  const profs = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all().catch(() => ({ results: [] }))).results.map((r) => { try { return [r.company_id, JSON.parse(r.data)]; } catch { return [r.company_id, {}]; } }));
+  const dd = await dashboardData(db, all, bu);
+  const idOf = new Map(all.map((c) => [c.slug, c.id]));
+  // The latest quarter of each company, for the list's trend column: only numbers from its results block.
+  for (const c of dd.companies) { const g = status.get(idOf.get(c.slug))?.g; if (g) c.q = { rev: g.rev ? { chg: g.rev.chg, vs: g.rev.vs, p: g.rev.p, spark: g.rev.spark } : null, tone: g.tone?.t ?? null }; }
+  const data = JSON.stringify(dd).replace(/</g, '\\u003c');
   const pane = (id, inner) => `<section class="ws-pane${id === 'position' ? ' is-on' : ''}" id="pane-${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="-1">${inner}</section>`;
   const how = `<section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Scores, postures and readings are Claude's judgement from those reports, editable in the admin. Nothing here is investment advice, and nothing is said about share prices. Public sources only.</p></section>`;
   const body = all.length ? `<div class="ws" id="ws">${bar}
 ${pane('position', `<div class="dash" id="co-dash"><noscript><p>The dashboard needs JavaScript. The full list is under Companies below.</p></noscript></div>`)}
 ${pane('moves', '<div class="ws-slot" id="slot-moves"></div>')}
-${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list, await resultsStatus(db))}`)}
+${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list, status, profs)}`)}
 ${pane('readings', `<div class="co-readings${bu ? '' : ' co-readings--all'}">${reading || '<p class="rd-faint">No reading written yet for this view.</p>'}</div>`)}
 ${pane('numbers', `${ownBlock(bu)}${how}`)}
 </div><script type="application/json" id="co-dash-data">${data}</script><script src="/companies-dash.js" defer></script>` : '<p>The list is being researched. It appears here once the first companies are added.</p>';
@@ -175,7 +192,10 @@ ${r.confidence && r.confidence !== 'high' ? `<p class="rd-faint">Confidence: ${e
   const facts = `<dl class="rd-facts">${fact('Role', esc(ROLES[c.role] ?? c.role))}${fact('Link to us', c.tier === 'indirect' ? 'Indirect: buys from our customers' : 'Direct')}${fact('Country', esc(c.country ?? ''))}${fact('Listed', c.listed ? esc(c.ticker ?? 'Yes') : 'No')}
 ${c.size ? `<div style="grid-column:1/-1"><dt>Size</dt><dd>${esc(c.size)}</dd></div>` : ''}<div style="grid-column:1/-1"><dt>Business units</dt><dd style="display:block">${c.units.map((u) => `<a class="rd-chip" href="${href(u)}">${esc(unitTitle(u))}</a>`).join(' ')}</dd></div>
 ${c.ir_url ? `<div style="grid-column:1/-1"><dt>Reports</dt><dd style="display:block;font-weight:400">${ext(c.ir_url, 'Investor and reports page')}</dd></div>` : ''}</dl>`;
-  const results = resultsBlock(await resultsFor(db, c.id).catch(() => []), names, fmtDay);
+  const res = await resultsFor(db, c.id).catch(() => []);
+  const prof = await getProfile(db, c.id).catch(() => null);
+  const strip = glanceStrip(res[0] ? glance(res[0]) : null, prof);
+  const results = res.length ? resultsBlock(res, names, fmtDay, strip) : strip ? `<section class="rs" aria-label="At a glance">${strip}</section>` : '';
   const body = `${results}<div class="rd-two"><div class="rd-main"><div class="rd-prose"><p>${esc(c.what ?? '')}</p></div>
 <section aria-labelledby="rep-h"><h2 id="rep-h">Reports read</h2>${c.reports.length ? c.reports.map(report).join('') : `<p>No report has been read for this company yet${c.listed ? '' : '; it is not listed and publishes little'}.</p>`}</section></div>
 <aside class="rd-aside">${facts}${c.note ? `<p class="rd-faint" style="margin-top:1rem">${esc(c.note)}</p>` : ''}<p class="rd-more"><a href="/companies">All customers and competitors</a></p></aside></div>`;
