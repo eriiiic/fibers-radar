@@ -643,6 +643,18 @@ test('results agent: reads the figures page and a release, writes one block with
   assert.deepEqual(f.quarters, ['Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'], 'calendar quarters, oldest first, TTM left out');
   assert.equal(f.currency, 'KRW');
   assert.equal(f.net.at(-1), null, 'a dash stays empty');
+  // The live page puts two date forms in one cell; read the long one, never a wrong year.
+  assert.equal(A.endDate("Jun '26 Jun 30, 2026"), '2026-06-30');
+  assert.equal(A.endDate("Dec '25"), '2025-12-31');
+  assert.equal(A.calQuarter("Dec '25 Dec 31, 2025"), 'Q4 2025');
+  const halves = `<p>Financials in millions CHF.</p><table><tr><th>Fiscal Quarter</th><th>H1 2026</th><th>H2 2025</th><th>H1 2025</th><th>H2 2024</th></tr>
+<tr><td>Period Ending</td><td>Jun '26 Jun 30, 2026</td><td>Dec '25 Dec 31, 2025</td><td>Jun '25 Jun 30, 2025</td><td>Dec '24 Dec 31, 2024</td></tr>
+<tr><td>Revenue</td><td>1,155</td><td>1,119</td><td>1,172</td><td>1,126</td></tr><tr><td>Operating Income</td><td>52</td><td>22</td><td>40</td><td>30</td></tr></table>`;
+  const h = A.parseStatement(halves, Date.parse('2026-11-27'));
+  assert.deepEqual(h.quarters, ['H2 2024', 'H1 2025', 'H2 2025', 'H1 2026'], 'half-year reporters get calendar halves');
+  assert.equal(A.figuresBlock(h).charts[0].change.label, '-1.5%', 'the change is on the same half a year before');
+  const future = halves.replace("Jun '26 Jun 30, 2026", 'Jun 30, 2031');
+  assert.ok(!A.parseStatement(future, Date.parse('2026-11-27')).quarters.includes('H1 2031'), 'a period far in the future is dropped');
   const fb = A.figuresBlock(f);
   assert.equal(fb.charts[0].unit, 'KRW bn');
   assert.equal(fb.charts[0].series[0].values.at(-1), 520);

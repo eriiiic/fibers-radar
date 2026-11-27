@@ -55,11 +55,31 @@ export function expectedQuarter(now = new Date(), lag = 35) {
   const q = Math.floor(t.getUTCMonth() / 3); // the quarter that t is in has not ended; the one before has
   return q === 0 ? `Q4 ${t.getUTCFullYear() - 1}` : `Q${q} ${t.getUTCFullYear()}`;
 }
-/** Calendar quarter of a period end date ("2026-09-30" or "Sep 30, 2026"). */
-export function calQuarter(end) {
-  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(end) ? `${end}T00:00:00Z` : `${end} UTC`);
-  if (Number.isNaN(d.getTime())) return null;
-  return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`;
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+/**
+ * The period end date in a "Period Ending" cell, as YYYY-MM-DD, or null. stockanalysis.com puts a short and a long
+ * form in one cell ("Jun '26 Jun 30, 2026"), so the long form is looked for first; the cell is never handed to
+ * Date() whole, which reads such a string as a wrong year.
+ */
+export function endDate(cell) {
+  const s = String(cell ?? '');
+  let y, m, d;
+  const iso = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(s);
+  const long = [...s.matchAll(/\b([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})\b/g)].at(-1);
+  const short = /\b([A-Za-z]{3})[a-z]*\.? '(\d{2})\b/.exec(s);
+  if (iso) [y, m, d] = [Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])];
+  else if (long && MON[long[1].toLowerCase()] !== undefined) [y, m, d] = [Number(long[3]), MON[long[1].toLowerCase()], Number(long[2])];
+  else if (short && MON[short[1].toLowerCase()] !== undefined) { y = 2000 + Number(short[2]); m = MON[short[1].toLowerCase()]; d = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+  else return null;
+  if (y < 1990 || y > 2100 || m < 0 || m > 11 || d < 1 || d > 31) return null;
+  return new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+}
+/** Calendar quarter (or half, with half = true) of a period end date ("2026-09-30", "Sep 30, 2026", "Sep '26"). */
+export function calQuarter(end, half = false) {
+  const iso = endDate(end);
+  if (!iso) return null;
+  const m = Number(iso.slice(5, 7)) - 1, y = iso.slice(0, 4);
+  return half ? `H${m < 6 ? 1 : 2} ${y}` : `Q${Math.floor(m / 3) + 1} ${y}`;
 }
 
 // ---- Figures: stockanalysis.com ------------------------------------------------------------------------------------
@@ -71,18 +91,25 @@ const ROWS = { revenue: /^(total )?revenues?$|^operating revenue$|^net sales$/i,
  * The quarterly income statement table of a stockanalysis.com page: unit, currency, and per calendar quarter
  * (oldest first) the revenue, gross profit, operating income, net income and EBITDA. Null when no table is found.
  */
-export function parseStatement(html) {
+export function parseStatement(html, now = Date.now()) {
   const table = [...String(html).matchAll(/<table\b[\s\S]*?<\/table>/gi)].map((m) => m[0]).find((t) => /revenue/i.test(t) && /(period ending|fiscal quarter|Q[1-4] \d{4})/i.test(t));
   if (!table) return null;
   const rows = [...table.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map((m) => cells(m[0])).filter((r) => r.length > 2);
   if (!rows.length) return null;
   const ending = rows.find((r) => /^period ending$/i.test(r[0])) ?? null;
   const head = rows[0];
+  // Companies that report twice a year show H1 and H2 columns: label them as calendar halves.
+  const half = head.slice(1).filter((h) => /^H[12] \d{4}$/.test(h)).length > head.slice(1).filter((h) => /^Q[1-4] \d{4}$/.test(h)).length;
+  // A period that ends well after today is a misread date, never a real column.
+  const latest = now + 92 * 864e5;
   const cols = [];
   for (let i = 1; i < head.length; i++) {
-    const end = ending?.[i] ?? '';
-    const q = (end && calQuarter(end)) || (/^Q[1-4] \d{4}$/.test(head[i]) ? head[i] : null);
-    if (q && !/ttm|current/i.test(head[i])) cols.push({ i, q, end });
+    const end = endDate(ending?.[i] ?? '') ?? '';
+    const q = (end && calQuarter(end, half)) || (/^[QH][1-4] \d{4}$/.test(head[i]) ? head[i] : null);
+    if (!q || /ttm|current/i.test(head[i])) continue;
+    if (end && Date.parse(`${end}T00:00:00Z`) > latest) continue;
+    if (!end && order(q) > order(calQuarter(new Date(latest).toISOString().slice(0, 10), half))) continue;
+    cols.push({ i, q, end });
   }
   if (!cols.length) return null;
   const pick = (re) => rows.find((r) => re.test(r[0]));
@@ -98,6 +125,7 @@ export function parseStatement(html) {
   return {
     currency: u?.[2]?.toUpperCase() ?? '',
     scale,
+    half,
     quarters: keep.map((n) => cols[n].q),
     ends: keep.map((n) => cols[n].end),
     ...Object.fromEntries(Object.keys(ROWS).map((k) => [k, keep.map((n) => series[k][n])])),
@@ -116,7 +144,7 @@ export function figuresBlock(f) {
   const sc = (v) => (v === null ? null : inBn ? r1(v / 1000) : r1(v));
   const ps = f.quarters.slice(from);
   const rev = f.revenue.slice(from).map(sc);
-  const last = ps.length - 1, yoy = last >= 4 ? last - 4 : -1;
+  const step = f.half ? 2 : 4, last = ps.length - 1, yoy = last >= step ? last - step : -1;
   const change = yoy >= 0 && rev[last] !== null && rev[yoy] ? (rev[last] / rev[yoy] - 1) * 100 : null;
   const charts = [{ type: 'bars', title: 'Revenue', unit, periods: ps, series: [{ name: 'Revenue', values: rev }],
     ...(change !== null ? { change: { from: ps[yoy], to: ps[last], label: `${change >= 0 ? '+' : ''}${r1(change)}%` } } : {}) }];
@@ -239,7 +267,7 @@ export async function runOne(env, slug, o = {}) {
   if (!o.force && latest && order(figs.period) <= order(latest.period)) { await log(db, slug, figs.period, 'nothing', `Newest quarter on the page is ${figs.period}.`); return { outcome: 'nothing', note: `Still ${figs.period}.` }; }
 
   // The release: from the end of the quarter on.
-  const qEnd = f.ends.at(-1) && !Number.isNaN(Date.parse(f.ends.at(-1))) ? new Date(Date.parse(f.ends.at(-1))).toISOString().slice(0, 10) : new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  const qEnd = f.ends.at(-1) || new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
   let release = null;
   for (const cand of await findRelease(db, c, qEnd).catch(() => [])) {
     if (!(await mayRead(db, cand.url).catch(() => false))) continue;
@@ -277,7 +305,7 @@ export async function runOne(env, slug, o = {}) {
   const today = (o.now ?? new Date()).toISOString().slice(0, 10);
   const entry = cleanResult({
     period: figs.period, published: words.published || null, title: `${c.name}, ${figs.period}`, headline: words.headline,
-    note: `Quarters are calendar quarters, matched by the period end date on stockanalysis.com.${release ? '' : ' No results release was read, so there is no outlook.'}`,
+    note: `${f.half ? 'Halves are calendar halves' : 'Quarters are calendar quarters'}, matched by the period end date on stockanalysis.com.${release ? '' : ' No results release was read, so there is no outlook.'}`,
     charts, recap: words.recap, outlook: words.outlook, trends: words.trends,
     sources: [{ title: `${c.name} quarterly income statement`, url: quarterly(url) }, ...(release && /^https:/.test(release.url) ? [{ title: release.title, url: release.url }] : [])],
     basis: `Quarterly figures from stockanalysis.com${release ? ' and the release or report linked' : ''}, written by the site's results agent (Workers AI), ${today}.`,
