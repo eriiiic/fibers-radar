@@ -177,7 +177,7 @@ export async function prompts(db, s) {
     for (const r of ROLES) {
         text[r] = s[`prompt:${r}`] || PROMPTS[r];
         version[r] = Number(s[`prompt_v:${r}`] || 0);
-        const m = (s[`models:${r}`] || '').split(/[\s,]+/).filter((x) => x.startsWith('@cf/') || x.startsWith('@hf/'));
+        const m = (s[`models:${r}`] || '').split(/[\s,]+/).filter((x) => x.startsWith('@cf/') || x.startsWith('@hf/') || x.startsWith('claude-'));
         models[r] = m.length ? m : MODELS[r];
     }
     version.charter = Number(s['prompt_v:charter'] || 0);

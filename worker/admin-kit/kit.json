@@ -1,10 +1,10 @@
 {
   "note": "Shared admin kit. Source: eriiiic/dashboard admin-kit/. Do not edit these files here; change the source and run sync.mjs.",
-  "version": "0b6be5e4ef25",
+  "version": "f994352df9c3",
   "files": {
-    "README.md": "8ce85520b8dc2e138f11db7678eb149d6c856355ae3428534649d201c36cdf19",
-    "index.js": "d47e9d4a9f08908f052f4267893eed79383131a1054cc0dda951da34a663063f",
-    "index.d.ts": "0f98eb04e0943863ebcc5882cb1c217b0686377b4026e691ad172deb49b59afe",
+    "README.md": "56ada2276afc7296813e615c90794fe8a42d7fd9026d119e8cddd9cad0ab8d78",
+    "index.js": "f6fd3b405aa003de218651527038d1838815ece373effc5815e062b68a1e311e",
+    "index.d.ts": "47c8461b053390116dccbfabe7601568c8b3594a48c6b439323a47a18fdc505b",
     "ui.js": "58bea3328d461705a41f82e8a6574352b997f7dcdba9df912bd0e5148c6082ad",
     "charts.js": "c792906cc2cda5da40da30f459c308e54ac933428b94b7336d23122a38983245",
     "auth.js": "8b8846df158753813cea1bb732efdd624ff6f0e34495c03b2658bc3848c62cf6",
@@ -18,7 +18,7 @@
     "radar-ai.d.ts": "3d996247344c6f1b15b562a758c01d039ae6166890b233ce6cbb27f03027cc5c",
     "radar-confidence.js": "ed3652f8d2e17a1b1db2ae87deb27b51195cb3e562f408a58d5541f72303e87e",
     "radar-confidence.d.ts": "b9104347a24d0adc436cbb3c43775e3affbdc92165a0551d3c8a23bcedcd225f",
-    "radar-db.js": "93465089f4a02faea1ddd9ceedc4152237529b16ed5f7a457db47ccf52d1da4c",
+    "radar-db.js": "ef4bb8727eadb894f5fc0c578e5db1735db5e80099eacccd8d06ec4a9f1aa55b",
     "radar-db.d.ts": "0035543710bbd0eaaea5f9d15525028f2a828a46e4a0311f9cfe8cd7b5f88328",
     "radar-editorial.js": "42f84ca0f602a861a409f30ed135df3eb8dc1e604812c4951e9f485b4a8e009e",
     "radar-editorial.d.ts": "8a2219f56b6b4f3d88975eb8d7144b61614af0a3d370ba09fc1439ba7803c0af",
@@ -35,15 +35,18 @@
     "radar-story.js": "53a4f39c5c0225727fc34da95bb9f2f1ed8421cfd2f0ad840034df57cde566d6",
     "radar-story.d.ts": "6f44f75902c0db6b598c989e1c27e14d098ff09a96a301d2becd64db74e72041",
     "radar-types.d.ts": "6a2076c123fc06ae198c09ae15aa64a44efb524c226fdb4fabe22130cc0ec885",
-    "radar-admin.js": "6d524f8ef4ab116923b4905b70a1dfe3822944d788eee7e24a508ffd7cdfa084",
-    "radar-admin.d.ts": "be044dea0c5aaf0ddda6d686ef1647b8d1dbdc30a108fb8099e011d8bf3c18ac",
+    "radar-admin.js": "e22a230e3d8e06a2ae49dc06ae570056b2aae5bdee1ed3f0eb4b12a11e72e2ce",
+    "radar-admin.d.ts": "775f08591cfe9a5b8022824708f5f35c8bb8b6330929bb79bc0f53d60231399e",
     "radar-public.js": "f772431d184f0235882eca32bd0de2d599a8ce77a48eb3e3330f9dcccccd29ea",
     "radar-public.d.ts": "581cb5108d3ebd2296d8dc631fcebb840ff514874e6cb0082bae7dc6164849ff",
     "radar-anim.js": "09c895b4918a2df11ac962545d5fe11144baaf0e423276c8c337807f87b1c316",
     "radar-anim.d.ts": "bc336c97761e51d584f26eb7ab92f7a49e51cb683cd9e536e4282628887916aa",
+    "agents.js": "5b4191d4321a9c5cff0d5799957a2400380bb7597c37fecdd7b536911bff6227",
+    "radar-agents.js": "edb078b123ca0d45e84043172cce89c69a00091d4cab77ad6f63344b4f507ae2",
+    "radar-agents.d.ts": "c3dd65636df333dbbec25e324ea42973b869f7fac6f80f27a6c36e73f051cad0",
     "growth-task.yml": "72244af6b98394feff20b6203fa2c3c5d5f5be3ce257c39645d9da349b5f2e05",
     "growth-task-guard.mjs": "8d62697208fad9bf71b12d402e1005d64af80c4cc86d4c0f3348cc43c3d28ace",
     "growth-task.skill.md": "6929404a03b9708981749643d15a5c6557a92ddd27774a20db20d3ff9f1de545"
   },
-  "updated": "2026-11-25"
+  "updated": "2026-12-01"
 }
