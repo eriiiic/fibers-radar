@@ -666,6 +666,13 @@ test('results agent: reads the figures page and a release, writes one block with
   assert.equal(A.expectedQuarter(new Date('2026-11-26T00:00:00Z'), 35), 'Q3 2026');
   assert.equal(A.expectedQuarter(new Date('2027-02-10T00:00:00Z'), 35), 'Q4 2026');
   assert.ok(A.grounded('Revenue rose 13% to KRW 520bn', ' 13 520 '));
+  assert.ok(A.NOT_RESULTS.test('Lululemon athletica inc. announces third quarter fiscal 2026 earnings conference call'));
+  assert.ok(A.NOT_RESULTS.test('Inditex stock: JP Morgan flags margin pressure before results'));
+  assert.ok(!A.NOT_RESULTS.test('Huvis Q4 2026 results: revenue rises 13%'));
+  assert.deepEqual(A.lint({ headline: 'A strong quarter.', recap: [{ lead: 'Revenue KRW 520bn', text: 'Revenue was KRW 520bn.' }], outlook: [] }, true),
+    ['headline without a figure', '1 judgement word without a figure', '1 result without a comparison', 'release read but no outlook', 'no reading for us']);
+  assert.equal(A.quarterly('https://stockanalysis.com/stocks/lulu/financials/?p=quarterly'), 'https://stockanalysis.com/stocks/lulu/financials/income-statement/?p=quarterly');
+  assert.match(A.priorText({ outlook: [{ lead: 'Sales up', text: 'About 5%.' }], watch: [] }), /Outlook:\n- Sales up: About 5%\./);
   assert.ok(!A.grounded('Sales of 777 tonnes', ' 13 520 '));
 
   const article = `<html><body><article><p>Huvis reported fourth quarter 2026 results on 10 February 2027. Revenue rose 13% from a year earlier to 520 billion won, helped by low-melt fibre exports to the United States and Europe.</p><p>Operating profit reached 26 billion won as polyester staple fibre spreads improved and the Chinese plant ran fuller than in the third quarter of the year.</p><p>The company expects first quarter 2027 sales of about 530 billion won and says feedstock prices remain the main risk for margins in the coming months.</p><p>Management said the new recycled fibre line in Jeonju will start in the second half of 2027 and add capacity for hygiene and automotive customers in Asia.</p></article></body></html>`;
@@ -678,8 +685,11 @@ test('results agent: reads the figures page and a release, writes one block with
     if (s.startsWith('https://news.example.com/')) return new Response(article, { headers: { 'content-type': 'text/html' } });
     return new Response('', { status: 404 });
   };
-  let asked = '';
+  let asked = '', preview = false;
   const env = mkEnv({ TEST_NOW: '2027-02-20T00:00:00Z', AI: { run: async (_m, o) => { asked = o.messages[1].content; return { response: JSON.stringify({
+    source: preview ? 'preview' : 'results',
+    delivery: { call: 'ahead', text: 'Revenue of KRW 520bn came in ahead of the outlook given a quarter earlier.' },
+    watch: [{ lead: 'First quarter sales near KRW 530bn', text: 'Check whether feedstock prices hold margins.' }, { lead: 'Robust demand', text: 'Demand stays robust.' }],
     headline: 'Huvis grew revenue 13% to KRW 520bn on low-melt exports while operating profit reached KRW 26bn.',
     recap: [{ lead: 'Revenue KRW 520bn', text: 'Revenue rose 13% on a year earlier.' }, { lead: 'Operating profit KRW 26bn', text: 'Staple fibre spreads improved.' }, { lead: 'Invented 777 tonnes', text: 'Volumes reached 777 tonnes.' }],
     outlook: [{ lead: 'First quarter sales of about KRW 530bn', text: 'Feedstock prices remain the main risk.' }],
@@ -699,6 +709,17 @@ test('results agent: reads the figures page and a release, writes one block with
     assert.deepEqual(d.trends.map((t) => t.slug), ['feedstock-cost-swings']);
     assert.ok(d.sources.some((s) => s.url === 'https://news.example.com/huvis-q4'), 'the release is a source, unwrapped from the news link');
     assert.ok((await import('../worker/companies/results.js')).isComplete(d));
+    assert.equal(d.watch.length, 1, 'what to watch keeps grounded items with a figure only');
+    assert.match(asked, /Period: Q4 2026, ended 2026-12-31/, 'the model is told which period and when it ended');
+    assert.match(await (await call(env, '/companies/huvis')).text(), /To watch next period/);
+    // A preview is set aside: the block is written from the figures only.
+    preview = true;
+    const again = await A.runOne(env, 'huvis', { force: true, auto: true, now: new Date('2027-02-20T00:00:00Z') });
+    assert.equal(again.outcome, 'figures');
+    const pv = JSON.parse((await env.DB.prepare(`SELECT r.data FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.slug = 'huvis' AND r.period = 'Q4 2026'`).first()).data);
+    assert.equal(pv.outlook.length, 0, 'nothing is taken from a preview');
+    assert.ok(!pv.sources.some((s) => s.url === 'https://news.example.com/huvis-q4'));
+    preview = false;
     // Again: nothing newer on the page, nothing written.
     assert.match(decodeURIComponent((await post('/admin/companies/results-agent/run', { slug: 'huvis' })).headers.get('location')), /no newer quarter/);
     const html = await (await call(env, '/admin/companies/results-agent')).text();

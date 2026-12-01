@@ -237,6 +237,7 @@ All of this is site code in `worker/companies/`.
   draws the three pipelines (key moves, profiles and insights, quarterly results) with each step's state and a link
   to where it is set, the week's turns between the radar, the results agent and the Claude task, a setup checklist and
   where to change what. Long forms, prompts and lists fold away.
+- **Analyst checks** (`results-agent.js`, from the equity research earnings workflow). The agent first checks that the page it found is the results itself: titles of call notices and previews are skipped (`NOT_RESULTS`) and the model labels the page (`source`); a page that is not the results gives nothing but its link in the log. Each block then carries "Against last period's outlook" (ahead, in line, behind what the block before said) and "To watch next period", which the next run checks against. `lint()` lists what an editor would send back (headline without a figure, a judgement word without its figure, a result without a comparison, a release without an outlook) in the run log; judgement words without a figure are dropped. No ratings, price targets or share advice.
 - **Direction cues** (`glance.js`). Above the latest results, four tinted tiles: revenue and its change on the same
   quarter a year before, the margin (operating first, then EBIT, EBITDA, gross) and its change in points, the
   outlook's tone, and what the company means for us (signal, posture, relevance). Each outlook line carries an arrow
