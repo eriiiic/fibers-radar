@@ -113,7 +113,7 @@
   function closeDrawer() { if (drawer.hidden) return; drawer.hidden = true; document.documentElement.classList.remove('ws-open'); state.sel = 'us'; drawMatrix(); drawHeatmap(); syncUrl(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 
   // Tabs, and the state that a link carries (?tab=, ?role=, ?co=); the unit is ?bu= and reloads the page.
-  var TABS = ['position', 'moves', 'companies', 'readings', 'numbers'];
+  var TABS = ['position', 'quarter', 'moves', 'companies', 'readings', 'numbers'];
   var tabBtns = ws ? [].slice.call(ws.querySelectorAll('[role="tab"]')) : [];
   function showTab(id, focus) {
     if (TABS.indexOf(id) < 0) id = 'position';

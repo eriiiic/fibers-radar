@@ -1,0 +1,1557 @@
+{
+ "about": "Q3 2026 peer and customer review from the Indorama Ventures strategy team (deck and tyre-maker dashboard, 30 Nov 2026), loaded once under radar_settings key co_review_1. Our own unit figures from the deck are internal and pre-release: they are left out on purpose.",
+ "quarter": [
+  {
+   "unit": "automotive",
+   "period": "Q3 2026",
+   "published": "2026-11-30",
+   "title": "Mobility: what Q3 peers and customers are telling us",
+   "headline": "Q3 squeezed every tyre cord peer's margin as raw materials outran price resets, peers are building stock into a soft fourth quarter, and new cord capacity is moving to South-East Asia and India.",
+   "fit": [
+    {
+     "label": "Mobility",
+     "peers": "Asian peers are globalising their footprint, integrating upstream and differentiating cord.",
+     "fit": "Strong but crowded",
+     "threat": "Asian cost advantage moving outside China: about 70 to 90 kt of new tyre cord capacity in South-East Asia and India by 2027-28.",
+     "opportunity": "Repositioned footprint plus safety, SEC and OPW airbags; recycled PET tyre cord; the EU tariff on Chinese tyres.",
+     "takeaway": "Accelerate the cost and footprint reset before overseas Asian capacity is fully qualified."
+    }
+   ],
+   "signals": [
+    {
+     "lead": "Demand soft; replacement is the anchor",
+     "text": "Car and light-truck replacement tyres -0.3% in Q3, original equipment -3.7%. Autoliv organic sales -1.1% against light-vehicle production -1.9%. Q4 production is expected 4.2% lower."
+    },
+    {
+     "lead": "Costs outran prices",
+     "text": "Tyre makers pass costs on only in part (Michelin about 80%). Airbag makers recover late: Autoliv carries about USD 120m of raw material cost this year, and nylon 66 is up."
+    },
+    {
+     "lead": "Every tyre cord peer was squeezed",
+     "text": "All five tyre cord peers saw margins fall on the quarter, by 0.7 to 8.4 points; inventory days rose on the year at three of five."
+    },
+    {
+     "lead": "Growth is moving to Asia",
+     "text": "New tyre cord capacity in Vietnam, India and Thailand. Airbags: India +29% and Chinese carmakers +21% at Autoliv."
+    }
+   ],
+   "peers": {
+    "title": "Tyre cord and airbag peers, Q3 2026",
+    "cols": [
+     "Company",
+     "Margin (own metric)",
+     "Q2 2026",
+     "Q3 2026",
+     "Change on Q3 2025",
+     "Inventory days, Q3 2025 to Q3 2026"
+    ],
+    "rows": [
+     [
+      "Kordsa",
+      "Adjusted EBITDA",
+      "12.0%",
+      "11.3%",
+      "+2.7 pts",
+      "101 to 124"
+     ],
+     [
+      "HS Hyosung Advanced Materials, tyre cord and others",
+      "EBIT",
+      "7.3%",
+      "4.9%",
+      "+3.2 pts",
+      "79 (Q4 2025) to 70"
+     ],
+     [
+      "Hailide",
+      "EBIT",
+      "15.3%",
+      "10.9%",
+      "+1.2 pts",
+      "73 to 88"
+     ],
+     [
+      "Shenma",
+      "EBIT",
+      "7.0%",
+      "-1.4%",
+      "-2.3 pts",
+      "49 to 54"
+     ],
+     [
+      "SRF, technical textiles",
+      "PBIT",
+      "18.1%",
+      "12.2%",
+      "+3.3 pts",
+      "67 to 64 (group)"
+     ],
+     [
+      "Autoliv (customer)",
+      "Adjusted EBIT",
+      "9.6%",
+      "9.7%",
+      "-0.3 pts",
+      "43 to 42"
+     ],
+     [
+      "ZF (customer)",
+      "Adjusted EBIT",
+      "5.2%",
+      "4.7%",
+      "+2.7 pts",
+      "54 (Dec 2025) to 62 (Jun 2026)"
+     ]
+    ],
+    "note": "Margins on each company's own metric. Inventory days = quarter cost of sales x 4 / period-end inventory. Revenue growth in US dollars is flattered by a weaker dollar by about 5 to 6 points: in local currency Hailide -3% (CNY) and Shenma -4% (CNY) declined, SRF technical textiles +25% (INR, +16% in USD), HS Hyosung +12% (KRW, +17% in USD), Kordsa +4.5% (USD reporter)."
+   },
+   "sections": [
+    {
+     "title": "Margins: Q2 was the peak",
+     "items": [
+      "HS Hyosung tyre cord and others EBIT 7.3% to 4.9%; Hailide EBIT 15.3% to 10.9%; Shenma EBIT 7.0% to -1.4%; Kordsa adjusted EBITDA 12.0% to 11.3%; SRF technical textiles PBIT 18.1% to 12.2%.",
+      "Raw materials outran price resets. Kordsa was cushioned by composites, and SRF's Q2 included inventory gains. On the year, margins are still up at every peer except Shenma."
+     ]
+    },
+    {
+     "title": "Pricing: competitors need to raise prices too",
+     "items": [
+      "HS Hyosung's costs rose faster than its prices in Q3; it is now negotiating price increases with tyre makers (iM Securities).",
+      "Hailide and Shenma margins fell because raw materials went up before their selling prices did.",
+      "SRF passed raw material, freight and fuel costs on only in part; squeezed tyre makers limit room for cord price rises."
+     ]
+    },
+    {
+     "title": "Inventory: building into a soft Q4",
+     "items": [
+      "Kordsa 101 to 124 days (+23), Hailide 73 to 88 (+15), Shenma 49 to 54 (+5); SRF 67 to 64 (-3); HS Hyosung 79 to 70 since Q4 2025.",
+      "With Q4 light-vehicle production about 4% lower on the year, this stock is where discounting risk sits: Kordsa and Hailide carry the most into the Q4 production trough."
+     ]
+    },
+    {
+     "title": "Capacity: the footprint is moving to South-East Asia and India",
+     "items": [
+      "Hailide: 18 kt of tyre cord in Vietnam aimed at global tyre makers; 5 kt of nylon 66 tyre cord from 2027.",
+      "HS Hyosung: 18 kt a year of tyre cord in India (about USD 30m, 2027) and an advanced-materials hub in Mexico.",
+      "Shenma: a nylon 66 fibre plant in Thailand (+20 kt); Ningdong nylon 66 yarn +35 kt and tyre cord +26 kt from September 2027; a land and project agreement in Egypt (November 2025).",
+      "Junma: tyre cord +15 kt in Thailand and +15 kt in China. Kolon: tyre cord in Vietnam from 36 to 57 kt (+21 kt) from January 2027.",
+      "SRF: no new cord capacity, but a new dipping line to win share."
+     ]
+    }
+   ],
+   "forUs": [
+    {
+     "lead": "An industry-wide squeeze",
+     "text": "Raw materials outran price resets for customers and for every tyre cord peer: it is not a problem of ours alone."
+    },
+    {
+     "lead": "A pricing window",
+     "text": "Cord fabric sits inside tyre makers' inflating raw material baskets (Zhongce's basket +20.8% on the year), so passing costs through is defensible, but squeezed Chinese buyers will push back."
+    },
+    {
+     "lead": "Mix offsets volume",
+     "text": "Tyres of 18 inches and more keep gaining share (Michelin 70% of its brand's car tyres, Continental 64%, Goodyear 44%; Pirelli High Value 82%), which lifts cord content per tyre."
+    },
+    {
+     "lead": "Discounting risk from peers' stock",
+     "text": "Kordsa and Hailide carry the most stock into the Q4 production trough."
+    }
+   ],
+   "actions": [
+    {
+     "lead": "Reset footprint and cost base",
+     "text": "Rationalise structurally underperforming Western assets and shift production toward competitive hubs in Asia and Mexico."
+    },
+    {
+     "lead": "Protect value over volume",
+     "text": "Prioritise strategic customers, qualified business and profitable mix over commodity volume."
+    },
+    {
+     "lead": "Accelerate pricing recovery",
+     "text": "Recover raw material and freight inflation through stronger pricing and pass-through discipline."
+    },
+    {
+     "lead": "Scale differentiated growth",
+     "text": "SEC and OPW airbags (more cushions per car from 2028; India and Chinese carmaker programmes) and sustainable tyre solutions."
+    },
+    {
+     "lead": "Drive cash and execution discipline",
+     "text": "Reduce inventory, align production with demand, improve utilisation and earnings forecasting."
+    }
+   ],
+   "customers": {
+    "title": "Tyre makers: Q3 2026 scorecard and read for tyre cord",
+    "cols": [
+     "Maker",
+     "Read for tyre cord",
+     "Q3 revenue on year",
+     "Margin",
+     "Volume, price and mix",
+     "Channels and regions"
+    ],
+    "rows": [
+     [
+      "Michelin",
+      "Neutral",
+      "+3.9% (+0.8% organic)",
+      "No quarterly margin (H1 11.4%)",
+      "Volume -0.6, price/mix +1.7 pts",
+      "China replacement +6%, North America replacement -3% (9 months)"
+     ],
+     [
+      "Continental",
+      "Neutral",
+      "-1.5% organic (-11.4% reported, disposal)",
+      "Adjusted EBIT 14.9% (13.9%)",
+      "Volume -4.5, price/mix +2.9 pts",
+      "EMEA +2.2%, Americas -7.4% organic"
+     ],
+     [
+      "Pirelli",
+      "Positive",
+      "+5.1% (+3.0% organic)",
+      "Adjusted EBIT 15.9% (16.3%)",
+      "Volume -1.6, price/mix +4.6 pts",
+      "Replacement +6%, original equipment -7%"
+     ],
+     [
+      "Goodyear",
+      "Negative",
+      "-2.3% (+1.6% organic)",
+      "Segment operating 3.8% (6.2%)",
+      "Units -3.3%; price/mix over raw +USD 76m",
+      "Replacement: Americas -2.2%, EMEA -11.3%"
+     ],
+     [
+      "Bridgestone",
+      "Positive",
+      "+10.2% (derived)",
+      "Adjusted operating 13.3% (12.0%, derived)",
+      "Car tyres +2% (9 months), price/mix positive",
+      "Replacement +3%, 18 inches and more +6% (9 months)"
+     ],
+     [
+      "Zhongce",
+      "Positive",
+      "+6.6%",
+      "Net 3.3% (10.1%)",
+      "Tyre volume +8.7%; price +0.7% on year, -5.7% on quarter",
+      "Exports about 50% of revenue"
+     ],
+     [
+      "Sailun",
+      "Positive",
+      "+8.6% (derived)",
+      "Net 5.1% (10.4%, derived)",
+      "Sales up on the quarter; price rises lagging",
+      "Overseas about 77% (H1)"
+     ]
+    ],
+    "note": "The read for tyre cord is the strategy team's classification of each maker's signals. Bridgestone and Sailun Q3 are derived as nine months minus first half. Currencies, periods and margin metrics differ: read the split of volume, price and mix, not a league table. Textile is about 4% of a passenger tyre's materials and close to 0% of a truck radial's (USTMA, via Morgan Stanley), so car and light-truck tyres, above all large-rim ones, drive cord demand."
+   },
+   "tables": [
+    {
+     "title": "Tyre market sell-in, Q3 2026, change on a year before",
+     "cols": [
+      "Segment",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Q3 average",
+      "Year to date"
+     ],
+     "rows": [
+      [
+       "Car and light truck, OE, worldwide",
+       "-3%",
+       "-5%",
+       "-3%",
+       "-3.7%",
+       "-1%"
+      ],
+      [
+       "Car and light truck, OE, Europe",
+       "-2%",
+       "-9%",
+       "+1%",
+       "-3.3%",
+       "0%"
+      ],
+      [
+       "Car and light truck, OE, North America",
+       "+1%",
+       "-3%",
+       "-5%",
+       "-2.3%",
+       "-1%"
+      ],
+      [
+       "Car and light truck, OE, China",
+       "-3%",
+       "-6%",
+       "-3%",
+       "-4.0%",
+       "-7%"
+      ],
+      [
+       "Car and light truck, replacement, worldwide",
+       "-1%",
+       "+2%",
+       "-2%",
+       "-0.3%",
+       "+1%"
+      ],
+      [
+       "Car and light truck, replacement, Europe",
+       "-3%",
+       "-1%",
+       "-4%",
+       "-2.7%",
+       "-1%"
+      ],
+      [
+       "Car and light truck, replacement, North America",
+       "-1%",
+       "+2%",
+       "-2%",
+       "-0.3%",
+       "-3%"
+      ],
+      [
+       "Car and light truck, replacement, China",
+       "0%",
+       "0%",
+       "+1%",
+       "+0.3%",
+       "+6%"
+      ],
+      [
+       "Truck, OE, worldwide",
+       "+1%",
+       "+9%",
+       "+5%",
+       "+5.0%",
+       "+1%"
+      ],
+      [
+       "Truck, OE, North America",
+       "+9%",
+       "+22%",
+       "+19%",
+       "+16.7%",
+       "-3%"
+      ]
+     ],
+     "note": "Michelin sell-in market data compiled by Morgan Stanley (September Tyres Tracker, 16 Oct 2026). Q3 average is a simple average of the three months. Tyre commodity index +38% on the year in Q3 against tyre prices +1%."
+    },
+    {
+     "title": "Light-vehicle production outlook, October 2026 forecast",
+     "cols": [
+      "Region",
+      "2026",
+      "2027",
+      "Driver"
+     ],
+     "rows": [
+      [
+       "Europe",
+       "+0.7%",
+       "-1.5%",
+       "Stronger actuals; 2027 decline under Chinese import pressure"
+      ],
+      [
+       "Greater China",
+       "-6.3%",
+       "+1.7%",
+       "Weak home demand against strong exports; inventory risk"
+      ],
+      [
+       "Japan and Korea",
+       "+1.3%",
+       "-3.1%",
+       "Strike recovery; robust exports to the US"
+      ],
+      [
+       "Middle East and Africa",
+       "-18.5%",
+       "+9.7%",
+       "Iran conflict"
+      ],
+      [
+       "North America",
+       "-1.9%",
+       "+0.8%",
+       "Detroit 3 inventory build amid fuel-price inflation"
+      ],
+      [
+       "South America",
+       "+4.5%",
+       "+7.2%",
+       "Brazil, led by Chinese models"
+      ],
+      [
+       "South Asia",
+       "+8.7%",
+       "+3.4%",
+       "India GST cut and stock rebuild; ASEAN growing"
+      ],
+      [
+       "Global",
+       "-1.7%",
+       "+0.9%",
+       "Q3 2026 -1.7% and Q4 -4.2% on the year"
+      ]
+     ],
+     "note": "S&P Global Mobility light-vehicle production forecast, October 2026, as used by the strategy team."
+    },
+    {
+     "title": "Industry signals and what they do to tyre cord",
+     "cols": [
+      "Signal",
+      "What the makers and data said",
+      "Cord volume",
+      "Cord mix or price",
+      "Confidence"
+     ],
+     "rows": [
+      [
+       "Original equipment soft; truck OE turning in North America",
+       "Car and light-truck OE about -4% in Q3; truck OE +5%, North America +19% in September; Pirelli OE -7%",
+       "Negative",
+       "Neutral",
+       "High; the truck turn may be brief"
+      ],
+      [
+       "Replacement resilient but uneven",
+       "Worldwide -2% in September (year to date +1%); Pirelli +6%; Goodyear EMEA -11.3%",
+       "Neutral",
+       "Neutral",
+       "Medium; depends on region"
+      ],
+      [
+       "Premium and large rims",
+       "18 inches and more: Michelin 70%, Continental 64%, Goodyear 44%; Bridgestone +6% in 9 months",
+       "Neutral",
+       "Positive",
+       "High; structural"
+      ],
+      [
+       "Electric car mix",
+       "EV sales +3% to September; Europe +30%, China -13%, North America -24%",
+       "Neutral",
+       "Positive",
+       "Medium"
+      ],
+      [
+       "Raw material cost wall",
+       "Commodity index +38% against tyre prices +1%; Continental warns of a 2027 headwind in the low-to-mid hundreds of millions of euros",
+       "Slightly negative",
+       "Price positive",
+       "High"
+      ],
+      [
+       "EU anti-dumping and anti-subsidy duties on Chinese tyres",
+       "China's share of EU car-tyre imports 58% to 22%; combined rates of 27.5% to 57.1% expected about 5 December",
+       "Relocates",
+       "Positive",
+       "High"
+      ],
+      [
+       "Chinese capacity moves to South-East Asia, Egypt and Serbia",
+       "More than CNY 30bn of Chinese tyre projects announced for Egypt in 2026 (Sailun, Zhongce, Linglong and two more)",
+       "Relocates",
+       "Neutral",
+       "High"
+      ],
+      [
+       "US trade reset and near-shoring",
+       "Pirelli's about EUR 1bn Georgia expansion; HS Hyosung's USD 60m Mexico hub from 2027",
+       "Relocates",
+       "Neutral",
+       "Medium"
+      ]
+     ],
+     "note": "From the strategy team's TCF customer dashboard (Q3 2026 refresh, 30 Nov 2026), which cites Morgan Stanley, S&P Global Mobility, Rho Motion, company releases and trade press."
+    }
+   ],
+   "basis": "From the Indorama Ventures strategy and analyst team's Q3 2026 peer and customer analysis and TCF customer dashboard (30 Nov 2026). Our own unit figures from those materials are internal and are not shown here."
+  },
+  {
+   "unit": "nonwovens",
+   "period": "Q3 2026",
+   "published": "2026-11-30",
+   "title": "Nonwovens and nonwoven fibres: what Q3 peers and customers are telling us",
+   "headline": "Nonwovens peers mostly improved margins and diversified mix won, while nonwoven fibre peers weakened; hygiene demand is polarised and brand owners are pressing suppliers on cost.",
+   "fit": [
+    {
+     "label": "Nonwovens",
+     "peers": "Passing cost through, running cost programmes, localising, adding European lines and diversifying mix.",
+     "fit": "Strong on direction; peers target the same hubs",
+     "threat": "Commodity spunbond capacity and pricing.",
+     "opportunity": "Premium grades, localised supply in the Americas, diversification into specialty.",
+     "takeaway": "Compete on qualification and value, not commodity tonnage."
+    },
+    {
+     "label": "Nonwoven fibres",
+     "peers": "The Chinese bicomponent leader is expanding; fibre peers' margins are squeezed; customers cut costs while adult care and premium grow.",
+     "fit": "Partial: direction right, cost gap",
+     "threat": "Supplier price pressure.",
+     "opportunity": "Differentiated bicomponent, binder and short-cut fibre, wetlaid premium hygiene, recycled binder for automotive and industrial uses.",
+     "takeaway": "Move the mix toward resilient applications and strategic customers."
+    }
+   ],
+   "signals": [
+    {
+     "lead": "Pass-through lifts revenue, not margin",
+     "text": "Fibertex Personal Care revenue +21% in DKK but EBITDA -2%; Ontex's adjusted EBITDA margin fell from 11.5% to 6.1% on input costs about 10% higher."
+    },
+    {
+     "lead": "Diversified mix wins",
+     "text": "Fibertex Nonwovens 13.0% (+3.6 points) on wipes, automotive, filtration and medtech; Magnera 11.4% (+0.7 points) on cost savings."
+    },
+    {
+     "lead": "Fibre peers squeezed",
+     "text": "Huvis EBITDA -1.0% (-4.3 points on the year), Nan Liu 6.9% (-3.3 points); Toray Fibers and Textiles EBIT 7.7% (+0.2 points)."
+    },
+    {
+     "lead": "Hygiene demand polarised",
+     "text": "P&G Baby, Feminine and Family Care organic +3.0%; Ontex adult care +1.8% but baby -7.9%; Kimberly-Clark North America price -1.8%."
+    }
+   ],
+   "peers": {
+    "title": "Nonwovens and nonwoven fibre peers, Q3 2026",
+    "cols": [
+     "Company",
+     "Margin (own metric)",
+     "Q3 2026",
+     "Change on Q2 2026",
+     "Change on Q3 2025",
+     "Revenue on year"
+    ],
+    "rows": [
+     [
+      "Fibertex Nonwovens",
+      "EBITDA",
+      "13.0%",
+      "+1.0 pts",
+      "+3.6 pts",
+      "+22% in DKK (+17.9% in USD)"
+     ],
+     [
+      "Fibertex Personal Care",
+      "EBITDA",
+      "10.5%",
+      "-1.9 pts",
+      "-2.4 pts",
+      "+21% in DKK (+17% in USD)"
+     ],
+     [
+      "Magnera",
+      "Adjusted EBITDA",
+      "11.4%",
+      "",
+      "+0.7 pts",
+      "+1.4%"
+     ],
+     [
+      "Suominen",
+      "EBITDA",
+      "3.5%",
+      "",
+      "+0.2 pts",
+      "+1.3% in EUR (-2.0% in USD)"
+     ],
+     [
+      "Toray, Fibers and Textiles",
+      "EBIT",
+      "7.7%",
+      "",
+      "+0.2 pts",
+      "+9.6% in JPY"
+     ],
+     [
+      "Huvis",
+      "EBITDA",
+      "-1.0%",
+      "-5.4 pts",
+      "-4.3 pts",
+      "+10% in KRW (+14.3% in USD)"
+     ],
+     [
+      "Nan Liu",
+      "EBITDA",
+      "6.9%",
+      "-1.7 pts",
+      "-3.3 pts",
+      "+3% in TWD (-1.4% in USD)"
+     ]
+    ],
+    "note": "EBITDA margins as reported. Inventory days on the year: Magnera +3, Suominen +4, Nan Liu +6, Toray -4, Huvis -6; working-capital days Fibertex Nonwovens -3, Fibertex Personal Care +8. Inventory days use last-twelve-months cost of sales and period-end inventory."
+   },
+   "sections": [
+    {
+     "title": "Pricing and mix",
+     "items": [
+      "Fibertex Nonwovens grew 17.9% (USD) on wipes, US and European hygiene, automotive, construction, filtration and medtech; Magnera +1.4% and Suominen -2.0%.",
+      "Fibertex Personal Care passed raw materials through (+21% in DKK) but volumes fell in Denmark and Malaysia, so earnings did not follow.",
+      "Huvis (+10% in KRW) and Nan Liu (+3% in TWD) grew revenue but could not hold margin."
+     ]
+    },
+    {
+     "title": "Capacity: new lines raise the bar on commercial discipline",
+     "items": [
+      "Fibertex's new spunlace line in Czechia is due to start in late 2026.",
+      "Suominen's Alicante line began deliveries in September, about a quarter late; ramp-up runs into 2027.",
+      "Fibertex Personal Care keeps flagging Asian spunbond overcapacity and pricing pressure, a risk to undifferentiated commodity grades."
+     ]
+    },
+    {
+     "title": "Customers: procurement is getting tougher",
+     "items": [
+      "P&G and Kimberly-Clark used lower pricing and promotions to protect volume (Baby, Feminine and Family Care pricing -1.2%; Kimberly-Clark North America -1.8%).",
+      "Kimberly-Clark's adjusted gross margin fell 130 basis points; the Kenvue acquisition closed on 2 November and could change specifications, supplier requirements and purchasing priorities.",
+      "Ontex cut its 2026 adjusted EBITDA guidance by about 16% to EUR 143 to 148m as input costs stay high and price increases lag.",
+      "Unicharm: Japan's price increase of about 7% cost mid-single-digit volume, and competitors followed; China feminine care appears to have bottomed."
+     ]
+    }
+   ],
+   "forUs": [
+    {
+     "lead": "Price is not margin",
+     "text": "Customers resist price and recover costs late; margin comes from mix and cost."
+    },
+    {
+     "lead": "Mix beats tonnage",
+     "text": "Diversified nonwovens outperformed; Asian spunbond overcapacity presses on commodity grades."
+    },
+    {
+     "lead": "The fibre recovery is fragile",
+     "text": "Nonwoven fibre peers weakened on the quarter, so a year-on-year gain is not yet a trend."
+    },
+    {
+     "lead": "Tougher purchasing",
+     "text": "Consolidating customers lean harder on procurement savings: qualification, innovation and cost competitiveness matter more. This part is the team's interpretation, not customer guidance."
+    }
+   ],
+   "actions": [
+    {
+     "lead": "Protect pass-through",
+     "text": "Review pass-through timing and margin exposure in major hygiene contracts."
+    },
+    {
+     "lead": "Shift the mix",
+     "text": "Grow wipes, specialty and non-hygiene nonwovens; differentiated bicomponent, binder and wetlaid fibre."
+    },
+    {
+     "lead": "Prioritise strategic customers",
+     "text": "Adult care, premium hygiene and localised supply to key accounts."
+    },
+    {
+     "lead": "Lock in the fibre recovery",
+     "text": "Benchmark margins and utilisation against Toray, Huvis and Nan Liu; no commodity capacity without qualified demand."
+    },
+    {
+     "lead": "Watch Kimberly-Clark and Kenvue",
+     "text": "Follow purchasing and specification changes as the two are integrated."
+    }
+   ],
+   "customers": {
+    "title": "Hygiene customers, Q3 2026",
+    "cols": [
+     "Customer",
+     "Q3 sales",
+     "Margin",
+     "What it says about hygiene demand"
+    ],
+    "rows": [
+     [
+      "P&G",
+      "USD 23.3bn, +4.0%; organic +4% (volume +2.4, mix +1.1, price +0.4)",
+      "Higher commodity costs and reinvestment weighed on margin",
+      "Baby, Feminine and Family Care organic +3.0%: baby care up mid-single digits; outlook for the year to June 2027: organic +1% to 3%"
+     ],
+     [
+      "Ontex",
+      "USD 486m, -7%; volumes -5%, price and mix +0.7%",
+      "Adjusted EBITDA 6.1% (-5.4 pts)",
+      "Adult care +1.8%, baby -7.9% (contract exits, weak European diaper demand), feminine -10.1%"
+     ],
+     [
+      "Kimberly-Clark",
+      "USD 4.1bn, -0.4%; organic -1.4%",
+      "Adjusted operating profit USD 677m (-0.9%); gross margin 35.5% (-130 bp)",
+      "North America volume +2.0%, price -1.8%; China disruption; Kenvue closed 2 Nov"
+     ],
+     [
+      "Unicharm",
+      "Record, +5.3% in JPY",
+      "Adjusted EBITDA about 15% (-3 pts)",
+      "Price pass-through sticking in Japan; pet care and North America the growth engines"
+     ]
+    ],
+    "note": "From the customers' Q3 releases as summarised by the strategy team."
+   },
+   "tables": [],
+   "basis": "From the Indorama Ventures strategy and analyst team's Q3 2026 peer and customer analysis (30 Nov 2026). Our own unit figures from that analysis are internal and are not shown here."
+  },
+  {
+   "unit": "lifestyle",
+   "period": "Q3 2026",
+   "published": "2026-11-30",
+   "title": "Lifestyle: what Q3 peers and customers are telling us",
+   "headline": "Integrated producers gained on wider spreads and cost pass-through while standalone fibre margins stayed thin and uneven; China's integrated producers now make about 55% of world polyester filament.",
+   "fit": [
+    {
+     "label": "Lifestyle",
+     "peers": "Integration, scale, overseas capacity, automation and localised cost advantage.",
+     "fit": "Strong directionally",
+     "threat": "Integrated Asian commodity economics.",
+     "opportunity": "Specialty, recycled and textile-to-textile, local premium markets.",
+     "takeaway": "Reduce structural commodity exposure and keep rationalising the high-cost footprint."
+    }
+   ],
+   "signals": [
+    {
+     "lead": "Spreads and pass-through",
+     "text": "Reliance oil-to-chemicals EBIT margin about 5% to about 7% and Xinfengming 0.8% to 5.6% on the year; FENC held 18.4% by passing costs through."
+    },
+    {
+     "lead": "Scale lifts volume, not always margin",
+     "text": "SASA sold a record 396 kt (+22%) but its EBITDA margin fell to 14.2% (-11.2 points on the quarter); Sanathan 8.6% on Punjab volumes."
+    },
+    {
+     "lead": "Inventory leaner at most peers",
+     "text": "Sanathan 56 days, Xinfengming 34, Reliance about 51; Unifi rose to 83 (72 in Q2)."
+    },
+    {
+     "lead": "Standalone demand weak",
+     "text": "Indian polyester demand -6% on the year; Filatex 6.8% and Indo Rama Synthetics 7.3% (8.9% in Q2); Asia Pacific Fibers at about 30% utilisation."
+    }
+   ],
+   "peers": {
+    "title": "Lifestyle peers, Q3 2026",
+    "cols": [
+     "Company",
+     "Margin (own metric)",
+     "Q3 2026",
+     "Change on Q2 2026",
+     "Change on Q3 2025",
+     "Inventory days"
+    ],
+    "rows": [
+     [
+      "Reliance, oil to chemicals",
+      "EBIT",
+      "about 7%",
+      "",
+      "about +2 pts",
+      "about 51"
+     ],
+     [
+      "Xinfengming",
+      "EBIT",
+      "5.6%",
+      "",
+      "+4.8 pts",
+      "34 (44 in Q2)"
+     ],
+     [
+      "Far Eastern New Century",
+      "EBITDA, incl. telecom",
+      "18.4%",
+      "+0.2 pts",
+      "-0.2 pts",
+      ""
+     ],
+     [
+      "SASA",
+      "EBITDA",
+      "14.2%",
+      "-11.2 pts",
+      "-3.5 pts",
+      "83 (101 in Q2)"
+     ],
+     [
+      "Sanathan",
+      "EBITDA",
+      "8.6%",
+      "+0.5 pts",
+      "up",
+      "56 (86 in Q2)"
+     ],
+     [
+      "Indo Rama Synthetics",
+      "EBITDA",
+      "7.3%",
+      "-1.6 pts",
+      "",
+      "52 (56 in Q2)"
+     ],
+     [
+      "Filatex (Q2 2026 in the deck)",
+      "EBITDA",
+      "6.8%",
+      "",
+      "",
+      "38"
+     ],
+     [
+      "Unifi",
+      "Adjusted EBITDA",
+      "4.8%",
+      "",
+      "+6.6 pts",
+      "83 (72 in Q2)"
+     ],
+     [
+      "Asia Pacific Fibers",
+      "EBITDA",
+      "negative (USD -1.7m)",
+      "",
+      "",
+      "about 54"
+     ]
+    ],
+    "note": "Each company's own metric (EBITDA; Reliance and Xinfengming EBIT). Inventory days = quarter cost of sales x 4 / period-end inventory (Reliance on average inventory). Filatex's Q3 2026 results, out on 13 November, show a 7.0% EBITDA margin (see its company page)."
+   },
+   "sections": [
+    {
+     "title": "Capacity: China's scale and new lines shape competition",
+     "items": [
+      "China's integrated producers make about 55% of global polyester filament (28.5 of 51.7 million tonnes) and 27% of polyester staple (5.4 of 20 million tonnes), per Gherzi and CCFGroup.",
+      "Xinfengming: 8.85 Mt filament, 1.4 Mt staple and 11 Mt PTA, no new conventional capacity, but a 360 ktpa fibre project in Egypt (USD 280m first phase). Longzhong expects 2 to 3 Mt of old Chinese capacity to close over 2026-27.",
+      "Sanathan: Punjab phase 2 adds 250 tonnes a day; technical textiles capacity doubles to 18 ktpa.",
+      "Filatex: 55 ktpa of filament and 26.75 ktpa of recycled ECOSIS planned, which raises the risk of capacity the market cannot absorb.",
+      "FENC: Malaysia recycled PET plant starts in the second half of 2026. SASA: 2027 growth from maturing capacity, not new projects."
+     ]
+    },
+    {
+     "title": "Demand and spreads",
+     "items": [
+      "Indian polyester demand fell 6% on the year but recovered 10% on the quarter; PET +5%, filament -10%, staple -5% (Reliance).",
+      "FENC sees order visibility of about 6 months for garments, 9 for fabric and a year for yarn; brands signal higher volumes into 2027.",
+      "Asia Pacific Fibers is down to one filament plant at about 30% utilisation; its EBITDA was near break-even before a one-off tax charge."
+     ]
+    }
+   ],
+   "forUs": [
+    {
+     "lead": "A spread-led industry",
+     "text": "Integrated peers gained from wider spreads; standalone fibre margins stay thin across the industry."
+    },
+    {
+     "lead": "Value over volume",
+     "text": "Chasing commodity volume against low-cost integrated Asian capacity does not pay."
+    },
+    {
+     "lead": "Leaner working capital",
+     "text": "Most peers cut inventory days on the quarter; holding stock is a cost others are not carrying."
+    }
+   ],
+   "actions": [
+    {
+     "lead": "Optimise the core",
+     "text": "Disciplined pricing, product mix and asset utilisation."
+    },
+    {
+     "lead": "Reset the footprint",
+     "text": "Rationalise underperforming assets and use Asia's competitive cost base."
+    },
+    {
+     "lead": "Improve working capital",
+     "text": "Keep inventory in line with demand."
+    },
+    {
+     "lead": "Drive differentiated growth",
+     "text": "Specialty, recycled and textile-to-textile, flame-retardant and selected automotive applications."
+    }
+   ],
+   "customers": null,
+   "tables": [],
+   "basis": "From the Indorama Ventures strategy and analyst team's Q3 2026 peer and customer analysis (30 Nov 2026). Our own unit figures from that analysis are internal and are not shown here."
+  }
+ ],
+ "results": [
+  {
+   "slug": "asia-pacific-fibers",
+   "period": "Q3 2026",
+   "published": "2026-11-02",
+   "title": "Asia Pacific Fibers, Q3 2026",
+   "headline": "Revenue rose 13% to USD 13.2m from a much smaller base, and the gross margin turned positive, but a one-off tax charge pushed EBITDA to a USD 1.7m loss.",
+   "note": "Figures in USD m from the company's Q3 2026 report as read by the strategy team; quarterly series not yet on stockanalysis.com.",
+   "charts": [
+    {
+     "type": "table",
+     "title": "Q3 2026 at a glance",
+     "cols": [
+      "Measure",
+      "Q3 2026",
+      "Q3 2025"
+     ],
+     "rows": [
+      [
+       "Revenue, USD m",
+       "13.2",
+       "about 11.7"
+      ],
+      [
+       "Gross margin",
+       "+4.8%",
+       "-4.1%"
+      ],
+      [
+       "EBITDA, USD m",
+       "-1.7 (about -0.2 before a one-off tax charge)",
+       ""
+      ],
+      [
+       "9 months revenue, USD m",
+       "36.2 (+6%)",
+       ""
+      ],
+      [
+       "9 months EBITDA margin",
+       "-3.6%",
+       "-8.2%"
+      ]
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Revenue USD 13.2m, +13%",
+     "text": "Up 4% on the quarter; nine-month revenue USD 36.2m, +6%."
+    },
+    {
+     "lead": "Gross margin +4.8%",
+     "text": "Against -4.1% a year earlier; Q2 2026 was the only positive EBITDA quarter (USD +0.5m)."
+    },
+    {
+     "lead": "EBITDA USD -1.7m",
+     "text": "Mainly a one-off tax charge of about USD 1.5m in general and administrative costs; about break-even without it."
+    },
+    {
+     "lead": "One plant left",
+     "text": "Karawang (chips and staple) closed for good in July 2025; only the Kendal filament plant runs, at about 30% utilisation (2,500 to 3,000 tonnes a month)."
+    },
+    {
+     "lead": "Going-concern risk",
+     "text": "More than half of first-half sales went to PT Pacific Poly, also its main chip supplier; current liabilities exceed current assets by about USD 1.0bn, and the auditor disclaimed an opinion on 2025."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "No guidance given",
+     "text": "Recovery is slow from a much smaller base; inventory was reset by a USD 13.3m write-down in Q4 2025."
+    }
+   ],
+   "sources": [],
+   "basis": "From the Indorama Ventures strategy and analyst team's Q3 2026 peer analysis (30 Nov 2026), compiled by Claude."
+  },
+  {
+   "slug": "zf-lifetec",
+   "period": "Q3 2026",
+   "published": null,
+   "title": "ZF and ZF Lifetec, Q3 2026",
+   "headline": "ZF lifted its adjusted EBIT margin 2.6 points to 4.7% on cost cuts, and keeps its airbag and seatbelt unit ZF Lifetec after sale talks stalled.",
+   "note": "ZF Friedrichshafen is not listed but publishes quarterly results. ZF Lifetec (airbags and seatbelts) is about 12% of group sales and reports half-yearly. USD at the strategy team's rates.",
+   "charts": [
+    {
+     "type": "bars",
+     "title": "Group revenue",
+     "unit": "USD m",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        10714,
+        11685,
+        10888,
+        11319,
+        10817
+       ]
+      }
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+1.0%",
+      "local": "+4.4% in EUR"
+     }
+    },
+    {
+     "type": "combo",
+     "title": "Adjusted EBIT (USD m) and margin (%)",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Adjusted EBIT",
+      "values": [
+       220,
+       831,
+       515,
+       592,
+       504
+      ]
+     },
+     "lines": [
+      {
+       "name": "Adjusted EBIT margin",
+       "values": [
+        2.0,
+        7.1,
+        4.7,
+        5.2,
+        4.7
+       ]
+      }
+     ]
+    }
+   ],
+   "recap": [
+    {
+     "lead": "Sales EUR 9.5bn, +4.4%",
+     "text": "USD 10.8bn, +1.0%; organic +3%, a stronger dollar cut 3.4 points."
+    },
+    {
+     "lead": "Adjusted EBIT margin 4.7%",
+     "text": "EUR 444m, against 2.0% in Q3 2025, as restructuring savings landed; nine-month margin 4.9%, at the top of the 4% to 5% guidance."
+    },
+    {
+     "lead": "ZF Lifetec first half EUR 2.30bn",
+     "text": "-2.4% in EUR (+4.3% in USD), the decline driven by currency; ZF keeps Lifetec \"until further notice\" after sale talks stalled."
+    },
+    {
+     "lead": "Inventory 62 days",
+     "text": "At June 2026, against 54 at December 2025; cash conversion cycle 38 days."
+    }
+   ],
+   "outlook": [
+    {
+     "lead": "Guidance kept",
+     "text": "Sales above EUR 38bn, adjusted EBIT margin 4% to 5%, adjusted free cash flow above EUR 1bn."
+    },
+    {
+     "lead": "Headwinds",
+     "text": "Brent near USD 97 a barrel in Q3 and about USD 126 in October; nylon 66 up, with airbag makers recovering costs late; global light-vehicle production about -2% in 2026; 25% US Section 232 tariff on imported parts."
+    },
+    {
+     "lead": "Strategy",
+     "text": "Cost cuts and deleveraging (2.61x), the ADAS sale to Harman; Lifetec kept and run for earnings, with a four-airbag reclined-seat system from 2028."
+    }
+   ],
+   "readacross": {
+    "tone": "negative",
+    "text": "A cost-focused Lifetec means price pressure on nylon 66 airbag yarn and fabric, with pass-through lagging; more cushions per car support one-piece woven airbags from 2028."
+   },
+   "sources": [],
+   "basis": "From the Indorama Ventures strategy and analyst team's Q3 2026 peer and customer analysis (30 Nov 2026), compiled by Claude."
+  }
+ ],
+ "merge": [
+  {
+   "slug": "kordsa",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Tyre reinforcement is in structural decline (USD 136m, -6% on the year after plant closures in EMEA and North America and a shift to China) while composites grow 34%; with inventory up to 124 days going into a weak Q4, discounting risk sits here."
+   },
+   "appendCharts": [
+    {
+     "type": "bars",
+     "title": "Revenue by business, in US dollars",
+     "unit": "USD m",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "series": [
+      {
+       "name": "Tyre reinforcement",
+       "values": [
+        145,
+        126,
+        139,
+        145,
+        136
+       ]
+      },
+      {
+       "name": "Composites",
+       "values": [
+        50,
+        52,
+        58,
+        67,
+        67
+       ]
+      },
+      {
+       "name": "Others",
+       "values": [
+        3,
+        1,
+        4,
+        5,
+        4
+       ]
+      }
+     ],
+     "totals": [
+      198,
+      179,
+      201,
+      217,
+      207
+     ],
+     "change": {
+      "from": "Q3 2025",
+      "to": "Q3 2026",
+      "label": "+4.5%"
+     },
+     "note": "Kordsa's own US dollar figures, as used by the strategy team: lira figures are inflated by hyperinflation accounting."
+    },
+    {
+     "type": "combo",
+     "title": "Adjusted EBITDA (USD m) and margin (%)",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Adjusted EBITDA",
+      "values": [
+       17,
+       16,
+       22,
+       26,
+       23
+      ]
+     },
+     "lines": [
+      {
+       "name": "Adjusted EBITDA margin",
+       "values": [
+        8.6,
+        8.7,
+        10.8,
+        12.0,
+        11.3
+       ]
+      }
+     ],
+     "note": "Q2 2026 net income included a one-off land-sale gain of about USD 15m; Q3 is clean."
+    },
+    {
+     "type": "combo",
+     "title": "Inventory days and turns",
+     "periods": [
+      "Q3 2025",
+      "Q4 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+     ],
+     "bars": {
+      "name": "Inventory days",
+      "values": [
+       101,
+       102,
+       107,
+       113,
+       124
+      ]
+     },
+     "lines": [
+      {
+       "name": "Inventory turns (x)",
+       "values": [
+        3.6,
+        3.6,
+        3.4,
+        3.2,
+        2.9
+       ]
+      }
+     ],
+     "note": "Quarter cost of sales x 4 / period-end inventory, from USD figures."
+    }
+   ]
+  },
+  {
+   "slug": "hyosung-advanced-materials",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Hyosung defends its tyre cord lead, adds PET capacity only as the market allows and is negotiating price increases with tyre makers: its Q4 price round tests whether cord prices can pass costs through. Its India tyre cord plant (18 kt, 2027) is a direct threat in that market."
+   }
+  },
+  {
+   "slug": "zhejiang-hailide-new-material",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Its 18 kt Vietnam tyre cord plant adds non-Chinese capacity aimed at global tyre makers: a direct competitor for tariff-sensitive accounts. Inventory rose to 88 days."
+   }
+  },
+  {
+   "slug": "shenma-industrial",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Its adiponitrile ramp-up gives a structural feedstock cost edge and adds Chinese nylon 66 cord supply: expect continued pricing pressure in nylon tyre cord."
+   }
+  },
+  {
+   "slug": "srf",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Growth comes from belting, nylon 66 and polyester cord and a new dipping line, not new cord capacity; its seatbelt yarn is helped by India's import protection."
+   }
+  },
+  {
+   "slug": "autoliv",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Outgrew light-vehicle production on India (+29%) and Chinese carmakers (+21%), but recovers its about USD 120m raw material hit late, which keeps price pressure on airbag yarn and fabric."
+   }
+  },
+  {
+   "slug": "michelin",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Tyre cord read: neutral, tilting positive on mix. North American truck OE helps units but truck radials carry little textile; car-tyre OE is still falling. Tyres of 18 inches and more reached 70% of Michelin-brand car tyres, and its explicit pass-through stance (about 80% covered) opens room for cord prices."
+   }
+  },
+  {
+   "slug": "continental",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Tyre cord read: neutral. The clearest case of shrinking units and rising mix: car-tyre volume -4.5% but large-rim share 64%, which carries nylon cap plies and high-spec polyester cord. Expect cord price pushback during its 2027 raw material headwind."
+   }
+  },
+  {
+   "slug": "pirelli",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "positive",
+    "text": "Tyre cord read: positive on mix. The purest premium play: High Value 82% of sales and 90% of new homologations on 19 inches and more, the most textile per tyre; replacement +6% means share gains in the cord-rich segment. OE -7% is the Q4 risk."
+   }
+  },
+  {
+   "slug": "goodyear",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Tyre cord read: negative but improving. Units -3.3% and a transformation office reviewing where it competes and what it makes; Fayetteville closes by end-2027 and production moves to lower-cost Eastern Europe, so cord demand falls in high-cost plants."
+   }
+  },
+  {
+   "slug": "bridgestone",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "positive",
+    "text": "Tyre cord read: positive. The one large customer growing both car-tyre OE and replacement (+1% and +3%), with 18 inches and more +6%; restructuring is largely done. Pricing is \"selective\" and raw material pressure peaks in Q1 2027, so expect resistance to cord price increases."
+   }
+  },
+  {
+   "slug": "zhongce-rubber",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "positive",
+    "text": "Tyre cord read: positive on volume, with two flags. Cord fabric sits in its raw material basket (+20.8%), so expect hard negotiation on price; and new demand is moving to Thailand, Indonesia, Vietnam and possibly Egypt."
+   }
+  },
+  {
+   "slug": "sailun-group",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "positive",
+    "text": "Tyre cord read: positive. The strongest volume grower, but moving to Egypt (36m car and 3.3m truck tyres a year at completion, on the Suez route into Europe under EU rules of origin) and South-East Asia; Indonesia ramp-up losses could slow new-plant orders."
+   }
+  },
+  {
+   "slug": "huvis",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Pricing still lags cost: the next price round decides whether EBITDA turns positive. It is moving to differentiated fibre (recycled low-melt Eco-Ever LM) against cheap Chinese supply."
+   }
+  },
+  {
+   "slug": "nan-liu-enterprises",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Nan Liu is buying share at P&G while losing money: watch pricing in the next P&G round."
+   }
+  },
+  {
+   "slug": "toray",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Fibers and Textiles EBIT of 7.7% is the benchmark the strategy team uses for nonwoven fibre margins."
+   }
+  },
+  {
+   "slug": "suominen",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Q4 is its cash test: excess raw material stock should normalise by Q1 at the latest. Watch the US line fixes, Alicante ramp-up costs and whether monthly pricing protects margin if raw materials turn."
+   }
+  },
+  {
+   "slug": "magnera",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Price turned positive in the Americas as raw materials were passed through, while volume fell 2%: its margin gain comes from Project CORE savings, not tonnage."
+   }
+  },
+  {
+   "slug": "schouw-and-co",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Fibertex Nonwovens shows diversified mix beating tonnage (13.0% margin); Fibertex Personal Care's price-driven growth did not lift earnings and it flags Asian spunbond overcapacity."
+   }
+  },
+  {
+   "slug": "p-and-g",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Resilient demand led by premium baby care, but lower pricing to protect volume (-1.2% in Baby, Feminine and Family Care) means pressure on suppliers' prices."
+   }
+  },
+  {
+   "slug": "ontex-group",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Input costs up about 10% with price increases lagging halved its margin: expect tough negotiations and contract losses in baby and feminine care; adult care holds."
+   }
+  },
+  {
+   "slug": "kimberly-clark",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "The Kenvue integration (closed 2 November) could change specifications, supplier requirements and purchasing priorities; North America pricing -1.8%."
+   }
+  },
+  {
+   "slug": "unicharm",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Price increases stick in Japan at the cost of volume; growth is in pet care and North America, and China feminine care appears to have bottomed."
+   }
+  },
+  {
+   "slug": "reliance-industries",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Integrated margins widened on fuel cracks and polyester spreads; new Chinese cracker capacity prolongs Asian petrochemical overcapacity, while India's trade deals should help polyester exports."
+   }
+  },
+  {
+   "slug": "xin-fengming-group",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Integrated PTA gives it a cost edge; no new conventional capacity at home, but a 360 ktpa fibre project in Egypt aimed at Africa and other export markets."
+   }
+  },
+  {
+   "slug": "sanathan-textiles",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Punjab volumes drive growth while Silvassa spreads weaken; phase 2 and doubled technical textiles capacity must still be absorbed by the market."
+   }
+  },
+  {
+   "slug": "filatex-india",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Planned additions of 55 ktpa of filament and 26.75 ktpa of recycled ECOSIS raise the risk of capacity the Indian market cannot absorb."
+   }
+  },
+  {
+   "slug": "far-eastern-new-century",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Textiles passed costs through and grew in price and volume; brands signal higher volumes into 2027, and its Malaysian recycled PET plant starts in the second half of 2026."
+   }
+  },
+  {
+   "slug": "sasa-polyester",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "negative",
+    "text": "Record volume (396 kt, +22%) at a falling margin as Q2 inventory gains unwound: scale is lifting tonnage, not margin."
+   }
+  },
+  {
+   "slug": "unifi",
+   "period": "Q3 2026",
+   "readacross": {
+    "tone": "neutral",
+    "text": "Price and cost savings, not volume (-12%), lifted its margin to 4.8%; inventory rose to 83 days."
+   }
+  }
+ ],
+ "moves": [
+  {
+   "company": "shenma-industrial",
+   "date": null,
+   "kind": "capacity",
+   "impact": "threat",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "Shenma adds nylon 66 fibre in Thailand (+20 kt) and 26 kt of tyre cord at Ningdong from September 2027",
+   "means": "More Chinese nylon 66 cord supply, partly outside China, at a feedstock cost edge: pressure on nylon cord prices.",
+   "period": "Q3 2026"
+  },
+  {
+   "company": "jiangsu-junma-junma-tyre-cord",
+   "date": null,
+   "kind": "capacity",
+   "impact": "threat",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "Junma adds 15 kt of tyre cord in Thailand and 15 kt in China",
+   "means": "More Asian cord capacity aimed at tyre makers' South-East Asian plants, where we compete.",
+   "period": "Q3 2026"
+  },
+  {
+   "company": "kolon-industries",
+   "date": null,
+   "kind": "capacity",
+   "impact": "threat",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "Kolon lifts tyre cord in Vietnam from 36 kt to 57 kt from January 2027",
+   "means": "A 21 kt step-up close to the tyre makers moving to South-East Asia.",
+   "period": "Q3 2026"
+  },
+  {
+   "company": "hyosung-advanced-materials",
+   "date": null,
+   "kind": "capacity",
+   "impact": "threat",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "HS Hyosung builds a USD 60m advanced-materials hub in San Luis Potosí, Mexico, from 2027",
+   "means": "Near-shored supply for North American tyre and airbag makers, where we push production toward Mexico too.",
+   "period": "2027"
+  },
+  {
+   "company": "srf",
+   "date": null,
+   "kind": "capacity",
+   "impact": "watch",
+   "severity": 1,
+   "unit": "automotive",
+   "title": "SRF adds a new tyre cord dipping line (about USD 10m) to win share, without new cord capacity",
+   "means": "More competition for dipped cord in India.",
+   "period": "Q3 2026"
+  },
+  {
+   "company": "zhongce-rubber",
+   "date": "2026-09-02",
+   "kind": "relocation",
+   "impact": "watch",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "Zhongce signs a letter of intent for a USD 500m car and truck tyre complex in Egypt, about 95% for export",
+   "means": "Cord demand may follow to Egypt, where EU rules of origin could favour local materials."
+  },
+  {
+   "company": "pirelli",
+   "date": "2026-11-05",
+   "kind": "capacity",
+   "impact": "opportunity",
+   "severity": 2,
+   "unit": "automotive",
+   "title": "Pirelli plans about EUR 1bn in Rome, Georgia: 3m tyres a year from 2028, 6m by 2033",
+   "means": "Premium tyre output grows in North America, where large-rim tyres need high-spec cord."
+  },
+  {
+   "company": "sailun-group",
+   "date": null,
+   "kind": "capacity",
+   "impact": "watch",
+   "severity": 3,
+   "unit": "automotive",
+   "title": "Sailun expands Egypt by USD 1.141bn to 36m car and 3.3m truck tyres a year at completion",
+   "means": "A large cord-intensive car tyre base on the Suez route into Europe; tests our supply reach and local-content position.",
+   "period": "June 2026"
+  }
+ ],
+ "profiles": [
+  {
+   "company": "zhongce-rubber",
+   "headline": "China's largest tyre maker keeps growing volume abroad but its Q3 profit fell 65% as raw materials, cord fabric included, rose 21%; expect hard cord price talks.",
+   "posture": "grow",
+   "signal": "opportunity",
+   "why": "Strategy team Q3 2026 review rates Zhongce positive for tyre cord volume, with price and relocation flags."
+  },
+  {
+   "company": "sailun-group",
+   "headline": "The fastest-growing tyre maker in the set is relocating to Egypt and South-East Asia; Q3 profit roughly halved on Indonesia ramp losses and lagging prices.",
+   "posture": "grow",
+   "signal": "opportunity",
+   "why": "Strategy team Q3 2026 review rates Sailun positive for tyre cord volume, migrating to Egypt and South-East Asia."
+  },
+  {
+   "company": "zhejiang-hailide-new-material",
+   "headline": "Hailide's 18 kt Vietnam tyre cord plant targets global tyre makers outside China, while its margin fell 4.4 points on the quarter and stock rose.",
+   "posture": "grow",
+   "signal": "threat",
+   "why": "Strategy team Q3 2026 review names Hailide's Vietnam cord a direct competitor for tariff-sensitive accounts."
+  },
+  {
+   "company": "shenma-industrial",
+   "headline": "Shenma swung back to a Q3 loss, but adiponitrile integration and new Thai and Ningdong capacity will add low-cost nylon 66 cord supply.",
+   "posture": "defend",
+   "signal": "threat",
+   "why": "Strategy team Q3 2026 review expects continued pricing pressure in nylon tyre cord from Shenma."
+  },
+  {
+   "company": "michelin",
+   "headline": "Michelin returned to organic growth on price and mix; units are still slightly down, but rising large-rim share and explicit cost pass-through make it a neutral account for cord.",
+   "posture": "retrench",
+   "signal": "watch",
+   "why": "Strategy team's TCF dashboard rates Michelin neutral (was threat here): pass-through stance and 70% large-rim share offset falling OE."
+  }
+ ]
+}

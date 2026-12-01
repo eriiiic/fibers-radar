@@ -5,6 +5,7 @@ import { KINDS, ROLES, ensureCompanies, getCompany, listCompanies, outlooks, rea
 import { dashboardData, ensureStrategy, getProfile } from './strategy.js';
 import { comparePage } from './compare.js';
 import { ensureResults, glance, resultsBlock, resultsFor, resultsStatus } from './results.js';
+import { ensureQuarter, latestQuarters, quarterBlock } from './quarter.js';
 import { glanceStrip, isKey, postureTag, relDots, signalTag, trendCell } from './glance.js';
 import { UNITS } from '../radar/packs.js';
 import { SITE } from '../radar/defaults.js';
@@ -26,7 +27,7 @@ function ownBlock(bu) {
 <p class="rd-faint">${esc(o.note)} ${o.url ? ext(o.url, 'Source') : ''}</p></section>`;
 }
 
-const TABS = [['position', 'Position'], ['moves', 'Moves'], ['companies', 'Companies'], ['readings', 'Readings'], ['numbers', 'Our numbers']];
+const TABS = [['position', 'Position'], ['quarter', 'Quarter read-through'], ['moves', 'Moves'], ['companies', 'Companies'], ['readings', 'Readings'], ['numbers', 'Our numbers']];
 const ROLE_NAME = { customer: 'Customer', competitor: 'Competitor', both: 'Both' };
 
 /** Every company in view as one compact, sortable table (the dashboard script adds sorting and the search filter). */
@@ -151,6 +152,10 @@ async function homePage(db, bu) {
   const tabs = `<div class="ws-tabs" role="tablist" aria-label="Views">${TABS.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>`;
   const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${units}${roles}${find}<a class="ws-reset" href="/companies">Reset</a></div>${tabs}</div>`;
   const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
+  const qUnits = bu ? [bu] : UNITS.map((u) => u.slug);
+  const qs = await latestQuarters(db, qUnits).catch(() => ({}));
+  const quarter = qUnits.map((u) => quarterBlock(qs[u], unitTitle)).filter(Boolean);
+  const qIntro = `<p class="qt-intro">What customers' and competitors' latest quarterly results add up to, one business unit at a time: peers' margins on their own metric, stock, capacity, pricing and what it means for us. ${bu ? '' : 'Pick a unit above to read one at a time. '}Each company's own block, with the same reading, is on its page.</p>`;
   const status = await resultsStatus(db);
   const profs = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all().catch(() => ({ results: [] }))).results.map((r) => { try { return [r.company_id, JSON.parse(r.data)]; } catch { return [r.company_id, {}]; } }));
   const dd = await dashboardData(db, all, bu);
@@ -162,6 +167,7 @@ async function homePage(db, bu) {
   const how = `<section class="rd-how" aria-labelledby="cm-h"><h2 id="cm-h">How to read this page</h2><p>Each company is read through its latest annual report and its latest quarterly results: sales, volumes, margins, capacity, plant openings and closures, and what it says about the coming year. Scores, postures and readings are Claude's judgement from those reports, editable in the admin. Nothing here is investment advice, and nothing is said about share prices. Public sources only.</p></section>`;
   const body = all.length ? `<div class="ws" id="ws">${bar}
 ${pane('position', `<div class="dash" id="co-dash"><noscript><p>The dashboard needs JavaScript. The full list is under Companies below.</p></noscript></div>`)}
+${pane('quarter', quarter.length ? `${qIntro}${quarter.join('')}` : '<p class="rd-faint">No quarter read-through yet for this view.</p>')}
 ${pane('moves', '<div class="ws-slot" id="slot-moves"></div>')}
 ${pane('companies', `<div class="ws-slot" id="slot-companies"></div>${allTable(list, status, profs)}`)}
 ${pane('readings', `<div class="co-readings${bu ? '' : ' co-readings--all'}">${reading || '<p class="rd-faint">No reading written yet for this view.</p>'}</div>`)}
@@ -213,6 +219,7 @@ export async function companiesRoute(req, env, url) {
   if (!db) return notFound(env, url);
   await ensureStrategy(db);
   await ensureResults(db);
+  await ensureQuarter(db).catch((e) => console.log('quarter seed', e?.message));
   const p = url.pathname.replace(/\/+$/, '');
   let page = null;
   if (p === '/companies') {
