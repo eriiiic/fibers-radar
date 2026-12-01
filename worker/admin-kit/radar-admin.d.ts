@@ -6,7 +6,7 @@ export type RadarAdminEnv = { DB?: any; AI?: any };
 type Badges = Record<string, number | undefined>;
 export type RadarPageFn = (v: View, o: any) => Response | Promise<Response>;
 /** Gives the radar admin the site's page shell (createAdmin().page) and an optional hook after a switch changes. */
-export declare function useRadarAdmin(o: { page: RadarPageFn; afterToggle?: (key: string, value: string) => void; tabs?: boolean }): void;
+export declare function useRadarAdmin(o: { page: RadarPageFn; afterToggle?: (key: string, value: string) => void; tabs?: boolean; agents?: import('./radar-agents.js').AgentsConfig }): void;
 export declare const RADAR_TABS: [string, string][];
 export declare function radarTabs(path: string): string;
 export declare function runProgress(env: RadarAdminEnv, url: URL): Promise<Response>;

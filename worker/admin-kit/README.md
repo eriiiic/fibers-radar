@@ -208,3 +208,15 @@ Use these names and icons so the same word means the same page everywhere (a sit
 2. Run `node admin-kit/sync.mjs` to refresh `kit.json`, and commit.
 3. Copy it into each site with `node admin-kit/sync.mjs ../AI_MFG/worker/admin-kit ../boardtechquestions/worker/admin-kit ...`
    and open one pull request per site.
+
+## AI agents
+
+`agents.js` (no site profile, so the dashboard uses it too) holds the model catalogue (`MODEL_CATALOG`: free Workers AI,
+Claude plan through Claude Code, paid API shown with its price and never selectable), the `AGENTS_FORMAT` JSON reader and
+the drawings: `agentMap` (workflow lanes, author and checker pairs, nodes tinted by tier), `weekGrid`, `modelPicker`,
+`jobsTable`, `catalogueTable`.
+
+`radar-agents.js` is the site side: `/admin/radar/agents` (page), `/admin/radar/agents.json` (read by the dashboard's
+`/agents`) and `POST /admin/radar/agents/models` (saves `models:<role>`, or the `key` of a site agent). A site describes
+its runner and extra agents through `useRadarAdmin({ agents: { runner, runnerText, cron, work, extra } })`;
+`growthAgents()` adds the growth task for repos that have it. Route the three paths next to the other radar pages.

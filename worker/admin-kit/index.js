@@ -7,4 +7,5 @@ export * from './auth.js';
 export * from './traffic.js';
 export * from './radar.js';
 export * from './growth.js';
+export * from './agents.js';
 export { CSS, FONTS, SCRIPT, THEME_SCRIPT, TREND_SCRIPT } from './styles.js';

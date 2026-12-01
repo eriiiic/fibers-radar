@@ -2,7 +2,7 @@
 // shared admin kit gives the design and every radar page. Besides the radar, the site keeps one
 // list of its own: the customers and competitors of the Fibers business and their reports (worker/companies/).
 import {
-  callPage, editionPage, editionSave, editionsPage, feedbackSave, focusSave, itemPage, promptSave, promptsPage, promptTest, radarJson, radarOverview, radarRun,
+  agentsJson, agentsModelsSave, agentsPage, callPage, editionPage, editionSave, editionsPage, feedbackSave, focusSave, itemPage, promptSave, promptsPage, promptTest, radarJson, radarOverview, radarRun,
   radarSettingsPage, radarSettingsSave, radarStatusNeeds, radarStop, radarToggle, runProgress, runsPage, signalAdd, signalRetry, signalStatus, signalsPage,
   sourceAdd, sourceDelete, sourceSave, sourcesPage, sourceTest, trendSave, trendsPage,
 } from './radar.js';
@@ -23,7 +23,7 @@ const POSTS = {
   '/admin/radar/run': radarRun, '/admin/radar/settings/toggle': radarToggle, '/admin/radar/settings/save': radarSettingsSave,
   '/admin/radar/edition/save': editionSave, '/admin/radar/focus': focusSave, '/admin/radar/trends/save': trendSave, '/admin/radar/signals/add': signalAdd,
   '/admin/radar/signals/status': signalStatus, '/admin/radar/feedback': feedbackSave, '/admin/radar/sources/add': sourceAdd, '/admin/radar/sources/save': sourceSave,
-  '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/prompts/test': promptTest,
+  '/admin/radar/sources/test': sourceTest, '/admin/radar/sources/delete': sourceDelete, '/admin/radar/prompts/save': promptSave, '/admin/radar/agents/models': agentsModelsSave, '/admin/radar/prompts/test': promptTest,
   '/admin/companies/save': companySave, '/admin/companies/toggle': companyToggle, '/admin/companies/delete': companyDelete, '/admin/companies/report/save': reportSave,
   '/admin/companies/report/delete': reportDelete, '/admin/companies/results/save': resultsSave, '/admin/companies/results/delete': resultsDelete, '/admin/companies/reading': readingSave,
   '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave, '/admin/companies/move/approve': moveApprove, '/admin/companies/move/radar': moveToRadar, '/admin/companies/refresh': refreshNow, '/admin/companies/refresh/settings': refreshSave,
@@ -33,7 +33,7 @@ const POSTS = {
 const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
-  '/admin/radar/prompts': promptsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
+  '/admin/radar/prompts': promptsPage, '/admin/radar/agents': agentsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
   '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage, '/admin/companies/setup': setupPage,
 };
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
@@ -56,6 +56,7 @@ export async function adminRoute(request, env, url) {
   if (p === '/admin') return new Response(null, { status: 302, headers: { location: '/admin/radar', 'cache-control': 'no-store' } });
   if (p === '/admin/radar/progress') return runProgress(env, url);
   if (p === '/admin/radar.json') return radarJson(env);
+  if (p === '/admin/radar/agents.json') return agentsJson(env);
   if (p === '/admin/companies/analysis/progress') return analysisProgress(env);
   // What the dashboard shows across sites: only the radar's open items here.
   if (p === '/admin/status.json') return json({ v: 1, site: 'Fibers Radar', checks: [], needs: await radarStatusNeeds(env) });

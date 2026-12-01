@@ -166,3 +166,40 @@ export const growthResponse: (profile: Partial<GrowthProfile>) => Response;
 export function readGrowth(json: unknown): Required<GrowthProfile>;
 export function indexNowKey(url: string | URL, profile: Partial<GrowthProfile>): Response | null;
 export function personLd(author?: GrowthAuthor): Record<string, unknown>;
+
+// AI agents (agents.js): the model catalogue and the drawings of the agents view
+export type Tier = 'free' | 'plan' | 'paid' | 'none';
+export type Runner = 'workers-ai' | 'claude-code';
+export interface CatalogModel { id: string; name: string; maker: string; tier: Tier; price?: [number, number]; good: string; avoid?: boolean }
+export interface AgentInfo { id: string; label: string; job: string; group: string; models: string[]; defaults: string[]; tier: string; when: string; days?: number[] | null;
+  prompt?: { href: string; version: number; custom: boolean; text: string } | null; calls?: { n: number; ok: number; neurons: number; last: string | null } | null;
+  checks?: string | null; editable?: boolean; href?: string | null; off?: boolean; key?: string; modelLabel?: string | null }
+export interface AgentJob { id: string; label: string; what?: string; runner: string; cron?: string; when: string; ai: string; off?: boolean }
+export interface AgentStep { agent?: string; pair?: [string, string]; label?: string; what?: string; kind?: 'none' | 'you' | 'out'; href?: string }
+export interface AgentLane { title: string; sub?: string; steps: AgentStep[] }
+export interface WeekRow { label: string; tier: string; cells: string[]; off?: boolean }
+export interface AgentsData { v: number; site: string; name: string; runner: Runner; runnerText: string; budget: { cap: number; today: number; week: number };
+  agents: AgentInfo[]; jobs: AgentJob[]; lanes: AgentLane[]; week: WeekRow[] }
+export const AGENTS_FORMAT: number;
+export const FREE_DAY: number;
+export const DAYS: string[];
+export const TIERS: Record<Tier, { label: string; short: string; note: string }>;
+export const MODEL_CATALOG: CatalogModel[];
+export const CALL_SIZE: Record<string, [number, number]>;
+export const AGENTS_HEAD: string;
+export function modelInfo(id: string, runner?: string): CatalogModel;
+export function tierOf(models: string[] | undefined, runner?: string): Tier;
+export function selectable(m: CatalogModel, runner: string): boolean;
+export function neuronsPerCall(modelId: string, role: string): number | null;
+export function usdPerCall(modelId: string, role: string): number | null;
+export function neuronUsdOf(neurons: number): number;
+export function costText(modelId: string, role: string, runner: string): string;
+export function readAgents(d: unknown): AgentsData;
+export function tierTag(t: string): string;
+export function agentKey(): string;
+export function agentMap(d: AgentsData, agentHref?: (a: AgentInfo) => string): string;
+export function weekGrid(rows: WeekRow[], o?: { now?: Date; foot?: [string, string[], boolean[]?] }): string;
+export function modelPicker(a: AgentInfo, runner: string, action: string): string;
+export function catalogueTable(runner: string): string;
+export function jobsTable(jobs: AgentJob[]): string;
+export function agentsLede(list: AgentInfo[]): string;

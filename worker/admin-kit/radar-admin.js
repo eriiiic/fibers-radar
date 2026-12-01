@@ -27,6 +27,8 @@ import { editionReserve } from './radar-pipeline.js';
 import { LEVEL_LABEL, trendConfidences } from './radar-confidence.js';
 import { MONTHLY_STATE, diveEdition, editionDives, monthKey, monthlyHtml } from './radar-monthly.js';
 import { weekUrl } from './radar-public.js';
+import { configureAgents } from './radar-agents.js';
+import { MODEL_CATALOG } from './agents.js';
 import { addFeedback, changesDiff, editionVersions, FEEDBACK_ROLES, feedbackList, saveVersion, VERSION_SOURCE, wordDiff } from './radar-editorial.js';
 /** The site's own words and hooks (D68): SITE.admin in the profile; the page shell comes from useRadarAdmin. */
 const A = SITE.admin;
@@ -36,7 +38,7 @@ const LENS_RE = new RegExp(`^(${LENS_AREAS.join('|')})\\s*:\\s*(.+)$`, 'i');
 let page = () => { throw new Error('useRadarAdmin({ page }) was not called'); };
 let afterToggle = () => { };
 /** The radar's own pages, shown as tabs on every radar page when the site's menu holds a single Radar entry (o.tabs). */
-export const RADAR_TABS = [['/admin/radar', 'Overview'], ['/admin/radar/editions', 'Editions'], ['/admin/radar/trends', 'Trends'], ['/admin/radar/signals', 'Signals'], ['/admin/radar/sources', 'Sources'], ['/admin/radar/prompts', 'Prompts and models'], ['/admin/radar/settings', 'Settings']];
+export const RADAR_TABS = [['/admin/radar', 'Overview'], ['/admin/radar/editions', 'Editions'], ['/admin/radar/trends', 'Trends'], ['/admin/radar/signals', 'Signals'], ['/admin/radar/sources', 'Sources'], ['/admin/radar/agents', 'Agents'], ['/admin/radar/prompts', 'Prompts'], ['/admin/radar/settings', 'Settings']];
 /** The tab strip of the radar pages: the current one is the longest matching path. */
 export function radarTabs(path) {
     const on = RADAR_TABS.map(([p]) => p).filter((p) => path === p || path.startsWith(`${p}/`)).sort((a, b) => b.length - a.length)[0];
@@ -50,6 +52,7 @@ export function useRadarAdmin(o) {
     page = o.tabs ? (v, p) => o.page(v, String(v.path).startsWith('/admin/radar') ? { ...p, body: `${radarTabs(v.path)}${p.body ?? ''}` } : p) : o.page;
     if (o.afterToggle)
         afterToggle = o.afterToggle;
+    configureAgents({ page, agents: o.agents });
 }
 const form = async (req) => (await req.formData().catch(() => null)) ?? new FormData();
 const back = (path, m, hash = '') => redirect(`${path}${path.includes('?') ? '&' : '?'}msg=${encodeURIComponent(m)}${hash}`);
@@ -789,7 +792,7 @@ export async function promptsPage(env, url, v, badges) {
     const tabs = ['charter', ...ROLES].map((r) => `<a class="btn sm${r === role ? ' primary' : ''}" href="/admin/radar/prompts?role=${r}">${r === 'charter' ? 'Charter (all agents)' : ROLE_INFO[r].label}</a>`).join(' ');
     const text = role === 'charter' ? p.charter : p.text[role];
     const isDefault = role === 'charter' ? !s['prompt:charter'] : !s[`prompt:${role}`];
-    const models = role === 'charter' ? '' : f('Models, first choice first', `<input type="text" name="models" value="${esc(p.models[role].join(', '))}" style="width:100%">`, `Workers AI model names. A model that is withdrawn or not on your plan falls through to the next. Default: ${esc(MODELS[role].join(', '))}`);
+    const models = role === 'charter' ? '' : `<p class="muted" style="margin:10px 0">Models, first choice first: <b>${esc(p.models[role].map((m) => MODEL_CATALOG.find((x) => x.id === m)?.name ?? m).join(', '))}</b>. <a href="/admin/radar/agents#agent-${role}">Change on the Agents page</a>, picked from the list with each model's cost.</p>`;
     const items = role === 'analyst' || role === 'challenger' ? (await db.prepare(`SELECT id, title, status FROM radar_items WHERE status IN ('kept', 'dropped', 'shortlisted') ORDER BY collected_at DESC LIMIT 30`).all()).results : [];
     const play = role === 'charter' || role === 'scout' || role === 'reviewer' || role === 'librarian' || role === 'editor' || role === 'monthly' || role === 'critic' ? '' : card('Try it', role === 'desk' || role === 'deepdive'
         ? `<form method="post" action="/admin/radar/prompts/test"><input type="hidden" name="role" value="${role}"><p class="muted" style="margin-top:0">Looks for this week's stories with the widest coverage (last 7 days, every source), asks the desk editor to pick one, then runs the deep analyst on it, or on the widest story if the desk editor picks none. Nothing is saved. About 300 to 1,500 neurons.</p><button class="sm" type="submit" data-busy="Thinking… (up to two minutes)">Dry run on this week's headlines</button></form>`
@@ -820,7 +823,7 @@ ${f('What you changed', '<input type="text" name="note" maxlength="200" placehol
 ${play}${resultHtml}${fbCard}
 ${card('History', tbl('<th>Version</th><th>Note</th><th>Saved</th>', hist.map((h) => `<tr><td>v${n(h.version)}</td><td>${esc(h.note ?? '')}</td><td class="nowrap">${when(h.created_at)}</td></tr>`).join('') || empty(3, 'Built-in default, never changed.')), { flush: true })}
 </div></div>`;
-    return page(v, { title: 'Prompts and models', sub: 'The charter shared by all agents, each agent\'s prompt and models. Every call records the version it used.', body, badges, periodic: false });
+    return page(v, { title: 'Prompts', sub: 'The charter shared by all agents and each agent\'s prompt. Every call records the version it used.', body, badges, periodic: false });
 }
 export async function promptSave(req, env) {
     const db = await setup(env);
