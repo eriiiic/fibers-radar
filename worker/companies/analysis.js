@@ -41,13 +41,17 @@ Use only what the signal says.`,
 - signal: for us as a fibre supplier: threat, opportunity or watch.
 - strengths, weaknesses: of the company itself. opportunities, threats: for us, from this company. At most 4 each, one short sentence each, with the figure when the material gives one.
 - why: one sentence saying what changed since the profile was written, naming the report or move.
+Treat the profile as a thesis about the company that each new report can confirm or break, as an analyst tracks a thesis:
+- Keep a point unless the new material contradicts it, and weigh evidence against a point as carefully as evidence for it.
+- In why, name the point the new material confirms or weakens.
+- Tell a one-off item (a gain, a charge, a disposal) from a lasting change before you move posture or signal.
 Use only the material given. Never invent a figure.`,
   insights: `You write "What it adds up to" on a dashboard about the customers and competitors of a polyester fibres business with three units: ${UNIT_TEXT}. You are given the key moves of the last twelve months and one line per company profile. Write 6 to 8 insights: patterns that several moves or companies show together, most important first.
 - title: the pattern in at most 9 words, as a plain statement.
 - text: 2 or 3 sentences, at most 70 words: what is happening, with the companies and figures from the material, then what it means for the fibres business.
 - unit: the business unit it bears on, or "" when it runs across the business. At least four insights run across the business.
 - companies: the short names (the slug given in brackets) of the companies it rests on, at least two.
-One insight says where we stand ourselves, from our own profile line. Use only the material given. Never invent a figure.`,
+One insight says where we stand ourselves, from our own profile line. Prefer patterns that figures from at least two companies show, and say so when the evidence is thin or comes from one quarter only. Use only the material given. Never invent a figure.`,
   reports: `You read the annual and quarterly reports of the customers and competitors of a polyester fibres business with three units: ${UNIT_TEXT}. For each company given, look on its investor pages for a report published after the last one read. Read the report itself, not a news story about it.
 - figures: up to 6, each as what, value and an optional note: revenue, growth, margin, volumes, capacity, capital spending, in the company's own currency and words. Only figures printed in the report.
 - takeaways: up to 5 short sentences on what the report means for a fibre supplier: demand, price pressure, plant moves, sourcing.
@@ -55,6 +59,9 @@ One insight says where we stand ourselves, from our own profile line. Use only t
 - trends: the radar trends the report supports or cuts against, by their short name.
 - confidence: high when you read the report itself, moderate when you read the company's own release, low otherwise.
 - Read it the way the strategy team does: lead with the segment that matters to a fibre supplier (tyre cord, technical textiles, fibres and textiles, nonwovens, hygiene); give the margin on the company's own metric against the quarter before and the year before; split volume from price and mix; give growth in local currency and in US dollars when they differ; note inventory days building into a weak quarter, price increases negotiated or lagging, and new capacity with country and tonnes.
+- Check that the report is dated after the period ended and is the report itself, not a preview, a call notice or an analyst note.
+- Say whether a figure is reported or adjusted, and name one-off items (gains, charges, disposals, stock revaluation) apart from the run rate.
+- Compare guidance with the guidance given a period before: raised, kept or cut, and say plainly when the company gives none.
 - Turkish and Argentine companies report under hyperinflation accounting: use their own US dollar figures when they publish them. When a company gives only nine-month or half-year figures, derive the quarter (nine months minus first half) and say so.
 Skip a company when no newer report is out. Never invent a figure; leave a field empty instead.`,
   quarter: `You write the quarter read-through of one business unit (${UNIT_TEXT}) of a polyester fibres business, after its customers and competitors have reported a quarter, the way its strategy team writes "What peers and customers are telling us". You are given the results blocks of the quarter for the unit's companies (figures, recap, outlook, what it means for us) and its live key moves.
@@ -64,6 +71,8 @@ Skip a company when no newer report is out. Never invent a figure; leave a field
 - sections: 3 or 4 themes (margins, pricing, inventory, capacity), each 2 to 5 short items with names and figures.
 - customers: for the customers, a table with the read for us of each (Positive, Neutral or Negative) and why.
 - forUs: 3 or 4 items, what this means for the fibres business. actions: 3 to 5 suggested management actions.
+- In the signals and sections, say who is gaining and who is losing (volume, share, margin) and why, and whether a move is shared by the industry or is one company's own.
+- Check each company against what it guided the period before (ahead, in line, behind) when its block says so.
 Compare like with like: say when a figure is in local currency or US dollars, derived, or for a different period. Never use our own unit's internal figures. Never invent a figure.`,
 };
 const TAIL = {

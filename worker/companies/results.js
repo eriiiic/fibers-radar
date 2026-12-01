@@ -53,6 +53,8 @@ export function cleanResult(r = {}) {
     guidance: r.guidance?.rows ? { title: clip(r.guidance.title, 90), cols: list(r.guidance.cols, 5).map((x) => clip(x, 40)), rows: list(r.guidance.rows, 8).map((row) => list(row, 5).map((x) => clip(x, 120))) } : undefined,
     sources: list(r.sources, 8).filter((s) => /^https:\/\//.test(String(s?.url ?? ''))).map((s) => ({ title: clip(s.title, 160) || clip(s.url, 160), url: clip(s.url, 600) })),
     trends: list(r.trends, 4).map((t) => ({ slug: clip(t?.slug, 60), stance: t?.stance === 'challenges' ? 'challenges' : 'supports', why: clip(t?.why, 300) })).filter((t) => t.slug),
+    delivery: r.delivery?.text && ['ahead', 'in-line', 'behind'].includes(r.delivery.call) ? { call: r.delivery.call, text: clip(r.delivery.text, 400) } : undefined,
+    watch: items(r.watch).slice(0, 3),
     readacross: r.readacross?.text ? { tone: ['positive', 'neutral', 'negative'].includes(r.readacross.tone) ? r.readacross.tone : 'neutral', text: clip(r.readacross.text, 500) } : undefined,
     basis: clip(r.basis, 300) || undefined,
   };
@@ -60,6 +62,10 @@ export function cleanResult(r = {}) {
 const READ_WORD = { positive: 'Positive for us', neutral: 'Neutral for us', negative: 'Negative for us' };
 /** "What it means for us": the reading of the quarter for the fibres business, with its tone. */
 const readBox = (x) => (x ? `<section class="rs-box rs-read rs-read--${x.tone}"><h3 class="rs-tab">What it means for us</h3><p class="rs-read__t">${READ_WORD[x.tone]}</p><p>${esc(x.text)}</p></section>` : '');
+
+const CALL_WORD = { ahead: 'Ahead of what was guided', 'in-line': 'In line with what was guided', behind: 'Behind what was guided' };
+/** Against the outlook given the period before: did the company deliver what it said? */
+const deliveryBox = (x) => (x ? `<section class="rs-box rs-read rs-read--${x.call === 'ahead' ? 'positive' : x.call === 'behind' ? 'negative' : 'neutral'}"><h3 class="rs-tab">Against last period's outlook</h3><p class="rs-read__t">${CALL_WORD[x.call]}</p><p>${esc(x.text)}</p></section>` : '');
 
 const upsert = (db, slug, r, by, replace) => db.prepare(`INSERT INTO co_results (company_id, period, published, data, added_by, updated_at) SELECT id, ?, ?, ?, ?, datetime('now') FROM co_companies WHERE slug = ?
   ON CONFLICT(company_id, period) DO ${replace ? `UPDATE SET published = excluded.published, data = excluded.data, added_by = excluded.added_by, updated_at = excluded.updated_at` : 'NOTHING'}`).bind(r.period, r.published, JSON.stringify(r), by, slug);
@@ -226,6 +232,7 @@ export function resultsBlock(all, names, fmtDay = (d) => d, lead = '') {
 <div class="rs-grid"><div class="rs-charts">${r.charts.map(chartFigure).join('')}</div>
 <div class="rs-side">${readBox(r.readacross)}${r.recap.length ? `<section class="rs-box"><h3 class="rs-tab">Results, ${esc(r.period)}</h3>${bullets(r.recap)}</section>` : ''}
 ${r.outlook.length || r.guidance ? `<section class="rs-box"><h3 class="rs-tab">Outlook</h3>${r.outlook.length ? bullets(r.outlook, true) : ''}${r.guidance ? `<p class="rs-gt">${esc(r.guidance.title)}</p>${table(r.guidance)}` : ''}</section>` : ''}
+${deliveryBox(r.delivery)}${r.watch?.length ? `<section class="rs-box rs-watch"><h3 class="rs-tab">To watch next period</h3>${bullets(r.watch)}</section>` : ''}
 ${tr.length ? `<section class="rs-box rs-radar"><h3 class="rs-tab">On the radar</h3><ul class="rs-list">${tr.map((t) => `<li><a href="${trendUrl(esc(t.slug))}">${esc(names.get(t.slug))}</a>${t.stance === 'challenges' ? ' <span class="rd-faint">(cuts against)</span>' : ''}${t.why ? `: ${esc(t.why)}` : ''}</li>`).join('')}</ul></section>` : ''}
 ${r.sources.length ? `<section class="rs-box rs-ev"><h3 class="rs-tab">Evidence</h3><ul class="rs-list">${r.sources.map((s) => `<li>${ext(s.url, esc(s.title))}</li>`).join('')}</ul></section>` : ''}
 </div></div>${r.basis ? `<p class="rs-basis">${esc(r.basis)}</p>` : ''}`;
