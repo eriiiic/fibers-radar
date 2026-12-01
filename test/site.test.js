@@ -161,7 +161,8 @@ test('seed: applied once, in one transaction, and the pages then show the editio
   const html = await r.text();
   assert.match(html, /<svg class="rd-svg"/);
   for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.match(html, new RegExp(`class="rd-buview" data-bu="${u}" hidden`), `view for ${u}`);
-  assert.match(html, /<nav class="rd-bu"/);
+  assert.match(html, /<nav class="sb-units" aria-label="Business unit">/);
+  assert.doesNotMatch(html, /aria-label="Main"/, "the old two-link menu is gone");
   assert.match(html, /noindex/);
   assert.doesNotMatch(html, /__RADAR_/);
   const t = env.DB.raw.prepare(`SELECT slug FROM radar_trends WHERE status = 'live' LIMIT 1`).get();
@@ -784,7 +785,8 @@ test('quarter read-through: the strategy team review shows per unit, merges what
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
   const get = (p) => worker.fetch(new Request(B + p), env, ctx);
   const all = await (await get('/companies')).text();
-  assert.match(all, /id="tab-quarter"/);
+  assert.match(all, /data-view="quarter"/);
+  assert.match(all, /id="pane-quarter"/);
   assert.match(all, /Q3 squeezed every tyre cord peer/);
   assert.match(all, /Hygiene customers, Q3 2026/);
   assert.match(all, /Lifestyle: what Q3|Integrated producers gained on wider spreads/);
@@ -821,4 +823,31 @@ test('quarter read-through: the strategy team review shows per unit, merges what
   const after = await getProfile(env.DB, mi);
   assert.equal(after.signal, 'watch');
   if (before?.strengths?.length) assert.deepEqual(after.strengths, before.strengths);
+});
+
+test('navigation: one bar on every page, the business unit first, then the views; a unit keeps the view and a view keeps the unit', async () => {
+  const { viewHref, whereAmI, siteBar } = await import('../worker/nav.js');
+  assert.equal(viewHref('overview'), '/radar');
+  assert.equal(viewHref('overview', 'nonwovens'), '/radar?bu=nonwovens');
+  assert.equal(viewHref('position', 'automotive'), '/companies?bu=automotive');
+  assert.equal(viewHref('quarter', 'lifestyle'), '/companies?tab=quarter&bu=lifestyle');
+  assert.deepEqual(whereAmI(new URL(B + '/companies?tab=moves&bu=automotive')), { view: 'moves', bu: 'automotive', page: true });
+  assert.deepEqual(whereAmI(new URL(B + '/companies?bu=bogus')), { view: 'position', bu: '', page: true });
+  assert.equal(whereAmI(new URL(B + '/companies/kordsa')).view, 'companies');
+  assert.equal(whereAmI(new URL(B + '/radar/trends/x')).view, 'overview');
+  const bar = siteBar(whereAmI(new URL(B + '/companies?tab=quarter&bu=nonwovens')));
+  assert.match(bar, /href="\/companies\?tab=quarter&amp;bu=automotive" data-bu="automotive"/, 'a unit link keeps the view');
+  assert.match(bar, /href="\/radar\?bu=nonwovens" data-view="overview"/, 'a view link keeps the unit');
+  assert.match(bar, /data-view="quarter"[^>]*class="on" aria-current="page"/);
+  assert.match(bar, />Mobility</);
+  assert.doesNotMatch(bar, /Automotive</);
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  (await import('../worker/companies/quarter.js')).forgetQuarter(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  for (const p of ['/radar', '/radar?bu=automotive', '/companies', '/companies?tab=moves', '/companies/kordsa']) {
+    const html = await (await worker.fetch(new Request(B + p), env, ctx)).text();
+    assert.equal((html.match(/class="sb" id="sb"/g) ?? []).length, 1, `one bar on ${p}`);
+    assert.doesNotMatch(html, /aria-label="Main"|ws-tabs|ws-bu/, `no second menu on ${p}`);
+  }
 });
