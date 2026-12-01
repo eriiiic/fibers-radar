@@ -12,6 +12,7 @@
  */
 import { GROUPS, LENS, RINGS, SITE as PROFILE } from './defaults.js';
 import { UNITS, packHref } from './packs.js';
+import { withSiteBar } from '../nav.js';
 import { parse } from '../admin-kit/radar-db.js';
 import { reportsForTrend } from '../companies/db.js';
 import { ensureResults, resultsForTrend } from '../companies/results.js';
@@ -53,7 +54,6 @@ ${ps.length > 1 ? `<details class="rx-more"><summary>Read the rest of this month
   // The radar through each business unit: the same trends, narrowed to those tagged for it. All variants are in the
   // page; the buttons (and ?bu=automotive in the address) choose which one shows.
   const views = [{ slug: '', title: 'All business units', list: trends }, ...UNITS.map((u) => ({ slug: u.slug, title: u.title, about: u.about, list: trends.filter((t) => unitsOf(t).includes(u.slug)) }))];
-  const filter = trends.length ? `<nav class="rd-bu" aria-label="Business unit">${views.map((v, i) => `<a href="${v.slug ? packHref(v.slug) : '/radar'}" data-bu="${v.slug}"${i ? '' : ' class="on" aria-current="true"'}>${esc(v.slug ? UNITS.find((u) => u.slug === v.slug).short : 'All')} <span>${v.list.length}</span></a>`).join('')}</nav>` : '';
   const bars = weightBars(trends, numbers);
   const side = `<aside class="rd-side">${big && latest ? bigStoryCard(latest.week, big.focus) : ''}${bars ? `<section class="rd-weight" aria-labelledby="weight-h"><h2 id="weight-h">Where the weight is</h2><p class="rd-weight__intro">Evidence behind each trend over recent weeks, strongest first, and which way it is heading.</p>${bars}</section>` : ''}</aside>`;
   const charts = views.map((v, i) => {
@@ -64,12 +64,12 @@ ${ps.length > 1 ? `<details class="rx-more"><summary>Read the rest of this month
     const n = numbered(v.list);
     return `<div class="rd-buview" data-bu="${v.slug}"${i ? ' hidden' : ''}>${v.slug ? `<p class="rd-bu__about"><strong>${esc(v.title)}.</strong> ${esc(v.about)} ${v.list.length ? `${v.list.length} of ${trends.length} trends are tagged for it.` : 'No trend is tagged for it yet.'}</p>` : ''}${v.list.length ? `<div class="rx-rings">${unitTags(ringLists(n.sorted, n.numbers), trends)}</div>` : ''}</div>`;
   }).join('\n');
-  const script = `<script>(function(){var q=new URLSearchParams(location.search).get("bu")||"";function show(b){var ok=false;document.querySelectorAll(".rd-buview").forEach(function(v){var on=v.dataset.bu===b;v.hidden=!on;ok=ok||on});if(!ok)return show("");document.querySelectorAll(".rd-bu a").forEach(function(a){var on=a.dataset.bu===b;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}document.querySelectorAll(".rd-bu a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.bu);history.replaceState(null,"",a.getAttribute("href"))})});if(q)show(q)})()</script>`;
+  const script = `<script>(function(){var q=new URLSearchParams(location.search).get("bu")||"";function show(b){var ok=false;document.querySelectorAll(".rd-buview").forEach(function(v){var on=v.dataset.bu===b;v.hidden=!on;ok=ok||on});if(!ok)return show("");document.querySelectorAll(".sb-units a").forEach(function(a){var on=a.dataset.bu===b;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});document.querySelectorAll(".sb-views a").forEach(function(a){var u=new URL(a.href,location.href);if(b)u.searchParams.set("bu",b);else u.searchParams.delete("bu");a.href=u.pathname+u.search})}document.querySelectorAll(".sb-units a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();show(a.dataset.bu);history.replaceState(null,"",a.getAttribute("href"))})});if(q)show(q)})()</script>`;
   const archive = past.length ? `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><ul>${past.map((e) => `<li><a href="${weekUrl(esc(e.week))}">${esc(e.title)}</a> <span class="rd-faint">${esc(fmtDay(e.published_at))}</span></li>`).join('')}</ul></section>`
     : `<section class="rd-archive" aria-labelledby="past-h"><h2 id="past-h">Past editions</h2><p>Earlier editions are listed here once there is more than one.</p></section>`;
   const intro = `Each point is a lasting shift we track. The closer to the centre, the sooner it needs a decision; the larger the dot, the more evidence behind it.${momentumNote(trends)}`;
   const body = `${trends.length ? `<div class="rx">
-<div class="rx-bar">${filter}${latest ? `<a class="rx-bar__ed" href="${weekUrl(esc(latest.week))}">Latest edition</a>` : ''}</div>
+<div class="rx-bar">${latest ? `<a class="rx-bar__ed" href="${weekUrl(esc(latest.week))}">Latest edition</a>` : ''}</div>
 <div class="rx-top">
 <section class="rx-chart" aria-labelledby="map-h"><h2 id="map-h" class="rx-h">The radar</h2><p class="rx-intro">${intro}</p>${charts}</section>
 ${view}
@@ -162,7 +162,8 @@ const route = createRadarRoute({ home: radarHome, trend: trendPage, edition: edi
 /** Handles /radar and /radar/*. The home page gets the slim header: the radar, not the banner, comes first. */
 export async function radarRoute(request, env, url, preview) {
   const r = await route(request, env, url, preview);
-  if (!r || url.pathname !== '/radar' || r.status !== 200 || !(r.headers.get('content-type') ?? '').includes('text/html')) return r;
-  const html = (await r.text()).replace('<section class="rd-hero">', '<section class="rd-hero rd-hero--compact">').replace(/<svg class="rd-hero__mark"[\s\S]*?<\/svg>/, '');
+  if (!r || r.status !== 200 || !(r.headers.get('content-type') ?? '').includes('text/html')) return r;
+  let html = withSiteBar(await r.text(), url);
+  if (url.pathname === '/radar') html = html.replace('<section class="rd-hero">', '<section class="rd-hero rd-hero--compact">').replace(/<svg class="rd-hero__mark"[\s\S]*?<\/svg>/, '');
   return new Response(html, { status: r.status, headers: r.headers });
 }

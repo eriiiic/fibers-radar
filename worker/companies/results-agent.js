@@ -153,7 +153,8 @@ export function figuresBlock(f) {
   if (margins.length) charts.push({ type: 'lines', title: margins.map((m) => m.name.replace(' margin', '').toLowerCase()).join(', ').replace(/^./, (c) => c.toUpperCase()) + ' margin', unit: '%', periods: ps, series: margins });
   const opm = margins.find((m) => m.name === 'Operating margin')?.values;
   const figs = { period: ps[last], unit, revenue: rev[last], revenueYoY: change === null ? null : r1(change), revenueYearAgo: yoy >= 0 ? rev[yoy] : null,
-    operatingMargin: opm?.[last] ?? null, operatingMarginYearAgo: yoy >= 0 ? opm?.[yoy] ?? null : null, netIncome: sc(f.net[from + last]) };
+    operatingMargin: opm?.[last] ?? null, operatingMarginYearAgo: yoy >= 0 ? opm?.[yoy] ?? null : null, operatingMarginQuarterAgo: last >= 1 ? opm?.[last - 1] ?? null : null,
+    currency: f.currency ?? '', netIncome: sc(f.net[from + last]) };
   return { charts, figs };
 }
 
@@ -182,16 +183,25 @@ export async function findRelease(db, c, since) {
 
 // ---- Writing -----------------------------------------------------------------------------------------------------
 
+/** Currencies of countries reporting under hyperinflation accounting (IAS 29): Turkey, Argentina. */
+export const HYPER = /^(TRY|ARS)$/;
+
 export const AGENT_PROMPT = `You write the quarterly results block of one company on a dashboard about the customers and competitors of a polyester fibres business (tyre cord, airbag and seatbelt yarn; apparel and home textile fibre; hygiene nonwovens fibre). You are given the figures of its latest quarters and, when found, the text of its results release or a press report of it.
 - headline: what happened in the quarter and why, one sentence of at most 35 words.
 - recap: 3 to 5 items, each with lead (a short phrase with the key figure) and text (one or two sentences), from the release first, else from the figures.
 - outlook: 1 to 3 items with lead and text: what management says about the coming quarters, with guidance figures exactly as printed. If the release gives no outlook, return an empty list.
 - published: the release date as YYYY-MM-DD if the text gives it, else "".
 - trends: 1 to 3 items with slug (one of the radar trends listed), stance (supports or challenges) and why (one sentence on how this quarter bears on the trend).
+- readacross: what this quarter means for the fibres business, one sentence of at most 40 words: price pressure or room to pass costs through, volume, stock that could be discounted, capacity or plants moving to another country. tone: positive, neutral or negative for us.
+How analysts read a quarter (follow this):
+- Lead with the segment that matters to a fibre supplier when the release gives segments (tyre cord, technical textiles, fibres and textiles, nonwovens, hygiene), not only the group.
+- Compare the margin with the quarter before as well as the year before, on the company's own metric (adjusted EBITDA, segment EBIT), and name that metric.
+- Separate volume from price and mix, and say when currency moves flatter or hide growth (local currency against US dollars).
+- Name inventory building into a weak quarter, price increases being negotiated or lagging costs, and new capacity with its country and tonnes.
 Plain English, full sentences, no dashes as punctuation. Use only the figures and text given; never invent or convert a figure. No advice on shares. Reply with JSON only.`;
 const item = { type: 'object', additionalProperties: false, required: ['lead', 'text'], properties: { lead: { type: 'string' }, text: { type: 'string' } } };
-const SCHEMA = { type: 'object', additionalProperties: false, required: ['headline', 'recap', 'outlook', 'published', 'trends'], properties: {
-  headline: { type: 'string' }, recap: { type: 'array', items: item }, outlook: { type: 'array', items: item }, published: { type: 'string' },
+const SCHEMA = { type: 'object', additionalProperties: false, required: ['headline', 'recap', 'outlook', 'published', 'trends', 'readacross'], properties: {
+  headline: { type: 'string' }, readacross: { type: 'object', additionalProperties: false, required: ['tone', 'text'], properties: { tone: { type: 'string', enum: ['positive', 'neutral', 'negative'] }, text: { type: 'string' } } }, recap: { type: 'array', items: item }, outlook: { type: 'array', items: item }, published: { type: 'string' },
   trends: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['slug', 'stance', 'why'], properties: { slug: { type: 'string' }, stance: { type: 'string', enum: ['supports', 'challenges'] }, why: { type: 'string' } } } } } };
 
 /** Numbers written in a sentence (at least two characters, commas removed). */
@@ -285,7 +295,7 @@ export async function runOne(env, slug, o = {}) {
       const { modelSetup } = await import('./analysis.js');
       const m = await modelSetup(db, 'profile');
       const user = `Company: ${c.name} (${c.role}). Radar trends you may link (slug: name): ${trends.map((t) => `${t.slug}: ${t.name}`).join('; ')}.\n\nFigures (${figs.unit}; margins in %):\n${JSON.stringify({ quarters: charts[0].periods, revenue: charts[0].series[0].values, margins: charts[1]?.series ?? [], latest: figs })}\n\n${release ? `Release or report (${release.title}, ${release.url}):\n${release.text}` : 'No release was found.'}`;
-      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user, maxTokens: 1400,
+      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user, maxTokens: 1700,
         validate: (d) => (String(d?.headline ?? '').trim().length > 20 && Array.isArray(d?.recap) ? null : 'no headline or recap') });
       const corpus = corpusOf(JSON.stringify(figs), JSON.stringify(charts), release?.text ?? '');
       const keep = (a) => (Array.isArray(a) ? a : []).filter((x) => x?.lead && x?.text && grounded(`${x.lead} ${x.text}`, corpus));
@@ -297,6 +307,7 @@ export async function runOne(env, slug, o = {}) {
         outlook: release ? keep(r.data.outlook).slice(0, 4) : [],
         published: /^\d{4}-\d{2}-\d{2}$/.test(r.data.published ?? '') && r.data.published >= qEnd && r.data.published <= (o.now ?? new Date()).toISOString().slice(0, 10) ? r.data.published : '',
         trends: (Array.isArray(r.data.trends) ? r.data.trends : []).filter((t) => live.has(t?.slug)).slice(0, 3),
+        readacross: release && r.data.readacross?.text && grounded(r.data.readacross.text, corpus) ? r.data.readacross : null,
       };
     } catch (e) {
       ai = e instanceof BudgetError ? `AI budget: ${e.message}` : `The model could not be used (${String(e?.message ?? e).slice(0, 120)})`;
@@ -305,8 +316,8 @@ export async function runOne(env, slug, o = {}) {
   const today = (o.now ?? new Date()).toISOString().slice(0, 10);
   const entry = cleanResult({
     period: figs.period, published: words.published || null, title: `${c.name}, ${figs.period}`, headline: words.headline,
-    note: `${f.half ? 'Halves are calendar halves' : 'Quarters are calendar quarters'}, matched by the period end date on stockanalysis.com.${release ? '' : ' No results release was read, so there is no outlook.'}`,
-    charts, recap: words.recap, outlook: words.outlook, trends: words.trends,
+    note: `${f.half ? 'Halves are calendar halves' : 'Quarters are calendar quarters'}, matched by the period end date on stockanalysis.com.${HYPER.test(figs.currency) ? ` Figures in ${figs.currency} under hyperinflation accounting (IAS 29): growth in local currency overstates real growth and earlier quarters may be restated; compare with the company's own US dollar figures.` : ''}${release ? '' : ' No results release was read, so there is no outlook.'}`,
+    charts, recap: words.recap, outlook: words.outlook, trends: words.trends, readacross: words.readacross ?? undefined,
     sources: [{ title: `${c.name} quarterly income statement`, url: quarterly(url) }, ...(release && /^https:/.test(release.url) ? [{ title: release.title, url: release.url }] : [])],
     basis: `Quarterly figures from stockanalysis.com${release ? ' and the release or report linked' : ''}, written by the site's results agent (Workers AI), ${today}.`,
   });

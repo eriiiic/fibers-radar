@@ -113,20 +113,20 @@
   function closeDrawer() { if (drawer.hidden) return; drawer.hidden = true; document.documentElement.classList.remove('ws-open'); state.sel = 'us'; drawMatrix(); drawHeatmap(); syncUrl(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 
   // Tabs, and the state that a link carries (?tab=, ?role=, ?co=); the unit is ?bu= and reloads the page.
-  var TABS = ['position', 'moves', 'companies', 'readings', 'numbers'];
-  var tabBtns = ws ? [].slice.call(ws.querySelectorAll('[role="tab"]')) : [];
-  function showTab(id, focus) {
+  var TABS = ['position', 'quarter', 'moves', 'companies', 'readings', 'numbers'];
+  // The views are links in the site bar at the top; on this page they switch panes without reloading.
+  var tabBtns = ws ? [].slice.call(document.querySelectorAll('.sb-views a[data-view]')).filter(function (a) { return TABS.indexOf(a.dataset.view) >= 0; }) : [];
+  function showTab(id) {
     if (TABS.indexOf(id) < 0) id = 'position';
     state.tab = id;
-    tabBtns.forEach(function (b) { var on = b.id === 'tab-' + id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    tabBtns.forEach(function (b) { var on = b.dataset.view === id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     TABS.forEach(function (t) { var p = document.getElementById('pane-' + t); if (p) p.classList.toggle('is-on', t === id); });
     if (id === 'position' || id === 'moves') { drawMatrix(); drawTimeline(); }
   }
-  tabBtns.forEach(function (b, i) {
-    b.addEventListener('click', function () { showTab(b.id.slice(4)); syncUrl(); });
-    b.addEventListener('keydown', function (e) {
-      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabBtns.length - 1 : null;
-      if (j == null) return; e.preventDefault(); j = (j + tabBtns.length) % tabBtns.length; showTab(tabBtns[j].id.slice(4), true); syncUrl();
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); showTab(b.dataset.view); syncUrl();
     });
   });
   function syncUrl() {
@@ -135,7 +135,7 @@
     [['tab', state.tab === 'position' ? '' : state.tab], ['role', state.role], ['co', state.sel !== 'us' && !drawer.hidden ? state.sel : '']].forEach(function (kv) { if (kv[1]) q.set(kv[0], kv[1]); else q.delete(kv[0]); });
     var s = q.toString();
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) { /* a page with no address (a saved copy) */ }
-    document.querySelectorAll('.ws-bu a').forEach(function (a) { var u = new URL(a.href, location.href); if (state.tab && state.tab !== 'position') u.searchParams.set('tab', state.tab); else u.searchParams.delete('tab'); if (state.role) u.searchParams.set('role', state.role); else u.searchParams.delete('role'); a.href = u.pathname + u.search; });
+    document.querySelectorAll('.sb-units a').forEach(function (a) { var u = new URL(a.href, location.href); if (state.tab && state.tab !== 'position') u.searchParams.set('tab', state.tab); else u.searchParams.delete('tab'); if (state.role) u.searchParams.set('role', state.role); else u.searchParams.delete('role'); a.href = u.pathname + u.search; });
   }
 
   // Search: a name from the list opens its profile when it has one, else its page. "/" focuses the box.

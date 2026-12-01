@@ -161,7 +161,8 @@ test('seed: applied once, in one transaction, and the pages then show the editio
   const html = await r.text();
   assert.match(html, /<svg class="rd-svg"/);
   for (const u of ['automotive', 'lifestyle', 'nonwovens']) assert.match(html, new RegExp(`class="rd-buview" data-bu="${u}" hidden`), `view for ${u}`);
-  assert.match(html, /<nav class="rd-bu"/);
+  assert.match(html, /<nav class="sb-units" aria-label="Business unit">/);
+  assert.doesNotMatch(html, /aria-label="Main"/, "the old two-link menu is gone");
   assert.match(html, /noindex/);
   assert.doesNotMatch(html, /__RADAR_/);
   const t = env.DB.raw.prepare(`SELECT slug FROM radar_trends WHERE status = 'live' LIMIT 1`).get();
@@ -598,7 +599,10 @@ test('results: the analyst-style quarterly block on a company page, its trends o
   const rs7 = (await import('../worker/companies/results-7.json', { with: { type: 'json' } })).default;
   const keys = new Set([rs, rs2, rs3, rs4, rs5, rs6].flatMap((f) => f.results.map((r) => `${r.slug}|${r.period}`)));
   const added = rs7.results.filter((r) => !keys.has(`${r.slug}|${r.period}`)).length;
-  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, keys.size + added);
+  // The strategy team's Q3 2026 review (review-q3-2026.json) adds blocks of its own.
+  const review = (await import('../worker/companies/review-q3-2026.json', { with: { type: 'json' } })).default;
+  const fromReview = review.results.filter((r) => !keys.has(`${r.slug}|${r.period}`)).length;
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_results`).first()).c, keys.size + added + fromReview);
   const up = rs7.results.find((r) => keys.has(`${r.slug}|${r.period}`));
   const row = await env.DB.prepare(`SELECT r.published FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.slug = ? AND r.period = ?`).bind(up.slug, up.period).first();
   assert.equal(row.published, up.published, 'the upgrade replaced the figures-only entry');
@@ -772,4 +776,78 @@ test('admin: the economic analysis section has a setup page with its workflows, 
   }
   assert.match(await get('/admin/companies/analysis'), /<details class="co-fold" id="prompts">/);
   assert.match(await get('/admin/companies'), /id="co-q"/);
+});
+
+test('quarter read-through: the strategy team review shows per unit, merges what it means for us into results, and proposes moves and profiles', async () => {
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  (await import('../worker/companies/quarter.js')).forgetQuarter(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  const get = (p) => worker.fetch(new Request(B + p), env, ctx);
+  const all = await (await get('/companies')).text();
+  assert.match(all, /data-view="quarter"/);
+  assert.match(all, /id="pane-quarter"/);
+  assert.match(all, /Q3 squeezed every tyre cord peer/);
+  assert.match(all, /Hygiene customers, Q3 2026/);
+  assert.match(all, /Lifestyle: what Q3|Integrated producers gained on wider spreads/);
+  assert.doesNotMatch(all, /IVL Mobility|core 1\.1%|core 0\.6%/, 'our own internal unit figures stay out');
+  const mob = await (await get('/companies?bu=automotive')).text();
+  assert.match(mob, /Tyre makers: Q3 2026 scorecard/);
+  assert.match(mob, /qt-tag qt-tag--pos">Positive/);
+  assert.doesNotMatch(mob, /Hygiene customers, Q3 2026/);
+  // Read once: a second visit adds nothing.
+  const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_quarter`).first()).c;
+  assert.equal(n, 3);
+  await get('/companies');
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_proposals WHERE kind IN ('move', 'profile') AND added_by = 'claude'`).first()).c, 13);
+  // Merged into an existing block: Kordsa keeps its lira figures and gains its US dollar view and our reading.
+  const k = await (await get('/companies/kordsa')).text();
+  assert.match(k, /What it means for us/);
+  assert.match(k, /rs-read--negative/);
+  assert.match(k, /Revenue by business, in US dollars/);
+  assert.match(k, /Gross margin/);
+  // A quarter proposal applies and can be undone.
+  const { applyProposal, undoProposal } = await import('../worker/companies/analysis.js');
+  const q = { unit: 'lifestyle', period: 'Q4 2026', headline: 'A test read-through for the next quarter, long enough to count.', signals: [{ lead: 'Test', text: 'One signal.' }] };
+  const id = (await env.DB.prepare(`INSERT INTO co_proposals (kind, company, data, why, added_by) VALUES ('quarter', NULL, ?, 'test', 'claude') RETURNING id`).bind(JSON.stringify(q)).first()).id;
+  assert.equal(await applyProposal(env.DB, id), '');
+  assert.match(await (await get('/companies?bu=lifestyle')).text(), /A test read-through for the next quarter/);
+  assert.equal(await undoProposal(env.DB, id), '');
+  assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_quarter WHERE period = 'Q4 2026'`).first()).c, 0);
+  // A profile proposal with no SWOT keeps the SWOT already there.
+  const { getProfile } = await import('../worker/companies/strategy.js');
+  const mi = (await env.DB.prepare(`SELECT id FROM co_companies WHERE slug = 'michelin'`).first()).id;
+  const before = await getProfile(env.DB, mi);
+  const pid = (await env.DB.prepare(`SELECT id FROM co_proposals WHERE kind = 'profile' AND company = 'michelin'`).first()).id;
+  assert.equal(await applyProposal(env.DB, pid), '');
+  const after = await getProfile(env.DB, mi);
+  assert.equal(after.signal, 'watch');
+  if (before?.strengths?.length) assert.deepEqual(after.strengths, before.strengths);
+});
+
+test('navigation: one bar on every page, the business unit first, then the views; a unit keeps the view and a view keeps the unit', async () => {
+  const { viewHref, whereAmI, siteBar } = await import('../worker/nav.js');
+  assert.equal(viewHref('overview'), '/radar');
+  assert.equal(viewHref('overview', 'nonwovens'), '/radar?bu=nonwovens');
+  assert.equal(viewHref('position', 'automotive'), '/companies?bu=automotive');
+  assert.equal(viewHref('quarter', 'lifestyle'), '/companies?tab=quarter&bu=lifestyle');
+  assert.deepEqual(whereAmI(new URL(B + '/companies?tab=moves&bu=automotive')), { view: 'moves', bu: 'automotive', page: true });
+  assert.deepEqual(whereAmI(new URL(B + '/companies?bu=bogus')), { view: 'position', bu: '', page: true });
+  assert.equal(whereAmI(new URL(B + '/companies/kordsa')).view, 'companies');
+  assert.equal(whereAmI(new URL(B + '/radar/trends/x')).view, 'overview');
+  const bar = siteBar(whereAmI(new URL(B + '/companies?tab=quarter&bu=nonwovens')));
+  assert.match(bar, /href="\/companies\?tab=quarter&amp;bu=automotive" data-bu="automotive"/, 'a unit link keeps the view');
+  assert.match(bar, /href="\/radar\?bu=nonwovens" data-view="overview"/, 'a view link keeps the unit');
+  assert.match(bar, /data-view="quarter"[^>]*class="on" aria-current="page"/);
+  assert.match(bar, />Mobility</);
+  assert.doesNotMatch(bar, /Automotive</);
+  forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
+  (await import('../worker/companies/quarter.js')).forgetQuarter(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
+  const env = mkEnv();
+  for (let i = 0; i < 60; i++) await applySeed(env.DB);
+  for (const p of ['/radar', '/radar?bu=automotive', '/companies', '/companies?tab=moves', '/companies/kordsa']) {
+    const html = await (await worker.fetch(new Request(B + p), env, ctx)).text();
+    assert.equal((html.match(/class="sb" id="sb"/g) ?? []).length, 1, `one bar on ${p}`);
+    assert.doesNotMatch(html, /aria-label="Main"|ws-tabs|ws-bu/, `no second menu on ${p}`);
+  }
 });

@@ -16,6 +16,7 @@ import { num, parse, prompts, radarSettings, setRadarSetting } from '../admin-ki
 import { UNITS } from '../radar/packs.js';
 import { cleanReport, getCompany, listCompanies, upsertReport } from './db.js';
 import { cleanResult, saveResult } from './results.js';
+import { cleanQuarter, ensureQuarterTable, getQuarter, saveQuarter } from './quarter.js';
 import insights2 from './insights-2.json' with { type: 'json' };
 import { MOVE_KINDS, POSTURES, SIGNALS, allMoves, cleanInsight, cleanMove, cleanProfile, ensureStrategy, getProfile, insertMove, insights, saveProfile } from './strategy.js';
 
@@ -24,6 +25,7 @@ export const ANALYSIS_ROLES = {
   profile: { label: 'Company profile and SWOT', what: 'Rewrites a company\'s posture, headline and SWOT when a new report or move came in. Figures and scores are never changed by the model.' },
   insights: { label: 'What it adds up to', what: 'Rewrites the insights from all the moves and profiles.' },
   reports: { label: 'New reports', what: 'Finds and reads the annual and quarterly reports published since the last one read. Needs the web, so only the Claude task does it.', claude: true },
+  quarter: { label: 'Quarter read-through', what: 'After a reporting season, writes one page per business unit on what customers\' and competitors\' results add up to, as the strategy team does. Only the Claude task does it.', claude: true },
 };
 const UNIT_TEXT = 'automotive (tyre cord, airbag and seatbelt yarn), lifestyle (apparel and home textile fibre and yarn) and nonwovens (hygiene fibre and spunmelt)';
 export const ANALYSIS_PROMPTS = {
@@ -52,12 +54,23 @@ One insight says where we stand ourselves, from our own profile line. Use only t
 - quote: one sentence word for word from the report, or nothing. outlook: what the company says about the coming year.
 - trends: the radar trends the report supports or cuts against, by their short name.
 - confidence: high when you read the report itself, moderate when you read the company's own release, low otherwise.
+- Read it the way the strategy team does: lead with the segment that matters to a fibre supplier (tyre cord, technical textiles, fibres and textiles, nonwovens, hygiene); give the margin on the company's own metric against the quarter before and the year before; split volume from price and mix; give growth in local currency and in US dollars when they differ; note inventory days building into a weak quarter, price increases negotiated or lagging, and new capacity with country and tonnes.
+- Turkish and Argentine companies report under hyperinflation accounting: use their own US dollar figures when they publish them. When a company gives only nine-month or half-year figures, derive the quarter (nine months minus first half) and say so.
 Skip a company when no newer report is out. Never invent a figure; leave a field empty instead.`,
+  quarter: `You write the quarter read-through of one business unit (${UNIT_TEXT}) of a polyester fibres business, after its customers and competitors have reported a quarter, the way its strategy team writes "What peers and customers are telling us". You are given the results blocks of the quarter for the unit's companies (figures, recap, outlook, what it means for us) and its live key moves.
+- headline: what the quarter adds up to for the unit, one sentence of at most 40 words.
+- signals: exactly 4, each a lead of at most 6 words and one sentence with the figures: demand, costs against prices, how peers' margins moved, where growth or capacity is moving.
+- peers: a table of the competitors: company, margin metric (the company's own), last quarter, this quarter, change on a year before, inventory days a year before and now. Leave a cell empty when not given. Never mix metrics in one column without naming them.
+- sections: 3 or 4 themes (margins, pricing, inventory, capacity), each 2 to 5 short items with names and figures.
+- customers: for the customers, a table with the read for us of each (Positive, Neutral or Negative) and why.
+- forUs: 3 or 4 items, what this means for the fibres business. actions: 3 to 5 suggested management actions.
+Compare like with like: say when a figure is in local currency or US dollars, derived, or for a different period. Never use our own unit's internal figures. Never invent a figure.`,
 };
 const TAIL = {
   reports: 'Fields: kind (annual or quarterly), period (such as FY2025 or Q3 2026), published (date), url, title, figures, takeaways, quote, outlook, trends (each with slug and stance: supports or challenges), confidence.',
   moves: `Fields: id (the signal's id), kind: ${Object.entries(MOVE_KINDS).map(([k, l]) => `${k} (${l.toLowerCase()})`).join(', ')}; impact; severity; unit: ${UNITS.map((u) => u.slug).join(', ')} or "" if several; title; means.`,
   profile: 'Fields: headline, posture, signal, strengths, weaknesses, opportunities, threats, why.',
+  quarter: 'Fields: unit, period (such as Q4 2026), published (date), title, headline, signals (lead, text), peers (title, cols, rows, note), sections (title, items), customers (title, cols, rows, note), forUs (lead, text), actions (lead, text), basis.',
   insights: 'Fields: insights, each with title, text, unit and companies.',
 };
 const RULES = 'No advice on shares. Never suggest coordinating with competitors. Reply with JSON only.';
@@ -130,14 +143,15 @@ export async function writeBrief(db) {
   const s = await analysisSettings(db);
   const charter = (await prompts(db, await radarSettings(db))).charter;
   const part = (role) => `## ${ANALYSIS_ROLES[role].label} (prompt version ${promptFor(s, role).version})\n${promptFor(s, role).text}\n${TAIL[role]}`;
-  const brief = `# Charter\n${charter}\n${RULES.replace(' Reply with JSON only.', '')}\n\n${['reports', 'profile', 'insights', 'moves'].map(part).join('\n\n')}
+  const brief = `# Charter\n${charter}\n${RULES.replace(' Reply with JSON only.', '')}\n\n${['reports', 'profile', 'insights', 'moves', 'quarter'].map(part).join('\n\n')}
 
 # Writing
 Write nothing onto the dashboard tables. Every result is one row in co_proposals: kind, company (the slug in co_companies, empty for insights), data (JSON), why (one sentence on what changed and the source), added_by 'claude'. The site checks each row and publishes it.
 - kind report: data holds the report fields above.
 - kind profile: data holds headline, posture (${Object.keys(POSTURES).join(', ')}), signal (${Object.keys(SIGNALS).join(', ')}), strengths, weaknesses, opportunities, threats. Figures and scores are not yours to change.
 - kind insights: data holds insights, the whole new list; it replaces the list in co_insights.
-- kind move: data holds date, kind (${Object.keys(MOVE_KINDS).join(', ')}), impact, severity (1 to 3), unit, title, means, url. Only for a move a report reveals that is not yet in co_moves.`;
+- kind move: data holds date, kind (${Object.keys(MOVE_KINDS).join(', ')}), impact, severity (1 to 3), unit, title, means, url. Only for a move a report reveals that is not yet in co_moves.
+- kind quarter: company empty; data holds the quarter read-through fields above for one unit. Write one per unit once most of the unit's key companies have reported the quarter (about six weeks after quarter end), and not again for a unit and period already in co_quarter.`;
   await setRadarSetting(db, 'co_brief', brief);
   return brief;
 }
@@ -242,6 +256,14 @@ export async function applyProposal(db, id) {
     await decide(db, id, 'applied', null, { insights: before }).run();
     return '';
   }
+  if (r.kind === 'quarter') {
+    await ensureQuarterTable(db);
+    const q = cleanQuarter(d);
+    if (!q || !q.headline) return fail('A read-through needs a unit, a period and a headline.');
+    const prev = await getQuarter(db, q.unit, q.period);
+    await db.batch([saveQuarter(db, q, r.added_by ?? 'claude'), decide(db, id, 'applied', null, prev ?? { none: { unit: q.unit, period: q.period } })]);
+    return '';
+  }
   const c = await getCompany(db, 'slug', r.company);
   if (!c) return fail('The company is not on the list.');
   if (r.kind === 'profile') {
@@ -249,6 +271,7 @@ export async function applyProposal(db, id) {
     const part = profilePart(d);
     if (!part.headline) return fail('No headline.');
     for (const k of ['posture', 'signal']) if (!part[k]) part[k] = cur[k] ?? null;
+    for (const k of SWOT) if (!part[k]?.length && cur[k]?.length) part[k] = cur[k];
     await db.batch([saveProfile(db, c.id, cleanProfile({ ...cur, ...part })), decide(db, id, 'applied', null, profilePart(cur))]);
     return '';
   }
@@ -296,6 +319,10 @@ export async function undoProposal(db, id) {
   const before = parse(r?.before, null);
   if (!r || r.status !== 'applied' || !before) return 'Nothing to put back.';
   if (r.kind === 'insights') { if (!(await writeInsights(db, before.insights ?? []))) return 'Nothing to put back.'; }
+  else if (r.kind === 'quarter') {
+    if (before.none) await db.prepare(`DELETE FROM co_quarter WHERE unit = ? AND period = ?`).bind(before.none.unit, before.none.period).run();
+    else { const q = cleanQuarter(before); if (q) await saveQuarter(db, q, 'restored').run(); }
+  }
   else if (r.kind === 'profile') {
     const c = await getCompany(db, 'slug', r.company);
     if (!c) return 'The company is not on the list.';
