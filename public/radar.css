@@ -1142,3 +1142,32 @@ h1, h2, h3 { font-weight: 700; }
 .ws-bar { position: static; padding-top: .9rem; padding-bottom: .9rem; }
 .rx-bar:empty { display: none; }
 @media print { .sb { display: none; } }
+
+/* What moved on the radar (edition page): one small card per change. Tags first (what happened, the ring now,
+   momentum, confidence), then the trend, then why. New trends and moves into Act now get a whole-card tint. */
+.rd-moves { display: grid; gap: 10px; }
+.rd-moves li.rd-mv { border: 1px solid var(--rd-rule); border-radius: 8px; padding: 12px 14px; background: var(--rd-paper); }
+.rd-mv--new { background: var(--tint-us) !important; border-color: var(--tint-us-rule) !important; }
+.rd-mv--moved.rd-mv--in-act { background: var(--tint-threat) !important; border-color: var(--tint-threat-rule) !important; }
+.rd-mv--retired { opacity: .75; }
+.rd-mv__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px !important; font-size: 0.78rem !important; color: var(--rd-ink-soft); }
+.rd-mv__kind { font-weight: 700; color: var(--rd-ink); }
+.rd-mv--new .rd-mv__kind { color: var(--tint-us-ink); }
+.rd-mv--moved .rd-mv__kind { color: var(--tint-threat-ink); }
+.rd-mv__ring { padding: 1px 8px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.rd-mv__ring--act { background: var(--tint-threat); color: var(--tint-threat-ink); border-color: var(--tint-threat-rule); }
+.rd-mv__ring--prepare { background: var(--tint-watch); color: var(--tint-watch-ink); border-color: var(--tint-watch-rule); }
+.rd-mv__ring--watch { background: var(--tint-us); color: var(--tint-us-ink); border-color: var(--tint-us-rule); }
+.rd-mv .rd-mom { font-size: inherit; font-weight: 600; }
+.rd-mv .rd-mom--rising { color: var(--tint-opp-ink); }
+.rd-mv .rd-mom--fading { color: var(--tint-threat-ink); }
+.rd-conf { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.rd-conf__bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+.rd-conf__bars i { width: 4px; border-radius: 1px; background: var(--rd-rule-strong); }
+.rd-conf__bars i:nth-child(1) { height: 6px; } .rd-conf__bars i:nth-child(2) { height: 9px; } .rd-conf__bars i:nth-child(3) { height: 12px; }
+.rd-conf--high { color: var(--rd-ink); font-weight: 600; } .rd-conf--high .rd-conf__bars i.on { background: var(--tint-opp-ink); }
+.rd-conf--moderate .rd-conf__bars i.on { background: var(--tint-watch-ink); }
+.rd-conf--low { color: var(--rd-ink-faint); } .rd-conf--low .rd-conf__bars i.on { background: var(--tint-threat-ink); }
+.rd-mv__name { display: block; font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--rd-ink); }
+.rd-mv__why { margin: 4px 0 0 !important; font-size: 0.88rem; line-height: 1.45; color: var(--rd-ink-soft); }
+.rd-mv--new .rd-mom--new { display: none; }

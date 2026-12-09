@@ -139,10 +139,19 @@ ${related.length ? `<h3>On the radar</h3><ul>${related.map((s) => `<li><a href="
 function editionPage(e, trends, big, areas) {
   const d = parse(e.changes_json, { patterns: [], trends: [] });
   const changes = (d.trends ?? []).filter((t) => !t.skip && t.action !== 'keep');
-  const label = (t) => (t.action === 'create' ? 'New on the radar' : t.action === 'retire' ? 'Taken off the radar' : t.action === 'move' ? `Now in ${ringLabel(t.ring)}` : 'Updated');
+  // Each change as a small card: what happened (new, moved, updated, off), the ring it sits in now, its momentum and
+  // how sure we are. New trends and moves into Act now carry a whole-card tint; the rest stay plain.
+  const KIND = { create: ['new', 'New'], move: ['moved', 'Moved'], retire: ['retired', 'Off the radar'] };
+  const CONF = { high: 3, moderate: 2, low: 1 };
   const moved = changes.length ? `<section aria-labelledby="mv-h"><h2 id="mv-h">What moved on the radar</h2><ul class="rd-moves">${changes.map((t) => {
     const live = trends.get(String(t.slug));
-    return `<li><span class="rd-faint">${esc(label(t))}</span> ${live && t.action !== 'retire' ? `<a href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a> ${momentumTag(live)}${live.confidence ? ` <span class="meta-faint">${esc(LEVEL_LABEL[live.confidence.level])} confidence</span>` : ''}` : esc(t.name)}${t.rationale ? `<p>${esc(t.rationale)}</p>` : ''}</li>`;
+    const [kind, kindLabel] = KIND[t.action] ?? ['updated', 'Updated'];
+    const ring = t.action === 'retire' ? '' : String(live?.ring ?? t.ring ?? '');
+    const lvl = live?.confidence?.level;
+    const conf = lvl && CONF[lvl] ? `<span class="rd-conf rd-conf--${esc(lvl)}" title="How sure the radar is, from the number and quality of its signals"><span class="rd-conf__bars" aria-hidden="true">${[1, 2, 3].map((i) => `<i${i <= CONF[lvl] ? ' class="on"' : ''}></i>`).join('')}</span>${esc(LEVEL_LABEL[lvl])} confidence</span>` : '';
+    const tags = `<span class="rd-mv__kind">${esc(kindLabel)}</span>${ring && RINGS[ring] ? `<span class="rd-mv__ring rd-mv__ring--${esc(ring)}">${t.action === 'move' ? '<span aria-hidden="true">→ </span>' : ''}${esc(ringLabel(ring))}</span>` : ''}${live && t.action !== 'retire' ? momentumTag(live) : ''}${conf}`;
+    const name = live && t.action !== 'retire' ? `<a class="rd-mv__name" href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a>` : `<span class="rd-mv__name">${esc(t.name)}</span>`;
+    return `<li class="rd-mv rd-mv--${kind}${ring ? ` rd-mv--in-${esc(ring)}` : ''}"><p class="rd-mv__tags">${tags}</p>${name}${t.rationale ? `<p class="rd-mv__why">${esc(t.rationale)}</p>` : ''}</li>`;
   }).join('')}</ul></section>` : '';
   const patterns = d.patterns?.length ? `<section class="rd-patterns" aria-labelledby="pat-h"><h2 id="pat-h">Patterns behind the headlines</h2><ol>${d.patterns.map((p) => `<li><p><strong>${esc(p.pattern)}</strong></p><p>${esc(p.implication)}</p></li>`).join('')}</ol></section>` : '';
   const area = areaBars(areas);
