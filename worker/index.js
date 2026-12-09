@@ -19,6 +19,8 @@ import { applySeed } from './seed.js';
 import { refreshCompanies } from './companies/refresh.js';
 import { analysisTick } from './companies/analysis.js';
 import { resultsTick } from './companies/results-agent.js';
+import { frontendOf, uiCookie } from './v2/mode.js';
+import { v2Route, v2Wrap } from './v2/index.js';
 
 const NOINDEX = 'noindex, nofollow, noarchive';
 
@@ -43,19 +45,29 @@ async function route(request, env, ctx) {
   // No password anywhere (Eric's choice, 2026-11-25): the site and its admin are open. Pages stay out of search
   // engines (X-Robots-Tag, robots.txt).
   if (p === '/') return new Response(null, { status: 302, headers: { location: '/radar' } });
+  // Two front ends over the same pages (worker/v2/mode.js): the admin picks one at /admin/site, ?ui= previews the other.
+  const ui = await frontendOf(request, env, url);
+  const own = await v2Route(request, env, url, ui);
+  if (own) return own;
   if (p === '/radar' || p.startsWith('/radar/') || p.startsWith('/radar-shell')) {
     await applySeed(env.DB).catch((e) => console.error(JSON.stringify({ msg: 'seed failed', error: String(e) })));
     const r = await radarRoute(request, env, url, url.searchParams.has('preview'));
-    if (r) return r;
+    if (r) return ui === 'new' ? v2Wrap(r, request, env, url) : r;
   }
-  if (p === '/companies' || p.startsWith('/companies/')) return companiesRoute(request, env, url);
+  if (p === '/companies' || p.startsWith('/companies/')) {
+    const r = await companiesRoute(request, env, url);
+    return ui === 'new' ? v2Wrap(r, request, env, url) : r;
+  }
   return env.ASSETS.fetch(request);
 }
 
 export default {
   async fetch(request, env, ctx) {
     try {
-      return closed(await route(request, env, ctx));
+      const res = closed(await route(request, env, ctx));
+      const cookie = uiCookie(new URL(request.url));
+      if (cookie) res.headers.append('set-cookie', cookie);
+      return res;
     } catch (e) {
       console.error(JSON.stringify({ msg: 'request failed', path: new URL(request.url).pathname, error: String(e?.stack ?? e) }));
       return closed(new Response('Something went wrong on our side. Try again in a minute.', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } }));

@@ -101,12 +101,12 @@ const PER_RUN_MAX = 12; // companies queued by one run
 
 const DDL = `CREATE TABLE IF NOT EXISTS co_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, company TEXT, data TEXT NOT NULL, before TEXT, why TEXT,
   status TEXT NOT NULL DEFAULT 'proposed', added_by TEXT, note TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')), decided_at TEXT)`;
-let ready = false;
+let ready = new WeakSet(); // per database (one in production; one per test)
 export async function ensureAnalysis(db) {
-  if (ready || !db) return;
+  if (!db || ready.has(db)) return;
   await ensureStrategy(db);
   await db.prepare(DDL).run();
-  ready = true;
+  ready.add(db);
   // The insights from the competitor review of November 2026 go on the dashboard once, as an applied proposal, so
   // the admin page can put the earlier ones back.
   const K = 'co_insights_2';
@@ -118,7 +118,7 @@ export async function ensureAnalysis(db) {
   await writeBrief(db).catch(() => {});
 }
 /** Tests only. */
-export const forgetAnalysis = () => { ready = false; };
+export const forgetAnalysis = () => { ready = new WeakSet(); };
 
 export async function analysisSettings(db) {
   const rows = (await db.prepare(`SELECT key, value FROM radar_settings WHERE key LIKE 'co_ai%' OR key LIKE 'co_prompt%' OR key IN ('co_run', 'co_models', 'co_engine')`).all()).results;

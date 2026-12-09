@@ -43,6 +43,8 @@ const assets = { fetch: async (req) => {
 const mkEnv = (extra = {}) => ({ ASSETS: assets, DB: d1(), ADMIN_PASSWORD: 'pw', ...extra });
 const auth = { authorization: `Basic ${btoa('admin:pw')}`, origin: B };
 const ctx = { waitUntil: () => {} };
+// The classic front end, for the tests written against it (the new one is the default; see test/v2.test.js).
+const CLASSIC = { cookie: 'fr_ui=classic' };
 const call = (env, path, init = {}) => worker.fetch(new Request(B + path, init), env, ctx);
 
 test('profile: everything the engine reads is there and consistent', () => {
@@ -156,7 +158,7 @@ test('seed: applied once, in one transaction, and the pages then show the editio
   assert.equal(await applySeed(env.DB, list), false, 'second time: nothing');
   const n = env.DB.raw.prepare(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'published'`).get().c;
   assert.equal(n, 1);
-  const r = await call(env, '/radar');
+  const r = await call(env, '/radar', { headers: CLASSIC });
   assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /<svg class="rd-svg"/);
@@ -804,7 +806,7 @@ test('quarter read-through: the strategy team review shows per unit, merges what
   (await import('../worker/companies/quarter.js')).forgetQuarter(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
   const env = mkEnv();
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
-  const get = (p) => worker.fetch(new Request(B + p), env, ctx);
+  const get = (p) => worker.fetch(new Request(B + p, { headers: CLASSIC }), env, ctx);
   const all = await (await get('/companies')).text();
   assert.match(all, /data-view="quarter"/);
   assert.match(all, /id="pane-quarter"/);
@@ -867,7 +869,7 @@ test('navigation: one bar on every page, the business unit first, then the views
   const env = mkEnv();
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
   for (const p of ['/radar', '/radar?bu=automotive', '/companies', '/companies?tab=moves', '/companies/kordsa']) {
-    const html = await (await worker.fetch(new Request(B + p), env, ctx)).text();
+    const html = await (await worker.fetch(new Request(B + p, { headers: CLASSIC }), env, ctx)).text();
     assert.equal((html.match(/class="sb" id="sb"/g) ?? []).length, 1, `one bar on ${p}`);
     assert.doesNotMatch(html, /aria-label="Main"|ws-tabs|ws-bu/, `no second menu on ${p}`);
   }

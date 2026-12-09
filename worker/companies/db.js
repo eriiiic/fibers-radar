@@ -23,7 +23,7 @@ export const slugify = (s) => String(s ?? '').toLowerCase().normalize('NFKD').re
 export const parse = (s, d) => { try { const v = JSON.parse(s ?? ''); return v ?? d; } catch { return d; } };
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const KEY = 'co_seed_1';
-let ready = false; // only "done" is remembered across requests
+let ready = new WeakSet(); // the databases already set up, per isolate (one in production; one per test)
 
 const DDL = [
   `CREATE TABLE IF NOT EXISTS co_companies (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'competitor',
@@ -61,7 +61,7 @@ export const upsertReport = (db, slug, r, by) => db.prepare(`INSERT INTO co_repo
 
 /** Creates the tables and, once, loads the researched list. Safe to call on every request. */
 export async function ensureCompanies(db) {
-  if (ready || !db) return;
+  if (!db || ready.has(db)) return;
   await ensureRadar(db); // radar_settings holds the "loaded once" mark
   await db.batch(DDL.map((s) => db.prepare(s)));
   const done = await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(KEY).first().catch(() => null);
@@ -102,10 +102,10 @@ export async function ensureCompanies(db) {
     for (const [unit, text] of Object.entries(outlook2.outlook ?? {})) if (UNIT_SLUGS.includes(unit)) st.push(db.prepare(`UPDATE co_readings SET outlook = ?, updated_at = datetime('now') WHERE unit = ? AND (outlook IS NULL OR outlook = '' OR outlook = ?)`).bind(String(text).slice(0, 4000), unit, String(outlook1.outlook?.[unit] ?? '').slice(0, 4000)));
     await db.batch(st);
   }
-  ready = true;
+  ready.add(db);
 }
 /** Tests only. */
-export const forgetCompanies = () => { ready = false; };
+export const forgetCompanies = () => { ready = new WeakSet(); };
 
 const withUnits = (r) => ({ ...r, units: parse(r.units, []) });
 const report = (r) => ({ ...r, figures: parse(r.figures, []), takeaways: parse(r.takeaways, []), trends: parse(r.trends, []) });

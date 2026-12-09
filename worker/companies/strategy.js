@@ -16,7 +16,7 @@ import intel from './competitor-intel.json' with { type: 'json' };
 import { UNIT_SLUGS, ensureCompanies, parse, slugify } from './db.js';
 
 const KEY = 'co_seed_2';
-let ready = false;
+let ready = new WeakSet(); // per database (one in production; one per test)
 
 export const POSTURES = { grow: 'Growing', defend: 'Defending', retrench: 'Retrenching', pivot: 'Pivoting', outsource: 'Outsourcing' };
 export const SIGNALS = { threat: 'Threat', opportunity: 'Opportunity', watch: 'Watch' };
@@ -93,7 +93,7 @@ export function cleanOwn(o = {}) {
 
 /** Creates the tables and, once, loads Claude's first version. Safe to call on every request. */
 export async function ensureStrategy(db) {
-  if (ready || !db) return;
+  if (!db || ready.has(db)) return;
   await ensureCompanies(db);
   await db.batch(DDL.map((s) => db.prepare(s)));
   // Columns added after the first version: a move can come from a radar signal, wait for approval, and name trends.
@@ -169,10 +169,10 @@ export async function ensureStrategy(db) {
   // The monthly refresh only reads radar signals newer than this mark: what the radar held when the dashboard was
   // first written is already in it.
   await db.prepare(`INSERT INTO radar_settings (key, value, updated_at) SELECT 'co_refresh_since', CAST(COALESCE(MAX(id), 0) AS TEXT), datetime('now') FROM radar_items WHERE true ON CONFLICT(key) DO NOTHING`).run();
-  ready = true;
+  ready.add(db);
 }
 /** Tests only. */
-export const forgetStrategy = () => { ready = false; };
+export const forgetStrategy = () => { ready = new WeakSet(); };
 
 export async function getProfile(db, companyId) {
   const r = await db.prepare(`SELECT data FROM co_profiles WHERE company_id = ?`).bind(companyId).first();
