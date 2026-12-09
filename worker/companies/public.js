@@ -151,10 +151,15 @@ async function homePage(db, bu) {
   const find = `<div class="ws-find"><label for="ws-find" class="sr">Find a company</label><input id="ws-find" type="search" list="ws-names" placeholder="Find a company" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><datalist id="ws-names">${all.map((c) => `<option value="${esc(c.name)}" data-slug="${esc(c.slug)}"></option>`).join('')}</datalist></div>`;
   const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${roles}${find}<a class="ws-reset" href="${href(bu)}">Reset filters</a></div></div>`;
   const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
-  const qUnits = bu ? [bu] : UNITS.map((u) => u.slug);
+  // All units: the Fibers-wide bulletin, then one line per unit that opens its own. A unit: that unit's bulletin.
+  const qUnits = bu ? [bu] : ['fibers', ...UNITS.map((u) => u.slug)];
   const qs = await latestQuarters(db, qUnits).catch(() => ({}));
-  const quarter = qUnits.map((u) => quarterBlock(qs[u], unitTitle)).filter(Boolean);
-  const qIntro = `<p class="qt-intro">What customers' and competitors' latest quarterly results add up to, one business unit at a time: peers' margins on their own metric, stock, capacity, pricing and what it means for us. ${bu ? '' : 'Pick a business unit at the top to read one at a time. '}Each company's own block, with the same reading, is on its page.</p>`;
+  const qTitle = (u) => (u === 'fibers' ? 'All Fibers' : unitTitle(u));
+  const unitLinks = bu ? '' : UNITS.filter((u) => qs[u.slug]).map((u) => `<li><a href="/companies?bu=${esc(u.slug)}&amp;tab=quarter"><span class="qt-units__u">${esc(u.title)}, ${esc(qs[u.slug].period)}</span><span class="qt-units__h">${esc(qs[u.slug].headline || qs[u.slug].title)}</span></a></li>`).join('');
+  const quarter = bu ? [quarterBlock(qs[bu], qTitle)].filter(Boolean)
+    : qs.fibers ? [quarterBlock(qs.fibers, qTitle), unitLinks ? `<section class="qt-units" aria-labelledby="qt-units-h"><h3 id="qt-units-h" class="qt-h">Each unit's bulletin</h3><ul>${unitLinks}</ul></section>` : '']
+      : UNITS.map((u) => quarterBlock(qs[u.slug], qTitle)).filter(Boolean);
+  const qIntro = `<p class="qt-intro">What customers' and competitors' latest quarterly results add up to: peers' margins on their own metric, stock, capacity, pricing and what it means for us. ${bu ? '' : 'This is the bulletin for the whole Fibers business; pick a unit at the top for its own. '}Each company's own block, with the same reading, is on its page.</p>`;
   const status = await resultsStatus(db);
   const profs = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all().catch(() => ({ results: [] }))).results.map((r) => { try { return [r.company_id, JSON.parse(r.data)]; } catch { return [r.company_id, {}]; } }));
   const dd = await dashboardData(db, all, bu);

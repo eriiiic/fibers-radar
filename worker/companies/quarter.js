@@ -7,6 +7,7 @@
 // review-q3-2026.json also carries what that review changed elsewhere: results blocks it adds, the "what it means
 // for us" reading it merges into existing results, capacity moves and profile updates (as proposals the Cron applies).
 import review from './review-q3-2026.json' with { type: 'json' };
+import fibersReview from './review-q3-2026-fibers.json' with { type: 'json' };
 import { cleanResult, ensureResults, saveResult } from './results.js';
 import { ensureAnalysis } from './analysis.js';
 import { UNITS } from '../radar/packs.js';
@@ -15,7 +16,9 @@ import { esc } from '../admin-kit/radar-public.js';
 const DDL = `CREATE TABLE IF NOT EXISTS co_quarter (unit TEXT NOT NULL, period TEXT NOT NULL, published TEXT, data TEXT NOT NULL, added_by TEXT,
   updated_at TEXT, PRIMARY KEY (unit, period))`;
 const SEED = 'co_review_1';
-const UNIT_SLUGS = UNITS.map((u) => u.slug);
+// The three units, and 'fibers': the bulletin for the whole Fibers business, shown when no unit is picked.
+const UNIT_SLUGS = [...UNITS.map((u) => u.slug), 'fibers'];
+const SEED_FIBERS = 'co_review_fibers_1';
 let ready = new WeakSet();
 
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -72,6 +75,11 @@ export async function ensureQuarter(db) {
       const next = cleanResult({ ...cur, readacross: m.readacross ?? cur.readacross, charts: [...(cur.charts ?? []), ...(m.appendCharts ?? [])] });
       if (next) await saveResult(db, m.slug, next, 'strategy team').run();
     }
+  }
+  // The Fibers-wide bulletin for Q3 2026, written by Claude from the three unit read-throughs. Once.
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(SEED_FIBERS).first())) {
+    const x = cleanQuarter(fibersReview);
+    await db.batch([saveQuarter(db, x, 'claude'), db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(SEED_FIBERS)]);
   }
   ready.add(db);
 }

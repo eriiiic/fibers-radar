@@ -55,9 +55,10 @@
   });
   input.form.addEventListener('submit', function (e) { if (hits[0]) { e.preventDefault(); location.href = hits[0][2]; } });
   document.addEventListener('click', function (e) { if (!input.form.contains(e.target)) { hits = []; draw(); } });
-  // "/" goes to this search, except on the companies workspace, whose own "Find a company" box keeps the key.
+  // "/" goes to this search, except on the Companies table, whose own filter box is shown there and keeps the key.
   document.addEventListener('keydown', function (e) {
-    if (e.key !== '/' || e.metaKey || e.ctrlKey || document.getElementById('ws-find')) return;
+    var wf = document.getElementById('ws-find');
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || (wf && wf.offsetParent)) return;
     var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     e.preventDefault(); input.focus();
   });

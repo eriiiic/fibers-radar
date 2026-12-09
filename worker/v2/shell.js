@@ -21,6 +21,7 @@ const ICONS = {
   numbers: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
   results: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   edition: '<path d="M6 3.5h9l3.5 3.5v13.5H6Z"/><path d="M14.5 3.5V7.5h4M9 11.5h6M9 15h6M9 18h3.5"/>',
+  markets: '<path d="M3.5 19.5h17"/><path d="M5 15.5l4-5 3.5 3 6.5-8"/><path d="M15 5.5h4v4"/>',
   alerts: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
 };
 const icon = (k, size = 20) => `<svg class="v2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
@@ -29,24 +30,24 @@ const MARK = '<svg class="v2-mark" width="30" height="30" viewBox="0 0 28 28" fi
 /** The views of the menu column, in groups: the work views, then results and alerts, then our own figures. */
 const GROUPS = [
   ['overview', 'edition', ...VIEWS.filter((v) => v.id !== 'numbers' && v.id !== 'overview').map((v) => v.id)],
-  ['results', 'alerts'],
+  ['markets', 'results', 'alerts'],
   ['numbers'],
 ];
-const EXTRA = { edition: { label: 'Monthly radar', what: 'The monthly strategic radar: the latest edition, its patterns, what moved and the deep dives' }, results: { label: 'Results', what: 'Who reports next, who is late' }, alerts: { label: 'Alerts', what: 'What needs a decision' } };
+const EXTRA = { markets: { label: 'Markets', what: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop' }, edition: { label: 'Monthly radar', what: 'The monthly strategic radar: the latest edition, its patterns, what moved and the deep dives' }, results: { label: 'Results', what: 'Who reports next, who is late' }, alerts: { label: 'Alerts', what: 'What needs a decision' } };
 const label = (id) => EXTRA[id]?.label ?? VIEWS.find((v) => v.id === id)?.label ?? id;
 const what = (id) => EXTRA[id]?.what ?? VIEWS.find((v) => v.id === id)?.what ?? '';
 
 /** The address of a view for a unit, in the new front end. */
 export function v2Href(view, bu = '') {
   if (view === 'edition') return '/radar/edition/latest';
-  if (view === 'results' || view === 'alerts') return `/${view}${bu ? `?bu=${bu}` : ''}`;
+  if (view === 'results' || view === 'alerts' || view === 'markets') return `/${view}${bu ? `?bu=${bu}` : ''}`;
   return viewHref(view, bu);
 }
 /** Where a request stands: its view and unit. */
 export function v2Where(url) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   const bu = UNIT_IDS.includes(url.searchParams.get('bu')) ? url.searchParams.get('bu') : '';
-  if (p === '/results' || p === '/alerts') return { view: p.slice(1), bu, page: true };
+  if (p === '/results' || p === '/alerts' || p === '/markets') return { view: p.slice(1), bu, page: true };
   if (p.startsWith('/radar/edition/')) return { view: 'edition', bu, page: true };
   return whereAmI(url);
 }
@@ -62,7 +63,7 @@ function units(where, url) {
   const p = url.pathname;
   const href = (slug) => {
     // A company or trend page has no unit of its own: the switch goes to its view for that unit.
-    if (!where.page && !/^\/(results|alerts)$/.test(p)) return v2Href(where.view, slug);
+    if (!where.page && !/^\/(results|alerts|markets)$/.test(p)) return v2Href(where.view, slug);
     // An edition covers every unit: the switch goes to the unit's overview.
     if (where.view === 'edition') return v2Href('overview', slug);
     const q = new URLSearchParams(url.search);

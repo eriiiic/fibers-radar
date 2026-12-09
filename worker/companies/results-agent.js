@@ -341,7 +341,10 @@ export async function runOne(env, slug, o = {}) {
       const m = await modelSetup(db, 'profile');
       const before = priorText(latest);
       const user = `Company: ${c.name} (${c.role}). Period: ${figs.period}, ended ${qEnd}. Radar trends you may link (slug: name): ${trends.map((t) => `${t.slug}: ${t.name}`).join('; ')}.\n\nFigures (${figs.unit}; margins in %):\n${JSON.stringify({ quarters: charts[0].periods, revenue: charts[0].series[0].values, margins: charts[1]?.series ?? [], latest: figs })}\n\n${before ? `The block of ${latest.period} said:\n${before}` : 'No earlier outlook is on file.'}\n\n${release ? `Page found (${release.title}, ${release.url}):\n${release.text}` : 'No release was found.'}`;
-      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user, maxTokens: 1700,
+      // The latest market figures for the company's units, so the reading can set results against oil, gas and demand.
+      const { marketBrief } = await import('../markets/brief.js');
+      const market = await marketBrief(db, c.units?.length === 1 ? c.units[0] : '').catch(() => '');
+      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user: market ? `${user}\n\n${market}` : user, maxTokens: 1700,
         validate: (d) => (String(d?.headline ?? '').trim().length > 20 && Array.isArray(d?.recap) ? null : 'no headline or recap') });
       // A preview or a call announcement is not the results: nothing is taken from it.
       const real = release && r.data.source === 'results' ? release : null;

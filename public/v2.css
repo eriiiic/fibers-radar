@@ -255,3 +255,27 @@ body.v2 h1, body.v2 h2, body.v2 h3 { font-family: var(--f); }
 .v2 .rs-tab { background: none; color: var(--ink); padding: 0; border-radius: 0; font-size: 13px; font-weight: 700; }
 .v2 .rs-read--negative { background: var(--threat-t); } .v2 .rs-read--positive { background: var(--opp-t); } .v2 .rs-read--neutral { background: var(--watch-t); }
 .v2 .rd-hero .rd-eyebrow, .v2 .rd-hero .rd-eyebrow a { text-transform: none; letter-spacing: 0; }
+
+/* Companies workspace in the new frame: the top bar already searches, so the page's own box shows only as the filter
+   of the Companies table; the customer/competitor switch shows only on the views it filters (Position, Moves,
+   Companies). On Quarter, Outlook and Our numbers the bar is gone. */
+.v2 .ws-find { display: none; }
+.v2 [data-ws-tab="companies"] .ws-find, [data-ws-tab="companies"] .v2 .ws-find { display: block; }
+[data-ws-tab="quarter"] .v2 .ws-bar, [data-ws-tab="readings"] .v2 .ws-bar, [data-ws-tab="numbers"] .v2 .ws-bar { display: none; }
+/* Markets */
+.v2-mkwrap { display: grid; gap: 14px; }
+.v2-mks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.v2-mk { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--paper); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.v2-mk.is-empty { background: var(--canvas); }
+.v2-mk__l { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.v2-mk__v { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.v2-mk__v b { font-size: 24px; letter-spacing: -.01em; }
+.v2-mk__v span { font-size: 12px; color: var(--ink-3); }
+.v2-mk__chg { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.v2-mk__c { font-weight: 600; white-space: nowrap; }
+.v2-mk__c--good { color: var(--opp); } .v2-mk__c--bad { color: var(--threat); }
+.v2-mk__c--up, .v2-mk__c--down { color: var(--ink); } .v2-mk__c--flat { color: var(--ink-3); }
+.v2-mk__sp svg { display: block; width: 100%; height: 34px; color: var(--brand); }
+.v2-mk__range { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.v2-mk__f { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink-3); }
+.v2-mk__f a { color: var(--ink-2); }
