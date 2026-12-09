@@ -28,6 +28,7 @@ move it off Cloudflare.
 - [Run it locally](#run-it-locally)
 - [Deploy on Cloudflare](#deploy-on-cloudflare)
 - [Pages and routes](#pages-and-routes)
+- [Two front ends](#two-front-ends)
 - [How the radar works](#how-the-radar-works)
 - [How the landscape works](#how-the-landscape-works)
 - [Data model](#data-model)
@@ -83,14 +84,26 @@ worker/
     compare.js             /companies/compare
     admin.js               /admin/companies pages and forms
     *.json                 researched content, loaded once (see "Seeds")
+  v2/                      the new front end (the default; see "Two front ends")
+    mode.js                which front end a request gets: admin setting, ?ui= preview, cookie
+    shell.js               the frame: menu column, top bar (unit switch, search, alerts bell, theme)
+    data.js                one cached read of companies, moves, results and trends for the pages below
+    overview.js            the one-screen overview at /radar
+    alerts.js, calendar.js the alert rules and the results calendar
+    pages.js               /alerts, /results and the search index
+    ask.js                 Ask the radar (Workers AI, facts only, daily cap)
+    admin.js               /admin/site: the front end switch and the Ask cap
+    index.js               routes, and the reframing of the classic pages
   admin/                   /admin: routing for the back office (radar pages come from the kit)
   admin-kit/               the shared admin kit and radar engine (vendored copy, do not edit here)
 public/
   radar-shell/index.html   the HTML shell every public page is rendered into
   radar.css                all public styles (light and dark)
+  v2.css, v2.js, v2-ask.js the new front end's styles, menu, search and theme, and the Ask panel
   companies-dash.js        the landscape's interactive charts and tables (no dependencies)
   404.html, favicon.svg, robots.txt (closed to all crawlers)
-test/site.test.js          end-to-end tests on an in-memory SQLite (no network)
+test/site.test.js          end-to-end tests on an in-memory SQLite (no network), classic front end
+test/v2.test.js            the same for the new front end, the switch and Ask
 wrangler.jsonc             Cloudflare configuration
 ```
 
@@ -163,9 +176,35 @@ Back office (`/admin`):
 | `/admin/companies`, `/admin/companies/edit` | The list of companies and their reports; the reading and outlook per unit |
 | `/admin/companies/strategy` | Profiles, scores, moves, insights, our own profile, the monthly refresh |
 | `/admin/companies/analysis` | The AI analysis: prompts, models, run now, proposals to approve or undo |
+| `/admin/site` | Which front end the site shows (new or classic), with previews, and the Ask daily cap |
 | `/admin/radar.json`, `/admin/status.json` | Machine-readable summaries read by a central dashboard |
 
 POST routes are listed in `worker/admin/index.js` (`POSTS`). Every POST must come from the same origin.
+
+---
+
+## Two front ends
+
+The site has two front ends over the same data. The admin picks one at `/admin/site` (setting `site_frontend` in
+`radar_settings`, `new` by default); pages follow within a minute.
+
+- **New workspace** (`worker/v2/`, the default). A menu column of views, a top bar with the unit switch
+  (All, MOB, LS, NW), search everywhere (press `/`), an alerts bell and the theme switch. `/radar` becomes a one-screen
+  overview: key figures split by unit, the radar, the alerts, the next results and peer margins. Two new pages:
+  `/alerts` (threats and opportunities from moves, margin drops, late results, trends that moved into Act now; every
+  rule is written on the page) and `/results` (who reports next and who is late; the expected date is the date of the
+  same period a year before). Company pages open on a verdict: signal, posture, units, next results, actions.
+  The other pages (Position, Moves, Companies, Outlook, trends, editions) are the classic pages in the new frame.
+- **Classic** (`worker/nav.js`, `public/radar-shell/`). The earlier header, unit and view bar and title band.
+
+Anyone can preview the other one with `?ui=classic` or `?ui=new`; a cookie (`fr_ui`) keeps it for a day, and
+`?ui=default` goes back to the admin's choice. `/radar?preview` (the edition waiting for approval) stays classic.
+
+**Ask the radar** (new front end, `POST /api/ask`). A question goes to `@cf/meta/llama-3.3-70b-instruct-fp8-fast` on
+Workers AI with only the facts the site holds on the companies, units and trends it names; the answer lists the pages
+it used. It takes from the same free daily allowance as the agents, so it has its own cap (`ask_daily`, 40 a day by
+default, set at `/admin/site`). Over the cap, or without the AI binding, it shows the facts it found instead.
+`GET /api/search.json` feeds the search box.
 
 ---
 
