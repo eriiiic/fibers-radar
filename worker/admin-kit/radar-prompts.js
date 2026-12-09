@@ -12,7 +12,9 @@
 // logged as unchecked. Every test and every switch goes to radar_prompt_changes.
 import { CHARTER, PROMPTS, ROLES } from '../radar/profile.js';
 import { num, parse, prompts, radarSettings, setRadarSetting } from './radar-db.js';
-import { analyseItem, challengeItem, scoutCall, scoutLine, scoutScore } from './radar-pipeline.js';
+import { analyseItem, challengeItem, sampleInput, scoutCall, scoutLine, scoutScore } from './radar-pipeline.js';
+import { callModel } from './radar-ai.js';
+export { sampleInput };
 
 /** Agents whose prompt can be tested on stored past articles. The charter is tested through the analyst. */
 export const TESTED = { scout: 'the scout', analyst: 'the analyst', challenger: 'the challenger', charter: 'the analyst (the charter is read by every agent)' };
@@ -97,6 +99,10 @@ export async function discardVersion(db, role, v) {
   return r.meta.changes ? { ok: true } : { error: 'Only a draft can be discarded.' };
 }
 
+/** The last real calls of one agent (test calls left out). */
+export async function recentCalls(db, role, limit = 20) {
+  return (await db.prepare(`SELECT id, at, model, prompt_version, tokens_in, tokens_out, neurons, ms, ok, error, run_id FROM radar_calls WHERE role = ? ORDER BY id DESC LIMIT ?`).bind(role === 'charter' ? 'analyst' : role, limit).all()).results;
+}
 export async function promptChanges(db, role, limit = 20) {
   return (await db.prepare(`SELECT * FROM radar_prompt_changes WHERE role = ? ORDER BY id DESC LIMIT ?`).bind(role, limit).all()).results;
 }
@@ -266,6 +272,43 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const n1 = (x) => (x == null ? '–' : String(Math.round(Number(x) * 10) / 10));
 const pctTxt = (x) => (x == null ? '–' : `${x}%`);
 
+// Test on a sample: the version in use and the chosen version on one input, side by side ----------------------
+/**
+ * Runs the version in use and version v of one agent on the same input, one call each (one only when v is in use).
+ * Logged as test calls. Returns the two call ids (radar_calls) in the order [in use, chosen], 0 for a call that failed
+ * before reaching a model, with its error.
+ */
+export async function runSample(env, db, role, v, input) {
+  if (!isRole(role)) return { error: 'Unknown agent.' };
+  const text = clean(input);
+  if (text.length < 20) return { error: 'Paste an input first (what this agent receives in a run).' };
+  const s = await radarSettings(db);
+  const p = await prompts(db, s);
+  const { active, versions } = await promptVersions(db, role, s);
+  const row = versions.find((x) => x.version === v);
+  if (!row) return { error: 'Version not found.' };
+  const runAs = role === 'charter' ? 'analyst' : role;
+  const sides = v === active ? [row] : [versions.find((x) => x.version === active), row];
+  const out = [];
+  for (const side of sides) {
+    const charter = role === 'charter' ? side.text : p.charter;
+    const own = role === 'charter' ? p.text.analyst : side.text;
+    const t0 = Date.now();
+    try {
+      const r = await callModel(env.AI, db, {
+        role: runAs, models: p.models[runAs] ?? [], test: true, promptVersion: role === 'charter' ? p.version.analyst : side.version, budget: num(s, 'daily_neurons'), maxTokens: 3000,
+        system: `${charter}\n\n${own}\n\nReply with one JSON object. No prose outside it.`, user: text.slice(0, 24000),
+      });
+      const last = await db.prepare(`SELECT id FROM radar_calls WHERE role = ? ORDER BY id DESC LIMIT 1`).bind(`test:${runAs}`).first();
+      out.push({ version: side.version, call: Number(last?.id ?? 0), ms: r.ms ?? Date.now() - t0, neurons: r.neurons, model: r.model });
+    } catch (e) {
+      const last = await db.prepare(`SELECT id FROM radar_calls WHERE role = ? AND at >= datetime('now', '-2 minutes') ORDER BY id DESC LIMIT 1`).bind(`test:${runAs}`).first();
+      out.push({ version: side.version, call: Number(last?.id ?? 0), error: clip(String(e?.message ?? e), 240) });
+    }
+  }
+  return { sides: out };
+}
+
 // Figures from real use ------------------------------------------------------------------------------------------
 /**
  * How each version did in real runs (test calls left out): calls, share that gave a usable answer, neurons and time
@@ -291,12 +334,13 @@ export async function versionStats(db, role) {
 
 /** Calls, failures and neurons per agent per day over the last 30 days (test calls left out), for the Agents page. */
 export async function agentUsage30(db) {
-  const rows = (await db.prepare(`SELECT role, date(at) AS d, COUNT(*) AS calls, SUM(1 - ok) AS failed, SUM(neurons) AS neurons, AVG(ms) AS ms FROM radar_calls
+  const rows = (await db.prepare(`SELECT role, date(at) AS d, COUNT(*) AS calls, SUM(1 - ok) AS failed, SUM(neurons) AS neurons, AVG(ms) AS ms, MAX(at) AS last FROM radar_calls
     WHERE at >= date('now', '-29 days') AND role NOT LIKE 'test:%' GROUP BY 1, 2`).all()).results;
   const days = Array.from({ length: 30 }, (_, i) => new Date(Date.now() - (29 - i) * 86_400_000).toISOString().slice(0, 10));
   const out = {};
   for (const r of rows) {
-    const u = (out[r.role] ??= { calls: 0, failed: 0, neurons: 0, ms: [], series: new Array(30).fill(0) });
+    const u = (out[r.role] ??= { calls: 0, failed: 0, neurons: 0, ms: [], last: null, series: new Array(30).fill(0) });
+    if (!u.last || String(r.last) > u.last) u.last = String(r.last);
     u.calls += Number(r.calls);
     u.failed += Number(r.failed ?? 0);
     u.neurons += Number(r.neurons ?? 0);

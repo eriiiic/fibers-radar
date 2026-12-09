@@ -104,7 +104,7 @@ export async function callModel(ai, db, o) {
         try {
             const r = await ai.run(model, {
                 messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }],
-                response_format: { type: 'json_schema', json_schema: o.schema },
+                ...(o.schema ? { response_format: { type: 'json_schema', json_schema: o.schema } } : {}),
                 max_tokens: o.maxTokens ?? 2500,
                 temperature: 0.3,
             });

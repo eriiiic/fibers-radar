@@ -362,10 +362,40 @@ const itemHead = (item) => `SOURCE: ${item.source ?? 'Added by hand'} (${item.ki
 function challengeCall(c, item, head, analystCase, quotesFailed, note, source, o = {}) {
     return callModel(c.ai, c.db, {
         role: 'challenger', models: c.p.models.challenger, system: sys(c, 'challenger'), promptVersion: c.p.version.challenger, runId: c.runId, itemId: Number(item.id), budget: c.budget, reserve: c.reserve, test: o.test,
-        user: `${head}\n\nANALYST'S CASE:\n${JSON.stringify(analystCase)}\n\nQUOTES THAT WERE NOT FOUND IN THE SOURCE: ${JSON.stringify(quotesFailed)}\n\nSOURCE TEXT (${note}):\n${source}`,
+        user: challengerUser(head, analystCase, quotesFailed, note, source),
         schema: CHALLENGER_SCHEMA, maxTokens: 2500,
         validate: (d) => (d?.verdict === 'keep' || d?.verdict === 'drop' ? null : 'no verdict'),
     });
+}
+const trendLines = (trends) => (trends.length ? trends.map((t) => `- ${t.slug}: ${t.name} (${t.ring}) ${clip(t.shift, 140)}`).join('\n') : '(The radar has no trends yet: use "new".)');
+const analystUser = (head, trendList, note, source) => `${head}\n\nTRENDS ON THE RADAR:\n${trendList}\n\nSOURCE TEXT (${note}):\n${source}`;
+const challengerUser = (head, analystCase, quotesFailed, note, source) => `${head}\n\nANALYST'S CASE:\n${JSON.stringify(analystCase)}\n\nQUOTES THAT WERE NOT FOUND IN THE SOURCE: ${JSON.stringify(quotesFailed)}\n\nSOURCE TEXT (${note}):\n${source}`;
+/**
+ * A real input for one agent, built from the latest stored items the way a run builds it, for "Test on a sample" in
+ * the admin. Empty when this agent's input cannot be rebuilt from stored data (the admin then asks for one).
+ */
+export async function sampleInput(db, role) {
+    const stored = (item) => { const text = String(item.excerpt ?? ''); return { note: text ? 'stored article text' : 'feed snippet only', source: text.length >= 400 ? text : `${item.title}. ${item.snippet ?? ''}` }; };
+    if (role === 'scout') {
+        const rows = (await db.prepare(`SELECT i.id, i.title, i.snippet, i.published_at, s.name AS source, s.kind FROM radar_items i LEFT JOIN radar_sources s ON s.id = i.source_id WHERE i.scout_json IS NOT NULL ORDER BY i.id DESC LIMIT 6`).all()).results;
+        return rows.length ? `ITEMS (${rows.length}):\n${JSON.stringify(rows.map(scoutLine))}\n\nReturn one entry per item, with the same id.` : '';
+    }
+    if (role === 'analyst' || role === 'charter') {
+        const item = await db.prepare(`SELECT i.*, s.name AS source, s.kind FROM radar_items i LEFT JOIN radar_sources s ON s.id = i.source_id WHERE i.analysis_json IS NOT NULL ORDER BY i.id DESC LIMIT 1`).first();
+        if (!item) return '';
+        const { note, source } = stored(item);
+        return analystUser(itemHead(item), trendLines(await trendNames(db)), note, source);
+    }
+    if (role === 'challenger') {
+        const item = await db.prepare(`SELECT i.*, s.name AS source, s.kind FROM radar_items i LEFT JOIN radar_sources s ON s.id = i.source_id WHERE i.challenge_json IS NOT NULL AND i.analysis_json IS NOT NULL ORDER BY i.id DESC LIMIT 1`).first();
+        if (!item) return '';
+        const { note, source } = stored(item);
+        let a = {};
+        try { a = JSON.parse(String(item.analysis_json)); } catch { /* none */ }
+        const { quotes_failed: failed, confidence_why: _w, source_note: _n, ...kase } = a;
+        return challengerUser(itemHead(item), kase, failed ?? [], note, source);
+    }
+    return '';
 }
 /** The challenger alone on an item the analyst already kept (its stored analysis), with the prompts in c.p. Used by the prompt check. */
 export function challengeItem(c, item, analysis, o = {}) {
@@ -387,10 +417,10 @@ export async function analyseItem(c, item, o = {}) {
     const source = text.length >= 400 ? text : `${item.title}. ${item.snippet ?? ''}`;
     const trends = await trendNames(db);
     const head = itemHead(item);
-    const trendList = trends.length ? trends.map((t) => `- ${t.slug}: ${t.name} (${t.ring}) ${clip(t.shift, 140)}`).join('\n') : '(The radar has no trends yet: use "new".)';
+    const trendList = trendLines(trends);
     const a = await callModel(c.ai, db, {
         role: 'analyst', models: c.p.models.analyst, system: sys(c, 'analyst'), promptVersion: c.p.version.analyst, runId: c.runId, itemId: Number(item.id), budget: c.budget, reserve: c.reserve, test: o.test,
-        user: `${head}\n\nTRENDS ON THE RADAR:\n${trendList}\n\nSOURCE TEXT (${note}):\n${source}`, schema: ANALYST_SCHEMA, maxTokens: 4000,
+        user: analystUser(head, trendList, note, source), schema: ANALYST_SCHEMA, maxTokens: 4000,
         validate: (d) => (typeof d?.keep === 'boolean' && d.signal ? null : 'no verdict or signal'),
     });
     // The model's name for the implication is stored under the site's own name (FactoryHelm asks for "implication").

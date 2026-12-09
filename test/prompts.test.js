@@ -69,14 +69,25 @@ test('prompts: draft, test on past articles, put in use, restore; figures by ver
   assert.equal(raw.prepare(`SELECT COUNT(*) AS c FROM radar_calls WHERE role = 'test:analyst' AND prompt_version = 1`).get().c, 2, 'test calls are logged under test: with the draft version');
   assert.equal(raw.prepare(`SELECT status FROM radar_items WHERE id = 2`).get().status, 'dropped', 'the test changes nothing on the radar');
 
-  // The page shows the test, the diff, the figures by version (test calls left out) and the change log.
-  const page = await (await call(env, '/admin/radar/prompts?role=analyst&v=1')).text();
-  assert.match(page, /Performance test/);
-  assert.match(page, /<ins>New rule: a trade fair is never a signal\.<\/ins>/);
-  assert.match(page, /Performance by version/);
-  assert.match(page, /<td><a href="\/admin\/radar\/prompts\?role=analyst&v=0">v0<\/a><\/td><td>2<\/td><td>100%<\/td><td>110<\/td>/);
-  assert.match(page, /Put v1 in use/);
-  assert.match(page, /Change log[\s\S]*Performance test/);
+  // The agent page: versions, check against the version in use, compare, figures by version (test calls left out), change log.
+  const page = await (await call(env, '/admin/radar/agents?agent=analyst&v=1&mode=diff')).text();
+  assert.match(page, /built-in \(in use, as recorded\)<\/th><th>v1 \(this draft\)/);
+  assert.match(page, /<div class="add"><span>\+<\/span>New rule: a trade fair is never a signal\.<\/div>/);
+  assert.match(page, /Consumption by version/);
+  assert.match(page, /<b>2<\/b> calls<\/span><span><b>220<\/b> neurons/, 'test calls are left out of the figures');
+  assert.match(page, /Use this version/);
+  assert.match(page, /Change log[\s\S]*tested/);
+  // The old address opens the same page.
+  assert.match(await (await call(env, '/admin/radar/prompts?role=analyst&v=1')).text(), /Check on past articles|Check again/);
+
+  // Test on a sample: the version in use and the draft on one input, side by side.
+  r = await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'sample', v: '1', input: 'SOURCE: Test (news)\nTITLE: Kordsa adds a tyre cord line in Thailand' });
+  const loc = new URL(r.headers.get('location'), B);
+  assert.ok(Number(loc.searchParams.get('sa')) > 0 && Number(loc.searchParams.get('sb')) > 0, loc.href);
+  const sides = await (await call(env, loc.pathname + loc.search)).text();
+  assert.match(sides, /class="ff-sides"/);
+  assert.match(sides, /built-in \(in use\)[\s\S]*v1 \(this version\)/);
+  assert.equal(raw.prepare(`SELECT value FROM radar_settings WHERE key = 'sample_input:analyst'`).get().value.slice(0, 18), 'SOURCE: Test (news');
 
   // Put in use: the setting holds the text, the next call records v1.
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'use', v: '1' })), /v1 is in use now \(was v0\)/);
@@ -100,7 +111,9 @@ test('prompts: an agent with no stored inputs needs a reason; drafts can be disc
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'draft', text })), /Saved as draft v1/);
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'test', v: '1' })), /no stored inputs/);
   const agents = await (await call(env, '/admin/radar/agents')).text();
-  assert.match(agents, /1 prompt draft/);
+  assert.match(agents, /class="ff-chip t-warn" href="\/admin\/radar\/agents\?agent=strategist"/, 'a lane shows the draft waiting');
+  assert.match(agents, /Drafts waiting<\/span><b>1<\/b>/);
+  assert.match(agents, /<span class="pill warn">1 draft<\/span>/);
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'use', v: '1', reason: 'short' })), /Write a short reason/);
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'use', v: '1', reason: 'Editions ran too long last month' })), /v1 is in use now/);
   assert.equal(raw.prepare(`SELECT kind FROM radar_prompt_changes WHERE role = 'strategist'`).get().kind, 'unchecked');
