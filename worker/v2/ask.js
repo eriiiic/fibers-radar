@@ -10,6 +10,8 @@ import { nextRelease } from './calendar.js';
 import { UNIT_NAME } from './shell.js';
 import { marketBrief } from '../markets/brief.js';
 
+/** How many earlier turns of a topic go with a follow-up. */
+export const MAX_TURNS = 4;
 export const ASK_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const fold = (s) => ` ${String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 const first = (s) => String(s ?? '').split(/(?<=\.)\s/)[0];
@@ -87,18 +89,29 @@ export async function askApi(request, env) {
   const out = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return out({ error: 'Ask from this site.' }, 403);
-  let q = '', bu = '';
-  try { const b = await request.json(); q = String(b.q ?? '').trim().slice(0, 400); bu = UNITS.some((u) => u.slug === b.bu) ? b.bu : ''; } catch { /* empty */ }
+  let q = '', bu = '', history = [];
+  try {
+    const b = await request.json();
+    q = String(b.q ?? '').trim().slice(0, 400);
+    bu = UNITS.some((u) => u.slug === b.bu) ? b.bu : '';
+    // Earlier turns of the same topic, newest last: a follow-up ("why?", "and Kordsa?") is read with them.
+    history = (Array.isArray(b.history) ? b.history : []).slice(-MAX_TURNS)
+      .map((t) => ({ q: String(t?.q ?? '').trim().slice(0, 400), a: String(t?.a ?? '').trim().slice(0, 1200) })).filter((t) => t.q && t.a);
+  } catch { /* empty */ }
   if (q.length < 3) return out({ error: 'Type a question of a few words.' }, 400);
   const ws = await workspace(env.DB);
-  const ctx = askContext(ws, q, bu);
-  const market = /\b(oil|brent|wti|gas|lng|energy|price|prices|cost|costs|feedstock|px|pta|meg|cotton|rubber|currenc|yuan|baht|rupee|dollar|euro|rate|rates|inflation|demand|production|output|macro|economy|market|markets)\b/i.test(q) ? await marketBrief(env.DB, bu).catch(() => '') : '';
+  // The facts are picked from the whole topic, so companies and trends named earlier stay in view.
+  const topic = [...history.map((t) => t.q), q].join(' \n ');
+  const ctx = askContext(ws, topic, bu);
+  const market = /\b(oil|brent|wti|gas|lng|energy|price|prices|cost|costs|feedstock|px|pta|meg|cotton|rubber|currenc|yuan|baht|rupee|dollar|euro|rate|rates|inflation|demand|production|output|macro|economy|market|markets)\b/i.test(topic) ? await marketBrief(env.DB, bu).catch(() => '') : '';
   const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}${market ? `\n${market}` : ''}`;
   const fallback = (why) => out({ q, answer: `${why} The facts it would have used:\n${[...ctx.facts.slice(0, 6), ...ctx.lines.slice(2, 4)].map((l) => `- ${l}`).join('\n')}`, sources: ctx.sources.slice(0, 12), fallback: true });
   try {
     if (!env.AI) return fallback('The assistant is not connected here.');
     if (!(await underCap(env.DB))) return fallback("Today's questions are used up, so the AI agents keep their allowance.");
-    const r = await env.AI.run(ASK_MODEL, { messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Facts:\n${facts}\n\nQuestion: ${q}` }], max_tokens: 450, temperature: 0.2 });
+    const turns = history.flatMap((t) => [{ role: 'user', content: t.q }, { role: 'assistant', content: t.a }]);
+    const ask = history.length ? `Facts:\n${facts}\n\nThis follows the conversation above; answer the follow-up from these facts.\nFollow-up: ${q}` : `Facts:\n${facts}\n\nQuestion: ${q}`;
+    const r = await env.AI.run(ASK_MODEL, { messages: [{ role: 'system', content: SYSTEM }, ...turns, { role: 'user', content: ask }], max_tokens: 450, temperature: 0.2 });
     const answer = String(r?.response ?? '').trim().replace(/\bAutomotive\b/g, 'Mobility');
     if (!answer) throw new Error('empty answer');
     return out({ q, answer, sources: ctx.sources.slice(0, 12) });
