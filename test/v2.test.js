@@ -141,10 +141,19 @@ test('v2: Ask the radar answers from the facts, stays on this site and keeps a d
   assert.equal(calls, 1);
   assert.doesNotMatch(r.answer, /Automotive/);
   assert.match(r.answer, /Mobility/);
+  // A follow-up goes with the earlier turns, and the facts still cover the company named before.
+  let seen = null;
+  const aiT = { run: async (_m, o) => { calls++; seen = o.messages; return { response: 'Its margin fell on cost.' }; } };
+  const f = await (await call({ ...env, AI: aiT }, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'Why did that happen?', history: [{ q: 'How is Kordsa doing?', a: 'Kordsa sales fell.' }] }) })).json();
+  assert.equal(f.answer, 'Its margin fell on cost.');
+  assert.deepEqual(seen.slice(1, 3).map((m) => m.role), ['user', 'assistant'], 'earlier turn sent');
+  assert.match(seen.at(-1).content, /Follow-up: Why did that happen\?/);
+  assert.match(seen.at(-1).content, /Kordsa/, 'facts still about the company named earlier');
+  assert.ok(f.sources.some((s) => /kordsa/.test(s.href)));
   env.DB.raw.prepare(`INSERT INTO radar_settings (key, value) VALUES ('ask_daily', '0') ON CONFLICT(key) DO UPDATE SET value = '0'`).run();
   const capped = await (await call(envAi, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) })).json();
   assert.equal(capped.fallback, true);
-  assert.equal(calls, 1, 'over the cap: no model call');
+  assert.equal(calls, 2, 'over the cap: no model call');
   env.DB.raw.prepare(`DELETE FROM radar_settings WHERE key = 'ask_daily'`).run();
 });
 

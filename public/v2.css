@@ -205,7 +205,13 @@ body.v2 h1, body.v2 h2, body.v2 h3 { font-family: var(--f); }
 .v2-ask h2 { margin: 0; font-size: 16px; }
 .v2-ask__out { flex: 1; overflow-y: auto; padding: 14px 16px; font-size: 14px; }
 .v2-ask__out p { margin: 0 0 10px; }
-.v2-ask__q { font-weight: 600; }
+.v2-ask__turn { margin-bottom: 16px; }
+.v2-ask__turn + .v2-ask__turn { padding-top: 14px; border-top: 1px solid var(--rule); }
+.v2-ask__q { font-weight: 600; background: var(--watch-t); border-radius: 10px 10px 2px 10px; padding: 8px 11px; margin-left: 28px !important; }
+.v2-ask__a.is-wait { color: var(--ink-3); font-style: italic; }
+.v2-ask header .v2-ask__new { margin-left: auto; margin-right: 6px; padding: 5px 10px; font-size: 12.5px; }
+.v2-ask__new[hidden] { display: none; }
+.v2-ask textarea:disabled { opacity: .6; }
 .v2-ask__a { white-space: pre-wrap; }
 .v2-ask__src { font-size: 12.5px; color: var(--ink-3); }
 .v2-ask__try { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
