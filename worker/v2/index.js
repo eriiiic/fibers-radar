@@ -3,6 +3,8 @@
 //   GET  /radar            the one-screen overview (new front end only; the classic one keeps its radar home)
 //   GET  /alerts           alerts, most pressing first
 //   GET  /results          the results calendar
+//   GET  /moves            every move, by impact, kind and role (the list behind the overview's key figures)
+//   GET  /margins          every peer's margin change in the latest quarter
 //   GET  /api/search.json  what the top bar search offers
 //   POST /api/ask          Ask the radar
 //
@@ -15,7 +17,7 @@ import { workspace } from './data.js';
 import { highCount } from './alerts.js';
 import { nextRelease } from './calendar.js';
 import { overviewBody, unitTags } from './overview.js';
-import { alertsBody, resultsBody, searchIndex } from './pages.js';
+import { alertsBody, marginsBody, movesBody, resultsBody, searchIndex } from './pages.js';
 import { askApi } from './ask.js';
 import { marketsBody } from './markets.js';
 import { reframe, v2Page } from './shell.js';
@@ -45,6 +47,10 @@ export async function v2Route(request, env, url, ui) {
   if (p === '/markets') {
     const ws = await workspace(env.DB);
     return v2Page({ title: 'Markets', desc: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop, from official public series.', body: await marketsBody(env.DB, bu), url, alerts: highCount(ws) });
+  }
+  if (p === '/moves' || p === '/margins') {
+    const ws = await workspace(env.DB);
+    return v2Page({ title: p === '/moves' ? 'Moves' : 'Peer margins', body: p === '/moves' ? movesBody(ws, url, bu) : marginsBody(ws, url, bu), url, alerts: highCount(ws) });
   }
   if (p === '/alerts' || p === '/results') {
     const ws = await workspace(env.DB);

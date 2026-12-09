@@ -63,3 +63,23 @@
     e.preventDefault(); input.focus();
   });
 })();
+
+// The overview radar: pointing at a trend in the ring lists lights its dot on the chart, and the other way round.
+(function () {
+  var fig = document.querySelector('.v2-radar__fig');
+  var board = document.querySelector('.v2-rb');
+  if (!fig || !board) return;
+  function hot(href, on) {
+    fig.classList.toggle('has-hot', on);
+    fig.querySelectorAll('.rd-dot').forEach(function (d) { d.classList.toggle('is-hot', on && d.getAttribute('href') === href); });
+    board.querySelectorAll('li[data-trend]').forEach(function (li) { li.classList.toggle('is-hot', on && li.getAttribute('data-trend') === href); });
+  }
+  function wire(el, href) {
+    el.addEventListener('mouseenter', function () { hot(href, true); });
+    el.addEventListener('mouseleave', function () { hot(href, false); });
+    el.addEventListener('focusin', function () { hot(href, true); });
+    el.addEventListener('focusout', function () { hot(href, false); });
+  }
+  board.querySelectorAll('li[data-trend]').forEach(function (li) { wire(li, li.getAttribute('data-trend')); });
+  fig.querySelectorAll('.rd-dot').forEach(function (d) { wire(d, d.getAttribute('href')); });
+})();

@@ -49,6 +49,9 @@ export function v2Where(url) {
   const bu = UNIT_IDS.includes(url.searchParams.get('bu')) ? url.searchParams.get('bu') : '';
   if (p === '/results' || p === '/alerts' || p === '/markets') return { view: p.slice(1), bu, page: true };
   if (p.startsWith('/radar/edition/')) return { view: 'edition', bu, page: true };
+  // The full lists behind the overview's key figures sit under the views they belong to.
+  if (p === '/moves') return { view: 'moves', bu, page: true };
+  if (p === '/margins') return { view: 'quarter', bu, page: true };
   return whereAmI(url);
 }
 

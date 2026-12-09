@@ -1,9 +1,12 @@
-// The new front end's own pages besides the overview: alerts (/alerts) and the results calendar (/results).
+// The new front end's own pages besides the overview: alerts (/alerts), the results calendar (/results), and the full
+// lists behind the overview's key figures: moves (/moves) and peer margins (/margins).
 import { esc } from '../admin-kit/radar-public.js';
 import { inUnit } from './data.js';
 import { alertsOf, KINDS, LEVELS } from './alerts.js';
 import { calendar } from './calendar.js';
-import { alertRow, unitTags, word } from './overview.js';
+import { alertRow, peerRows, unitTags, word } from './overview.js';
+import { MOVE_KINDS } from '../companies/strategy.js';
+import { sparkSvg } from '../companies/results.js';
 import { UNIT_NAME } from './shell.js';
 
 const day = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => (d ? new Date(`${String(d).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }) : '');
@@ -66,3 +69,45 @@ export function searchIndex(ws) {
   ];
 }
 export { inUnit };
+
+const IMPACTS = { threat: 'Threat', opportunity: 'Opportunity', watch: 'Watch' };
+const ROLES = { customer: 'Customers', competitor: 'Competitors' };
+const roleOk = (r, role) => !role || (role === 'customer' ? r === 'customer' || r === 'both' : r !== 'customer');
+
+/** Every live customer and competitor move, filtered by impact for us, kind and role: the list behind the key figures. */
+export function movesBody(ws, url, bu) {
+  const g = (k, ok) => (ok[url.searchParams.get(k)] ? url.searchParams.get(k) : '');
+  const impact = g('impact', IMPACTS), kind = g('kind', MOVE_KINDS), role = g('role', ROLES);
+  const scoped = ws.moves.filter((m) => inUnit(m.units, bu));
+  const list = scoped.filter((m) => (!impact || m.impact === impact) && (!kind || m.kind === kind) && roleOk(m.role, role));
+  const title = `${list.length} ${list.length === 1 ? 'move' : 'moves'}${impact === 'threat' ? ' that threaten us' : impact === 'opportunity' ? ' that open a door' : impact === 'watch' ? ' to watch' : ''}${kind ? `: ${MOVE_KINDS[kind].toLowerCase()}` : ''}${role ? `, by ${ROLES[role].toLowerCase()}` : ''}${bu ? ` in ${UNIT_NAME[bu]}` : ''}`;
+  const count = (f) => scoped.filter(f).length;
+  const kinds = Object.keys(MOVE_KINDS).filter((k) => scoped.some((m) => m.kind === k));
+  const companies = new Set(list.map((m) => m.company_slug)).size;
+  const rows = list.map((m) => `<tr><td class="v2-mvt__d">${esc(m.date ? day(m.date) : m.period ?? '')}</td><td><a href="/companies/${esc(m.company_slug)}">${esc(m.company)}</a><br><span class="v2-faint">${m.role === 'customer' ? 'Customer' : m.role === 'both' ? 'Customer and competitor' : 'Competitor'}</span></td><td><b class="v2-mvt__t">${esc(m.title)}</b>${m.means ? `<span class="v2-mvt__m">${esc(m.means)}</span>` : ''}</td><td><span class="v2-faint">${esc(MOVE_KINDS[m.kind] ?? m.kind ?? '')}</span></td><td>${IMPACTS[m.impact] ? `<span class="v2-lv v2-lv--${esc(m.impact)}">${esc(IMPACTS[m.impact])}</span>` : ''}${m.severity === 3 ? ' <span class="v2-hi">High</span>' : ''}</td><td><span class="v2-rl__u">${unitTags(m.units)}</span></td><td>${m.url ? `<a href="${esc(m.url)}" rel="noopener" target="_blank">Source</a>` : ''}</td></tr>`).join('');
+  return `${head(title, `${companies} ${companies === 1 ? 'company' : 'companies'}. Each row is one move (a plant, a deal, a price step), so a company can appear more than once. Newest first.`)}
+<div class="v2-tools">${seg(url, 'impact', { '': `All (${scoped.length})`, threat: `Threats (${count((m) => m.impact === 'threat')})`, opportunity: `Opportunities (${count((m) => m.impact === 'opportunity')})`, watch: `To watch (${count((m) => m.impact === 'watch')})` }, impact, 'Impact for us')}
+${seg(url, 'role', { '': 'Everyone', competitor: 'Competitors', customer: 'Customers' }, role, 'Customers or competitors')}
+${seg(url, 'kind', Object.fromEntries([['', 'Every kind'], ...kinds.map((k) => [k, MOVE_KINDS[k]])]), kind, 'Kind of move')}</div>
+<section class="v2-p">${list.length ? `<div class="v2-scroll"><table class="v2-t v2-mvt"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Move and what it means for us</th><th scope="col">Kind</th><th scope="col">For us</th><th scope="col">Units</th><th scope="col"><span class="sr">Source</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p>No move for this choice. Clear a filter above.</p>'}</section>
+<p class="v2-src">Source: moves read from company releases and the press, on the company pages.<a href="/companies?tab=moves${bu ? `&bu=${bu}` : ''}">Moves on the timeline</a></p>`;
+}
+
+const pct1 = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
+const pts1 = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 10) / 10).toFixed(1)}`;
+
+/** Every competitor's own margin in the latest quarter against the period before: the full list behind the overview panel. */
+export function marginsBody(ws, url, bu) {
+  const { period, rows, fell } = peerRows(ws, bu);
+  const dir = ['fell', 'rose'].includes(url.searchParams.get('dir')) ? url.searchParams.get('dir') : '';
+  const sorted = [...rows].sort((a, b) => a.step.chg - b.step.chg).filter((c) => !dir || (dir === 'fell' ? c.step.chg < 0 : c.step.chg > 0));
+  const rose = rows.filter((c) => c.step.chg > 0).length;
+  const other = ws.companies.filter((c) => c.role !== 'customer' && inUnit(c.units, bu) && c.step && c.latest?.period && c.latest.period !== period).sort((a, b) => a.name.localeCompare(b.name));
+  const row = (c) => `<tr><td><a href="/companies/${esc(c.slug)}">${esc(c.name)}</a></td><td><span class="v2-faint">${esc(c.g.mg.name)}</span></td><td><span class="v2-rl__u">${unitTags(c.units)}</span></td><td class="n">${esc(c.latest.period)}</td><td class="n">${pct1(c.step.from)}</td><td class="n"><b>${pct1(c.step.to)}</b></td><td class="n ${c.step.chg < 0 ? 'v2-dn' : c.step.chg > 0 ? 'v2-up' : ''}">${pts1(c.step.chg)}</td><td>${sparkSvg(c.g.mg.spark, 'line')}</td></tr>`;
+  const table = (list) => `<div class="v2-scroll"><table class="v2-t"><thead><tr><th scope="col">Peer</th><th scope="col">Margin read</th><th scope="col">Units</th><th scope="col" class="n">Period</th><th scope="col" class="n">Before</th><th scope="col" class="n">Latest</th><th scope="col" class="n">Change, pts</th><th scope="col"><span class="sr">Trend</span></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
+  return `${head(period ? `${word(fell)} of ${rows.length} peers lost margin in ${period}${bu ? ` in ${UNIT_NAME[bu]}` : ''}` : 'No peer margins to compare yet', "Each competitor's own margin (the one it reports: gross, EBITDA or operating), latest period against the one before. Margins differ by definition, so compare the change, not the level. Biggest falls first.")}
+${period ? `<div class="v2-tools">${seg(url, 'dir', { '': `All (${rows.length})`, fell: `Fell (${fell})`, rose: `Rose (${rose})` }, dir, 'Direction')}</div>
+<section class="v2-p" aria-labelledby="mg-h"><h2 class="v2-at" id="mg-h">${esc(period)}</h2>${sorted.length ? table(sorted) : '<p>None for this choice.</p>'}</section>` : ''}
+${other.length ? `<section class="v2-p" aria-labelledby="mg-o"><h2 class="v2-at" id="mg-o">Latest results from another period <span class="v2-faint">${other.length}</span></h2><p class="v2-sub">Half-year or annual reporters, or not yet out for ${esc(period ?? 'the quarter')}. Not counted above.</p>${table(other)}</section>` : ''}
+<p class="v2-src">Source: company releases as read on the company pages. <a href="/companies?tab=quarter${bu ? `&bu=${bu}` : ''}">Quarter read-through</a></p>`;
+}

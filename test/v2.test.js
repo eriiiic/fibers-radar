@@ -51,7 +51,7 @@ const BANNED = /\bAutomotive\b(?! Interiors)|IVL Mobility|core 1\.1%|core 0\.6%/
 
 test('v2: the new front end is the default; every page is in the workspace frame', async () => {
   const env = await seeded();
-  for (const p of ['/radar', '/radar?bu=automotive', '/alerts', '/results', '/results?bu=nonwovens', '/alerts?kind=threat', '/companies', '/companies?tab=moves', '/companies/kordsa']) {
+  for (const p of ['/radar', '/radar?bu=automotive', '/alerts', '/results', '/results?bu=nonwovens', '/alerts?kind=threat', '/moves', '/moves?impact=threat&bu=lifestyle', '/moves?kind=capacity&role=competitor', '/margins', '/margins?dir=fell&bu=automotive', '/companies', '/companies?tab=moves', '/companies/kordsa']) {
     const r = await call(env, p);
     assert.equal(r.status, 200, p);
     const html = await r.text();
@@ -97,6 +97,22 @@ test('v2: alerts and the results calendar', async () => {
   assert.equal(n.period, 'Q4 2026');
   assert.equal(n.expected, '2027-02-10', 'the same period last year, a year on');
   assert.equal(n.late, false);
+});
+
+test('v2: every key figure on the overview opens its full list, and the list matches the figure', async () => {
+  const env = await seeded();
+  const html = await text(env, '/radar');
+  const tiles = [...html.matchAll(/<a class="v2-kpi[^"]*" href="([^"]+)"><h3>([^<]+)<\/h3>.*?<p class="v2-kpi__v">(\d+)/g)];
+  assert.equal(tiles.length, 5, 'five clickable key figures');
+  for (const [, href, label, n] of tiles.slice(0, 4)) {
+    const list = await text(env, href.replace(/&amp;/g, '&'));
+    assert.match(list, new RegExp(`<h1>${n} moves?`), `${label}: the list has ${n} moves`);
+    assert.equal((list.match(/<tr><td class="v2-mvt__d">/g) ?? []).length, Number(n), `${label}: ${n} rows`);
+  }
+  assert.match(tiles[3][1], /kind=capacity&amp;role=competitor/);
+  const m = await text(env, tiles[4][1]);
+  assert.match(m, new RegExp(`<h1>\\w+ of \\d+ peers lost margin`));
+  assert.match(html, /<a class="v2-btn" href="\/margins">All \d+ peers<\/a>/, 'the peer panel links to the full list');
 });
 
 test('v2: search lists companies, trends and moves', async () => {
