@@ -281,6 +281,21 @@ async function collect(c) {
     c.did.push(`Collected ${due.length} source${due.length === 1 ? '' : 's'}: ${added} new item${added === 1 ? '' : 's'} (${noise} noise by pattern, ${dups} duplicates)`);
 }
 // 3. Scout --------------------------------------------------------------------------------------------------------
+/** One item as the scout sees it. */
+export const scoutLine = (r) => ({ id: r.id, source: r.source ?? 'Added by hand', kind: r.kind ?? '', date: String(r.published_at ?? '').slice(0, 10), title: clip(r.title, 200), snippet: clip(r.snippet, 320) });
+/** The scout's score: durability counts most (the radar is about long-term shifts); a strong source adds a little, a weak one takes a little. */
+export function scoutScore(x, weight) {
+    const v = (k) => Math.max(0, Math.min(10, Number(x[k]) || 0));
+    return Math.round((0.3 * v('relevance') + 0.45 * v('durability') + 0.25 * v('novelty') + (Number(weight ?? 3) - 3) * 0.3) * 10) / 10;
+}
+/** One scout call on a batch of items (scoutLine), with the prompts in c.p. o.test logs it as a test call. */
+export function scoutCall(c, list, o = {}) {
+    return callModel(c.ai, c.db, {
+        role: 'scout', models: c.p.models.scout, system: sys(c, 'scout'), promptVersion: c.p.version.scout, runId: c.runId, budget: c.budget, reserve: c.reserve, test: o.test,
+        user: `ITEMS (${list.length}):\n${JSON.stringify(list)}\n\nReturn one entry per item, with the same id.`, schema: SCOUT_SCHEMA, maxTokens: 6000,
+        validate: (d) => (Array.isArray(d?.items) && d.items.length >= Math.ceil(list.length / 2) ? null : `verdicts for ${Array.isArray(d?.items) ? d.items.length : 0} of ${list.length} items`),
+    });
+}
 async function scout(c) {
     const { db } = c;
     const rows = (await db.prepare(`SELECT i.id, i.title, i.snippet, i.published_at, s.name AS source, s.kind, s.weight, s.lens FROM radar_items i
@@ -288,14 +303,10 @@ async function scout(c) {
         .bind(Math.min(40, Math.max(1, num(c.s, 'scout_batch')))).all()).results;
     if (!rows.length)
         return 0;
-    const list = rows.map((r) => ({ id: r.id, source: r.source ?? 'Added by hand', kind: r.kind ?? '', date: String(r.published_at ?? '').slice(0, 10), title: clip(r.title, 200), snippet: clip(r.snippet, 320) }));
+    const list = rows.map(scoutLine);
     let out;
     try {
-        out = await callModel(c.ai, db, {
-            role: 'scout', models: c.p.models.scout, system: sys(c, 'scout'), promptVersion: c.p.version.scout, runId: c.runId, budget: c.budget, reserve: c.reserve,
-            user: `ITEMS (${list.length}):\n${JSON.stringify(list)}\n\nReturn one entry per item, with the same id.`, schema: SCOUT_SCHEMA, maxTokens: 6000,
-            validate: (d) => (Array.isArray(d?.items) && d.items.length >= Math.ceil(list.length / 2) ? null : `verdicts for ${Array.isArray(d?.items) ? d.items.length : 0} of ${list.length} items`),
-        });
+        out = await scoutCall(c, list);
     }
     catch (e) {
         // A batch no model can score must not be retried for ever: count the attempt on each item.
@@ -315,9 +326,7 @@ async function scout(c) {
           reason = 'Scout gave no verdict', updated_at = datetime('now') WHERE id = ?`).bind(r.id));
             continue;
         }
-        const v = (k) => Math.max(0, Math.min(10, Number(x[k]) || 0));
-        // Durability counts most: the radar is about long-term shifts. A strong source adds a little; a weak one takes a little.
-        const score = Math.round((0.3 * v('relevance') + 0.45 * v('durability') + 0.25 * v('novelty') + (Number(r.weight ?? 3) - 3) * 0.3) * 10) / 10;
+        const score = scoutScore(x, r.weight);
         const status = x.noise ? 'noise' : score >= threshold ? 'shortlisted' : 'low';
         if (status === 'shortlisted')
             short++;
@@ -349,6 +358,23 @@ export function checkQuotes(evidence, source) {
 async function trendNames(db) {
     return (await db.prepare(`SELECT slug, name, ring, grp, shift FROM radar_trends WHERE status = 'live' ORDER BY ring, name`).all()).results;
 }
+const itemHead = (item) => `SOURCE: ${item.source ?? 'Added by hand'} (${item.kind ?? 'unknown kind'})\nDATE: ${String(item.published_at ?? '').slice(0, 10) || 'unknown'}\nTITLE: ${item.title}\nURL: ${item.url}\nSCOUT THEME: ${item.theme ?? ''}`;
+function challengeCall(c, item, head, analystCase, quotesFailed, note, source, o = {}) {
+    return callModel(c.ai, c.db, {
+        role: 'challenger', models: c.p.models.challenger, system: sys(c, 'challenger'), promptVersion: c.p.version.challenger, runId: c.runId, itemId: Number(item.id), budget: c.budget, reserve: c.reserve, test: o.test,
+        user: `${head}\n\nANALYST'S CASE:\n${JSON.stringify(analystCase)}\n\nQUOTES THAT WERE NOT FOUND IN THE SOURCE: ${JSON.stringify(quotesFailed)}\n\nSOURCE TEXT (${note}):\n${source}`,
+        schema: CHALLENGER_SCHEMA, maxTokens: 2500,
+        validate: (d) => (d?.verdict === 'keep' || d?.verdict === 'drop' ? null : 'no verdict'),
+    });
+}
+/** The challenger alone on an item the analyst already kept (its stored analysis), with the prompts in c.p. Used by the prompt check. */
+export function challengeItem(c, item, analysis, o = {}) {
+    const text = String(item.excerpt ?? '');
+    const note = text ? 'stored article text' : 'feed snippet only';
+    const source = text.length >= 400 ? text : `${item.title}. ${item.snippet ?? ''}`;
+    const { quotes_failed: failed, confidence_why: _w, source_note: _n, ...kase } = analysis ?? {};
+    return challengeCall(c, item, itemHead(item), kase, failed ?? [], note, source, o);
+}
 export async function analyseItem(c, item, o = {}) {
     const { db } = c;
     let text = String(item.excerpt ?? '');
@@ -360,7 +386,7 @@ export async function analyseItem(c, item, o = {}) {
     }
     const source = text.length >= 400 ? text : `${item.title}. ${item.snippet ?? ''}`;
     const trends = await trendNames(db);
-    const head = `SOURCE: ${item.source ?? 'Added by hand'} (${item.kind ?? 'unknown kind'})\nDATE: ${String(item.published_at ?? '').slice(0, 10) || 'unknown'}\nTITLE: ${item.title}\nURL: ${item.url}\nSCOUT THEME: ${item.theme ?? ''}`;
+    const head = itemHead(item);
     const trendList = trends.length ? trends.map((t) => `- ${t.slug}: ${t.name} (${t.ring}) ${clip(t.shift, 140)}`).join('\n') : '(The radar has no trends yet: use "new".)';
     const a = await callModel(c.ai, db, {
         role: 'analyst', models: c.p.models.analyst, system: sys(c, 'analyst'), promptVersion: c.p.version.analyst, runId: c.runId, itemId: Number(item.id), budget: c.budget, reserve: c.reserve, test: o.test,
@@ -383,13 +409,10 @@ export async function analyseItem(c, item, o = {}) {
         verdict = 'dropped';
         reason = 'None of the analyst\'s quotes is in the article text';
     }
+    if (o.only === 'analyst')
+        return { verdict, reason, analysis: { ...a.data, evidence: quotes.ok, quotes_failed: quotes.failed }, challenge: null, excerpt: text.slice(0, 6000), models: [a.model], neurons: a.neurons };
     if (verdict === 'kept') {
-        const ch = await callModel(c.ai, db, {
-            role: 'challenger', models: c.p.models.challenger, system: sys(c, 'challenger'), promptVersion: c.p.version.challenger, runId: c.runId, itemId: Number(item.id), budget: c.budget, reserve: c.reserve, test: o.test,
-            user: `${head}\n\nANALYST'S CASE:\n${JSON.stringify({ ...a.data, evidence: quotes.ok })}\n\nQUOTES THAT WERE NOT FOUND IN THE SOURCE: ${JSON.stringify(quotes.failed)}\n\nSOURCE TEXT (${note}):\n${source}`,
-            schema: CHALLENGER_SCHEMA, maxTokens: 2500,
-            validate: (d) => (d?.verdict === 'keep' || d?.verdict === 'drop' ? null : 'no verdict'),
-        });
+        const ch = await challengeCall(c, item, head, { ...a.data, evidence: quotes.ok }, quotes.failed, note, source, o);
         challenge = ch.data;
         if (ch.data.verdict === 'drop') {
             verdict = 'dropped';

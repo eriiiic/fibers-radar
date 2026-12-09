@@ -11,9 +11,23 @@ import { fileURLToPath } from 'node:url';
 
 const clean = (s, n = 300) => String(s ?? '').replace(/[\r\n]+/g, ' ').replace(/[<>`]/g, '').slice(0, n);
 
+/**
+ * Every path the task changed since the commit it started from (GROWTH_BASE, set by the workflow before the Claude step):
+ * committed, staged, unstaged and untracked. Without GROWTH_BASE (a local run), the uncommitted changes only.
+ */
 export function changed() {
-  const out = execSync('git status --porcelain --untracked-files=all', { encoding: 'utf8' });
-  return out.split('\n').filter(Boolean).map((l) => l.slice(3).replace(/^.* -> /, '').replace(/^"|"$/g, '')).filter((p) => !p.startsWith('.growth/'));
+  const base = process.env.GROWTH_BASE;
+  const lines = (cmd) => execSync(cmd, { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const files = base
+    ? [...lines(`git diff --name-only --no-renames ${/^[0-9a-f]{7,64}$/.test(base) ? base : 'HEAD'}`), ...lines('git ls-files --others --exclude-standard')]
+    : lines('git status --porcelain --untracked-files=all').map((l) => l.slice(3).replace(/^.* -> /, '').replace(/^"|"$/g, ''));
+  return [...new Set(files)].filter((p) => !p.startsWith('.growth/'));
+}
+
+/** The task may not commit on its own: the workflow makes the one commit, after these checks. */
+export function headMoved() {
+  const base = process.env.GROWTH_BASE;
+  return !!base && execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim() !== base;
 }
 
 export function check(files, c) {
@@ -27,7 +41,8 @@ export function check(files, c) {
 }
 
 function main(arg) {
-const cfg = JSON.parse(readFileSync('.github/growth-task.json', 'utf8'));
+// GROWTH_CONFIG: the copy of .github/growth-task.json taken before the Claude step, so the task cannot widen its own rules.
+const cfg = JSON.parse(readFileSync(process.env.GROWTH_CONFIG || '.github/growth-task.json', 'utf8'));
 const brief = JSON.parse(readFileSync('.growth/brief.json', 'utf8'));
 if (arg === '--title') {
   process.stdout.write(`Growth: ${clean(brief.title, 90)}`);
@@ -43,6 +58,7 @@ if (arg === '--title') {
   ];
   process.stdout.write(lines.join('\n'));
 } else {
+  if (headMoved()) { console.error('The task made its own commit: not allowed (the workflow commits after the checks).'); process.exit(1); }
   const files = changed();
   if (!files.length) { console.error('No change was made: nothing to open.'); process.exit(1); }
   const bad = check(files, cfg);

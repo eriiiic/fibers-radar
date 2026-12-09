@@ -17,6 +17,8 @@ import { AGENTS_FORMAT, AGENTS_HEAD, DAYS, MODEL_CATALOG, readAgents, TIERS, age
 import { MODELS, ROLE_INFO, ROLES, SITE } from '../radar/profile.js';
 import { ensureRadar, neuronsToday, nextEditionAt, num, on, prompts, radarSettings, setRadarSetting } from './radar-db.js';
 import { card, esc, kpi, n, notice, pill, redirect } from './ui.js';
+import { sparkline } from './charts.js';
+import { agentUsage30, draftCounts } from './radar-prompts.js';
 
 let cfg = { runner: 'workers-ai', runnerText: '', cron: '*/30 * * * *', work: null, extra: null };
 let page = () => { throw new Error('useRadarAdmin({ page }) was not called'); };
@@ -74,6 +76,7 @@ export async function agentsData(env, o = {}) {
   const s = await radarSettings(db);
   const p = await prompts(db, s);
   const calls = await recentCalls(db);
+  const [d30, drafts] = await Promise.all([agentUsage30(db).catch(() => ({})), draftCounts(db).catch(() => ({}))]);
   const w = radarWhen(s);
   const runner = cfg.runner;
   const has = (r) => ROLES.includes(r);
@@ -84,8 +87,8 @@ export async function agentsData(env, o = {}) {
     return {
       id: r, label: ROLE_INFO[r]?.label ?? r, job: ROLE_INFO[r]?.job ?? '', group: SITE.admin?.name ?? 'Radar', models, defaults: MODELS[r] ?? [], tier: tierOf(models, runner),
       when: whenOf(r), off: offOf(r), editable: true, checks: { challenger: 'analyst', reviewer: 'strategist', critic: 'monthly' }[r] ?? null,
-      prompt: { href: `/admin/radar/prompts?role=${r}`, version: n(p.version[r]), custom: !!s[`prompt:${r}`], text: o.full ? String(p.text[r] ?? '') : clip(p.text[r], 600) },
-      calls: calls[r] ?? { n: 0, ok: 0, neurons: 0, last: null },
+      prompt: { href: `/admin/radar/prompts?role=${r}`, version: n(p.version[r]), custom: !!s[`prompt:${r}`], drafts: drafts[r] ?? 0, text: o.full ? String(p.text[r] ?? '') : clip(p.text[r], 600) },
+      calls: { ...(calls[r] ?? { n: 0, ok: 0, neurons: 0, last: null }), d30: d30[r] ?? null },
     };
   });
   const lanes = [
@@ -152,6 +155,7 @@ const AGENT_HEAD = `<style>
 .ag-facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
 .ag-facts span{white-space:nowrap}
 .ag-cost{font-size:12px;color:var(--muted);margin:6px 0 0}
+.ag-month{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)} .ag-spark{display:inline-block;width:110px;line-height:0} .ag-spark svg{width:110px;height:26px}
 .ag-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 18px}
 @media (max-width:900px){.ag-agent{grid-template-columns:1fr}}
 </style>`;
@@ -162,11 +166,14 @@ function agentBlock(a, runner, msg) {
   const changed = a.defaults.length && a.models.join(',') !== a.defaults.join(',');
   const alt = a.tier === 'free' ? MODEL_CATALOG.find((m) => m.id === `api:claude-opus-5-5`) : null;
   const cost = `${a.models[0] ? `One call: ${esc(costText(a.models[0], a.id, runner))}.` : ''}${alt ? ` On the paid API it would be ${esc(costText(alt.id, a.id, runner))}.` : ''}`;
-  const prompt = a.prompt ? `<details class="ag-prompt"><summary>Prompt v${n(a.prompt.version)}${a.prompt.custom ? ' (yours)' : ' (built-in)'}</summary><pre>${esc(a.prompt.text)}</pre><p class="muted" style="margin:8px 0 0"><a href="${esc(a.prompt.href)}">Edit the prompt and try it</a></p></details>` : '';
+  const dr = n(a.prompt?.drafts);
+  const prompt = a.prompt ? `<details class="ag-prompt"><summary>Prompt v${n(a.prompt.version)}${a.prompt.custom ? ' (yours)' : ' (built-in)'}${dr ? ` · ${dr} draft${dr === 1 ? '' : 's'} waiting` : ''}</summary><pre>${esc(a.prompt.text)}</pre><p class="muted" style="margin:8px 0 0"><a href="${esc(a.prompt.href)}">Versions, drafts and the performance test</a></p></details>` : '';
+  const m = c.d30;
+  const month = m && m.calls ? `<div class="ag-month"><span class="ag-spark" title="Neurons a day, last 30 days">${sparkline(m.series)}</span><span>30 days: ${fmt(m.calls)} call${m.calls === 1 ? '' : 's'}, ${fmt(m.neurons)} neurons${m.failed ? `, ${fmt(m.failed)} failed` : ''}${m.ms ? `, ${(m.ms / 1000).toFixed(1)} s a call` : ''}</span></div>` : '';
   const pick = a.editable ? modelPicker(a, runner, '/admin/radar/agents/models') : `<p class="muted" style="margin:0">${a.modelLabel ? esc(a.modelLabel) : a.models.length ? esc(a.models.map((m) => MODEL_CATALOG.find((x) => x.id === m)?.name ?? m).join(', ')) : 'No model'}${a.href ? ` · <a href="${esc(a.href)}">Settings</a>` : ''}</p>`;
   return `<article class="ag-agent" id="agent-${esc(a.id)}"><div><h3>${esc(a.label)}</h3><p class="job">${esc(a.job)}</p>
 <div class="ag-facts">${tierTag(a.tier)}${a.off ? pill('Off', 'mid') : ''}${changed ? pill('Your choice', 'info') : ''}<span>${esc(a.when || 'On demand')}</span></div>
-<div class="ag-facts" style="margin-top:6px"><span>7 days: ${fmt(c.n)} call${c.n === 1 ? '' : 's'}${c.n ? `, ${Math.round((c.ok / c.n) * 100)}% ok` : ''}</span>${c.neurons ? `<span>${fmt(c.neurons)} neurons</span>` : ''}</div></div>
+<div class="ag-facts" style="margin-top:6px"><span>7 days: ${fmt(c.n)} call${c.n === 1 ? '' : 's'}${c.n ? `, ${Math.round((c.ok / c.n) * 100)}% ok` : ''}</span>${c.neurons ? `<span>${fmt(c.neurons)} neurons</span>` : ''}${dr ? `<a href="${esc(a.prompt.href)}">${pill(`${dr} prompt draft${dr === 1 ? '' : 's'}`, 'info')}</a>` : ''}</div>${month}</div>
 <div>${msg === a.id ? notice('Saved. The next call uses it.') : ''}${pick}<p class="ag-cost">${cost}</p>${prompt}</div></article>`;
 }
 

@@ -1,7 +1,9 @@
 # Growth engine, Phase 4 (eriiiic/dashboard docs/growth-agent/PHASE4_PLAN.md). Copied from the shared admin kit by
 # sync.mjs --repo: do not edit here. The dashboard dispatches one approved task; Claude Code (the owner's
 # subscription, CLAUDE_CODE_OAUTH_TOKEN) makes the edit; the repo's own checks run; a PR opens for the owner to
-# merge. The engine never merges. Paths a task may change: .github/growth-task.json.
+# merge. In automatic mode (input merge, set by the dashboard only for a site the owner switched to Automatic) the
+# PR is squash-merged here once those checks pass; if GitHub refuses the merge, the PR stays open for the owner.
+# Paths a task may change: .github/growth-task.json.
 name: Growth task
 run-name: 'Growth task ${{ inputs.task_id }}'
 on:
@@ -21,6 +23,10 @@ on:
         description: Merge commit to revert (the dashboard's live check failed); no Claude run then
         required: false
         default: ''
+      merge:
+        description: Merge the PR once the checks pass (automatic mode)
+        required: false
+        default: 'false'
 permissions:
   contents: write
   pull-requests: write
@@ -34,10 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0  # full history: page builds date the sitemap by each source's last commit
-      - uses: actions/setup-node@v4
+          persist-credentials: false  # no push token left in .git/config for the Claude step; the PR step pushes with its own
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -51,6 +58,11 @@ jobs:
           mkdir -p .growth && printf '%s' "$BRIEF" > .growth/brief.json
           node -e "JSON.parse(require('fs').readFileSync('.growth/brief.json','utf8'))"
           git checkout -b "growth/$TASK"
+          # The commit the task starts from, and the guard and rules as they are now: the checks below use these copies,
+          # so the task can neither hide changes in a commit of its own nor rewrite its own rules.
+          echo "GROWTH_BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/growth" && cp .github/growth-task-guard.mjs .github/growth-task.json "$RUNNER_TEMP/growth/"
+          echo "GROWTH_CONFIG=$RUNNER_TEMP/growth/growth-task.json" >> "$GITHUB_ENV"
       - name: Revert a merged growth change
         if: inputs.revert != ''
         env:
@@ -69,13 +81,13 @@ jobs:
             The brief is in .growth/brief.json. Follow .claude/skills/growth-task/SKILL.md exactly.
           claude_args: >-
             --max-turns 25
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run:*),Bash(npm test:*),Bash(node:*),Bash(git diff:*),Bash(git status:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run:*),Bash(npm test:*),Bash(git diff:*),Bash(git status:*)"
       - name: Check what changed
         if: inputs.revert == ''
-        run: node .github/growth-task-guard.mjs
+        run: node "$RUNNER_TEMP/growth/growth-task-guard.mjs"
       - name: The repo's own checks
         run: |
-          CHECK="$(node -p "require('./.github/growth-task.json').check")"
+          CHECK="$(node -p "require(process.env.GROWTH_CONFIG).check")"
           echo "Running: $CHECK"
           bash -c "$CHECK"
       - name: Open the PR
@@ -85,8 +97,8 @@ jobs:
           TASK: ${{ inputs.task_id }}
           DRAFT: ${{ inputs.draft }}
         run: |
-          node .github/growth-task-guard.mjs --body > "$RUNNER_TEMP/body.md"
-          TITLE="$(node .github/growth-task-guard.mjs --title)"
+          node "$RUNNER_TEMP/growth/growth-task-guard.mjs" --body > "$RUNNER_TEMP/body.md"
+          TITLE="$(node "$RUNNER_TEMP/growth/growth-task-guard.mjs" --title)"
           rm -rf .growth
           git config user.name 'growth-engine'
           git config user.email 'growth-engine@users.noreply.github.com'
@@ -95,3 +107,11 @@ jobs:
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "growth/$TASK"
           gh label create growth --color 2f6feb --description 'Growth engine task' 2>/dev/null || true
           gh pr create --head "growth/$TASK" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" --label growth $([ "$DRAFT" = "true" ] && echo --draft)
+      - name: Merge (automatic mode)
+        if: inputs.merge == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK: ${{ inputs.task_id }}
+        run: |
+          # The repo's own checks above are the gate. A refused merge leaves the PR open for the owner, the run stays green.
+          gh pr merge "growth/$TASK" --squash --delete-branch || echo "::warning::Could not merge growth/$TASK: the PR stays open for the owner."

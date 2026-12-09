@@ -12,7 +12,8 @@
  *   radar_calls      every model call: role, model, prompt version, tokens, neurons, time, outcome
  *   radar_runs       every run (Cron or by hand): what it did, how long, errors
  *   radar_settings   settings, prompts (prompt:<role>), models (models:<role>), lock, budget counters
- *   radar_prompt_history  every saved prompt version
+ *   radar_prompt_history  every saved prompt version: draft, checked, in use (active), retired or discarded (radar-prompts.js)
+ *   radar_prompt_changes  every check and every switch of version, with its figures and reason
  *   radar_robots     robots.txt per host, kept a week
  *   radar_trend_weeks  each trend's evidence, strength, momentum and ring per published week (D51)
  *   radar_focus      the big story of the week for an edition: detection, the desk's pick, the deep analysis (D51)
@@ -55,6 +56,8 @@ export const RADAR_SCHEMA = [
     `CREATE TABLE IF NOT EXISTS radar_prompt_history (
     id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, version INTEGER NOT NULL, text TEXT NOT NULL, note TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+    `CREATE TABLE IF NOT EXISTS radar_prompt_changes (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, from_v INTEGER, to_v INTEGER, kind TEXT NOT NULL,
+    note TEXT, metrics_json TEXT, at TEXT NOT NULL DEFAULT (datetime('now')))`,
     `CREATE TABLE IF NOT EXISTS radar_robots (host TEXT PRIMARY KEY, rules TEXT, fetched_at TEXT NOT NULL DEFAULT (datetime('now')))`,
     `CREATE TABLE IF NOT EXISTS radar_trend_weeks (trend_id INTEGER NOT NULL, edition_id INTEGER, week TEXT NOT NULL, support REAL NOT NULL DEFAULT 0,
     challenge REAL NOT NULL DEFAULT 0, net REAL NOT NULL DEFAULT 0, signals INTEGER NOT NULL DEFAULT 0, strength REAL NOT NULL DEFAULT 0, momentum TEXT, ring TEXT,
@@ -76,7 +79,11 @@ export const RADAR_SCHEMA = [
 const RADAR_COLUMNS = [`ALTER TABLE radar_trends ADD COLUMN packs TEXT`, `ALTER TABLE radar_runs ADD COLUMN stage TEXT`, `ALTER TABLE radar_runs ADD COLUMN plan TEXT`,
     `ALTER TABLE radar_sources ADD COLUMN failing_since TEXT`, `ALTER TABLE radar_sources ADD COLUMN removed_at TEXT`,
     `ALTER TABLE radar_editions ADD COLUMN undo_json TEXT`, `ALTER TABLE radar_sources ADD COLUMN rediscovered_at TEXT`,
-    `ALTER TABLE radar_monthly ADD COLUMN edition_id INTEGER`];
+    `ALTER TABLE radar_monthly ADD COLUMN edition_id INTEGER`,
+    // Prompt versions (radar-prompts.js): a saved text is a draft until it is checked and put in use.
+    `ALTER TABLE radar_prompt_history ADD COLUMN status TEXT`, `ALTER TABLE radar_prompt_history ADD COLUMN based_on INTEGER`,
+    `ALTER TABLE radar_prompt_history ADD COLUMN check_json TEXT`, `ALTER TABLE radar_prompt_history ADD COLUMN checked_at TEXT`,
+    `ALTER TABLE radar_prompt_history ADD COLUMN activated_at TEXT`];
 const ready = new WeakSet();
 /** Creates the radar tables and seeds the sources, once per Worker instance (only "done" is remembered, see db.ts). */
 export async function ensureRadar(db) {
@@ -183,14 +190,16 @@ export async function prompts(db, s) {
     version.charter = Number(s['prompt_v:charter'] || 0);
     return { charter: s['prompt:charter'] || CHARTER, text, version, models };
 }
-/** Saves a prompt (role or "charter") as a new version and keeps the history. Empty text resets to the default. */
+/** Saves a prompt (role or "charter") as a new version in use at once, and keeps the history. Empty text resets to the default. The admin saves drafts instead (radar-prompts.js). */
 export async function savePrompt(db, role, text, note) {
     const s = await radarSettings(db);
-    const v = Number(s[`prompt_v:${role}`] || 0) + 1;
+    const top = await db.prepare(`SELECT MAX(version) AS v FROM radar_prompt_history WHERE role = ?`).bind(role).first().catch(() => null);
+    const v = Math.max(Number(s[`prompt_v:${role}`] || 0), Number(top?.v ?? 0)) + 1;
     const def = role === 'charter' ? CHARTER : PROMPTS[role];
     const value = text.trim() && text.trim() !== def.trim() ? text.replace(/\r\n/g, '\n').trim() : null;
     await db.batch([
-        db.prepare(`INSERT INTO radar_prompt_history (role, version, text, note) VALUES (?, ?, ?, ?)`).bind(role, v, value ?? def, value ? note || null : 'Reset to the default'),
+        db.prepare(`UPDATE radar_prompt_history SET status = 'retired' WHERE role = ? AND (status = 'active' OR status IS NULL)`).bind(role),
+        db.prepare(`INSERT INTO radar_prompt_history (role, version, text, note, status, activated_at) VALUES (?, ?, ?, ?, 'active', datetime('now'))`).bind(role, v, value ?? def, value ? note || null : 'Reset to the default'),
         db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).bind(`prompt_v:${role}`, String(v)),
     ]);
     await setRadarSetting(db, `prompt:${role}`, value);

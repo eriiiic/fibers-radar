@@ -1,0 +1,110 @@
+// Prompt versions (kit radar-prompts.js): drafts do not change what agents use, a tested agent's draft must pass the
+// performance test before it is used, any version can be restored, and every step is logged. No test reaches the network.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import site from '../worker/index.js';
+import { PROMPTS } from '../worker/radar/profile.js';
+
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    first: async () => db.prepare(sql).get(...args) ?? null,
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
+  });
+  return {
+    raw: db, prepare: (sql) => stmt(sql),
+    batch: async (list) => {
+      db.exec('BEGIN');
+      try { const out = []; for (const s of list) out.push(await s.run()); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; }
+    },
+  };
+}
+const B = 'https://fibers-radar.example.workers.dev';
+const auth = { authorization: `Basic ${btoa('admin:pw')}`, origin: B };
+const call = (env, path, init = {}) => site.fetch(new Request(B + path, { ...init, headers: { ...auth, ...(init.headers ?? {}) } }), env, { waitUntil: () => {} });
+const post = (env, path, fields) => call(env, path, { method: 'POST', body: new URLSearchParams(fields), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+const msgOf = (r) => decodeURIComponent(new URL(r.headers.get('location'), B).searchParams.get('msg') ?? '');
+
+test('prompts: draft, test on past articles, put in use, restore; figures by version and the change log', async () => {
+  let asked = '';
+  const env = { DB: d1(), ADMIN_PASSWORD: 'pw', AI: { run: async (_m, o) => {
+    asked = o.messages[0].content;
+    return { response: JSON.stringify({ keep: true, signal: 'Tyre cord capacity moves to Asia', evidence: [{ quote: 'a new tyre cord line in Thailand next year' }], confidence: 'medium', group: 'competition', trend: 'new' }), usage: { prompt_tokens: 900, completion_tokens: 200 } };
+  } } };
+  // Open the admin once so the tables exist, then store two analysed articles and one correction.
+  assert.equal((await call(env, '/admin/radar/prompts?role=analyst')).status, 200);
+  const raw = env.DB.raw;
+  raw.exec(`INSERT INTO radar_items (id, url, url_key, title, snippet, status, excerpt, analysis_json) VALUES
+    (1, 'https://x.example/1', 'x1', 'Kordsa adds a tyre cord line', 'Kordsa will add a new tyre cord line in Thailand next year.', 'kept', 'Kordsa will add a new tyre cord line in Thailand next year, its chief executive said.', '{"keep":true,"signal":"old"}'),
+    (2, 'https://x.example/2', 'x2', 'A trade fair opens', 'The fair opens.', 'dropped', NULL, '{"keep":false,"signal":"none"}')`);
+  raw.exec(`INSERT INTO radar_feedback (role, verdict, note, item_id) VALUES ('analyst', 'wrong', 'Should have been dropped', 2)`);
+  raw.exec(`INSERT INTO radar_calls (role, model, prompt_version, item_id, neurons, ms, ok) VALUES ('analyst', '@cf/x', 0, 1, 120, 2000, 1), ('analyst', '@cf/x', 0, 2, 100, 1800, 1), ('test:analyst', '@cf/x', 0, 2, 50, 100, 1)`);
+
+  // A draft is saved but not used.
+  const text = `${PROMPTS.analyst}\n\nNew rule: a trade fair is never a signal.`;
+  let r = await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'draft', text, note: 'Drop trade fairs', based_on: '0' });
+  assert.match(msgOf(r), /Saved as draft v1/);
+  const setting = (k) => raw.prepare(`SELECT value FROM radar_settings WHERE key = ?`).get(k)?.value ?? null;
+  assert.equal(setting('prompt:analyst'), null, 'the draft is not in use');
+  // Saving the same text again is refused; so is the text in use.
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'draft', text })), /Draft v1 already has this text/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'draft', text: PROMPTS.analyst })), /already in use/);
+
+  // Not tested yet: cannot be put in use.
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'use', v: '1' })), /Run the performance test on v1 first/);
+
+  // The performance test runs the draft on the stored articles and compares with what was recorded.
+  r = await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'test', v: '1' });
+  assert.match(msgOf(r), /Tested v1 on 2 past articles: 2 answered/);
+  assert.match(asked, /a trade fair is never a signal/, 'the draft text was sent, not the one in use');
+  const row = raw.prepare(`SELECT status, check_json FROM radar_prompt_history WHERE role = 'analyst' AND version = 1`).get();
+  assert.equal(row.status, 'checked');
+  const ck = JSON.parse(row.check_json);
+  assert.equal(ck.usable, true);
+  assert.equal(ck.metrics.find((m) => m.label === 'Same decision as recorded').after, '50%');
+  assert.equal(ck.metrics.find((m) => m.label === 'Agrees with your corrections').after, '1 of 1', 'flipping a call the editor marked wrong agrees with the correction');
+  assert.equal(raw.prepare(`SELECT COUNT(*) AS c FROM radar_calls WHERE role = 'test:analyst' AND prompt_version = 1`).get().c, 2, 'test calls are logged under test: with the draft version');
+  assert.equal(raw.prepare(`SELECT status FROM radar_items WHERE id = 2`).get().status, 'dropped', 'the test changes nothing on the radar');
+
+  // The page shows the test, the diff, the figures by version (test calls left out) and the change log.
+  const page = await (await call(env, '/admin/radar/prompts?role=analyst&v=1')).text();
+  assert.match(page, /Performance test/);
+  assert.match(page, /<ins>New rule: a trade fair is never a signal\.<\/ins>/);
+  assert.match(page, /Performance by version/);
+  assert.match(page, /<td><a href="\/admin\/radar\/prompts\?role=analyst&v=0">v0<\/a><\/td><td>2<\/td><td>100%<\/td><td>110<\/td>/);
+  assert.match(page, /Put v1 in use/);
+  assert.match(page, /Change log[\s\S]*Performance test/);
+
+  // Put in use: the setting holds the text, the next call records v1.
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'use', v: '1' })), /v1 is in use now \(was v0\)/);
+  assert.equal(setting('prompt:analyst'), text);
+  assert.equal(setting('prompt_v:analyst'), '1');
+
+  // Restore the built-in text in one click; v1 can come back the same way.
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'use', v: '0' })), /v0 is in use now \(was v1\)/);
+  assert.equal(setting('prompt:analyst'), null);
+  assert.equal(raw.prepare(`SELECT status FROM radar_prompt_history WHERE role = 'analyst' AND version = 1`).get().status, 'retired');
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'analyst', do: 'use', v: '1' })), /v1 is in use now/);
+  const kinds = raw.prepare(`SELECT kind FROM radar_prompt_changes WHERE role = 'analyst' ORDER BY id`).all().map((x) => x.kind);
+  assert.deepEqual(kinds, ['test', 'tested', 'restore', 'restore']);
+});
+
+test('prompts: an agent with no stored inputs needs a reason; drafts can be discarded; the Agents page counts drafts', async () => {
+  const env = { DB: d1(), ADMIN_PASSWORD: 'pw' };
+  await call(env, '/admin/radar/prompts?role=strategist');
+  const raw = env.DB.raw;
+  const text = `${PROMPTS.strategist}\n\nKeep the view under 200 words.`;
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'draft', text })), /Saved as draft v1/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'test', v: '1' })), /no stored inputs/);
+  const agents = await (await call(env, '/admin/radar/agents')).text();
+  assert.match(agents, /1 prompt draft/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'use', v: '1', reason: 'short' })), /Write a short reason/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'use', v: '1', reason: 'Editions ran too long last month' })), /v1 is in use now/);
+  assert.equal(raw.prepare(`SELECT kind FROM radar_prompt_changes WHERE role = 'strategist'`).get().kind, 'unchecked');
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'draft', text: `${text} Name one number.` })), /draft v2/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'discard', v: '2' })), /Draft v2 discarded/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'discard', v: '1' })), /Only a draft/);
+});

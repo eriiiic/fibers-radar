@@ -257,7 +257,7 @@ function ranked(rows, label, o = {}) {
     rows.map((r) => `<tr><td>${o.cell ? o.cell(r.key) : esc(r.key || '–')}</td><td class="num nowrap">${fmt(r.views)} <span class="muted">${share(r.views, total)}</span></td><td class="num">${fmt(r.visits)}</td><td>${hbar(r.views, max, 80)}</td></tr>`).join('') || empty(4, 'Nothing in the period.'));
 }
 
-const pathCell = (p) => (p && p.startsWith('/') ? `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a>` : esc(p || '–'));
+const pathCell = (p) => (p && /^\/(?![/\\])[^\s\\]*$/.test(p) ? `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a>` : esc(p || '–'));
 const refCell = (h) => (h ? `<a href="https://${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(h)}</a>` : '<span class="muted">Direct, bookmarks or apps</span>');
 const deviceLabel = (d) => esc(({ desktop: 'Desktop', mobile: 'Mobile', tablet: 'Tablet' })[String(d).toLowerCase()] ?? (d || 'Unknown'));
 
