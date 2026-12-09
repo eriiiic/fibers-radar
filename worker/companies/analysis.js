@@ -160,7 +160,7 @@ Write nothing onto the dashboard tables. Every result is one row in co_proposals
 - kind profile: data holds headline, posture (${Object.keys(POSTURES).join(', ')}), signal (${Object.keys(SIGNALS).join(', ')}), strengths, weaknesses, opportunities, threats. Figures and scores are not yours to change.
 - kind insights: data holds insights, the whole new list; it replaces the list in co_insights.
 - kind move: data holds date, kind (${Object.keys(MOVE_KINDS).join(', ')}), impact, severity (1 to 3), unit, title, means, url. Only for a move a report reveals that is not yet in co_moves.
-- kind quarter: company empty; data holds the quarter read-through fields above for one unit. Write one per unit once most of the unit's key companies have reported the quarter (about six weeks after quarter end), and not again for a unit and period already in co_quarter.`;
+- kind quarter: company empty; data holds the quarter read-through fields above for one unit. Write one per unit once most of the unit's key companies have reported the quarter (about six weeks after quarter end), and not again for a unit and period already in co_quarter. Once the three units are written for a period, write one more with unit \"fibers\": the bulletin for the whole Fibers business, drawn from the three (no peers or customers table; fit holds one entry per unit).`;
   await setRadarSetting(db, 'co_brief', brief);
   return brief;
 }
@@ -390,6 +390,13 @@ ${c.reports.slice(0, 2).map(fmtReport).join('\n\n') || 'None read.'}
 Recent key moves, newest first:
 ${moves.map((m) => `${m.date ?? m.period ?? ''} | ${MOVE_KINDS[m.kind] ?? m.kind}, ${m.impact} for us | ${m.title}${m.means ? ` | ${m.means}` : ''}`).join('\n') || 'None.'}` };
 }
+/** The latest market figures, as a block for a prompt ('' when there are none yet). */
+async function marketPart(db, bu = '') {
+  const { marketBrief } = await import('../markets/brief.js');
+  const b = await marketBrief(db, bu).catch(() => '');
+  return b ? `\n\n${b}` : '';
+}
+
 async function insightsUser(db) {
   const cos = await listCompanies(db);
   const profiles = new Map((await db.prepare(`SELECT company_id, data FROM co_profiles`).all()).results.map((r) => [r.company_id, parse(r.data, {})]));
@@ -402,7 +409,7 @@ Company profiles:
 ${cos.filter((c) => profiles.get(c.id)?.headline).map((c) => { const p = profiles.get(c.id); return `[${c.slug}] ${c.name} (${c.role}; ${c.units.join(', ')}): ${p.posture ?? ''}, ${p.signal ?? ''} for us. ${p.headline}`; }).join('\n')}
 
 Key moves, newest first:
-${moves.map((m) => `${m.date ?? m.period ?? ''} | [${m.company_slug}] ${m.company} (${m.role}) | ${MOVE_KINDS[m.kind] ?? m.kind}, ${m.impact}${m.unit ? `, ${m.unit}` : ''} | ${m.title}`).join('\n')}`;
+${moves.map((m) => `${m.date ?? m.period ?? ''} | [${m.company_slug}] ${m.company} (${m.role}) | ${MOVE_KINDS[m.kind] ?? m.kind}, ${m.impact}${m.unit ? `, ${m.unit}` : ''} | ${m.title}`).join('\n')}${await marketPart(db)}`;
 }
 
 /**

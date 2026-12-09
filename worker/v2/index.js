@@ -17,6 +17,7 @@ import { nextRelease } from './calendar.js';
 import { overviewBody, unitTags } from './overview.js';
 import { alertsBody, resultsBody, searchIndex } from './pages.js';
 import { askApi } from './ask.js';
+import { marketsBody } from './markets.js';
 import { reframe, v2Page } from './shell.js';
 
 const longDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -41,6 +42,10 @@ export async function v2Route(request, env, url, ui) {
     return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store' } });
   }
   const bu = unitOf(url);
+  if (p === '/markets') {
+    const ws = await workspace(env.DB);
+    return v2Page({ title: 'Markets', desc: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop, from official public series.', body: await marketsBody(env.DB, bu), url, alerts: highCount(ws) });
+  }
   if (p === '/alerts' || p === '/results') {
     const ws = await workspace(env.DB);
     const body = p === '/alerts' ? alertsBody(ws, url, bu) : resultsBody(ws, url, bu);

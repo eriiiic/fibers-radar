@@ -811,7 +811,8 @@ test('quarter read-through: the strategy team review shows per unit, merges what
   assert.match(all, /data-view="quarter"/);
   assert.match(all, /id="pane-quarter"/);
   assert.match(all, /Q3 squeezed every tyre cord peer/);
-  assert.match(all, /Hygiene customers, Q3 2026/);
+  assert.match(all, /All Fibers, Q3 2026/, 'all units: the Fibers-wide bulletin, then a link to each unit');
+  assert.match(await (await get('/companies?bu=nonwovens')).text(), /Hygiene customers, Q3 2026/);
   assert.match(all, /Lifestyle: what Q3|Integrated producers gained on wider spreads/);
   assert.doesNotMatch(all, /IVL Mobility|core 1\.1%|core 0\.6%/, 'our own internal unit figures stay out');
   const mob = await (await get('/companies?bu=automotive')).text();
@@ -820,7 +821,7 @@ test('quarter read-through: the strategy team review shows per unit, merges what
   assert.doesNotMatch(mob, /Hygiene customers, Q3 2026/);
   // Read once: a second visit adds nothing.
   const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_quarter`).first()).c;
-  assert.equal(n, 3);
+  assert.equal(n, 4, 'three units and the Fibers-wide bulletin');
   await get('/companies');
   assert.equal((await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_proposals WHERE kind IN ('move', 'profile') AND added_by = 'claude'`).first()).c, 13);
   // Merged into an existing block: Kordsa keeps its lira figures and gains its US dollar view and our reading.

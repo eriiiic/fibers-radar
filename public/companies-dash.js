@@ -119,6 +119,7 @@
   function showTab(id) {
     if (TABS.indexOf(id) < 0) id = 'position';
     state.tab = id;
+    document.documentElement.setAttribute('data-ws-tab', id);
     tabBtns.forEach(function (b) { var on = b.dataset.view === id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     TABS.forEach(function (t) { var p = document.getElementById('pane-' + t); if (p) p.classList.toggle('is-on', t === id); });
     if (id === 'position' || id === 'moves') { drawMatrix(); drawTimeline(); }
@@ -156,7 +157,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !drawer.hidden) { closeDrawer(); return; }
     var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if (e.key === '/' && !typing && find) { e.preventDefault(); find.focus(); }
+    if (e.key === '/' && !typing && find && find.offsetParent) { e.preventDefault(); find.focus(); }
   });
 
   // The full list (server table): live filter from the search box, "with a report read", sorting by column.

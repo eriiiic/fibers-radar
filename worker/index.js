@@ -13,6 +13,8 @@
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
 import { adminRoute } from './admin/index.js';
 import { radarRoute } from './radar/public.js';
+import { marketsTick } from './markets/fetch.js';
+import { monthlyItem } from './markets/brief.js';
 import { companiesRoute } from './companies/public.js';
 import { runRadar } from './admin-kit/radar-pipeline.js';
 import { applySeed } from './seed.js';
@@ -88,6 +90,11 @@ export default {
       const a = await analysisTick(env);
       if (a.calls || a.applied || a.note) console.log(JSON.stringify({ msg: 'companies analysis', ...a }));
       // On the results days: one listed company's quarterly results brought up to date (figures page, release, one AI call).
+      // Market series: a few fetched each tick, each once a day; once a month their moves become one radar item.
+      const mk = await marketsTick(env).catch((e) => ({ errors: [String(e)] }));
+      if (mk.ran || mk.errors?.length) console.log(JSON.stringify({ msg: 'markets', ...mk }));
+      const mi = await monthlyItem(env).catch((e) => ({ note: String(e) }));
+      if (mi.added || mi.note) console.log(JSON.stringify({ msg: 'markets radar item', ...mi }));
       const q = await resultsTick(env);
       if (q.ran || q.note) console.log(JSON.stringify({ msg: 'results agent', ...q }));
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));

@@ -8,6 +8,7 @@ import { workspace, inUnit } from './data.js';
 import { alertsOf } from './alerts.js';
 import { nextRelease } from './calendar.js';
 import { UNIT_NAME } from './shell.js';
+import { marketBrief } from '../markets/brief.js';
 
 export const ASK_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const fold = (s) => ` ${String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
@@ -81,6 +82,7 @@ async function underCap(db) {
   return true;
 }
 
+
 export async function askApi(request, env) {
   const out = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   const origin = request.headers.get('origin');
@@ -90,7 +92,8 @@ export async function askApi(request, env) {
   if (q.length < 3) return out({ error: 'Type a question of a few words.' }, 400);
   const ws = await workspace(env.DB);
   const ctx = askContext(ws, q, bu);
-  const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}`;
+  const market = /\b(oil|brent|wti|gas|lng|energy|price|prices|cost|costs|feedstock|px|pta|meg|cotton|rubber|currenc|yuan|baht|rupee|dollar|euro|rate|rates|inflation|demand|production|output|macro|economy|market|markets)\b/i.test(q) ? await marketBrief(env.DB, bu).catch(() => '') : '';
+  const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}${market ? `\n${market}` : ''}`;
   const fallback = (why) => out({ q, answer: `${why} The facts it would have used:\n${[...ctx.facts.slice(0, 6), ...ctx.lines.slice(2, 4)].map((l) => `- ${l}`).join('\n')}`, sources: ctx.sources.slice(0, 12), fallback: true });
   try {
     if (!env.AI) return fallback('The assistant is not connected here.');

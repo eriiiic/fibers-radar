@@ -94,6 +94,11 @@ worker/
     ask.js                 Ask the radar (Workers AI, facts only, daily cap)
     admin.js               /admin/site: the front end switch and the Ask cap
     index.js               routes, and the reframing of the classic pages
+  markets/                 market and macro series (see "Market data")
+    catalog.js             the default series: FRED, Eurostat, ECB (free, public, no key)
+    db.js, fetch.js        tables mk_series and mk_obs; fetching (a few series per Cron tick, each once a day)
+    brief.js               figures and changes; the block the agents get; the monthly radar item
+    admin.js               /admin/markets
   admin/                   /admin: routing for the back office (radar pages come from the kit)
   admin-kit/               the shared admin kit and radar engine (vendored copy, do not edit here)
 public/
@@ -205,6 +210,22 @@ Workers AI with only the facts the site holds on the companies, units and trends
 it used. It takes from the same free daily allowance as the agents, so it has its own cap (`ask_daily`, 40 a day by
 default, set at `/admin/site`). Over the cap, or without the AI binding, it shows the facts it found instead.
 `GET /api/search.json` feeds the search box.
+
+### Market data
+
+`/markets` (menu: Markets) shows about 30 official public series by group: energy and feedstock (Brent, WTI, gas in
+Europe, the US and Asia), the chemical chain (EU producer prices for organic chemicals, plastics and man-made fibres,
+US producer prices), competing fibres and inputs (cotton, natural rubber), demand (EU and US production in textiles,
+apparel, hygiene paper goods, rubber products, vehicles), currencies and the macro backdrop. Sources: FRED (public CSV,
+or its API when the Worker has a free `FRED_API_KEY` secret), Eurostat and the ECB. `/admin/markets` lists them with
+their last fetch, pauses or tests one, adds one, and takes typed values for a figure quoted in public press.
+
+Paid assessments (ICIS, Platts, CCF, Argus) for PX, PTA, MEG, MTBE or fibre prices are left out on purpose: the site has
+no password, and their licences do not allow republishing.
+
+The agents use the figures: the companies analysis (profiles and insights), the results agent and Ask the radar get
+the latest values with each call, and once a month (from the 6th) the month's market moves go into the radar as one
+source item that the analyst reads like any article.
 
 ---
 

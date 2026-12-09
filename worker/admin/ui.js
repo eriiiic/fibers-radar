@@ -27,6 +27,7 @@ export const { page } = createAdmin({
         { path: '/admin/companies/strategy', label: 'Dashboard data', icon: 'assessment' },
         { path: '/admin/companies/analysis', label: 'Automatic analysis', icon: 'ai' },
         { path: '/admin/companies/results-agent', label: 'Results agent', icon: 'campaign' },
+        { path: '/admin/markets', label: 'Market data', icon: 'external' },
       ] },
       { title: 'Site', items: [
         { path: '/admin/site', label: 'Site look', icon: 'settings' },
