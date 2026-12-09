@@ -14,6 +14,17 @@ export declare const TEST_SIZE: Record<string, number>;
 export declare const TEST_COST: Record<string, string>;
 export declare function checkOf(role: string): 'golden' | 'try';
 export declare function isRole(role: string): boolean;
+/** A site's own versioned prompt (see registerPrompts in radar-prompts.js). */
+export interface ExtPrompt {
+  label: string; builtIn: string; key: string; vkey: string; callRole: string;
+  system?: (text: string, db: DB) => Promise<string> | string; noSample?: string;
+  models?: (db: DB) => Promise<string[]> | string[]; budget?: (db: DB) => Promise<number> | number;
+  sample?: (db: DB) => Promise<string> | string; sampleNote?: string;
+  maxTokens?: number; schema?: unknown; locked?: string[]; after?: (db: DB) => Promise<unknown> | unknown;
+}
+export declare function registerPrompts(map: Record<string, ExtPrompt>): void;
+export declare function extPrompt(role: string): ExtPrompt | null;
+export declare function callRoleOf(role: string): string;
 export declare function promptVersions(db: DB, role: string, s?: Record<string, string>): Promise<{ active: number; versions: PromptVersion[]; latest: number }>;
 export declare function saveDraft(db: DB, role: string, text: string, note?: string, basedOn?: unknown): Promise<{ version?: number; error?: string }>;
 export declare function activateVersion(db: DB, role: string, v: number, reason?: string): Promise<{ ok?: true; from?: number; to?: number; kind?: string; error?: string }>;

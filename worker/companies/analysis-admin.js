@@ -1,9 +1,10 @@
 // /admin/companies/analysis: the automatic analysis of customers and competitors. Who writes it, when, with which
-// prompts, and what it proposed. The radar has the same three things under Prompts, Settings and Runs.
+// prompts (edited on each agent's page, /admin/radar/agents?agent=...), and what it proposed.
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { setRadarSetting } from '../admin-kit/radar-db.js';
+import { draftCounts, saveDraft } from '../admin-kit/radar-prompts.js';
 import { coPage, sectionCounts } from './admin-nav.js';
-import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, nextTaskStart, openRun, promptFor, runProgress, saveAnalysisPrompt, staleProfiles, taskDue, undoProposal } from './analysis.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, analysisSettings, analysisTick, applyProposal, dismissProposal, ensureAnalysis, listProposals, nextTaskStart, openRun, promptFor, runProgress, staleProfiles, taskDue, undoProposal } from './analysis.js';
 import { nextRefresh, refreshCompanies, refreshSettings } from './refresh.js';
 import { POSTURES, SIGNALS } from './strategy.js';
 
@@ -13,6 +14,8 @@ const back = (m, hash = '') => redirect(`${HERE}?msg=${encodeURIComponent(m)}${h
 const f = (label, input, hint = '') => `<div class="field"><label>${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label>${input}</div>`;
 const opts = (map, cur) => Object.entries(map).map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
 const when = (t) => (t ? `${esc(String(t).slice(0, 16).replace('T', ' '))} UTC` : '');
+/** The agent page that holds one Economic analysis prompt (the Claude task holds two: ?p= picks one). */
+export const agentHref = (role, agent) => `/admin/radar/agents?agent=${agent}${agent === 'claude-task' ? `&p=co:${role}` : ''}`;
 const KIND = { profile: 'Profile and SWOT', insights: 'What it adds up to', report: 'New report', move: 'Key move', results: 'Quarterly results' };
 const BY = { claude: 'Claude task', analysis: 'Site model', agent: 'Results agent' };
 
@@ -69,22 +72,17 @@ ${f('Site models', `<input type="text" name="co_models" value="${esc(s.co_models
 </div><button type="submit" class="sm primary">Save</button></form>`, { sub: 'No paid service: the Claude task runs on the Claude plan, the site model on Cloudflare\'s free allowance.',
     actions: `<form method="post" action="${HERE}/run" class="inline"><button class="sm" type="submit">${claude ? 'Ask for a run' : 'Run now'}</button></form> <a class="btn sm" href="/admin/radar/runs">Model calls</a>` });
 
+  const drafts = await draftCounts(db).catch(() => ({}));
   const waiting = await listProposals(db, 'proposed');
   const waitCard = waiting.length ? card(`Waiting for approval (${waiting.length})`, tbl('<th>What</th><th>Proposal</th><th></th>', waiting.map((p) => row(p, act(p.id, 'apply', 'Publish', 'primary') + act(p.id, 'dismiss', 'Dismiss', 'danger'))).join('')), { flush: true }) : '';
   const done = [...await listProposals(db, 'applied', 15), ...await listProposals(db, 'dismissed', 6), ...await listProposals(db, 'undone', 4)].sort((a, b) => b.id - a.id);
   const doneCard = card('What it wrote', tbl('<th>What</th><th>Proposal</th><th></th>', done.map((p) => row(p, p.status === 'applied' ? `${pill('Published', 'ok')} ${p.before ? act(p.id, 'undo', 'Undo') : ''}` : pill(p.status === 'undone' ? 'Undone' : 'Dismissed', 'mid'))).join('') || empty(3, 'Nothing written yet.')), { flush: true, sub: 'Newest first. Undo puts back what a profile or the insights said before.' });
 
-  const prompt = (role) => {
-    const p = promptFor(s, role);
-    const r = ANALYSIS_ROLES[role];
-    return card(r.label, `<form method="post" action="${HERE}/prompt"><input type="hidden" name="role" value="${role}"><textarea name="text" rows="11" style="width:100%;font-size:13px">${esc(p.text)}</textarea>
-${f('Note on this change', `<input type="text" name="note" maxlength="200" style="width:100%">`, 'optional, kept in the history')}
-<button type="submit" class="sm primary">Save as version ${p.version + 1}</button> ${p.custom ? `<button type="submit" name="reset" value="1" class="sm">Reset to the built-in prompt</button>` : ''}</form>`,
-      { id: `prompt-${role}`, sub: `${esc(r.what)} ${p.custom ? `Edited, version ${p.version}.` : 'Built-in prompt.'} The radar's charter is sent before it, and the list of fields after it.` });
-  };
+  // The prompts are versioned on each agent's page (drafts, Compare, test on a sample, change log).
+  const AGENT_OF = { moves: 'companies', profile: 'co-profile', insights: 'co-insights', reports: 'claude-task', quarter: 'claude-task' };
   const roles = Object.keys(ANALYSIS_ROLES).filter((r) => r in ANALYSIS_PROMPTS);
-  const prompts = `<details class="co-fold" id="prompts"${/prompt|version/i.test(url.searchParams.get('msg') ?? '') ? ' open' : ''}><summary>Prompts (${roles.length}) <span>${roles.map((r) => esc(ANALYSIS_ROLES[r].label)).join(', ')}. The radar's charter is sent before each; <a href="/admin/radar/prompts">edit the charter</a></span></summary>${roles.map(prompt).join('')}</details>
-<script>(function(){var h=location.hash;if(/^#prompt-/.test(h)){var d=document.getElementById('prompts');if(d){d.open=true;var t=document.querySelector(h);if(t)t.scrollIntoView()}}})();</script>`;
+  const promptRow = (role) => { const p = promptFor(s, role); return `<tr><td><a href="${agentHref(role, AGENT_OF[role])}"><strong>${esc(ANALYSIS_ROLES[role].label)}</strong></a><div class="muted" style="font-size:12px">${esc(ANALYSIS_ROLES[role].what)}</div></td><td class="nowrap">${p.custom ? pill(`v${p.version}`, 'info') : pill('built-in', 'mid')}${drafts[`co:${role}`] ? ` ${pill(`${drafts[`co:${role}`]} draft${drafts[`co:${role}`] === 1 ? '' : 's'}`, 'warn')}` : ''}</td></tr>`; };
+  const prompts = card('Prompts', tbl('<th>Prompt</th><th>Version in use</th>', roles.map(promptRow).join('')), { id: 'prompts', flush: true, sub: 'Open a prompt to edit it as a draft, compare versions, test it on a sample and put a version in use. The radar\'s <a href="/admin/radar/agents?agent=charter">editorial charter</a> is sent before each.' });
   const flowStep = (t, w, cls = '') => `<li class="co-step${cls ? ` ${cls}` : ''}"><b>${t}</b><span>${w}</span></li>`;
   const flow = `<ol class="co-steps" style="margin-bottom:14px">${claude ? flowStep('Daily start', `the Claude task checks for work at ${esc(nextTaskStart().toISOString().slice(11, 16))} UTC`, `is-ai${s.co_ai_task === 'off' ? ' is-off' : ''}`) + flowStep('New reports', s.co_ai_reports === 'off' ? 'off' : 'reads reports on the web', `is-ai${s.co_ai_reports === 'off' ? ' is-off' : ''}`) : flowStep('Site model', 'Workers AI, a few profiles per Cron tick', 'is-ai')}${flowStep('Profiles and SWOT', s.co_ai_profiles === 'off' ? 'off' : 'rewrites what changed', `is-ai${s.co_ai_profiles === 'off' ? ' is-off' : ''}`)}${flowStep('Insights', s.co_ai_insights === 'off' ? 'off' : 'What it adds up to', `is-ai${s.co_ai_insights === 'off' ? ' is-off' : ''}`)}${flowStep('Proposals', s.co_ai_auto === 'on' ? 'published at once, undo below' : `${waiting.length} waiting for you`, s.co_ai_auto === 'on' ? '' : 'is-you')}${flowStep('Dashboard', 'public page', 'is-out')}</ol>`;
   const body = `${notice(url.searchParams.get('msg'))}${flow}${settings}${waitCard}${doneCard}${prompts}`;
@@ -106,12 +104,15 @@ export async function analysisSave(req, env) {
   await setRadarSetting(env.DB, 'co_models', models || null);
   return back('Settings saved.');
 }
+/** The old prompt form: the text becomes a draft on the agent's page, as the agent page's own form does. */
 export async function analysisPromptSave(req, env) {
+  await ensureAnalysis(env.DB);
   const fd = await form(req);
   const role = String(fd.get('role'));
-  if (!ANALYSIS_ROLES[role]) return back('Unknown prompt.');
-  const v = await saveAnalysisPrompt(env.DB, role, fd.get('reset') ? '' : String(fd.get('text') ?? ''), String(fd.get('note') ?? ''));
-  return back(`${ANALYSIS_ROLES[role].label}: saved as version ${v}.`, `#prompt-${role}`);
+  if (!(role in ANALYSIS_PROMPTS)) return back('Unknown prompt.');
+  const agent = { moves: 'companies', profile: 'co-profile', insights: 'co-insights' }[role] ?? 'claude-task';
+  const r = await saveDraft(env.DB, `co:${role}`, String(fd.get('text') ?? ''), String(fd.get('note') ?? ''));
+  return redirect(`${agentHref(role, agent)}${r.version ? `&v=${r.version}` : ''}&msg=${encodeURIComponent(r.error ?? `Saved as draft v${r.version}. Test it on a sample, then put it in use.`)}`);
 }
 /** "Run now": the monthly refresh at once; then the site's own run starts, or the Claude task is asked for one. */
 export async function analysisRun(req, env) {

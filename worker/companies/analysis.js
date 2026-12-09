@@ -1,7 +1,8 @@
 // The automatic analysis of customers and competitors: what the monthly refresh writes besides the key moves.
 //
-//   Prompts     Three editable prompts (key moves, company profile and SWOT, "what it adds up to"), kept in
-//               radar_settings as co_prompt:<role> with every saved version in radar_prompt_history (role co:<role>).
+//   Prompts     Editable prompts (key moves, company profile and SWOT, "what it adds up to", and the Claude task's),
+//               kept in radar_settings as co_prompt:<role> with every version in radar_prompt_history (role co:<role>),
+//               versioned on the agent pages like the radar's (kit radar-prompts.js, registered in admin/radar.js).
 //               The charter of the radar comes first, then the prompt, then a fixed block naming the fields, so
 //               that editing a prompt cannot break the reply's shape.
 //   Run         Each monthly refresh (or "Run now") opens a run: the companies whose profile is older than their
@@ -130,20 +131,15 @@ export function promptFor(s, role, charter = '') {
   const text = s[`co_prompt:${role}`] || ANALYSIS_PROMPTS[role];
   return { text, version: Number(s[`co_prompt_v:${role}`] || 0), custom: Boolean(s[`co_prompt:${role}`]), system: `${charter ? `${charter}\n\n` : ''}${text}\n\n${TAIL[role]}\n${RULES}` };
 }
-/** Saves a prompt as a new version and keeps the history. Empty text, or the built-in text, resets to the default. */
-export async function saveAnalysisPrompt(db, role, text, note) {
-  if (!ANALYSIS_ROLES[role]) return 0;
-  await ensureAnalysis(db);
-  const s = await analysisSettings(db);
-  const v = Number(s[`co_prompt_v:${role}`] || 0) + 1;
-  const t = String(text ?? '').replace(/\r\n/g, '\n').trim();
-  const value = t && t !== ANALYSIS_PROMPTS[role].trim() ? t.slice(0, 6000) : null;
-  await db.prepare(`INSERT INTO radar_prompt_history (role, version, text, note) VALUES (?, ?, ?, ?)`).bind(`co:${role}`, v, value ?? ANALYSIS_PROMPTS[role], value ? String(note ?? '').slice(0, 200) || null : 'Reset to the default').run();
-  await setRadarSetting(db, `co_prompt_v:${role}`, String(v));
-  await setRadarSetting(db, `co_prompt:${role}`, value);
-  await writeBrief(db).catch(() => {});
-  return v;
+/** The whole system text for a role with a given prompt text (the admin's "Test on a sample" sends it as a run would). */
+export const systemFor = (role, text, charter = '') => `${charter ? `${charter}\n\n` : ''}${text}\n\n${TAIL[role]}\n${RULES}`;
+/** A sample input for the profile writer: the first company with a profile, as a run builds it. */
+export async function profileSample(db) {
+  const row = await db.prepare(`SELECT c.slug FROM co_profiles p JOIN co_companies c ON c.id = p.company_id ORDER BY COALESCE(p.updated_at, '') DESC LIMIT 1`).first().catch(() => null);
+  const c = row?.slug ? await getCompany(db, 'slug', row.slug) : (await listCompanies(db))[0];
+  return c ? (await profileUser(db, c)).user : '';
 }
+export const insightsSample = (db) => insightsUser(db);
 /**
  * The brief of the Claude task, kept in radar_settings as co_brief so that the task reads the prompts in force
  * (edited or built-in) from the database, where it also writes. Rewritten whenever a prompt is saved.

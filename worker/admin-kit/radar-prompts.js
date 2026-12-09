@@ -24,14 +24,33 @@ export const STATUS_LABEL = { active: 'In use', draft: 'Draft', checked: 'Tested
 export const TEST_SIZE = { scout: 12, analyst: 4, challenger: 4, charter: 4 };
 export const TEST_COST = { scout: 'about 150 to 400 neurons (one call)', analyst: 'about 300 to 600 neurons (4 calls)', challenger: 'about 200 to 500 neurons (4 calls)', charter: 'about 300 to 600 neurons (4 analyst calls)' };
 
-const defaultText = (role) => (role === 'charter' ? CHARTER : PROMPTS[role]);
+/**
+ * Prompts of a site's own agents (outside the radar), versioned the same way. The site registers them once with
+ * registerPrompts({ id: spec }); id is the role kept in radar_prompt_history (such as 'co:profile'). spec:
+ *   label, builtIn   name and the built-in text (version 0)
+ *   key, vkey        the radar_settings keys of the text in use (null = built-in) and of its version number
+ *   callRole         the role its calls are logged under in radar_calls
+ *   system(text, db) async: the whole system text sent with that prompt text; leave out when the prompt cannot be
+ *                    tried from the admin (noSample says why)
+ *   models(db)       async: the models to try it on; budget(db) async: the daily neuron cap (default the radar's)
+ *   sample(db)       async: an input built from stored data, as a run builds it; sampleNote says what it is
+ *   maxTokens, schema, locked (what code adds around the text), after(db) (called once a version is put in use)
+ */
+const EXT = new Map();
+export function registerPrompts(map) { for (const [id, spec] of Object.entries(map ?? {})) EXT.set(id, spec); }
+export const extPrompt = (role) => EXT.get(role) ?? null;
+const textKey = (role) => EXT.get(role)?.key ?? `prompt:${role}`;
+const verKey = (role) => EXT.get(role)?.vkey ?? `prompt_v:${role}`;
+/** The radar_calls role of an agent's real calls. */
+export const callRoleOf = (role) => (role === 'charter' ? 'analyst' : EXT.get(role)?.callRole ?? role);
+const defaultText = (role) => (role === 'charter' ? CHARTER : EXT.has(role) ? EXT.get(role).builtIn : PROMPTS[role]);
 const clean = (t) => String(t ?? '').replace(/\r\n/g, '\n').trim();
-export const isRole = (role) => role === 'charter' || ROLES.includes(role);
+export const isRole = (role) => role === 'charter' || ROLES.includes(role) || EXT.has(role);
 
 /** Every version of one agent's prompt, newest first, with the built-in text as version 0, and the one in use. */
 export async function promptVersions(db, role, s) {
   s ??= await radarSettings(db);
-  const active = Number(s[`prompt_v:${role}`] || 0);
+  const active = Number(s[verKey(role)] || 0);
   const rows = (await db.prepare(`SELECT id, version, text, note, status, based_on, check_json, checked_at, activated_at, created_at FROM radar_prompt_history WHERE role = ? ORDER BY version DESC, id DESC`).bind(role).all()).results;
   const seen = new Set();
   const list = [];
@@ -87,10 +106,11 @@ export async function activateVersion(db, role, v, reason = '') {
   await db.batch([
     db.prepare(`UPDATE radar_prompt_history SET status = 'retired' WHERE role = ? AND (status = 'active' OR status IS NULL)`).bind(role),
     ...(v ? [db.prepare(`UPDATE radar_prompt_history SET status = 'active', activated_at = datetime('now') WHERE role = ? AND version = ?`).bind(role, v)] : []),
-    db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).bind(`prompt_v:${role}`, String(v)),
+    db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).bind(verKey(role), String(v)),
     db.prepare(`INSERT INTO radar_prompt_changes (role, from_v, to_v, kind, note, metrics_json) VALUES (?, ?, ?, ?, ?, ?)`).bind(role, active, v, kind, note, row.check ? JSON.stringify(row.check.metrics ?? null) : null),
   ]);
-  await setRadarSetting(db, `prompt:${role}`, stored);
+  await setRadarSetting(db, textKey(role), stored);
+  try { await EXT.get(role)?.after?.(db); } catch { /* the version is in use either way */ }
   return { ok: true, from: active, to: v, kind };
 }
 
@@ -101,7 +121,7 @@ export async function discardVersion(db, role, v) {
 
 /** The last real calls of one agent (test calls left out). */
 export async function recentCalls(db, role, limit = 20) {
-  return (await db.prepare(`SELECT id, at, model, prompt_version, tokens_in, tokens_out, neurons, ms, ok, error, run_id FROM radar_calls WHERE role = ? ORDER BY id DESC LIMIT ?`).bind(role === 'charter' ? 'analyst' : role, limit).all()).results;
+  return (await db.prepare(`SELECT id, at, model, prompt_version, tokens_in, tokens_out, neurons, ms, ok, error, run_id FROM radar_calls WHERE role = ? ORDER BY id DESC LIMIT ?`).bind(callRoleOf(role), limit).all()).results;
 }
 export async function promptChanges(db, role, limit = 20) {
   return (await db.prepare(`SELECT * FROM radar_prompt_changes WHERE role = ? ORDER BY id DESC LIMIT ?`).bind(role, limit).all()).results;
@@ -287,7 +307,9 @@ export async function runSample(env, db, role, v, input) {
   const { active, versions } = await promptVersions(db, role, s);
   const row = versions.find((x) => x.version === v);
   if (!row) return { error: 'Version not found.' };
-  const runAs = role === 'charter' ? 'analyst' : role;
+  const ext = EXT.get(role);
+  if (ext && !ext.system) return { error: ext.noSample || 'This prompt cannot be tried from here.' };
+  const runAs = callRoleOf(role);
   const sides = v === active ? [row] : [versions.find((x) => x.version === active), row];
   const out = [];
   for (const side of sides) {
@@ -295,7 +317,10 @@ export async function runSample(env, db, role, v, input) {
     const own = role === 'charter' ? p.text.analyst : side.text;
     const t0 = Date.now();
     try {
-      const r = await callModel(env.AI, db, {
+      const r = await callModel(env.AI, db, ext ? {
+        role: runAs, models: await ext.models(db), test: true, promptVersion: side.version, budget: ext.budget ? await ext.budget(db) : num(s, 'daily_neurons'), maxTokens: ext.maxTokens ?? 2000,
+        ...(ext.schema ? { schema: ext.schema } : {}), system: await ext.system(side.text, db), user: text.slice(0, 24000),
+      } : {
         role: runAs, models: p.models[runAs] ?? [], test: true, promptVersion: role === 'charter' ? p.version.analyst : side.version, budget: num(s, 'daily_neurons'), maxTokens: 3000,
         system: `${charter}\n\n${own}\n\nReply with one JSON object. No prose outside it.`, user: text.slice(0, 24000),
       });
@@ -317,7 +342,7 @@ export async function runSample(env, db, role, v, input) {
 export async function versionStats(db, role) {
   if (role === 'charter') return [];
   const rows = (await db.prepare(`SELECT COALESCE(prompt_version, 0) AS v, COUNT(*) AS calls, SUM(ok) AS ok, AVG(neurons) AS neurons, SUM(neurons) AS total,
-    AVG(ms) AS ms, AVG(tokens_out) AS tout, MIN(at) AS first, MAX(at) AS last FROM radar_calls WHERE role = ? GROUP BY 1 ORDER BY 1 DESC`).bind(role).all()).results;
+    AVG(ms) AS ms, AVG(tokens_out) AS tout, MIN(at) AS first, MAX(at) AS last FROM radar_calls WHERE role = ? GROUP BY 1 ORDER BY 1 DESC`).bind(callRoleOf(role)).all()).results;
   const fb = role in { scout: 1, analyst: 1, strategist: 1 } ? (await db.prepare(`SELECT f.verdict, (SELECT COALESCE(c.prompt_version, 0) FROM radar_calls c WHERE c.role = f.role AND c.ok = 1
     AND ((f.item_id IS NOT NULL AND c.item_id = f.item_id) OR (f.edition_id IS NOT NULL AND c.edition_id = f.edition_id)) AND c.at <= f.at ORDER BY c.id DESC LIMIT 1) AS v
     FROM radar_feedback f WHERE f.role = ?`).bind(role).all()).results : [];

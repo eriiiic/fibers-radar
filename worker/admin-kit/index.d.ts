@@ -173,7 +173,7 @@ export type Runner = 'workers-ai' | 'claude-code';
 export interface CatalogModel { id: string; name: string; maker: string; tier: Tier; price?: [number, number]; good: string; avoid?: boolean }
 export interface AgentInfo { id: string; label: string; job: string; group: string; models: string[]; defaults: string[]; tier: string; when: string; days?: number[] | null;
   prompt?: { href: string; version: number; custom: boolean; text: string } | null; calls?: { n: number; ok: number; neurons: number; last: string | null } | null;
-  checks?: string | null; editable?: boolean; href?: string | null; off?: boolean; key?: string; modelLabel?: string | null }
+  checks?: string | null; editable?: boolean; href?: string | null; off?: boolean; key?: string; modelLabel?: string | null; promptRoles?: string[] | null }
 export interface AgentJob { id: string; label: string; what?: string; runner: string; cron?: string; when: string; ai: string; off?: boolean }
 export interface AgentStep { agent?: string; pair?: [string, string]; label?: string; what?: string; kind?: 'none' | 'you' | 'out'; href?: string }
 export interface AgentLane { title: string; sub?: string; steps: AgentStep[] }

@@ -1,13 +1,37 @@
 // The radar admin pages live in the shared admin kit (admin-kit/radar-admin.js), with this site's words in SITE.admin
 // (radar/defaults.js). This file gives them the site's page shell, and tells the AI agents page (/admin/radar/agents)
-// about the agents of the Economic analysis section (worker/companies/).
+// about the agents of the Economic analysis section (worker/companies/), whose prompts are versioned like the radar's
+// (drafts, Compare, test on a sample, change log) on the same agent pages.
 import { page } from './ui.js';
 import { useRadarAdmin } from '../admin-kit/radar-admin.js';
 import { DAYS } from '../admin-kit/agents.js';
-import { prompts, radarSettings } from '../admin-kit/radar-db.js';
-import { analysisSettings, ensureAnalysis, promptFor } from '../companies/analysis.js';
-import { refreshSettings } from '../companies/refresh.js';
-import { agentSettings } from '../companies/results-agent.js';
+import { num, prompts, radarSettings } from '../admin-kit/radar-db.js';
+import { registerPrompts } from '../admin-kit/radar-prompts.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, ANALYSIS_SCHEMAS, analysisSettings, ensureAnalysis, insightsSample, modelSetup, profileSample, promptFor, systemFor, writeBrief } from '../companies/analysis.js';
+import { movesSample, refreshSettings } from '../companies/refresh.js';
+import { AGENT_PROMPT, SCHEMA as RESULTS_SCHEMA, agentSettings, resultsSample } from '../companies/results-agent.js';
+
+// The Economic analysis prompts, kept as co_prompt:<role> / co_prompt_v:<role>, history role co:<role>.
+const charterOf = async (db) => (await prompts(db, await radarSettings(db))).charter;
+const LOCKED = ['The radar\'s editorial charter, before this text', 'The list of fields and "Reply with JSON only", after it', 'The answer format (JSON schema), sent with the call'];
+const site = (role, callRole, o) => ({
+  label: ANALYSIS_ROLES[role].label, builtIn: ANALYSIS_PROMPTS[role], key: `co_prompt:${role}`, vkey: `co_prompt_v:${role}`, callRole, locked: LOCKED,
+  system: async (text, db) => systemFor(role, text, await charterOf(db)), models: async (db) => (await modelSetup(db, role)).models, budget: async (db) => (await modelSetup(db, role)).budget,
+  schema: ANALYSIS_SCHEMAS[role], after: (db) => writeBrief(db), ...o,
+});
+const NO_SAMPLE = 'This prompt is run by the Claude analysis task, which reads reports on the web, so it cannot be tried from here. A version put in use reaches the task\'s brief at once.';
+const claudeTask = (role) => ({ label: ANALYSIS_ROLES[role].label, builtIn: ANALYSIS_PROMPTS[role], key: `co_prompt:${role}`, vkey: `co_prompt_v:${role}`, callRole: 'claude-task', noSample: NO_SAMPLE, after: (db) => writeBrief(db), locked: ['The radar\'s editorial charter, before this text', 'The list of fields, after it'] });
+registerPrompts({
+  'co:moves': site('moves', 'companies', { maxTokens: 1800, sample: movesSample, sampleNote: 'The input is built from the latest kept signals that name a listed company, as the monthly refresh builds it; change it as you like.' }),
+  'co:profile': site('profile', 'co-profile', { maxTokens: 1100, sample: profileSample, sampleNote: 'The input is the latest profile with its reports and moves, as a run builds it; change it as you like.' }),
+  'co:insights': site('insights', 'co-insights', { maxTokens: 2200, sample: insightsSample, sampleNote: 'The input is today\'s profiles, key moves and market figures, as a run builds it; change it as you like.' }),
+  'co:results': { label: 'Results agent', builtIn: AGENT_PROMPT, key: 'co_prompt:results', vkey: 'co_prompt_v:results', callRole: 'co-results', schema: RESULTS_SCHEMA, maxTokens: 1700,
+    system: (text) => text, models: async (db) => (await modelSetup(db, 'profile')).models, budget: async (db) => num(await radarSettings(db), 'daily_neurons'),
+    sample: resultsSample, sampleNote: 'The input is the latest stored results block (figures and the outlook said before), without a release: paste one to try that part.',
+    locked: ['The figures, the earlier outlook and the release found, as the input', 'The answer format (JSON schema), sent with the call', 'After the call, code drops sentences whose numbers are not in the sources'] },
+  'co:reports': claudeTask('reports'),
+  'co:quarter': claudeTask('quarter'),
+});
 
 const CO = '/admin/companies';
 const dayList = (ds) => (ds.length === 7 ? 'every day' : ds.length ? ds.map((d) => DAYS[d]).join(', ') : 'no day');
@@ -26,18 +50,19 @@ async function companyAgents(env, { calls, runner }) {
   const claude = as.co_engine === 'claude';
   const taskOn = claude && as.co_ai_task !== 'off';
   const refreshOn = rs.co_refresh !== 'off';
-  const pr = (role) => { const x = promptFor(as, role); return { href: `${CO}/analysis#prompt-${role}`, version: x.version, custom: x.custom, text: x.text }; };
+  const pr = (role, agent) => { const x = promptFor(as, role); return { href: `/admin/radar/agents?agent=${agent}`, version: x.version, custom: x.custom, text: x.text }; };
+  const resV = Number(as['co_prompt_v:results'] ?? 0);
   const c = (role) => calls[role] ?? { n: 0, ok: 0, neurons: 0, last: null };
   const group = 'Economic analysis';
   const shared = { group, models, defaults: p.models.analyst, key: 'co_models', editable: true, tier: 'free' };
   const agents = [
-    { ...shared, id: 'companies', label: 'Key moves writer', job: 'Turns kept radar signals that name a listed customer or competitor into key moves for the dashboard.', when: refreshOn ? `Monthly refresh, day ${ord(Number(rs.day))}` : 'Switched off', off: !refreshOn, prompt: pr('moves'), calls: c('companies'), href: `${CO}/strategy#refresh` },
+    { ...shared, id: 'companies', label: 'Key moves writer', job: 'Turns kept radar signals that name a listed customer or competitor into key moves for the dashboard.', when: refreshOn ? `Monthly refresh, day ${ord(Number(rs.day))}` : 'Switched off', off: !refreshOn, prompt: pr('moves', 'companies'), promptRoles: ['co:moves'], calls: c('companies'), href: `${CO}/strategy#refresh` },
     { ...shared, id: 'co-results', label: 'Results agent', job: 'Writes the quarterly results block of a listed company from its figures page and its results release, with what the quarter means for us. Sentences with numbers not in the sources are dropped.', when: ag.on ? `${dayList(ag.days)}, ${ag.perDay} companies a day` : 'Switched off', off: !ag.on,
-      prompt: { href: `${CO}/results-agent`, version: 0, custom: false, text: 'Built-in prompt (worker/companies/results-agent.js): headline, recap, outlook, what it means for us and radar links from the figures and the release only, read the way the strategy team reads a quarter.' }, calls: c('co-results'), href: `${CO}/results-agent` },
-    { ...shared, id: 'co-profile', label: 'Profile writer (site model)', job: 'Rewrites a company\'s posture, signal, headline and SWOT from the reports and moves already here. Figures and scores are never touched.', when: claude ? 'Off: the Claude task writes profiles' : `Monthly refresh, a few profiles per run`, off: claude, prompt: pr('profile'), calls: c('co-profile') },
-    { ...shared, id: 'co-insights', label: 'Insights writer (site model)', job: 'Writes the 6 to 8 insights across moves and profiles shown on the dashboard.', when: claude ? 'Off: the Claude task writes insights' : 'Monthly refresh', off: claude, prompt: pr('insights'), calls: c('co-insights') },
+      prompt: { href: '/admin/radar/agents?agent=co-results', version: resV, custom: Boolean(as['co_prompt:results']), text: as['co_prompt:results'] || AGENT_PROMPT }, promptRoles: ['co:results'], calls: c('co-results'), href: `${CO}/results-agent` },
+    { ...shared, id: 'co-profile', label: 'Profile writer (site model)', job: 'Rewrites a company\'s posture, signal, headline and SWOT from the reports and moves already here. Figures and scores are never touched.', when: claude ? 'Off: the Claude task writes profiles' : `Monthly refresh, a few profiles per run`, off: claude, prompt: pr('profile', 'co-profile'), promptRoles: ['co:profile'], calls: c('co-profile') },
+    { ...shared, id: 'co-insights', label: 'Insights writer (site model)', job: 'Writes the 6 to 8 insights across moves and profiles shown on the dashboard.', when: claude ? 'Off: the Claude task writes insights' : 'Monthly refresh', off: claude, prompt: pr('insights', 'co-insights'), promptRoles: ['co:insights'], calls: c('co-insights') },
     { id: 'claude-task', label: 'Claude analysis task', group, job: 'Reads new annual and quarterly reports on the web, then proposes updated profiles, SWOT and insights, and after each reporting season one quarter read-through per business unit. Its proposals are checked and applied by the site, and can be undone.', models: [], modelLabel: 'Claude, on your plan', tier: 'plan', editable: false,
-      when: taskOn ? `Checks daily 06:37 UTC; works from day ${ord(Number(rs.day))} or when asked` : 'Switched off', off: !taskOn, prompt: pr('reports'), calls: null, href: `${CO}/analysis` },
+      when: taskOn ? `Checks daily 06:37 UTC; works from day ${ord(Number(rs.day))} or when asked` : 'Switched off', off: !taskOn, prompt: pr('reports', 'claude-task'), promptRoles: ['co:reports', 'co:quarter'], calls: null, href: `${CO}/analysis` },
   ];
   const lanes = [
     { title: 'Key moves', sub: 'Once a month, from the signals the radar already kept.', steps: [{ label: 'Kept signals', what: 'naming a listed company', href: '/admin/radar/signals' }, { agent: 'companies' }, { label: rs.co_refresh_auto === 'off' ? 'You approve' : 'Key moves', kind: rs.co_refresh_auto === 'off' ? 'you' : 'none', href: `${CO}/strategy#moves` }, { label: 'Dashboard', what: 'SWOT board, timeline', kind: 'out' }] },
