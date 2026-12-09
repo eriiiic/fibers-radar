@@ -5,7 +5,7 @@
   var bu = new URLSearchParams(location.search).get('bu') || '';
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'v2-askbtn is-hello'; btn.setAttribute('aria-controls', 'v2-ask');
-  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg>Ask the radar';
+  btn.innerHTML = '<span class="v2-askbtn__i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg></span><span class="v2-askbtn__t">Ask the radar<small>Companies, trends, markets</small></span>';
   var box = document.createElement('aside');
   box.className = 'v2-ask'; box.id = 'v2-ask'; box.hidden = true; box.setAttribute('aria-labelledby', 'v2-ask-h');
   var INTRO = '<div class="v2-ask__intro"><p>Answers come only from this site: the trends on the radar, the key moves of customers and competitors, and their published results. Each answer lists the pages it used. Ask a follow-up to dig deeper; start a new topic when you change subject.</p>'
