@@ -45,7 +45,7 @@ function chartFigures(r) {
     const per = (c.periods ?? []).slice(-4);
     const series = (c.series ?? []).filter((x) => x.values?.some((v) => v != null)).slice(0, 3).map((x) => `${x.name} ${per.map((p, i) => `${p} ${x.values.slice(-4)[i] ?? '-'}`).join(', ')}`).join('; ');
     if (!series) return '';
-    return `${c.title}${c.unit ? ` (${c.unit})` : ''}: ${series}${c.change?.label ? `; change ${c.change.from} to ${c.change.to} ${c.change.label}${c.change.local ? ` (${c.change.local})` : ''}` : ''}`;
+    return `${c.title}${c.unit ? ` (${c.unit})` : ''}: ${series}${c.change?.label ? `; change for the whole chart ${c.change.from} to ${c.change.to} ${c.change.label}${c.change.local ? ` (${c.change.local})` : ''}` : ''}`;
   }).filter(Boolean).join('. ');
 }
 /** A company as a block of facts: role, profile and SWOT, the latest results with their figures, recap and outlook, the
@@ -111,7 +111,17 @@ export function askContext(ws, q, bu = '') {
 
 const SYSTEM = `You are the analyst behind the Fibers Radar. You answer questions for the strategy team of a polyester fibres business (units: Mobility, Lifestyle, Nonwovens), using ONLY the facts given below. They come from this site's radar of trends, the key moves of customers and competitors, their published results, and official market series.
 Rules: never invent a figure, a date, a cause or a company; if the facts do not answer, say plainly what is missing. Do not give investment advice. Never write "Automotive" for the unit: it is "Mobility".
-How to answer: start with the direct answer in one or two sentences. Then give the evidence: the figures, dates and companies from the facts that support it, and how they connect (cause, trend, timing). Then "What it means for us": the read-across for our business units, kept to what the facts support. End with "To check next" when the facts leave an open question worth following. Aim for 250 to 450 words: use the room for evidence, not padding. Every sentence must carry a figure, a date, a named company or trend, or a reasoned link between them; cut any sentence that would be true of any company (no generic remarks about "market dynamics" or "monitoring closely"). Compare figures where the facts allow (period on period, peer against peer, against the market series). Plain text: short paragraphs, dash lists for companies or figures, no tables, no markdown headings or bold. Name companies and trends exactly as written.`;
+Write for a busy executive who reads in 20 seconds, in exactly this shape and nothing else:
+**One sentence that answers the question, with the key figure.**
+KPI: label | value | change
+(2 to 4 KPI lines, only figures from the facts; change as +x% or -x pts with its basis, e.g. "+12.9% y/y"; leave change empty if none)
+## Why
+- up to 3 bullets, each one fact with its figure or date
+## For us
+- up to 3 bullets: the read-across for Mobility, Lifestyle or Nonwovens, only what the facts support
+## Watch
+- 1 or 2 bullets: what to check next, with a date if the facts give one
+Each bullet at most 20 words. Keep periods exactly as written (Q3 2026, H1 FY2026): never add months to them. For year to date, add up the current year's quarters given in the figures and say you did. No other text, no preamble, no closing remark, no tables. Name companies and trends exactly as written. If the facts do not answer the question, write one sentence saying what is missing.`;
 
 const today = () => new Date().toISOString().slice(0, 10);
 async function underCap(db) {
@@ -145,15 +155,16 @@ export async function askApi(request, env) {
   const ctx = askContext(ws, topic, bu);
   const market = /\b(oil|brent|wti|gas|lng|energy|price|prices|cost|costs|feedstock|px|pta|meg|cotton|rubber|currenc|yuan|baht|rupee|dollar|euro|rate|rates|inflation|demand|production|output|macro|economy|market|markets)\b/i.test(topic) ? await marketBrief(env.DB, bu).catch(() => '') : '';
   const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}${market ? `\n${market}` : ''}`;
-  const fallback = (why) => out({ q, answer: `${why} The facts it would have used:\n${[...ctx.facts.slice(0, 6), ...ctx.lines.slice(2, 4)].map((l) => `- ${l}`).join('\n')}`, sources: ctx.sources.slice(0, 12), fallback: true });
+  // Without the model, say so in one line and point to the pages that hold the facts; never dump the raw facts.
+  const fallback = (why) => out({ q, answer: `${why}${ctx.sources.length ? ' The pages below hold the facts on your question.' : ''}`, sources: ctx.sources.slice(0, 12), fallback: true });
   try {
     if (!env.AI) return fallback('The assistant is not connected here.');
-    if (!(await underCap(env.DB))) return fallback("Today's questions are used up, so the AI agents keep their allowance.");
+    if (!(await underCap(env.DB))) return fallback("Today's questions are used up (the daily limit keeps the radars inside the free AI allowance). Ask again tomorrow, or raise the limit in the admin under Site look.");
     const turns = history.flatMap((t) => [{ role: 'user', content: t.q }, { role: 'assistant', content: t.a }]);
     const ask = history.length ? `Facts:\n${facts}\n\nThis follows the conversation above; answer the follow-up from these facts.\nFollow-up: ${q}` : `Facts:\n${facts}\n\nQuestion: ${q}`;
     const model = await askModel(env.DB);
     const r = await env.AI.run(model, { messages: [{ role: 'system', content: SYSTEM }, ...turns, { role: 'user', content: ask }], temperature: 0.2, ...ASK_MODELS[model].opts });
-    const answer = answerText(r).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/\bAutomotive\b/g, 'Mobility');
+    const answer = answerText(r).replace(/\bAutomotive\b/g, 'Mobility');
     if (!answer) throw new Error('empty answer');
     return out({ q, answer, sources: ctx.sources.slice(0, 12) });
   } catch (e) {

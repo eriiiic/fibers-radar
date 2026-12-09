@@ -145,7 +145,7 @@ test('v2: Ask the radar answers from the facts, stays on this site and keeps a d
   let usedModel = '';
   const aiC = { run: async (m) => { calls++; usedModel = m; return { choices: [{ message: { content: '<think>scratch</think>**Kordsa** grew sales.' } }] }; } };
   const c1 = await (await call({ ...env, AI: aiC }, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) })).json();
-  assert.equal(c1.answer, 'Kordsa grew sales.');
+  assert.equal(c1.answer, '**Kordsa** grew sales.', 'thinking stripped, formatting kept for the page to draw');
   assert.equal(usedModel, '@cf/deepseek-ai/deepseek-v4.1-flash-1017', 'the default model');
   env.DB.raw.prepare(`INSERT INTO radar_settings (key, value) VALUES ('ask_model', '@cf/zai-org/glm-5.3') ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run();
   await call({ ...env, AI: aiC }, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) });

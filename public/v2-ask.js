@@ -31,10 +31,44 @@
     list.forEach(function (x, i) { var l = el('a', '', x.title); l.href = x.href; s.appendChild(l); if (i < list.length - 1) s.appendChild(document.createTextNode(', ')); });
     return s;
   }
+  // The answer's light formatting, drawn as elements (never as HTML): **bold**, "## " section titles, "- " bullets,
+  // and "KPI: label | value | change" lines as figure tiles, with a rise in green and a fall in red.
+  function inline(node, text) {
+    String(text).split(/(\*\*[^*]+\*\*)/).forEach(function (part) {
+      if (/^\*\*[^*]+\*\*$/.test(part)) node.appendChild(el('strong', '', part.slice(2, -2)));
+      else if (part) node.appendChild(document.createTextNode(part.replace(/\*\*/g, '')));
+    });
+    return node;
+  }
+  function render(text) {
+    var box = el('div', 'v2-ask__a'), list = null, kpis = null;
+    String(text).split(/\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { list = null; return; }
+      var k = /^KPI:\s*(.+)$/i.exec(line);
+      if (k) {
+        var f = k[1].split('|').map(function (x) { return x.trim(); });
+        if (!kpis) { kpis = el('div', 'v2-ask__kpis'); box.appendChild(kpis); }
+        var tile = el('div', 'v2-ask__kpi');
+        tile.appendChild(el('span', 'v2-ask__kl', f[0] || ''));
+        tile.appendChild(el('b', 'v2-ask__kv', f[1] || ''));
+        if (f[2]) { var c = el('span', 'v2-ask__kc', f[2]); c.className += /^[+↑]/.test(f[2]) ? ' is-up' : /^[-−–↓]/.test(f[2]) ? ' is-down' : ''; tile.appendChild(c); }
+        kpis.appendChild(tile); list = null; return;
+      }
+      kpis = null;
+      var h = /^#{1,4}\s*(.+)$/.exec(line);
+      if (h) { box.appendChild(el('h4', 'v2-ask__h', h[1].replace(/\*\*/g, ''))); list = null; return; }
+      var b = /^[-•*]\s+(.+)$/.exec(line);
+      if (b) { if (!list) { list = el('ul', 'v2-ask__ul'); box.appendChild(list); } list.appendChild(inline(el('li'), b[1])); return; }
+      list = null;
+      box.appendChild(inline(el('p', /^\*\*/.test(line) && box.childNodes.length === 0 ? 'v2-ask__lead' : ''), line));
+    });
+    return box;
+  }
   function turnEl(t) {
     var w = el('div', 'v2-ask__turn');
     w.appendChild(el('p', 'v2-ask__q', t.q));
-    var a = el('p', 'v2-ask__a', t.a || ''); w.appendChild(a);
+    var a = t.a && !t.fallback ? render(t.a) : el('p', 'v2-ask__a' + (t.fallback ? ' is-note' : ''), t.a || ''); w.appendChild(a);
     if (t.sources && t.sources.length) w.appendChild(sourcesOf(t.sources));
     return { w: w, a: a };
   }
@@ -59,7 +93,8 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         turn.a = d.error || d.answer || 'No answer.'; turn.sources = d.sources || []; turn.fallback = !!(d.error || d.fallback);
-        v.a.textContent = turn.a; v.a.classList.remove('is-wait');
+        var drawn = turn.fallback ? el('p', 'v2-ask__a is-note', turn.a) : render(turn.a);
+        v.w.replaceChild(drawn, v.a); v.a = drawn;
         if (turn.sources.length) v.w.appendChild(sourcesOf(turn.sources));
         thread.push(turn); save();
         q.placeholder = 'Ask a follow-up, or start a new topic';
