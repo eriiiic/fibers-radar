@@ -211,7 +211,7 @@ How analysts read a quarter (follow this):
 - Say whether a move is the company's own or shared by the industry when the page says so.
 Plain English, full sentences, no dashes as punctuation. Use only the figures and text given; never invent or convert a figure. No advice on shares, no ratings and no price targets. Reply with JSON only.`;
 const item = { type: 'object', additionalProperties: false, required: ['lead', 'text'], properties: { lead: { type: 'string' }, text: { type: 'string' } } };
-const SCHEMA = { type: 'object', additionalProperties: false, required: ['source', 'headline', 'recap', 'outlook', 'delivery', 'watch', 'published', 'trends', 'readacross'], properties: {
+export const SCHEMA = { type: 'object', additionalProperties: false, required: ['source', 'headline', 'recap', 'outlook', 'delivery', 'watch', 'published', 'trends', 'readacross'], properties: {
   source: { type: 'string', enum: ['results', 'preview', 'announcement', 'other'] },
   delivery: { type: 'object', additionalProperties: false, required: ['call', 'text'], properties: { call: { type: 'string', enum: ['ahead', 'in-line', 'behind', 'none'] }, text: { type: 'string' } } },
   watch: { type: 'array', items: item },
@@ -344,7 +344,7 @@ export async function runOne(env, slug, o = {}) {
       // The latest market figures for the company's units, so the reading can set results against oil, gas and demand.
       const { marketBrief } = await import('../markets/brief.js');
       const market = await marketBrief(db, c.units?.length === 1 ? c.units[0] : '').catch(() => '');
-      const r = await callModel(env.AI, db, { role: 'co-results', system: AGENT_PROMPT, promptVersion: 0, models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user: market ? `${user}\n\n${market}` : user, maxTokens: 1700,
+      const r = await callModel(env.AI, db, { role: 'co-results', system: rs['co_prompt:results'] || AGENT_PROMPT, promptVersion: Number(rs['co_prompt_v:results'] || 0), models: m.models, budget: setting(rs, 'daily_neurons'), schema: SCHEMA, user: market ? `${user}\n\n${market}` : user, maxTokens: 1700,
         validate: (d) => (String(d?.headline ?? '').trim().length > 20 && Array.isArray(d?.recap) ? null : 'no headline or recap') });
       // A preview or a call announcement is not the results: nothing is taken from it.
       const real = release && r.data.source === 'results' ? release : null;
@@ -423,3 +423,17 @@ export function monthPlan(s, now = new Date()) {
   });
 }
 export const agentLog = async (db, limit = 30) => { await ensure(db); return (await db.prepare(`SELECT * FROM co_results_log ORDER BY id DESC LIMIT ?`).bind(limit).all()).results; };
+
+/**
+ * A sample input for the results agent: the latest stored results block of a company, written as the input of a run
+ * (figures from its charts, the outlook said before). No page is fetched: paste a release to try that part.
+ */
+export async function resultsSample(db) {
+  await ensure(db);
+  const row = await db.prepare(`SELECT r.company_id, r.period, r.data, c.name, c.role FROM co_results r JOIN co_companies c ON c.id = r.company_id WHERE c.active = 1 ORDER BY COALESCE(r.published, '') DESC, r.rowid DESC LIMIT 1`).first().catch(() => null);
+  if (!row) return '';
+  const b = cleanResult(JSON.parse(row.data || '{}')) ?? {};
+  const before = (await resultsFor(db, row.company_id)).find((x) => x.period !== row.period);
+  const figs = (b.charts ?? []).filter((c) => c.type !== 'table').map((c) => ({ title: c.title, unit: c.unit, periods: c.periods, series: c.series ?? [c.bars, ...(c.lines ?? [])].filter(Boolean) }));
+  return `Company: ${row.name} (${row.role}). Period: ${row.period}.\n\nFigures (as stored with the block):\n${JSON.stringify(figs)}\n\n${before ? `The block of ${before.period} said:\n${priorText(before)}` : 'No earlier outlook is on file.'}\n\nNo release was found.`;
+}

@@ -12,13 +12,15 @@
 //               owner's Claude plan); it decides which models can be picked
 //   cron        the Worker's Cron expression, shown in the jobs
 //   work        { days, when } when the scout and analyst do not follow the radar's own work days (the Claude Code action)
-//   extra(env, { s, calls })  async: { agents, jobs, lanes, week } added to the radar's own
+//   extra(env, { s, calls })  async: { agents, jobs, lanes, week } added to the radar's own. An agent with
+//               promptRoles (ids given to registerPrompts in radar-prompts.js) gets the same agent page as the radar's:
+//               versions, Compare, drafts, test on a sample, change log
 import { AGENTS_FORMAT, AGENTS_HEAD, DAYS, MODEL_CATALOG, readAgents, TIERS, agentKey, agentMap, agentsLede, catalogueTable, costText, jobsTable, modelPicker, neuronUsdOf, selectable, tierOf, tierTag, weekGrid } from './agents.js';
 import { MODELS, ROLE_INFO, ROLES, SITE } from '../radar/profile.js';
 import { ensureRadar, neuronsToday, nextEditionAt, num, on, prompts, radarSettings, setRadarSetting } from './radar-db.js';
 import { card, esc, kpi, n, notice, pill, redirect } from './ui.js';
 import { sparkline } from './charts.js';
-import { agentUsage30, checkOf, draftCounts, lineDiff, promptChanges, promptVersions, recentCalls as lastCalls, sampleInput, TEST_COST, TEST_SIZE, TESTED, versionStats } from './radar-prompts.js';
+import { agentUsage30, checkOf, draftCounts, extPrompt, isRole, lineDiff, promptChanges, promptVersions, recentCalls as lastCalls, sampleInput, TEST_COST, TEST_SIZE, TESTED, versionStats } from './radar-prompts.js';
 import { FEEDBACK_ROLES } from './radar-editorial.js';
 
 let cfg = { runner: 'workers-ai', runnerText: '', cron: '*/30 * * * *', work: null, extra: null };
@@ -194,14 +196,16 @@ export async function agentsPage(env, url, v, badges) {
   const ai = d.agents.filter((a) => a.tier !== 'none');
   const tot = Object.values(u30).reduce((t, u) => ({ n: t.n + u.neurons, calls: t.calls + u.calls, failed: t.failed + u.failed }), { n: 0, calls: 0, failed: 0 });
   const waiting = Object.values(drafts).reduce((a, b) => a + b, 0);
-  const edited = ROLES.filter((r) => d.agents.find((a) => a.id === r)?.prompt?.custom).length;
+  const edited = d.agents.filter((a) => (ROLES.includes(a.id) || a.promptRoles) && a.prompt?.custom).length;
   const band = `<div class="ff-kpis">${kpi('Agents', ai.length, `${edited} with an edited prompt`)}${kpi('Neurons today', fmt(d.budget.today), d.budget.cap ? `of ${fmt(d.budget.cap)} cap` : 'no cap set', d.budget.cap && d.budget.today >= d.budget.cap ? 'warn' : '')}${kpi('Neurons, 30 days', fmt(tot.n), `≈$${neuronUsdOf(tot.n).toFixed(2)} at the paid rate`)}${kpi('Calls, 30 days', fmt(tot.calls), tot.failed ? `<span style="color:var(--red)">${fmt(tot.failed)} failed</span>` : 'none failed')}${kpi('Drafts waiting', waiting, waiting ? 'test, then put in use' : 'nothing pending', waiting ? 'warn' : '')}</div>`;
   const byId = new Map(d.agents.map((a) => [a.id, a]));
+  const draftsOf = (a) => (a.promptRoles ?? [a.id]).reduce((t, r) => t + (drafts[r] ?? 0), 0);
+  const versioned = (a) => ROLES.includes(a.id) || (a.promptRoles ?? []).some((r) => extPrompt(r));
   const chip = (id) => {
     const a = byId.get(id);
     if (!a) return `<span class="ff-chip t-code">${esc(id)}</span>`;
-    const dr = drafts[id] ?? 0;
-    const ver = ROLES.includes(id) ? (a.prompt?.version ? `v${n(a.prompt.version)}` : 'built-in') : '';
+    const dr = draftsOf(a);
+    const ver = versioned(a) && a.prompt ? (a.prompt.version ? `v${n(a.prompt.version)}` : 'built-in') : '';
     return `<a class="ff-chip ${dr ? 't-warn' : a.off ? 't-off' : 't-ai'}" href="/admin/radar/agents?agent=${encodeURIComponent(id)}">${BOT}${esc(a.label)}${ver ? `<small>${ver}</small>` : ''}</a>`;
   };
   const step = (x) => (x.agent ? chip(x.agent) : x.pair ? `<span class="ff-pair">${x.pair.map(chip).join('<i>⇄</i>')}</span>`
@@ -235,12 +239,13 @@ export async function agentsPage(env, url, v, badges) {
   for (const a of d.agents) { const g = a.group || 'Agents'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(a); }
   const cardOf = (a) => {
     const u = u30[a.id];
-    const dr = drafts[a.id] ?? 0;
+    const dr = draftsOf(a);
     const isRadar = ROLES.includes(a.id);
+    const hasVer = versioned(a) && a.prompt;
     const fail = u && u.calls ? Math.round((u.failed / u.calls) * 100) : 0;
     const model = a.models?.[0] ? MODEL_CATALOG.find((m) => m.id === a.models[0])?.name ?? a.models[0].split('/').pop() : a.modelLabel ?? '';
     return `<a class="ff-card" href="/admin/radar/agents?agent=${encodeURIComponent(a.id)}"><div class="h"><div><p class="t">${esc(a.label)}</p><p class="j">${esc(a.job)}</p></div>${isRadar ? checkBadge(a.id) : ''}</div>
-<div class="b">${isRadar ? `<span class="pill ${a.prompt?.version ? 'info' : ''}">${a.prompt?.version ? `prompt v${n(a.prompt.version)}` : 'built-in prompt'}</span>` : ''}${dr ? `<span class="pill warn">${dr} draft${dr === 1 ? '' : 's'}</span>` : ''}${a.off ? '<span class="pill">Off</span>' : ''}${model ? `<span class="mdl">${esc(model)}</span>` : ''}</div>
+<div class="b">${hasVer ? `<span class="pill ${a.prompt?.version ? 'info' : ''}">${a.prompt?.version ? `prompt v${n(a.prompt.version)}` : 'built-in prompt'}</span>` : ''}${dr ? `<span class="pill warn">${dr} draft${dr === 1 ? '' : 's'}</span>` : ''}${a.off ? '<span class="pill">Off</span>' : ''}${model ? `<span class="mdl">${esc(model)}</span>` : ''}</div>
 <span class="sp">${sparkline(u?.series ?? new Array(30).fill(0)) || '<svg class="spark" viewBox="0 0 120 26"><line x1="0" x2="120" y1="25" y2="25" stroke="var(--line)"/></svg>'}</span>
 <dl><div><dt>30 d</dt><dd>${fmt(u?.neurons ?? 0)} n</dd></div><div><dt>Calls</dt><dd>${fmt(u?.calls ?? 0)}${fail ? ` <em>${fail}% fail</em>` : ''}</dd></div><div><dt>Last</dt><dd>${ago(u?.last)}</dd></div></dl></a>`;
   };
@@ -335,48 +340,55 @@ export async function agentDetailPage(env, url, v, badges, id) {
   const d = readAgents(await agentsData(env, { full: true }));
   const a = d.agents.find((x) => x.id === id);
   const back = '<p style="margin:0 0 10px"><a href="/admin/radar/agents" class="muted">← All agents</a></p>';
-  if (id !== 'charter' && !ROLES.includes(id)) {
+  // A site's own agent with versioned prompts: the page of one of them (?p=, the first by default).
+  const own = id !== 'charter' && !ROLES.includes(id);
+  const roles = own ? (a?.promptRoles ?? []).filter((r) => isRole(r)) : [id];
+  const role = roles.find((r) => r === url.searchParams.get('p')) ?? roles[0];
+  const ext = own ? extPrompt(role) : null;
+  if (own && !ext) {
     if (!a) return page(v, { title: 'AI agents', body: `${back}${notice('Unknown agent.', 'bad')}`, badges, periodic: false });
     const u = (await agentUsage30(db).catch(() => ({})))[id];
     return page(v, { title: a.label, sub: a.job, body: `${back}${card('Model and prompt', `<div class="ag-list">${agentBlock(a, d.runner, url.searchParams.get('saved'))}</div>`, { flush: true })}${card('Last 30 days', u ? `<span class="ag-spark">${sparkline(u.series)}</span><p class="muted">${fmt(u.calls)} calls, ${fmt(u.neurons)} neurons${u.failed ? `, ${fmt(u.failed)} failed` : ''}.</p>` : '<p class="muted" style="margin:0">No call in 30 days.</p>')}`, badges, periodic: false, head: AGENTS_HEAD + AGENT_HEAD + FF_HEAD });
   }
   const s = await radarSettings(db);
-  const { active, versions } = await promptVersions(db, id, s);
+  const { active, versions } = await promptVersions(db, role, s);
   const all = versions.filter((x) => x.status !== 'discarded');
   const want = url.searchParams.get('v');
   const cur = all.find((x) => String(x.version) === want) ?? all.find((x) => x.version === active);
   const cmpQ = url.searchParams.get('cmp');
   const cmp = cmpQ === 'none' ? null : all.find((x) => String(x.version) === (cmpQ ?? String(cur.version === active ? '' : active))) ?? null;
   const mode = url.searchParams.get('mode') === 'diff' ? 'diff' : 'edit';
-  const label = id === 'charter' ? 'Editorial charter' : ROLE_INFO[id]?.label ?? id;
-  const job = id === 'charter' ? 'Placed before every agent\'s own prompt: readers, what counts as signal and noise, how we think, style.' : ROLE_INFO[id]?.job ?? '';
-  const self = `/admin/radar/agents?agent=${encodeURIComponent(id)}`;
+  const label = own ? a.label : id === 'charter' ? 'Editorial charter' : ROLE_INFO[id]?.label ?? id;
+  const job = own ? a.job : id === 'charter' ? 'Placed before every agent\'s own prompt: readers, what counts as signal and noise, how we think, style.' : ROLE_INFO[id]?.job ?? '';
+  const self = `/admin/radar/agents?agent=${encodeURIComponent(id)}${roles.length > 1 ? `&p=${encodeURIComponent(role)}` : ''}`;
   const hid = (o) => Object.entries(o).map(([k, x]) => `<input type="hidden" name="${k}" value="${esc(String(x))}">`).join('');
-  const base = { role: id, back: self };
+  const base = { role, back: self };
+  const promptName = ext ? ext.label : label;
   const model = a?.models?.[0] ? MODEL_CATALOG.find((m) => m.id === a.models[0])?.name ?? a.models[0] : '';
-  const head = `${back}<div class="ff-head"><div><h2>${esc(label)}</h2><p>${esc(job)}</p></div><div class="b">${checkBadge(id)}${model ? `<span class="pill">${esc(model)}</span>` : ''}${a?.off ? '<span class="pill">Off</span>' : ''}</div></div>`;
+  const head = `${back}<div class="ff-head"><div><h2>${esc(label)}</h2><p>${esc(job)}</p></div><div class="b">${checkBadge(role)}${model ? `<span class="pill">${esc(model)}</span>` : ''}${a?.off ? '<span class="pill">Off</span>' : ''}</div></div>`;
+  const switcher = roles.length > 1 ? `<div class="ff-seg" role="tablist" aria-label="Prompts of this agent" style="margin:0 0 12px">${roles.map((r) => `<a role="tab" aria-selected="${r === role}" href="/admin/radar/agents?agent=${encodeURIComponent(id)}&p=${encodeURIComponent(r)}">${esc(extPrompt(r)?.label ?? r)}</a>`).join('')}</div>` : '';
   const timeline = `<nav class="ff-vers" aria-label="Prompt versions"><p class="k">Versions</p><ol>${all.map((x) => `<li class="${x.version === active ? 'act' : x.status}"><a href="${self}&v=${x.version}"${x.version === cur.version ? ' aria-current="true"' : ''}><span><b>${x.version === 0 ? 'Built-in' : `v${n(x.version)}`}</b>${vpill(x.status)}</span><small>${x.builtIn ? 'Shipped with the site' : `${esc(clip(x.note, 40) || 'No note')} · ${ago(x.createdAt)}`}</small></a></li>`).join('')}</ol></nav>`;
   const parts = cmp ? lineDiff(cmp.text, cur.text) : [];
   const adds = parts.filter((x) => x.op === '+').length, dels = parts.filter((x) => x.op === '-').length;
   const diff = cmp ? `<div class="ff-diff"><div class="dh"><span>${vname(cmp.version)} → ${vname(cur.version)}</span><span><span style="color:var(--green)">+${adds}</span> <span style="color:var(--red)">−${dels}</span></span></div><pre>${parts.map((x) => `<div class="${x.op === '+' ? 'add' : x.op === '-' ? 'del' : ''}"><span>${x.op === '+' ? '+' : x.op === '-' ? '−' : ' '}</span>${esc(x.text) || ' '}</div>`).join('')}</pre></div>` : '<p class="muted">Pick a version to see what changed, line by line.</p>';
   const tabs = `<div class="ff-seg" role="tablist"><button type="button" role="tab" data-pane="edit" aria-selected="${mode === 'edit'}">Edit</button><button type="button" role="tab" data-pane="diff" aria-selected="${mode === 'diff'}">Compare</button></div>`;
   const editPane = `<div class="ff-pane" data-pane="edit"${mode === 'edit' ? '' : ' hidden'}><form method="post" action="/admin/radar/prompts/save">${hid({ ...base, do: 'draft', based_on: cur.version })}
-<textarea name="text" class="ff-ta" spellcheck="false" aria-label="${esc(label)} prompt">${esc(cur.text)}</textarea>
-<div class="ff-lock"><p>🔒 Added by code around this text, not editable</p><ul>${(LOCKED[id] ?? LOCKED.default).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<textarea name="text" class="ff-ta" spellcheck="false" aria-label="${esc(promptName)} prompt">${esc(cur.text)}</textarea>
+<div class="ff-lock"><p>🔒 Added by code around this text, not editable</p><ul>${(ext?.locked ?? LOCKED[id] ?? LOCKED.default).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ff-row"><input type="text" name="note" maxlength="200" placeholder="What changed and why (saved with the version)" style="max-width:380px;flex:1"><button type="submit" class="sm primary">Save as draft</button><button type="reset" class="sm">Undo edits</button></div></form></div>`;
-  const diffPane = `<div class="ff-pane" data-pane="diff"${mode === 'diff' ? '' : ' hidden'}><form method="get" action="/admin/radar/agents" class="ff-row">${hid({ agent: id, v: cur.version, mode: 'diff' })}<span class="muted">Compare</span><b>${vname(cur.version)}</b><span class="muted">with</span><select name="cmp" onchange="this.form.submit()"><option value="none">choose a version</option>${all.filter((x) => x.version !== cur.version).map((x) => `<option value="${x.version}"${cmp?.version === x.version ? ' selected' : ''}>${vname(x.version)} · ${VSTATUS[x.status]?.[0] ?? x.status}</option>`).join('')}</select><noscript><button class="sm">Show</button></noscript></form>${diff}</div>`;
+  const diffPane = `<div class="ff-pane" data-pane="diff"${mode === 'diff' ? '' : ' hidden'}><form method="get" action="/admin/radar/agents" class="ff-row">${hid({ agent: id, ...(roles.length > 1 ? { p: role } : {}), v: cur.version, mode: 'diff' })}<span class="muted">Compare</span><b>${vname(cur.version)}</b><span class="muted">with</span><select name="cmp" onchange="this.form.submit()"><option value="none">choose a version</option>${all.filter((x) => x.version !== cur.version).map((x) => `<option value="${x.version}"${cmp?.version === x.version ? ' selected' : ''}>${vname(x.version)} · ${VSTATUS[x.status]?.[0] ?? x.status}</option>`).join('')}</select><noscript><button class="sm">Show</button></noscript></form>${diff}</div>`;
   // Actions on this version.
-  const tested = checkOf(id) === 'golden';
+  const tested = checkOf(role) === 'golden';
   const pending = cur.status === 'draft' || cur.status === 'checked';
   const needsCheck = tested && cur.status === 'draft';
   const unchecked = !tested && pending;
   const isActive = cur.version === active;
-  const noteBox = pending ? `<div class="note ${needsCheck ? 'warn' : cur.status === 'checked' ? 'ok' : ''}">${needsCheck ? `This draft must be tested before it can be used: it runs on up to ${TEST_SIZE[id]} past articles ${esc(TESTED[id])} already read, with today's model, and is compared with what was recorded with ${vname(active)}. ${esc(TEST_COST[id])}.` : cur.status === 'checked' ? 'Tested. Compare the figures below, then use it. The previous version stays one click away.' : 'This agent cannot be tested on past articles. Test it on a sample, then write why you are changing it: the change is logged as untested.'}</div>` : '';
+  const noteBox = pending ? `<div class="note ${needsCheck ? 'warn' : cur.status === 'checked' ? 'ok' : ''}">${needsCheck ? `This draft must be tested before it can be used: it runs on up to ${TEST_SIZE[role]} past articles ${esc(TESTED[role])} already read, with today's model, and is compared with what was recorded with ${vname(active)}. ${esc(TEST_COST[role])}.` : cur.status === 'checked' ? 'Tested. Compare the figures below, then use it. The previous version stays one click away.' : `${ext && !ext.system ? 'This prompt cannot be tried from here' : 'This agent cannot be tested on past articles. Test it on a sample'}, then write why you are changing it: the change is logged as untested.`}</div>` : '';
   const canUse = !isActive && (cur.status === 'checked' || unchecked || cur.status === 'retired' || cur.version === 0);
   const blocked = cur.check && cur.check.usable === false && pending;
   const acts = `<div class="ff-row">
 ${needsCheck || (tested && cur.status === 'checked') ? `<form method="post" action="/admin/radar/prompts/save">${hid({ ...base, do: 'test', v: cur.version })}<button type="submit" class="sm${needsCheck ? ' primary' : ''}" data-busy="Testing… (up to two minutes)">${needsCheck ? 'Check on past articles' : 'Check again'}</button></form>` : ''}
-<a href="#sample" class="btn sm" data-open="sample">Test on a sample</a>
+${ext && !ext.system ? '' : '<a href="#sample" class="btn sm" data-open="sample">Test on a sample</a>'}
 ${canUse ? `<form method="post" action="/admin/radar/prompts/save" class="ff-row" style="margin:0">${hid({ ...base, do: 'use', v: cur.version })}${unchecked || cur.status === 'retired' || cur.version === 0 ? `<input type="text" name="reason" maxlength="300" placeholder="${unchecked ? 'Why (at least 15 characters)' : 'Why (optional)'}"${unchecked ? ' required minlength="15"' : ''} style="max-width:260px">` : ''}<button type="submit" class="sm primary"${blocked ? ' disabled' : ''} data-confirm="${cur.status === 'retired' || cur.version === 0 ? `Restore ${vname(cur.version)}?` : `Use ${vname(cur.version)}?`} The next call uses it.">${cur.status === 'retired' || cur.version === 0 ? 'Restore this version' : 'Use this version'}</button></form>` : ''}
 ${pending ? `<form method="post" action="/admin/radar/prompts/save">${hid({ ...base, do: 'discard', v: cur.version })}<button type="submit" class="sm ghost" data-confirm="Discard draft ${vname(cur.version)}?">Discard draft</button></form>` : ''}
 ${isActive ? `<span style="color:var(--green);font-size:13.5px">In use now${cur.version === 0 ? ' (built-in)' : ''}.</span>` : ''}</div>`;
@@ -399,25 +411,26 @@ ${isActive ? `<span style="color:var(--green);font-size:13.5px">In use now${cur.
   const byIdCall = new Map(sCalls.map((c) => [Number(c.id), c]));
   const sa = byIdCall.get(sIds[0]), sb = byIdCall.get(sIds[1]);
   const sampleRes = sa || sb ? `<div class="ff-sides${sa && sb ? '' : ' one'}">${sideHtml(sa, sb ? `${vname(n(url.searchParams.get('va') ?? active))} (in use)` : vname(n(url.searchParams.get('va') ?? cur.version)), sb)}${sideHtml(sb, `${vname(n(url.searchParams.get('vb') ?? cur.version))} (this version)`, sa)}${sa && sb ? '<p class="muted" style="grid-column:1/-1;margin:0;font-size:12px">Highlighted lines differ between the two answers.</p>' : ''}</div>` : '';
-  const sample = String(s[`sample_input:${id}`] ?? '') || await sampleInput(db, id).catch(() => '');
+  let sample = String(s[`sample_input:${role}`] ?? '');
+  if (!sample) sample = String((await Promise.resolve(ext ? ext.sample?.(db) : sampleInput(db, id)).catch(() => '')) ?? '');
   const dry = { strategist: 'Dry run the strategist on the signals waiting for the next edition', desk: 'Dry run the desk editor and the deep analyst on this week\'s widest stories', deepdive: 'Dry run the desk editor and the deep analyst on this week\'s widest stories' }[id];
-  const samplePanel = `<details class="ff-sample" id="sample"${sampleRes || url.searchParams.get('call') ? ' open' : ''}><summary>Test on a sample</summary>
-<p class="muted">Runs ${isActive ? `${vname(cur.version)}` : `${vname(active)} (in use) and ${vname(cur.version)} side by side`} once on this input, with ${esc(model || 'the agent\'s model')}. ${sample ? 'The input is built from the latest stored article, as a run builds it; change it as you like.' : 'Paste what this agent receives in a run.'} About 100 to 1,500 neurons a side; logged as test calls, not as calls of the agent.</p>
+  const samplePanel = ext && !ext.system ? `<div class="note" style="margin-top:10px">${esc(ext.noSample ?? 'This prompt cannot be tried from here.')}</div>` : `<details class="ff-sample" id="sample"${sampleRes || url.searchParams.get('call') ? ' open' : ''}><summary>Test on a sample</summary>
+<p class="muted">Runs ${isActive ? `${vname(cur.version)}` : `${vname(active)} (in use) and ${vname(cur.version)} side by side`} once on this input, with ${esc(model || 'the agent\'s model')}. ${sample ? esc(ext?.sampleNote ?? 'The input is built from the latest stored article, as a run builds it; change it as you like.') : 'Paste what this agent receives in a run.'} About 100 to 1,500 neurons a side; logged as test calls, not as calls of the agent.</p>
 <form method="post" action="/admin/radar/prompts/save">${hid({ ...base, do: 'sample', v: cur.version })}<textarea name="input" class="ff-ta sm" spellcheck="false" placeholder="The input this agent receives">${esc(sample)}</textarea><div class="ff-row"><button type="submit" class="sm" data-busy="Running… (up to two minutes)">Run${isActive ? '' : ' both'}</button></div></form>
 ${dry ? `<form method="post" action="/admin/radar/prompts/test" style="margin-top:8px">${hid({ role: id, v: cur.version })}<button type="submit" class="sm ghost" data-busy="Thinking… (up to two minutes)">${esc(dry)} with ${vname(cur.version)}</button></form>` : ''}
 ${sampleRes}${await dryResult(db, url)}</details>`;
   const editor = `<div class="ff-ed"><div class="ff-bar"><div><b>${cur.version === 0 ? 'Built-in' : `Version ${n(cur.version)}`}</b> ${vpill(cur.version === active ? 'active' : cur.status)}${cur.note && !cur.builtIn ? ` <span class="muted">“${esc(clip(cur.note, 80))}”</span>` : ''}</div>${tabs}</div>${editPane}${diffPane}${noteBox}${acts}${checkTbl}${samplePanel}</div>`;
   const pick = a && a.editable ? card('Model', `${url.searchParams.get('saved') === id ? notice('Saved. The next call uses it.') : ''}${modelPicker(a, d.runner, '/admin/radar/agents/models')}<p class="ag-cost">${a.models?.[0] ? `One call: ${esc(costText(a.models[0], a.id, d.runner))}.` : ''}</p>`) : '';
-  const stats = await versionStats(db, id);
-  const recent = id === 'charter' ? [] : await lastCalls(db, id);
+  const stats = await versionStats(db, role);
+  const recent = id === 'charter' ? [] : await lastCalls(db, role);
   const usage = id === 'charter' ? '' : card('Consumption by version', `${stats.length ? `<div class="ff-rows">${stats.map((x) => `<div class="ff-r"><div><b>${vname(x.version)}</b><small>${esc(String(x.first ?? '').slice(0, 10))} → ${ago(x.last)}</small></div><div class="num"><span><b>${fmt(x.calls)}</b> calls</span><span><b>${fmt(x.total)}</b> neurons ($${neuronUsdOf(x.total).toFixed(3)})</span><span class="muted">${fmt(x.neurons)} a call · ${fmt(x.tokensOut)} tokens out · ${(x.ms / 1000).toFixed(1)} s</span>${x.okShare != null && x.okShare < 100 ? `<span style="color:var(--red)">${100 - x.okShare}% failed</span>` : ''}${x.feedback.good + x.feedback.wrong ? `<span>${x.feedback.good} right, ${x.feedback.wrong} wrong (your corrections)</span>` : ''}</div></div>`).join('')}</div>` : '<p class="muted" style="margin:0">No calls yet.</p>'}
 ${recent.length ? `<details style="margin-top:10px"><summary>Last ${recent.length} calls</summary><div class="scroll"><table class="tbl"><thead><tr><th>When</th><th>Run</th><th>Version</th><th class="num">Tokens</th><th class="num">Neurons</th><th class="num">Time</th></tr></thead><tbody>${recent.map((r) => `<tr${n(r.ok) ? '' : ' style="color:var(--red)"'}><td class="nowrap">${ago(r.at)}</td><td><a href="/admin/radar/call?id=${n(r.id)}">${r.run_id ? `#${n(r.run_id)}` : 'call'}</a>${r.error ? ` · ${esc(clip(r.error, 60))}` : ''}</td><td>${vname(n(r.prompt_version))}</td><td class="num">${fmt(r.tokens_in)} / ${fmt(r.tokens_out)}</td><td class="num">${fmt(r.neurons)}</td><td class="num">${(n(r.ms) / 1000).toFixed(1)} s</td></tr>`).join('')}</tbody></table></div></details>` : ''}`, { sub: 'Real runs only (tests and dry runs are left out). Built-in is version 0.' });
   const fbRows = id in FEEDBACK_ROLES ? (await db.prepare(`SELECT * FROM radar_feedback WHERE role = ? ORDER BY id DESC LIMIT 30`).bind(id).all()).results : [];
   const fb = id in FEEDBACK_ROLES ? card(`Your corrections (${fbRows.length})`, `${fbRows.length ? `<div class="scroll"><table class="tbl"><tbody>${fbRows.map((x) => `<tr${x.active ? '' : ' class="muted"'}><td>${x.verdict === 'good' ? pill('Right', 'ok') : pill('Wrong', 'warn')}</td><td>${esc(x.note ?? '')}${x.about ? `<div class="muted" style="font-size:12px">${esc(x.about)}</div>` : ''}</td><td class="nowrap">${ago(x.at)}</td><td><form method="post" action="/admin/radar/feedback" class="inline">${hid({ off: x.id, back: self })}<button type="submit" class="sm">${x.active ? 'Stop using' : 'Use again'}</button></form></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">None yet. Give them on a signal\'s page or an edition\'s page.</p>'}`, { flush: !!fbRows.length, sub: 'Added after the prompt in every call (the last 8 still in use, from 90 days); the check compares drafts with them.' }) : '';
-  const changes = await promptChanges(db, id);
+  const changes = await promptChanges(db, role);
   const KIND = { test: ['tested', 'ok'], tested: ['put in use', 'info'], unchecked: ['put in use, untested', 'warn'], restore: ['restored', 'info'] };
   const log = changes.length ? card('Change log', `<div class="ff-rows">${changes.map((c) => `<div class="ff-r"><div><b class="num">${vname(n(c.from_v))} → ${vname(n(c.to_v))}</b><small>${esc(String(c.at))} UTC</small></div><div><span class="pill ${KIND[c.kind]?.[1] ?? ''}">${KIND[c.kind]?.[0] ?? esc(c.kind)}</span> <span>${esc(c.note ?? '')}</span></div></div>`).join('')}</div>`, { sub: 'Every check and every switch of version.' }) : '';
-  const body = `${notice(url.searchParams.get('msg'))}${head}<div class="ff-grid">${timeline}${editor}</div>${pick}${usage}${fb}${log}${FF_SCRIPT}`;
+  const body = `${notice(url.searchParams.get('msg'))}${head}${switcher}<div class="ff-grid">${timeline}${editor}</div>${pick}${usage}${fb}${log}${FF_SCRIPT}`;
   return page(v, { title: label, sub: 'Prompt, versions, checks and figures', body, badges, periodic: false, head: AGENTS_HEAD + AGENT_HEAD + FF_HEAD });
 }
 
@@ -464,7 +477,7 @@ a.ff-chip:hover{border-color:var(--tone)}.ff-chip svg{width:13px;height:13px;col
 .ff-vers a{display:block;padding:7px 10px;border-radius:8px;color:inherit;text-decoration:none}.ff-vers a:hover{background:var(--hover)}.ff-vers a[aria-current]{background:var(--blue-50)}
 .ff-vers a>span{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.ff-vers small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ff-ed{min-width:0;display:grid;gap:14px}.ff-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
-.ff-seg{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--sunk)}.ff-seg button{border:0;background:none;padding:5px 12px;border-radius:6px;font:500 12.5px var(--sans);color:var(--muted);cursor:pointer}.ff-seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.ff-seg{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--sunk)}.ff-seg button,.ff-seg a{border:0;background:none;padding:5px 12px;border-radius:6px;font:500 12.5px var(--sans);color:var(--muted);cursor:pointer;text-decoration:none}.ff-seg button[aria-selected=true],.ff-seg a[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .ff-ta{display:block;width:100%;min-height:380px;resize:vertical;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--field,var(--card));font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}.ff-ta.sm{min-height:150px;font-size:12px}
 .ff-lock{margin:10px 0;padding:9px 13px;border:1px dashed var(--line-2);border-radius:10px;background:var(--sunk)}.ff-lock p{margin:0;font-size:12px;font-weight:600;color:var(--muted)}.ff-lock ul{margin:4px 0 0;padding-left:18px;font-size:12px;color:var(--ink-2)}
 .ff-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ff-row form{margin:0}

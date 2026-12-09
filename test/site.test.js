@@ -468,12 +468,16 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   let html = await (await get('/admin/companies/analysis', auth)).text();
   for (const h of ['How it runs', 'Key moves', 'Company profile and SWOT', 'What it adds up to', 'New reports']) assert.ok(html.includes(h), h);
   assert.match(await set('co_brief'), /added_by 'claude'[\s\S]*kind profile/);
-  await post('/admin/companies/analysis/prompt', { role: 'profile', text: 'Write the profile in plain words. MARK-7', note: 'shorter' });
+  // A prompt edit is a draft (nothing changes yet); put in use with a reason, it reaches the brief and the model call.
+  await post('/admin/companies/analysis/prompt', { role: 'profile', text: 'Write the profile in plain words, one sentence a point. MARK-7', note: 'shorter' });
+  assert.equal(await set('co_prompt_v:profile'), undefined);
+  assert.equal((await env.DB.prepare(`SELECT note, status FROM radar_prompt_history WHERE role = 'co:profile'`).first()).status, 'draft');
+  await post('/admin/radar/prompts/save', { role: 'co:profile', do: 'use', v: '1', reason: 'Profiles read too long', back: '/admin/radar/agents?agent=co-profile' });
   assert.equal(await set('co_prompt_v:profile'), '1');
   assert.match(await set('co_brief'), /MARK-7/);
   assert.equal((await A.modelSetup(env.DB, 'profile')).system.includes('MARK-7'), true);
-  assert.equal((await env.DB.prepare(`SELECT note FROM radar_prompt_history WHERE role = 'co:profile'`).first()).note, 'shorter');
-  await post('/admin/companies/analysis/prompt', { role: 'profile', reset: '1' });
+  assert.match(await (await get('/admin/radar/agents?agent=co-profile', auth)).text(), /Company profile and SWOT[\s\S]*MARK-7/);
+  await post('/admin/radar/prompts/save', { role: 'co:profile', do: 'use', v: '0', back: '/admin/radar/agents?agent=co-profile' });
   assert.equal(await set('co_prompt:profile'), undefined);
 
   // The Claude task is due on the day, once a month, or when asked for.
@@ -797,7 +801,7 @@ test('admin: the economic analysis section has a setup page with its workflows, 
     assert.match(html, /<nav class="co-tabs" aria-label="Economic analysis">/, p);
     assert.match(html, new RegExp(`<a href="${p}" class="on" aria-current="page">`), p);
   }
-  assert.match(await get('/admin/companies/analysis'), /<details class="co-fold" id="prompts">/);
+  assert.match(await get('/admin/companies/analysis'), /id="prompts"[\s\S]*href="\/admin\/radar\/agents\?agent=co-profile"/);
   assert.match(await get('/admin/companies'), /id="co-q"/);
 });
 

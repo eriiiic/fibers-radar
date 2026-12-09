@@ -121,3 +121,36 @@ test('prompts: an agent with no stored inputs needs a reason; drafts can be disc
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'discard', v: '2' })), /Draft v2 discarded/);
   assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'strategist', do: 'discard', v: '1' })), /Only a draft/);
 });
+
+test('prompts: the Economic analysis agents are versioned on the same agent pages; no Prompts item in the menu', async () => {
+  const env = { DB: d1(), ADMIN_PASSWORD: 'pw', AI: { run: async () => ({ response: JSON.stringify({ insights: [{ title: 'Asian capacity grows', text: 'Two competitors add lines.', unit: '', companies: ['a', 'b'] }] }), usage: { prompt_tokens: 500, completion_tokens: 120 } }) } };
+  let html = await (await call(env, '/admin/radar/agents')).text();
+  assert.doesNotMatch(html, /href="\/admin\/radar\/prompts"/);
+  assert.match(html, />Agents and prompts</);
+  for (const id of ['co-profile', 'co-insights', 'co-results', 'companies', 'claude-task']) assert.match(html, new RegExp(`href="/admin/radar/agents\\?agent=${id}"`), id);
+  html = await (await call(env, '/admin/radar/agents?agent=co-insights')).text();
+  assert.match(html, /What it adds up to|Insights writer/);
+  assert.match(html, /Save as draft/);
+  assert.match(html, /Test on a sample/);
+  // Draft, then the version in use and the draft side by side on one input.
+  const back = '/admin/radar/agents?agent=co-insights';
+  let r = await post(env, '/admin/radar/prompts/save', { role: 'co:insights', do: 'draft', text: 'Write 6 insights from the moves and profiles, each with two companies and a figure.', back });
+  assert.match(new URL(r.headers.get('location'), B).pathname + new URL(r.headers.get('location'), B).search, /agent=co-insights&v=1/);
+  r = await post(env, '/admin/radar/prompts/save', { role: 'co:insights', do: 'sample', v: '1', input: 'Company profiles: A grows, B retrenches. Key moves: A adds a line.', back });
+  const loc = new URL(r.headers.get('location'), B);
+  assert.ok(loc.searchParams.get('sa') && loc.searchParams.get('sb'), 'two sides');
+  html = await (await call(env, loc.pathname + loc.search)).text();
+  assert.match(html, /built-in \(in use\)/);
+  assert.match(html, /v1 \(this version\)/);
+  assert.equal(env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM radar_calls WHERE role = 'test:co-insights'`).get().n, 2);
+  // Untested: a reason is needed, then it is the prompt in force.
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'co:insights', do: 'use', v: '1', back })), /Write a short reason/);
+  assert.match(msgOf(await post(env, '/admin/radar/prompts/save', { role: 'co:insights', do: 'use', v: '1', reason: 'Insights need two companies each', back })), /v1 is in use now/);
+  assert.equal(env.DB.raw.prepare(`SELECT value FROM radar_settings WHERE key = 'co_prompt_v:insights'`).get().value, '1');
+  // The Claude task holds two prompts, picked with ?p=, and they cannot be tried here.
+  html = await (await call(env, '/admin/radar/agents?agent=claude-task&p=co:quarter')).text();
+  assert.match(html, /aria-selected="true" href="\/admin\/radar\/agents\?agent=claude-task&amp;p=co%3Aquarter"|aria-selected="true" href="\/admin\/radar\/agents\?agent=claude-task&p=co%3Aquarter"/);
+  assert.match(html, /cannot be tried from here/);
+  // The results agent's prompt is versioned too.
+  assert.match(await (await call(env, '/admin/radar/agents?agent=co-results')).text(), /quarterly results block/);
+});

@@ -17,8 +17,7 @@ export const { page } = createAdmin({
         { path: '/admin/radar/trends', label: 'Trends', icon: 'digital' },
         { path: '/admin/radar/signals', label: 'Signals', icon: 'inbox' },
         { path: '/admin/radar/sources', label: 'Sources', icon: 'external' },
-        { path: '/admin/radar/agents', label: 'AI agents', icon: 'ai' },
-        { path: '/admin/radar/prompts', label: 'Prompts', icon: 'assessment' },
+        { path: '/admin/radar/agents', label: 'Agents and prompts', icon: 'ai' },
         { path: '/admin/radar/settings', label: 'Radar settings', icon: 'settings' },
       ] },
       { title: 'Economic analysis', items: [

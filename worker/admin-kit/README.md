@@ -133,7 +133,7 @@ The radar engine lives here, one module per part, each with types for the TypeSc
 | `radar-momentum.js`, `radar-confidence.js` | trend strength and momentum, the stability rules; confidence by rule |
 | `radar-librarian.js` | the monthly source refresh |
 | `radar-editorial.js` | edition versions and diffs, the editor's corrections given back to the agents |
-| `radar-prompts.js` | prompt versions (draft, tested, in use, used before), the performance test on past articles (scout, analyst, challenger, charter), figures by version, the change log |
+| `radar-prompts.js` | prompt versions (draft, tested, in use, used before), the performance test on past articles (scout, analyst, challenger, charter), figures by version, the change log; `registerPrompts` lets a site version its own agents' prompts the same way (shown on the agent's page through `promptRoles`) |
 | `radar-admin.js` | the radar admin pages (`/admin/radar/...`): overview and Run card, editions, trends, signals, sources, prompts, settings, runs, big story, monthly bulletin, `radar.json` and the open items |
 | `radar-public.js` | the public `/radar` pages' shared parts: routes (home, trend, weekly edition, monthly bulletin, RSS, sitemap) and when a page may be shown, the data, the charts (radar diagram, weight, coverage), filling the site's shell, the menu switch cache |
 

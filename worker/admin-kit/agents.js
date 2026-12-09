@@ -107,6 +107,7 @@ export function readAgents(d) {
       id: String(a.id), label: String(a.label ?? a.id), job: String(a.job ?? ''), group: String(a.group ?? 'Radar'), models: arr(a.models).map(String), defaults: arr(a.defaults).map(String),
       tier: String(a.tier ?? 'none'), when: String(a.when ?? ''), days: Array.isArray(a.days) ? a.days.map(Number) : null, prompt: a.prompt ?? null, calls: a.calls ?? null, checks: a.checks ? String(a.checks) : null,
       editable: !!a.editable, href: a.href ? String(a.href) : null, off: !!a.off, modelLabel: a.modelLabel ? String(a.modelLabel) : null,
+      promptRoles: Array.isArray(a.promptRoles) ? a.promptRoles.map(String) : null,
     })),
     jobs: arr(d.jobs).map((j) => ({ id: String(j.id), label: String(j.label ?? j.id), what: String(j.what ?? ''), runner: String(j.runner ?? ''), cron: String(j.cron ?? ''), when: String(j.when ?? ''), ai: String(j.ai ?? 'none'), off: !!j.off })),
     lanes: arr(d.lanes),

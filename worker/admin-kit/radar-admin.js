@@ -28,7 +28,7 @@ import { LEVEL_LABEL, trendConfidences } from './radar-confidence.js';
 import { MONTHLY_STATE, diveEdition, editionDives, monthKey, monthlyHtml } from './radar-monthly.js';
 import { weekUrl } from './radar-public.js';
 import { agentDetailPage, configureAgents } from './radar-agents.js';
-import { activateVersion, checkOf, discardVersion, runSample, saveDraft, testVersion } from './radar-prompts.js';
+import { activateVersion, checkOf, discardVersion, isRole, runSample, saveDraft, testVersion } from './radar-prompts.js';
 import { MODEL_CATALOG } from './agents.js';
 import { addFeedback, changesDiff, editionVersions, FEEDBACK_ROLES, feedbackList, saveVersion, VERSION_SOURCE, wordDiff } from './radar-editorial.js';
 /** The site's own words and hooks (D68): SITE.admin in the profile; the page shell comes from useRadarAdmin. */
@@ -795,9 +795,11 @@ export async function promptSave(req, env) {
     const db = await setup(env);
     const fd = await form(req);
     const role = String(fd.get('role'));
-    if (role !== 'charter' && !ROLES.includes(role))
+    if (!isRole(role))
         return back('/admin/radar/prompts', 'Unknown agent.');
-    const path = `/admin/radar/agents?agent=${role}`;
+    // A site's own agent can hold its prompt under another id: its page sends where to come back to.
+    const backTo = String(fd.get('back') || '');
+    const path = /^\/admin\/radar\/agents\?agent=[\w%:.-]+(&p=[\w%:.-]+)?$/.test(backTo) ? backTo : `/admin/radar/agents?agent=${encodeURIComponent(role)}`;
     const act = String(fd.get('do') || (fd.get('reset') === '1' ? 'reset' : 'draft'));
     const ver = Number(fd.get('v'));
     if (act === 'sample') {
@@ -825,7 +827,7 @@ export async function promptSave(req, env) {
     if (act === 'reset')
         return back(`${path}&v=0`, 'To go back to the built-in text, pick v0 in Versions and restore it.');
     const r = await saveDraft(db, role, String(fd.get('text') || ''), String(fd.get('note') || ''), fd.get('based_on'));
-    if (role !== 'charter' && fd.has('models')) {
+    if (ROLES.includes(role) && fd.has('models')) {
         const m = String(fd.get('models')).split(/[\s,]+/).filter((x) => /^@(cf|hf)\/[\w.\-/]+$/.test(x));
         await setRadarSetting(db, `models:${role}`, m.length && m.join(',') !== MODELS[role].join(',') ? m.join(',') : null);
     }

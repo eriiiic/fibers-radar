@@ -65,6 +65,21 @@ export function ruleMove(item) {
   return { kind, impact: 'watch', severity: 2, title: item.signal || item.title, means: a.board_implication || a.implication || a.our_angle || null };
 }
 
+/** One signal as the key moves writer reads it. */
+export const moveLine = ({ it, co }) => { const a = parse(it.analysis_json, {}); return `id ${it.id} | ${co.name} (${co.role}; units: ${co.units.join(', ') || 'n/a'})\nSignal: ${it.signal || it.title}\nWhat changed: ${a.what_changed ?? ''}\nImplication noted: ${a.board_implication ?? a.implication ?? ''}`; };
+/** A sample input for the key moves writer: the latest kept signals that name a listed company, taken or not. */
+export async function movesSample(db) {
+  const companies = (await listCompanies(db)).map((c) => ({ id: c.id, slug: c.slug, name: c.name, role: c.role, units: c.units }));
+  const items = (await db.prepare(`SELECT id, url, title, signal, analysis_json FROM radar_items WHERE status = 'kept' ORDER BY collected_at DESC LIMIT 200`).all()).results;
+  const picked = [];
+  for (const it of items) {
+    const co = matchCompany(`${it.title} ${it.signal ?? ''}`, companies);
+    if (co) picked.push({ it, co });
+    if (picked.length >= 3) break;
+  }
+  return picked.map(moveLine).join('\n\n');
+}
+
 /**
  * One refresh. `force` runs it now whatever the calendar says (the admin's button). Returns what happened; never throws.
  */
@@ -94,7 +109,7 @@ export async function refreshCompanies(env, o = {}) {
     if (picked.length && env.AI && !o.noAi) {
       try {
         const m = await modelSetup(db, 'moves');
-        const user = picked.map(({ it, co }) => { const a = parse(it.analysis_json, {}); return `id ${it.id} | ${co.name} (${co.role}; units: ${co.units.join(', ') || 'n/a'})\nSignal: ${it.signal || it.title}\nWhat changed: ${a.what_changed ?? ''}\nImplication noted: ${a.board_implication ?? a.implication ?? ''}`; }).join('\n\n');
+        const user = picked.map(moveLine).join('\n\n');
         const ids = new Set(picked.map((x) => x.it.id));
         const r = await callModel(env.AI, db, { role: 'companies', ...m, user, maxTokens: 1800,
           validate: (d) => (Array.isArray(d?.moves) && d.moves.some((m) => ids.has(m.id)) ? null : 'no move for any of the given ids') });

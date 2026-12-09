@@ -1,7 +1,7 @@
 // /admin/companies/results-agent: the quarterly results agent. When it runs, how many a day, the month at a glance
 // (radar days and results days, so the neuron spending stays spread), what is due, and what it did.
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
-import { setRadarSetting } from '../admin-kit/radar-db.js';
+import { radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
 import { coPage, sectionCounts } from './admin-nav.js';
 import { AGENT_PROMPT, DAY_NAMES, agentLog, agentQueue, agentSettings, expectedQuarter, monthPlan, runOne } from './results-agent.js';
 
@@ -54,7 +54,9 @@ ${f('Publish', `<select name="co_res_auto"><option value="on"${s.auto ? ' select
 
   const logRows = (await agentLog(db, 30)).map((r) => `<tr><td class="nowrap">${when(r.at)}</td><td><a href="/companies/${esc(r.company ?? '')}" target="_blank" rel="noopener">${esc(r.company ?? '')}</a></td><td>${esc(r.period ?? '')}</td><td>${pill(...(OUT[r.outcome] ?? [r.outcome, 'mid']))}</td><td class="muted" style="font-size:12px;max-width:420px;overflow-wrap:anywhere">${esc(r.note ?? '')}</td></tr>`).join('');
   const logCard = card('What it did', tbl('<th>When</th><th>Company</th><th>Quarter</th><th>Outcome</th><th>Note</th>', logRows || empty(5, 'Nothing yet.')), { flush: true });
-  const promptCard = card('Its instructions', `<pre style="white-space:pre-wrap;font-size:12.5px;margin:0">${esc(AGENT_PROMPT)}</pre>`, { sub: 'Any sentence with a number that is not in the figures or the release is dropped before saving.' });
+  const rs = await radarSettings(env.DB);
+  const pv = Number(rs['co_prompt_v:results'] || 0);
+  const promptCard = card('Its instructions', `<pre style="white-space:pre-wrap;font-size:12.5px;margin:0">${esc(rs['co_prompt:results'] || AGENT_PROMPT)}</pre>`, { sub: `${pv ? `Version ${pv}.` : 'Built-in prompt.'} Any sentence with a number that is not in the figures or the release is dropped before saving.`, actions: '<a class="btn sm" href="/admin/radar/agents?agent=co-results">Edit, compare, test</a>' });
   const body = `${notice(url.searchParams.get('msg'))}${settings}${queueCard}${logCard}${promptCard}`;
   return coPage(v, 'agent', await sectionCounts(db), { title: 'Quarterly results agent', sub: 'Keeps every listed company\'s results block up to date, spread over the month.', body, badges, periodic: false });
 }
