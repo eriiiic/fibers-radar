@@ -32,17 +32,17 @@ export const CATALOG = [
 
   esPpi('eu_ppi_organics', 'C2014', 'EU producer prices: organic basic chemicals (PX, PTA, MEG and others)'),
   esPpi('eu_ppi_plastics', 'C2016', 'EU producer prices: plastics in primary forms (incl. PET resin)'),
-  esPpi('eu_ppi_mmf', 'C2060', 'EU producer prices: man-made fibres'),
+  esPpi('eu_ppi_mmf', 'C206', 'EU producer prices: man-made fibres'),
   fred('us_ppi_resins', 'WPU066', 'US producer prices: plastic resins and materials', 'index 1982=100', 'chain'),
   fred('us_ppi_fibres', 'WPU031', 'US producer prices: synthetic fibres', 'index 1982=100', 'chain'),
 
   fred('cotton', 'PCOTTINDUSDM', 'Cotton (Cotlook A, IMF)', 'US cents a pound', 'inputs', ['lifestyle']),
   fred('rubber', 'PRUBBUSDM', 'Natural rubber (IMF)', 'US cents a pound', 'inputs', ['automotive']),
 
-  esProd('eu_prod_mmf', 'C2060', 'EU production: man-made fibres'),
+  { ...esProd('eu_prod_mmf', 'C206', 'Germany production: man-made fibres'), code: 'sts_inpr_m?geo=DE&nace_r2=C206&unit=I21&s_adj=SCA' }, // not published for the EU as a whole
   esProd('eu_prod_textiles', 'C13', 'EU production: textiles', ['lifestyle', 'nonwovens']),
   esProd('eu_prod_apparel', 'C14', 'EU production: apparel', ['lifestyle']),
-  esProd('eu_prod_hygiene', 'C1722', 'EU production: household, sanitary and toilet paper goods', ['nonwovens']),
+  esProd('eu_prod_hygiene', 'C172', 'EU production: articles of paper (incl. hygiene goods)', ['nonwovens']),
   esProd('eu_prod_rubber', 'C221', 'EU production: rubber products (incl. tyres)', ['automotive']),
   esProd('eu_prod_vehicles', 'C291', 'EU production: motor vehicles', ['automotive']),
   fred('us_prod_textiles', 'IPG313S', 'US production: textile mills', 'index 2017=100', 'demand', ['lifestyle', 'nonwovens']),
@@ -60,7 +60,7 @@ export const CATALOG = [
   esProd('eu_ip', 'B-D', 'EU industrial production', [], 'macro'),
   fred('fed_funds', 'FEDFUNDS', 'US federal funds rate', '%', 'macro', [], { read: 'pts' }),
   { id: 'ecb_dfr', source: 'ecb', code: 'FM/D.U2.EUR.4F.KR.DFR.LEV', label: 'ECB deposit rate', unit: '%', group: 'macro', units: [], read: 'pts' },
-  { id: 'ea_hicp', source: 'ecb', code: 'ICP/M.U2.N.000000.4.ANR', label: 'Euro-area inflation (HICP, year on year)', unit: '%', group: 'macro', units: [], read: 'pts' },
+  { id: 'ea_hicp', source: 'eurostat', code: 'prc_hicp_manr?geo=EA&coicop=CP00&unit=RCH_A', label: 'Euro-area inflation (HICP, year on year)', unit: '%', group: 'macro', units: [], read: 'pts' },
 ];
 
 /** Where a person can check a series by hand. */

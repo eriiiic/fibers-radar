@@ -20,6 +20,13 @@ export async function ensureMarkets(db) {
     st.push(db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES (?, 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`).bind(SEED));
     await db.batch(st);
   }
+  // Catalogue fixes after the first live fetch (2026-12-09): codes Eurostat publishes, applied once to the stored rows.
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = 'mk_catalog_2'`).first().catch(() => null))) {
+    const st = CATALOG.filter((s) => ['eu_ppi_mmf', 'eu_prod_mmf', 'eu_prod_hygiene', 'ea_hicp'].includes(s.id))
+      .map((s) => db.prepare(`UPDATE mk_series SET source = ?, code = ?, label = ?, status = NULL, error = NULL, fetched_at = NULL WHERE id = ? AND added_by = 'catalogue'`).bind(s.source, s.code, s.label, s.id));
+    st.push(db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES ('mk_catalog_2', 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`));
+    await db.batch(st);
+  }
   ready.add(db);
 }
 /** Tests only. */
@@ -30,7 +37,7 @@ const row = (r) => ({ ...r, units: parse(r.units, []), enabled: !!r.enabled });
 
 export async function listSeries(db, { all = false } = {}) {
   await ensureMarkets(db);
-  return (await db.prepare(`SELECT * FROM mk_series ${all ? '' : 'WHERE enabled = 1'} ORDER BY grp, created_at, id`).all()).results.map(row);
+  return (await db.prepare(`SELECT * FROM mk_series ${all ? '' : 'WHERE enabled = 1'} ORDER BY CASE grp WHEN 'energy' THEN 1 WHEN 'chain' THEN 2 WHEN 'inputs' THEN 3 WHEN 'demand' THEN 4 WHEN 'fx' THEN 5 ELSE 6 END, created_at, id`).all()).results.map(row);
 }
 export async function getSeries(db, id) {
   await ensureMarkets(db);
