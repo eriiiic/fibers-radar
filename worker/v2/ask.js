@@ -1,7 +1,7 @@
 // Ask the radar (POST /api/ask): a question answered only from the facts on this site, with the pages it used.
 // The facts are picked by plain rules (companies, trends and units named in the question, alerts, the latest results),
 // then one Workers AI call writes the answer (model picked in /admin/site, see ASK_MODELS). Free: it runs on the Workers AI allowance, capped per day
-// (radar_settings `ask_daily`, default 40) so the radar's own agents keep their neurons. If the model fails or the cap
+// (radar_settings `ask_daily`, default 15) so the radars keep their neurons: the whole Cloudflare account shares 10,000 free neurons a day, and the radars already use 5,000 to 8,500 of them on most days. If the model fails or the cap
 // is reached, the answer is the list of facts it would have used.
 import { UNITS } from '../radar/packs.js';
 import { workspace, inUnit } from './data.js';
@@ -21,6 +21,8 @@ export const ASK_MODELS = {
   '@cf/zai-org/glm-5.3': { label: 'GLM 5.3', what: 'Reasons before it answers: the deepest reading, slower (15 seconds or more). About 4 to 6 times the neurons of DeepSeek: lower the daily cap if you choose it.', opts: { max_tokens: 4000 } },
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast': { label: 'Llama 3.3 70B', what: 'The first model: quick, shorter and more general answers.', opts: { max_tokens: 900 } },
 };
+/** Questions a day when the admin has set none: at about 120 neurons each, at most about 1,800 neurons. */
+export const ASK_DAILY = 15;
 export const ASK_MODEL = '@cf/deepseek-ai/deepseek-v4.1-flash-1017';
 export async function askModel(db) {
   const v = (await db.prepare(`SELECT value FROM radar_settings WHERE key = 'ask_model'`).first().catch(() => null))?.value;
@@ -113,7 +115,7 @@ How to answer: start with the direct answer in one or two sentences. Then give t
 
 const today = () => new Date().toISOString().slice(0, 10);
 async function underCap(db) {
-  const cap = Number((await db.prepare(`SELECT value FROM radar_settings WHERE key = 'ask_daily'`).first().catch(() => null))?.value ?? 40);
+  const cap = Number((await db.prepare(`SELECT value FROM radar_settings WHERE key = 'ask_daily'`).first().catch(() => null))?.value ?? ASK_DAILY);
   const key = `ask_count_${today()}`;
   const n = Number((await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(key).first().catch(() => null))?.value ?? 0);
   if (n >= cap) return false;
