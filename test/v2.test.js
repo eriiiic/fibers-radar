@@ -71,6 +71,12 @@ test('v2: the overview is one screen of figures, the radar, alerts, results and 
   assert.match(html, /class="v2-kpis"/);
   assert.match(html, /<svg class="rd-svg"/);
   assert.match(html, /\/v2-ask\.js/);
+  assert.match(html, /href="\/radar\/edition\/latest"[^>]*>.*?<span>Monthly radar<\/span>/, 'the monthly radar is in the menu');
+  const latest = await call(env, '/radar/edition/latest', { redirect: 'manual' });
+  assert.equal(latest.status, 302);
+  const to = latest.headers.get('location');
+  assert.match(to, /^\/radar\/edition\/\d{4}-w\d{2}$/);
+  assert.match(await text(env, to), /href="\/radar\/edition\/latest"[^>]*class="on" aria-current="page"/);
   const mob = await text(env, '/radar?bu=automotive');
   assert.match(mob, /href="\/radar\?bu=automotive" aria-current="true"/);
   // The edition preview the admin uses is still the classic page.

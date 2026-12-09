@@ -3,7 +3,7 @@
 (function () {
   var bu = new URLSearchParams(location.search).get('bu') || '';
   var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'v2-askbtn'; btn.setAttribute('aria-controls', 'v2-ask');
+  btn.type = 'button'; btn.className = 'v2-askbtn is-hello'; btn.setAttribute('aria-controls', 'v2-ask');
   btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg>Ask the radar';
   var box = document.createElement('aside');
   box.className = 'v2-ask'; box.id = 'v2-ask'; box.hidden = true; box.setAttribute('aria-labelledby', 'v2-ask-h');
@@ -14,6 +14,7 @@
   document.body.appendChild(btn); document.body.appendChild(box);
   var out = box.querySelector('#v2-ask-out'), q = box.querySelector('#v2-ask-q'), form = box.querySelector('form');
   function open(o) { box.hidden = !o; btn.hidden = o; if (o) q.focus(); else btn.focus(); }
+  setTimeout(function () { btn.classList.remove('is-hello'); }, 4500);
   btn.addEventListener('click', function () { open(true); });
   box.querySelector('[data-close]').addEventListener('click', function () { open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) open(false); });
