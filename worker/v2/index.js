@@ -8,7 +8,7 @@
 //
 // v2Wrap() puts the pages shared with the classic front end (trends, editions, /companies, company pages) in the frame.
 import { UNITS } from '../radar/packs.js';
-import { esc } from '../admin-kit/radar-public.js';
+import { esc, weekUrl } from '../admin-kit/radar-public.js';
 import { POSTURES, SIGNALS } from '../companies/strategy.js';
 import { ROLES } from '../companies/db.js';
 import { workspace } from './data.js';
@@ -33,6 +33,12 @@ export async function v2Route(request, env, url, ui) {
   if (p === '/api/search.json') {
     const ws = await workspace(env.DB);
     return new Response(JSON.stringify(searchIndex(ws)), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, max-age=300' } });
+  }
+  // The menu's "Monthly radar": the latest published edition, wherever it lives.
+  if (p === '/radar/edition/latest') {
+    const ws = await workspace(env.DB);
+    const to = ws.latest?.week ? weekUrl(ws.latest.week) : '/radar';
+    return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store' } });
   }
   const bu = unitOf(url);
   if (p === '/alerts' || p === '/results') {
