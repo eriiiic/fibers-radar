@@ -82,6 +82,8 @@ export declare function checkQuotes(evidence: Row[], source: string): {
 };
 export declare function analyseItem(c: Ctx, item: Row, o?: {
     test?: boolean;
+    /** 'analyst': stop after the analyst (the prompt test), no challenger call. */
+    only?: 'analyst';
 }): Promise<{
     verdict: "kept" | "dropped";
     reason: string;
@@ -148,3 +150,11 @@ export declare function publishEdition(db: DB, id: number): Promise<boolean>;
 export declare function withdrawEdition(db: DB, id: number, to?: 'ready' | 'discarded'): Promise<string | null>;
 export declare function styleCheck(draft: Row): Row[];
 export {};
+/** One item as the scout sees it. */
+export declare const scoutLine: (r: Record<string, unknown>) => { id: unknown; source: string; kind: string; date: string; title: string; snippet: string };
+/** The scout's score from its verdict and the source's weight. */
+export declare function scoutScore(x: Record<string, unknown>, weight: unknown): number;
+/** One scout call on a batch of items. */
+export declare function scoutCall(c: any, list: unknown[], o?: { test?: boolean }): Promise<any>;
+/** The challenger alone on an item the analyst kept. */
+export declare function challengeItem(c: any, item: any, analysis: any, o?: { test?: boolean }): Promise<any>;
