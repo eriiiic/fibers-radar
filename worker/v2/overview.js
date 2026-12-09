@@ -7,6 +7,7 @@ import { inUnit } from './data.js';
 import { alertsOf, KINDS } from './alerts.js';
 import { calendar } from './calendar.js';
 import { UNIT_CODE, UNIT_NAME, v2Href } from './shell.js';
+import { SITE } from '../radar/defaults.js';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 export const word = (n, cap = true) => { const w = WORDS[n] ?? String(n); return cap ? w : w.toLowerCase(); };
@@ -68,10 +69,18 @@ export function overviewBody(ws, bu = '', now = Date.now()) {
   // The radar and its trends in ring order.
   const n = numbered(trends);
   const ed = ws.latest;
-  const ringList = `<ol class="v2-rl">${n.sorted.map((t) => `<li><span class="v2-rl__n">${n.numbers.get(String(t.slug))}</span><span class="v2-ring v2-ring--${esc(t.ring)}">${esc(ringLabel(t.ring))}</span><a href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a><span class="v2-rl__u">${unitTags(t.units)}</span></li>`).join('')}</ol>`;
+  // The trends by urgency: one block per ring, each trend with its area and units, so the chart and the list read together.
+  const AREA = SITE.public?.svg?.labels ?? {};
+  const ringBoard = `<div class="v2-rb">${['act', 'prepare', 'watch'].map((r) => {
+    const l = n.sorted.filter((t) => t.ring === r);
+    if (!l.length) return '';
+    return `<section class="v2-rg v2-rg--${r}" aria-label="${esc(ringLabel(r))}"><h3 class="v2-rg__h">${esc(ringLabel(r))} <span>${l.length}</span></h3><ol>${l.map((t) => `<li data-trend="${esc(trendUrl(t.slug))}"><span class="v2-rg__n">${n.numbers.get(String(t.slug))}</span><a href="${trendUrl(esc(t.slug))}">${esc(t.name)}</a><span class="v2-rg__a">${esc(AREA[t.grp] ?? '')}</span><span class="v2-rl__u">${unitTags(t.units)}</span></li>`).join('')}</ol></section>`;
+  }).join('')}</div>`;
+  // The kit draws the chart with wide margins for long area names; ours are short, so the chart can fill its column.
+  const chart = radarSvg(n.sorted, n.numbers).replace(/viewBox="[^"]*"/, 'viewBox="-150 -24 940 690"');
   const main = `<section class="v2-p v2-ov__main" aria-labelledby="ed-k ed-h"><header class="v2-ph"><div><p class="v2-kick" id="ed-k">Industry strategic radar${bu ? `, ${UNIT_NAME[bu]}` : ''}: the signals and trends reshaping polyester fibres</p><h2 class="v2-at" id="ed-h">${esc(ed?.title ?? 'The first edition is being written')}</h2><p class="v2-sub">${trends.length} ${plural(trends.length, 'trend')} on the radar${bu ? ` for ${UNIT_NAME[bu]}` : ''}${ed ? `, edition of ${esc(fmtDay(ed.published_at))}` : ''}. Closer to the centre: decide sooner; larger dot: more evidence.</p></div>
 <nav class="v2-seg" aria-label="Views of the radar"><a aria-current="true" href="${esc(v2Href('overview', bu))}">Radar</a><a href="${esc(v2Href('position', bu))}">Position</a>${ed ? `<a href="${weekUrl(esc(ed.week))}">Full edition</a>` : ''}</nav></header>
-<div class="v2-radar">${trends.length ? `<div class="v2-radar__fig">${radarSvg(n.sorted, n.numbers)}</div>${ringList}` : '<p class="v2-faint">No trend is tagged for this unit yet.</p>'}</div>
+<div class="v2-radar">${trends.length ? `<div class="v2-radar__fig">${chart}</div>${ringBoard}` : '<p class="v2-faint">No trend is tagged for this unit yet.</p>'}</div>
 <p class="v2-src">Source: Fibers Radar${ed ? ` edition ${esc(ed.week)}, published ${esc(fmtDay(ed.published_at))}` : ''}. Rings: ${['act', 'prepare', 'watch'].map((r) => esc(ringLabel(r))).join(', ')}.${ed ? ` <a href="${weekUrl(esc(ed.week))}">Read the edition</a>` : ''}</p></section>`;
 
   // What needs a decision.
@@ -106,6 +115,6 @@ ${pr.rows.length ? `<table class="v2-t"><thead><tr><th scope="col">Peer</th><th 
   const wTitle = strongest ? `${strongest.name} carries the most evidence${rising ? `; ${word(rising, false)} ${plural(rising, 'trend is', 'trends are')} rising` : ''}` : 'No evidence weighed yet';
   const weight = `<section class="v2-p" aria-labelledby="wt-h"><h2 class="v2-at" id="wt-h">${esc(wTitle)}</h2><p class="v2-sub">Evidence behind each trend over recent weeks, strongest first, and which way it is heading.</p>${weightBars(trends, n.numbers)}</section>`;
 
-  return `<h1 class="sr">Overview</h1><div class="v2-ov"><section class="v2-kpis" aria-label="Key figures">${kpis}</section><div class="v2-ov__top">${main}${alerts}</div><div class="v2-ov__row">${results}${peers}${weight}</div></div>`;
+  return `<h1 class="sr">Overview</h1><div class="v2-ov"><section class="v2-kpis" aria-label="Key figures">${kpis}</section>${main}<div class="v2-ov__row v2-ov__row--2">${alerts}${results}</div><div class="v2-ov__row v2-ov__row--2">${peers}${weight}</div></div>`;
 }
 export { momentumTag };
