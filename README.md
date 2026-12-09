@@ -205,10 +205,12 @@ The site has two front ends over the same data. The admin picks one at `/admin/s
 Anyone can preview the other one with `?ui=classic` or `?ui=new`; a cookie (`fr_ui`) keeps it for a day, and
 `?ui=default` goes back to the admin's choice. `/radar?preview` (the edition waiting for approval) stays classic.
 
-**Ask the radar** (new front end, `POST /api/ask`). A question goes to `@cf/meta/llama-3.3-70b-instruct-fp8-fast` on
-Workers AI with only the facts the site holds on the companies, units and trends it names; the answer lists the pages
-it used. It takes from the same free daily allowance as the agents, so it has its own cap (`ask_daily`, 40 a day by
-default, set at `/admin/site`). Over the cap, or without the AI binding, it shows the facts it found instead.
+**Ask the radar** (new front end, `POST /api/ask`). A question goes to a Workers AI model (DeepSeek V4.1 Flash by
+default, thinking off; GLM 5.3 or Llama 3.3 70B can be picked at `/admin/site`, setting `ask_model`) with only the facts
+the site holds on the companies, units and trends it names, and up to four earlier turns of the same topic; the answer
+lists the pages it used. The whole Cloudflare account shares 10,000 free neurons a day with the radars, which use 5,000
+to 8,500 on most days, so Ask has its own cap (`ask_daily`, 15 a day by default, about 120 neurons each). Over the cap,
+or without the AI binding, it shows the facts it found instead.
 `GET /api/search.json` feeds the search box.
 
 ### Market data

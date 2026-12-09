@@ -141,6 +141,16 @@ test('v2: Ask the radar answers from the facts, stays on this site and keeps a d
   assert.equal(calls, 1);
   assert.doesNotMatch(r.answer, /Automotive/);
   assert.match(r.answer, /Mobility/);
+  // The model comes from the admin setting; chat-completions answers are read too, without inline thinking or bold.
+  let usedModel = '';
+  const aiC = { run: async (m) => { calls++; usedModel = m; return { choices: [{ message: { content: '<think>scratch</think>**Kordsa** grew sales.' } }] }; } };
+  const c1 = await (await call({ ...env, AI: aiC }, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) })).json();
+  assert.equal(c1.answer, 'Kordsa grew sales.');
+  assert.equal(usedModel, '@cf/deepseek-ai/deepseek-v4.1-flash-1017', 'the default model');
+  env.DB.raw.prepare(`INSERT INTO radar_settings (key, value) VALUES ('ask_model', '@cf/zai-org/glm-5.3') ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run();
+  await call({ ...env, AI: aiC }, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) });
+  assert.equal(usedModel, '@cf/zai-org/glm-5.3', 'the model picked in the admin');
+  env.DB.raw.prepare(`DELETE FROM radar_settings WHERE key = 'ask_model'`).run();
   // A follow-up goes with the earlier turns, and the facts still cover the company named before.
   let seen = null;
   const aiT = { run: async (_m, o) => { calls++; seen = o.messages; return { response: 'Its margin fell on cost.' }; } };
@@ -153,7 +163,7 @@ test('v2: Ask the radar answers from the facts, stays on this site and keeps a d
   env.DB.raw.prepare(`INSERT INTO radar_settings (key, value) VALUES ('ask_daily', '0') ON CONFLICT(key) DO UPDATE SET value = '0'`).run();
   const capped = await (await call(envAi, '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ q: 'How is Kordsa doing?' }) })).json();
   assert.equal(capped.fallback, true);
-  assert.equal(calls, 2, 'over the cap: no model call');
+  assert.equal(calls, 4, 'over the cap: no model call');
   env.DB.raw.prepare(`DELETE FROM radar_settings WHERE key = 'ask_daily'`).run();
 });
 
