@@ -8,7 +8,7 @@
  *   /admin/radar/trends      the live radar: edit a trend by hand, retire it
  *   /admin/radar/signals     every collected item by status; /admin/radar/item?id= for each agent's output; add an article by hand
  *   /admin/radar/sources     the sources: add (site or feed address), test, weight, pause
- *   /admin/radar/prompts     the charter and each agent's prompt and models, versioned; a playground to test them
+ *   /admin/radar/prompts     the agent page of radar-agents.js for ?role= (versions, compare, checks, test on a sample)
  *   /admin/radar/settings    switches, budget, schedule and thresholds
  *   /admin/radar/runs        every run and every model call (the audit trail)
  */
@@ -27,8 +27,8 @@ import { editionReserve } from './radar-pipeline.js';
 import { LEVEL_LABEL, trendConfidences } from './radar-confidence.js';
 import { MONTHLY_STATE, diveEdition, editionDives, monthKey, monthlyHtml } from './radar-monthly.js';
 import { weekUrl } from './radar-public.js';
-import { configureAgents } from './radar-agents.js';
-import { activateVersion, checkOf, discardVersion, draftCounts, lineDiff, promptChanges, promptVersions, saveDraft, STATUS_LABEL, TEST_COST, TEST_SIZE, TESTED, testVersion, versionStats } from './radar-prompts.js';
+import { agentDetailPage, configureAgents } from './radar-agents.js';
+import { activateVersion, checkOf, discardVersion, runSample, saveDraft, testVersion } from './radar-prompts.js';
 import { MODEL_CATALOG } from './agents.js';
 import { addFeedback, changesDiff, editionVersions, FEEDBACK_ROLES, feedbackList, saveVersion, VERSION_SOURCE, wordDiff } from './radar-editorial.js';
 /** The site's own words and hooks (D68): SITE.admin in the profile; the page shell comes from useRadarAdmin. */
@@ -39,7 +39,7 @@ const LENS_RE = new RegExp(`^(${LENS_AREAS.join('|')})\\s*:\\s*(.+)$`, 'i');
 let page = () => { throw new Error('useRadarAdmin({ page }) was not called'); };
 let afterToggle = () => { };
 /** The radar's own pages, shown as tabs on every radar page when the site's menu holds a single Radar entry (o.tabs). */
-export const RADAR_TABS = [['/admin/radar', 'Overview'], ['/admin/radar/editions', 'Editions'], ['/admin/radar/trends', 'Trends'], ['/admin/radar/signals', 'Signals'], ['/admin/radar/sources', 'Sources'], ['/admin/radar/agents', 'Agents'], ['/admin/radar/prompts', 'Prompts'], ['/admin/radar/settings', 'Settings']];
+export const RADAR_TABS = [['/admin/radar', 'Overview'], ['/admin/radar/editions', 'Editions'], ['/admin/radar/trends', 'Trends'], ['/admin/radar/signals', 'Signals'], ['/admin/radar/sources', 'Sources'], ['/admin/radar/agents', 'Agents and prompts'], ['/admin/radar/settings', 'Settings']];
 /** The tab strip of the radar pages: the current one is the longest matching path. */
 export function radarTabs(path) {
     const on = RADAR_TABS.map(([p]) => p).filter((p) => path === p || path.startsWith(`${p}/`)).sort((a, b) => b.length - a.length)[0];
@@ -785,105 +785,11 @@ export async function sourceTest(req, env) {
 // Prompts and models -----------------------------------------------------------------------------------------------
 // Versions, drafts, the performance test and the change log live in radar-prompts.js. Every form posts to
 // /admin/radar/prompts/save with do = draft | use | discard | test, so the sites' routes stay the same.
-const VSTATUS_TONE = { active: 'ok', draft: 'info', checked: 'info', retired: '', discarded: 'muted' };
-const vPill = (st) => pill(esc(STATUS_LABEL[st] ?? st), VSTATUS_TONE[st] ?? '');
-/** Changed lines with one line around them; long unchanged stretches fold into a count. */
-function diffLines(parts) {
-    const near = parts.map((x, i) => x.op !== '=' || parts[i - 1]?.op !== undefined && parts[i - 1].op !== '=' || parts[i + 1] !== undefined && parts[i + 1].op !== '=');
-    const out = [];
-    let skip = 0;
-    parts.forEach((x, i) => {
-        if (!near[i]) { skip++; return; }
-        if (skip) { out.push(`<div class="pskip">${skip} unchanged line${skip === 1 ? '' : 's'}</div>`); skip = 0; }
-        out.push(x.op === '=' ? `<div>${esc(x.text) || '&nbsp;'}</div>` : x.op === '+' ? `<div><ins>${esc(x.text) || '&nbsp;'}</ins></div>` : `<div><del>${esc(x.text) || '&nbsp;'}</del></div>`);
-    });
-    if (skip) out.push(`<div class="pskip">${skip} unchanged line${skip === 1 ? '' : 's'}</div>`);
-    return out.join('');
-}
-const CHANGE_KIND = { test: 'Performance test', tested: 'Put in use (tested)', unchecked: 'Put in use (no test)', restore: 'Restored' };
+/** /admin/radar/prompts?role=: the agent's page (versions, compare, checks, test on a sample), see radar-agents.js. */
 export async function promptsPage(env, url, v, badges) {
-    const db = await setup(env);
-    const s = await radarSettings(db);
-    const p = await prompts(db, s);
+    await setup(env);
     const asked = url.searchParams.get('role') || 'charter';
-    const role = (asked in ROLE_INFO ? asked : 'charter');
-    const label = (r) => (r === 'charter' ? 'Charter (all agents)' : ROLE_INFO[r].label);
-    const drafts = await draftCounts(db);
-    const tabs = ['charter', ...ROLES].map((r) => `<a class="btn sm${r === role ? ' primary' : ''}" href="/admin/radar/prompts?role=${r}">${label(r)}${drafts[r] ? ` <span class="badge info" title="Drafts waiting">${drafts[r]}</span>` : ''}</a>`).join(' ');
-    const { active, versions } = await promptVersions(db, role, s);
-    const open = versions.filter((x) => x.status === 'draft' || x.status === 'checked');
-    const want = url.searchParams.get('v');
-    const sel = versions.find((x) => String(x.version) === want && x.status !== 'discarded') ?? open[0] ?? versions.find((x) => x.version === active);
-    const inUse = versions.find((x) => x.version === active);
-    const isOpen = sel.status === 'draft' || sel.status === 'checked';
-    const tested = checkOf(role) === 'golden';
-    const vHref = (x) => `/admin/radar/prompts?role=${role}&v=${x}`;
-    const models = role === 'charter' ? '' : `<p class="muted" style="margin:10px 0">Models, first choice first: <b>${esc(p.models[role].map((m) => MODEL_CATALOG.find((x) => x.id === m)?.name ?? m).join(', '))}</b>. <a href="/admin/radar/agents#agent-${role}">Change on the Agents page</a>, picked from the list with each model's cost.</p>`;
-    // The editor: always starts from the version on screen and saves a new draft. Agents keep the version in use.
-    const editor = card(`${role === 'charter' ? 'The editorial charter' : `${ROLE_INFO[role].label}: prompt`}, v${n(sel.version)} ${vPill(sel.status)}`, `<p class="muted" style="margin-top:0">${role === 'charter' ? 'Placed before every agent\'s own prompt: readers, what counts as signal and noise, how we think, style.' : esc(ROLE_INFO[role].job)}${sel.version === active ? '' : ` Agents use v${n(active)} until you put another version in use.`}</p>
-<form method="post" action="/admin/radar/prompts/save"><input type="hidden" name="role" value="${role}"><input type="hidden" name="do" value="draft"><input type="hidden" name="based_on" value="${sel.version}">
-<textarea name="text" rows="22">${esc(sel.text)}</textarea>
-${models}
-${f('What you changed and why', '<input type="text" name="note" maxlength="200" placeholder="Kept with the version" style="width:100%">')}
-<div class="actions"><button type="submit" class="sm primary">Save as draft</button><span class="muted" style="font-size:12.5px">Saving does not change what the agents use: test the draft, then put it in use.</span></div></form>`);
-    // What changed against the version in use.
-    let diffHtml = '';
-    if (sel.version !== active && inUse) {
-        const parts = lineDiff(inUse.text, sel.text);
-        const changed = parts.filter((x) => x.op !== '=').length;
-        diffHtml = card(`Changes from v${n(active)} (in use)`, changed ? `<p class="muted" style="margin-top:0"><del>Struck</del> lines are only in v${n(active)}; <ins>underlined</ins> lines are only in v${n(sel.version)}. ${changed} line${changed === 1 ? '' : 's'} differ.</p><div class="vdiff pdiff">${diffLines(parts)}</div>` : '<p class="muted" style="margin:0">Same text as the version in use.</p>');
-    }
-    // The performance test, or the dry runs for agents with no stored inputs.
-    const ck = sel.check;
-    const testCard = tested ? card('Performance test', `<p class="muted" style="margin-top:0">Runs ${isOpen ? `v${n(sel.version)}` : 'a draft'} on up to ${TEST_SIZE[role]} past articles ${esc(TESTED[role])} already read, with the same model, and compares its answers with what was recorded at the time and with your corrections. Nothing on the radar changes. Costs ${TEST_COST[role]} from today's budget.</p>
-${isOpen ? `<form method="post" action="/admin/radar/prompts/save"><input type="hidden" name="role" value="${role}"><input type="hidden" name="do" value="test"><input type="hidden" name="v" value="${sel.version}"><button type="submit" class="sm${ck ? '' : ' primary'}" data-busy="Testing… (up to two minutes)">${ck ? 'Test again' : `Run the test on v${n(sel.version)}`}</button></form>` : '<p class="muted" style="margin:0">Pick a draft in Versions, or save one, to test it.</p>'}
-${ck ? `<h3 style="margin:16px 0 6px;font-size:14px">v${n(sel.version)}, tested ${when(sel.checkedAt)} against v${n(ck.against)} ${ck.usable ? pill('Usable', 'ok') : pill('Not usable', 'warn')}</h3>
-${tbl('<th>Measure</th><th>Recorded</th><th>v' + n(sel.version) + '</th>', ck.metrics.map((m) => `<tr><td>${esc(m.label)}</td><td>${esc(m.before) || '<span class="muted">–</span>'}</td><td><b>${esc(m.after)}</b></td></tr>`).join(''))}
-<details style="margin-top:10px"><summary>Article by article (${n(ck.lines?.length)})</summary>${tbl('<th>Article</th><th>Recorded</th><th>v' + n(sel.version) + '</th><th>Your correction</th>', (ck.lines ?? []).map((l) => `<tr><td><a href="/admin/radar/item?id=${n(l.id)}">${esc(clip(l.title, 90))}</a>${l.signal ? `<div class="muted" style="font-size:12px">${esc(l.signal)}</div>` : ''}</td><td class="nowrap">${esc(l.before)}</td><td>${l.same === false ? `<b>${esc(l.after)}</b>` : esc(l.after)}</td><td>${l.feedback ? `${l.feedback.verdict === 'good' ? pill('Right', 'ok') : pill('Wrong', 'warn')} ${esc(clip(l.feedback.note, 80))}` : '<span class="muted">–</span>'}</td></tr>`).join(''))}</details>` : ''}`) : '';
-    const items = role === 'analyst' || role === 'challenger' ? (await db.prepare(`SELECT id, title, status FROM radar_items WHERE status IN ('kept', 'dropped', 'shortlisted') ORDER BY collected_at DESC LIMIT 30`).all()).results : [];
-    const vIn = `<input type="hidden" name="v" value="${sel.version}">`;
-    const which = sel.version === active ? 'the prompt in use' : `v${n(sel.version)} (agents still use v${n(active)})`;
-    const play = role === 'charter' || role === 'scout' || role === 'reviewer' || role === 'librarian' || role === 'editor' || role === 'monthly' || role === 'critic' ? '' : card('Try it', role === 'desk' || role === 'deepdive'
-        ? `<form method="post" action="/admin/radar/prompts/test"><input type="hidden" name="role" value="${role}">${vIn}<p class="muted" style="margin-top:0">Looks for this week's stories with the widest coverage (last 7 days, every source), asks the desk editor to pick one, then runs the deep analyst on it, or on the widest story if the desk editor picks none. The ${role === 'desk' ? 'desk editor' : 'deep analyst'} uses ${which}. Nothing is saved. About 300 to 1,500 neurons.</p><button class="sm" type="submit" data-busy="Thinking… (up to two minutes)">Dry run on this week's headlines</button></form>`
-        : role === 'strategist'
-            ? `<form method="post" action="/admin/radar/prompts/test"><input type="hidden" name="role" value="strategist">${vIn}<p class="muted" style="margin-top:0">Runs the strategist with ${which} on the signals waiting for the next edition and shows what it would write. Nothing is saved. About 500 to 1,500 neurons.</p><button class="sm" type="submit" data-busy="Thinking… (up to two minutes)">Dry run the strategist</button></form>`
-            : `<form method="post" action="/admin/radar/prompts/test"><input type="hidden" name="role" value="${role}">${vIn}${f('Article', `<select name="item" style="width:100%">${items.map((i) => `<option value="${i.id}">[${esc(i.status)}] ${esc(clip(i.title, 90))}</option>`).join('')}</select>`)}<p class="muted" style="margin-top:0">Runs the analyst and the challenger on this one article and shows the result; the ${role} uses ${which}. The item is not changed. About 100 to 300 neurons.</p><button class="sm" type="submit" data-busy="Thinking…"${items.length ? '' : ' disabled'}>Try on this article</button></form>`);
-    // This version: put it in use, restore it or throw it away.
-    const reasonNeeded = !tested && isOpen;
-    const useLabel = sel.status === 'retired' ? (sel.version === 0 ? 'Restore the built-in text' : `Restore v${n(sel.version)}`) : `Put v${n(sel.version)} in use`;
-    const blocked = isOpen && tested && sel.status !== 'checked' ? `Run the performance test first.` : isOpen && ck && ck.usable === false ? 'The test found it not usable.' : '';
-    const actions = sel.version === active ? `<p style="margin:0">${vPill('active')} Agents use this version${inUse?.activatedAt ? ` since ${when(inUse.activatedAt)}` : ''}.</p>`
-        : `<form method="post" action="/admin/radar/prompts/save"><input type="hidden" name="role" value="${role}"><input type="hidden" name="do" value="use"><input type="hidden" name="v" value="${sel.version}">
-${f(reasonNeeded ? 'Why (required)' : 'Why (optional)', `<input type="text" name="reason" maxlength="300" style="width:100%"${reasonNeeded ? ' required minlength="15" placeholder="This agent cannot be tested on past articles: say why"' : ''}>`)}
-<div class="actions"><button type="submit" class="sm primary"${blocked ? ' disabled' : ''} data-confirm="${esc(`${useLabel}? The next agent call uses it.`)}">${useLabel}</button>${blocked ? `<span class="muted" style="font-size:12.5px">${blocked}</span>` : ''}</div></form>
-${isOpen ? `<form method="post" action="/admin/radar/prompts/save" style="margin-top:8px"><input type="hidden" name="role" value="${role}"><input type="hidden" name="do" value="discard"><input type="hidden" name="v" value="${sel.version}"><button type="submit" class="sm" data-confirm="Discard draft v${n(sel.version)}?">Discard this draft</button></form>` : ''}`;
-    const thisCard = card(`v${n(sel.version)} ${vPill(sel.status)}`, `${sel.note ? `<p style="margin-top:0">${esc(sel.note)}</p>` : ''}<p class="muted" style="margin-top:0;font-size:12.5px">${sel.builtIn ? 'The text that ships with the site.' : `Saved ${when(sel.createdAt)}${sel.basedOn != null ? `, from v${n(sel.basedOn)}` : ''}.`}</p>${actions}`);
-    const versionsCard = card('Versions', tbl('<th>Version</th><th>State</th><th>Note</th><th>Saved</th>', versions.filter((x) => x.status !== 'discarded' || x.version === sel.version).map((x) => `<tr${x.version === sel.version ? ' class="sel"' : ''}><td><a href="${vHref(x.version)}"><b>v${n(x.version)}</b></a></td><td>${vPill(x.status)}</td><td>${esc(clip(x.note, 80))}</td><td class="nowrap">${x.builtIn ? '<span class="muted">built in</span>' : when(x.createdAt)}</td></tr>`).join('')), { flush: true });
-    const stats = await versionStats(db, role);
-    const statsCard = role === 'charter' ? '' : card('Performance by version', stats.length ? `${tbl('<th>Version</th><th>Calls</th><th>Usable</th><th>Neurons a call</th><th>Time</th><th>Corrections</th>', stats.map((x) => `<tr${x.version === active ? ' class="sel"' : ''}><td><a href="${vHref(x.version)}">v${n(x.version)}</a></td><td>${neur(x.calls)}</td><td>${x.okShare == null ? '–' : `${x.okShare}%`}</td><td>${neur(x.neurons)}</td><td class="nowrap">${x.ms ? `${(x.ms / 1000).toFixed(1)} s` : '–'}</td><td>${x.feedback.good + x.feedback.wrong ? `${x.feedback.good} right, ${x.feedback.wrong} wrong` : '<span class="muted">–</span>'}</td></tr>`).join(''))}<p class="muted" style="margin:10px 16px 12px;font-size:12.5px">Real runs only; tests and dry runs are left out. Usable: the model returned an answer the agent could use.</p>` : '<p class="muted" style="margin:0">No call yet.</p>', { flush: !!stats.length });
-    const fbRows = role in FEEDBACK_ROLES ? (await db.prepare(`SELECT * FROM radar_feedback WHERE role = ? ORDER BY id DESC LIMIT 30`).bind(role).all()).results : [];
-    const fbCard = role in FEEDBACK_ROLES ? card(`Your corrections (${fbRows.length})`, `<p class="muted" style="margin-top:0">Added after the prompt in every call: the last 8 notes still in use, from the last 90 days. Give them on a signal's page or an edition's page. The performance test checks drafts against them.</p>${fbRows.length ? tbl('<th>Verdict</th><th>Note</th><th>When</th><th></th>', fbRows.map((x) => `<tr${x.active ? '' : ' class="muted"'}><td>${x.verdict === 'good' ? pill('Right', 'ok') : pill('Wrong', 'warn')}</td><td>${esc(x.note ?? '')}${x.about ? `<div class="muted" style="font-size:12px">${x.item_id ? `<a href="/admin/radar/item?id=${x.item_id}">` : x.edition_id ? `<a href="/admin/radar/edition?id=${x.edition_id}">` : '<a>'}${esc(x.about)}</a></div>` : ''}</td><td class="nowrap">${when(x.at)}</td><td><form method="post" action="/admin/radar/feedback" class="inline"><input type="hidden" name="off" value="${x.id}"><input type="hidden" name="back" value="/admin/radar/prompts?role=${role}"><button type="submit" class="sm">${x.active ? 'Stop using' : 'Use again'}</button></form></td></tr>`).join('')) : '<p class="muted" style="margin:0">None yet.</p>'}`, { flush: !!fbRows.length }) : '';
-    const changes = await promptChanges(db, role);
-    const logCard = card('Change log', tbl('<th>When</th><th>What</th><th>Versions</th>', changes.map((x) => `<tr><td class="nowrap">${when(x.at)}</td><td><b>${esc(CHANGE_KIND[x.kind] ?? x.kind)}</b><div class="muted" style="font-size:12px">${esc(clip(x.note, 220))}</div></td><td class="nowrap">v${n(x.from_v)} → v${n(x.to_v)}</td></tr>`).join('') || empty(3, 'No test or switch yet.')), { flush: true });
-    const result = url.searchParams.get('call') ? await db.prepare(`SELECT output, role, model, neurons, prompt_version FROM radar_calls WHERE id = ?`).bind(Number(url.searchParams.get('call'))).first() : null;
-    let resultHtml = '';
-    if (result) {
-        let out = String(result.output ?? '');
-        try {
-            out = JSON.stringify(JSON.parse(out), null, 2);
-        }
-        catch { /* raw */ }
-        resultHtml = card(`Result: ${esc(result.role)} v${n(result.prompt_version)} (${esc(String(result.model).split('/').pop())}, ${neur(result.neurons)} neurons)`, `<pre style="white-space:pre-wrap;font-size:12.5px;max-height:600px;overflow:auto">${esc(out)}</pre>`);
-    }
-    const lead = `<p class="muted" style="margin:0 0 12px">${tested ? 'Save a change as a draft, run the performance test on past articles, then put it in use. Any version used before can be restored.' : 'Save a change as a draft, try it, then put it in use with a reason (this agent cannot be tested on past articles). Any version used before can be restored.'}</p>`;
-    const body = `${notice(url.searchParams.get('msg'))}<div class="actions" style="margin:0 0 14px">${tabs}</div>${lead}
-<div class="split"><div>
-${editor}${testCard}${diffHtml}${play}${resultHtml}
-</div><div>
-${thisCard}${versionsCard}${statsCard}${fbCard}${logCard}
-</div></div>
-<style>.pdiff{font-size:13px;line-height:1.55;max-height:520px;overflow:auto;white-space:pre-wrap}.pdiff ins,.pdiff del{display:block}.pskip{color:var(--muted);font-size:12px;padding:4px 0;border-top:1px dashed var(--line-2);border-bottom:1px dashed var(--line-2);margin:4px 0}.tbl tr.sel td{background:var(--blue-50,rgba(47,100,150,.07))}</style>`;
-    return page(v, { title: 'Prompts', sub: 'The charter shared by all agents and each agent\'s prompt, with every version, its test and its figures. Every call records the version it used.', body, badges, periodic: false });
+    return agentDetailPage(env, url, v, badges, asked in ROLE_INFO ? asked : 'charter');
 }
 export async function promptSave(req, env) {
     const db = await setup(env);
@@ -891,9 +797,19 @@ export async function promptSave(req, env) {
     const role = String(fd.get('role'));
     if (role !== 'charter' && !ROLES.includes(role))
         return back('/admin/radar/prompts', 'Unknown agent.');
-    const path = `/admin/radar/prompts?role=${role}`;
+    const path = `/admin/radar/agents?agent=${role}`;
     const act = String(fd.get('do') || (fd.get('reset') === '1' ? 'reset' : 'draft'));
     const ver = Number(fd.get('v'));
+    if (act === 'sample') {
+        const input = String(fd.get('input') || '');
+        await setRadarSetting(db, `sample_input:${role}`, input.trim() ? input.slice(0, 24000) : null);
+        const r = await runSample(env, db, role, ver, input);
+        if (r.error)
+            return back(`${path}&v=${ver}`, r.error, '#sample');
+        const [x, y] = r.sides;
+        const errs = r.sides.filter((z) => z.error).map((z) => `v${z.version}: ${z.error}`).join(' ');
+        return redirect(`${path}&v=${ver}&sa=${x?.call ?? 0}&va=${x?.version ?? 0}${y ? `&sb=${y.call}&vb=${y.version}` : ''}${errs ? `&msg=${encodeURIComponent(errs)}` : ''}#sample`);
+    }
     if (act === 'use') {
         const r = await activateVersion(db, role, ver, String(fd.get('reason') || ''));
         return back(`${path}&v=${ver}`, r.error ?? `v${r.to} is in use now (was v${r.from}). The next call uses it.`);
@@ -936,7 +852,7 @@ export async function promptTest(req, env) {
             const sig = (await db.prepare(`SELECT i.id, i.signal, i.title, i.grp, i.trend_hint, i.analysis_json, s.name AS source FROM radar_items i LEFT JOIN radar_sources s ON s.id = i.source_id
           WHERE i.status = 'kept' AND i.edition_id IS NULL ORDER BY i.score DESC LIMIT 40`).all()).results;
             if (!sig.length)
-                return back('/admin/radar/prompts?role=strategist', 'No kept signal to work on yet.');
+                return back('/admin/radar/agents?agent=strategist', 'No kept signal to work on yet.');
             const briefs = sig.map((r) => { const a = parse(r.analysis_json, {}); return { id: r.id, source: r.source, signal: r.signal || r.title, what_changed: a.what_changed, our_angle: a.our_angle, [IMPL]: a[IMPL], group: r.grp, trend: r.trend_hint }; });
             const trends = (await liveTrends(db)).map(({ id: _id, ...t }) => t);
             const r = await callModel(env.AI, db, {
@@ -945,14 +861,14 @@ export async function promptTest(req, env) {
                 user: `TRENDS ON THE RADAR NOW:\n${JSON.stringify(trends)}\n\nTHIS WEEK'S SIGNALS (${briefs.length}):\n${JSON.stringify(briefs)}\n\nWrite this week's edition.`,
             });
             const last = await db.prepare(`SELECT id FROM radar_calls WHERE role = 'test:strategist' ORDER BY id DESC LIMIT 1`).first();
-            return redirect(`/admin/radar/prompts?role=strategist${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Dry run done (${neur(r.neurons)} neurons).`)}`);
+            return redirect(`/admin/radar/agents?agent=strategist${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Dry run done (${neur(r.neurons)} neurons).`)}`);
         }
         if (role === 'desk' || role === 'deepdive') {
             const items = (await db.prepare(`SELECT i.id, i.title, i.url, i.snippet, i.published_at, i.collected_at, i.source_id, s.name AS source, s.weight FROM radar_items i
           LEFT JOIN radar_sources s ON s.id = i.source_id WHERE i.collected_at > datetime('now', '-7 days') ORDER BY i.id DESC LIMIT 4000`).all()).results;
             const { candidates } = findStories(items, {}, num(s, 'story_min_sources'));
             if (!candidates.length)
-                return back(`/admin/radar/prompts?role=${role}`, `No story reached ${num(s, 'story_min_sources')} sources in the last 7 days. Lower "Sources needed for a big story" in Settings to test.`);
+                return back(`/admin/radar/agents?agent=${role}`, `No story reached ${num(s, 'story_min_sources')} sources in the last 7 days. Lower "Sources needed for a big story" in Settings to test.`);
             const sysOf = (r) => `${p.charter}\n\n${p.text[r]}\n\nReply with one JSON object that follows the schema. No prose outside it.`;
             const d = await callModel(env.AI, db, {
                 role: 'desk', models: p.models.desk, test: true, promptVersion: p.version.desk, budget: num(s, 'daily_neurons'), maxTokens: 600, schema: DESK_SCHEMA_PUBLIC, system: sysOf('desk'),
@@ -966,17 +882,17 @@ export async function promptTest(req, env) {
                 user: `THE STORY: ${d.data.story || cand.label}\nWHY IT MATTERS (desk editor): ${d.data.why ?? ''}\nTHE QUESTION TO ANSWER: ${d.data.angle ?? ''}\n\nHEADLINES AND SNIPPETS (${cand.items.length} sources):\n${JSON.stringify(cand.items.map((m) => ({ source: m.source, date: m.date, title: m.title, snippet: m.snippet })))}\n\nARTICLE TEXT:\n[]\n\nTRENDS ON THE RADAR:\n${JSON.stringify(trends)}\n\nOUR PREMIUM BRIEFING PACKS:\n${JSON.stringify(RADAR_PACKS)}\n\nWrite the big story of the week.`,
             });
             const last = await db.prepare(`SELECT id FROM radar_calls WHERE role = 'test:deepdive' ORDER BY id DESC LIMIT 1`).first();
-            return redirect(`/admin/radar/prompts?role=${role}${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Desk editor: ${Number(d.data.pick) >= 0 ? `picked "${clip(d.data.story, 80)}"` : `no story worth it (${clip(d.data.why, 120)}); the deep analyst ran on the widest one`}. ${candidates.length} candidates: ${candidates.map((x) => `${x.label} (${x.sources} sources)`).join('; ')}. Deep analysis: ${neur(r.neurons)} neurons.`)}`);
+            return redirect(`/admin/radar/agents?agent=${role}${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Desk editor: ${Number(d.data.pick) >= 0 ? `picked "${clip(d.data.story, 80)}"` : `no story worth it (${clip(d.data.why, 120)}); the deep analyst ran on the widest one`}. ${candidates.length} candidates: ${candidates.map((x) => `${x.label} (${x.sources} sources)`).join('; ')}. Deep analysis: ${neur(r.neurons)} neurons.`)}`);
         }
         const item = await db.prepare(`SELECT i.*, s.name AS source, s.kind FROM radar_items i LEFT JOIN radar_sources s ON s.id = i.source_id WHERE i.id = ?`).bind(Number(fd.get('item'))).first();
         if (!item)
-            return back('/admin/radar/prompts?role=analyst', 'Choose an article.');
+            return back('/admin/radar/agents?agent=analyst', 'Choose an article.');
         const out = await analyseItem(ctx, item, { test: true });
         const last = await db.prepare(`SELECT id FROM radar_calls WHERE role IN ('test:analyst', 'test:challenger') ORDER BY id DESC LIMIT 1`).first();
-        return redirect(`/admin/radar/prompts?role=${role === 'challenger' ? 'challenger' : 'analyst'}${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Verdict: ${out.verdict}. ${out.reason}`)}`);
+        return redirect(`/admin/radar/agents?agent=${role === 'challenger' ? 'challenger' : 'analyst'}${keepV}&call=${last?.id}&msg=${encodeURIComponent(`Verdict: ${out.verdict}. ${out.reason}`)}`);
     }
     catch (e) {
-        return back(`/admin/radar/prompts?role=${role}`, `The test failed: ${String(e).slice(0, 300)}`);
+        return back(`/admin/radar/agents?agent=${role}`, `The test failed: ${String(e).slice(0, 300)}`);
     }
 }
 // Settings ---------------------------------------------------------------------------------------------------------
