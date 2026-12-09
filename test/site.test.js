@@ -204,7 +204,7 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.equal((await env.DB.prepare(`SELECT active FROM co_companies WHERE slug = 'jiangsu-sanfame'`).first()).active, 0);
   // The 18-month outlook per unit sits above the reading under Readings.
   const ol = await (await get('/companies?bu=lifestyle')).text();
-  assert.match(ol, /Lifestyle: market trend and outlook, next 18 months/);
+  assert.match(ol, /co-unit--lifestyle"><b>LS<\/b>Lifestyle<\/p><h3 class="co-reading__h">Market trend and outlook, next 18 months/);
   assert.match(ol, /class="co-outlook__call"/);
   assert.match(ol, /<dt>Prices and margins<\/dt>/);
   assert.match(ol, /class="co-ol__d is-head"><svg class="co-ol__arrow" viewBox="0 0 24 24" role="img" aria-label="Rising">/, 'more capacity reads as a headwind');

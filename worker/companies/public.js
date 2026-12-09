@@ -13,6 +13,7 @@ import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
 
 const NAME = SITE.public.name;
+const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
 const unitTitle = (s) => UNITS.find((u) => u.slug === s)?.title ?? s;
 const href = (bu) => (bu ? `/companies?bu=${bu}` : '/companies');
 const ext = (url, label) => `<a href="${esc(url)}" rel="nofollow noopener noreferrer" target="_blank">${label}</a>`;
@@ -137,7 +138,7 @@ function outlookBlock(u, text, now) {
   const tiles = drivers.filter((d) => d.key);
   const evidence = drivers.map((d) => d.key ? `<dt>${esc(d.key)}</dt><dd>${esc(d.text)}</dd>` : `<dd>${esc(d.text)}</dd>`).join('');
   const watch = lines.filter((l) => /^- /.test(l)).map((l) => { const t = l.slice(2); const m = /^([^:]{2,40}): (.+)$/.exec(t); const when = m ? watchWhen(m[1]) : null; return when ? { lead: m[1], text: m[2], when } : { lead: '', text: t, when: null }; });
-  return `<div class="co-outlook"><h3 class="co-reading__h">${esc(unitTitle(u))}: market trend and outlook, next 18 months</h3>${call ? `<p class="co-outlook__call">${esc(call)}</p>` : ''}${tiles.length ? `<ul class="co-ol__drivers">${tiles.map(tile).join('')}</ul>` : ''}${evidence ? `<details class="co-ol__more"><summary>The evidence behind each driver</summary><dl class="co-outlook__dl">${evidence}</dl></details>` : ''}${watch.length ? watchTimeline(watch, now) : ''}<p class="rd-faint co-outlook__src">Claude's judgement from the radar's trends and signals and the companies' reports. Not a forecast of our results.</p></div>`;
+  return `<div class="co-outlook"><p class="co-unit co-unit--${esc(u)}"><b>${esc(UNIT_CODE[u] ?? '')}</b>${esc(unitTitle(u))}</p><h3 class="co-reading__h">Market trend and outlook, next 18 months</h3>${call ? `<p class="co-outlook__call">${esc(call)}</p>` : ''}${tiles.length ? `<ul class="co-ol__drivers">${tiles.map(tile).join('')}</ul>` : ''}${evidence ? `<details class="co-ol__more"><summary>The evidence behind each driver</summary><dl class="co-outlook__dl">${evidence}</dl></details>` : ''}${watch.length ? watchTimeline(watch, now) : ''}<p class="rd-faint co-outlook__src">Claude's judgement from the radar's trends and signals and the companies' reports. Not a forecast of our results.</p></div>`;
 }
 
 async function homePage(db, bu) {
