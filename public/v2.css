@@ -279,3 +279,21 @@ body.v2 h1, body.v2 h2, body.v2 h3 { font-family: var(--f); }
 .v2-mk__range { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
 .v2-mk__f { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink-3); }
 .v2-mk__f a { color: var(--ink-2); }
+
+/* Key figures open their full list: the whole card is the link. */
+a.v2-kpi { display: block; color: inherit; text-decoration: none; position: relative; transition: background-color .15s; }
+a.v2-kpi:hover { background: var(--canvas); }
+a.v2-kpi.v2-kpi--threat:hover { background: color-mix(in srgb, var(--threat-t) 70%, var(--threat) 6%); }
+a.v2-kpi.v2-kpi--opp:hover { background: color-mix(in srgb, var(--opp-t) 70%, var(--opp) 6%); }
+a.v2-kpi:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.v2-kpi__what { margin: 1px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+.v2-kpi__go { display: block; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--ink-2); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); text-underline-offset: 3px; }
+a.v2-kpi:hover .v2-kpi__go { color: var(--ink); text-decoration-color: currentColor; }
+
+/* The full lists: moves and peer margins. */
+.v2-scroll { overflow-x: auto; }
+.v2-mvt td { vertical-align: top; padding-top: 9px; padding-bottom: 9px; }
+.v2-mvt__d { white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.v2-mvt__t { display: block; font-weight: 600; }
+.v2-mvt__m { display: block; margin-top: 2px; color: var(--ink-2); max-width: 62ch; }
+.v2-mvt td:nth-child(2) { min-width: 140px; }
