@@ -63,7 +63,7 @@ export async function withOwn(res, request, env, url) {
     // Each unit's estimate is set against that unit's outlook, so the all-units view shows every unit's.
     html = after(html, /<section class="ws-pane[^"]*" id="pane-readings"[^>]*>/, (bu ? views : own.byUnit.length ? own.byUnit : views).map((v) => outlookPanel(v, own.ctxOf(v.unit))).join(''));
   } else if (p === '/radar') {
-    html = before(html, '<div class="v2-ov__top">', all((v) => band(v)));
+    html = before(html, '<div class="v2-br__units', all((v) => band(v)));
   } else if (p.startsWith('/radar/edition/')) {
     html = before(html, '<div class="rd-two">', all((v) => band(v, { lead: 'Where we stand as this edition lands' })));
   } else if (p === '/margins') {

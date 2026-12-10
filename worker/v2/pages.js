@@ -2,7 +2,7 @@
 // lists behind the overview's key figures: moves (/moves) and peer margins (/margins).
 import { esc } from '../admin-kit/radar-public.js';
 import { inUnit } from './data.js';
-import { alertsOf, KINDS, LEVELS } from './alerts.js';
+import { decisions, LEVELS } from './alerts.js';
 import { calendar } from './calendar.js';
 import { alertRow, peerRows, unitTags, word } from './overview.js';
 import { MOVE_KINDS } from '../companies/strategy.js';
@@ -23,20 +23,22 @@ function seg(url, key, options, current, label) {
 }
 
 export function alertsBody(ws, url, bu, now = Date.now()) {
-  const kind = KINDS[url.searchParams.get('kind')] ? url.searchParams.get('kind') : '';
-  const all = alertsOf(ws, { bu, now });
+  const kind = ['threat', 'opportunity', 'radar'].includes(url.searchParams.get('kind')) ? url.searchParams.get('kind') : '';
+  const all = decisions(ws, { bu, now });
   const list = all.filter((a) => !kind || a.kind === kind);
   const n = (k) => all.filter((a) => a.kind === k).length;
+  const hi = all.filter((a) => a.level === 'high').length, mid = all.filter((a) => a.level === 'medium').length;
+  const late = calendar(ws, bu, now).late.length;
   const groups = Object.keys(LEVELS).map((lv) => [lv, list.filter((a) => a.level === lv)]).filter(([, l]) => l.length);
   const rules = `<details class="v2-rules"><summary>How alerts are raised</summary><ul>
-<li><b>Key moves.</b> A customer's or competitor's move marked as a threat or an opportunity for us in the last four months. Severity 3 is high.</li>
+<li><b>Key moves.</b> A customer's or competitor's move marked as a threat or an opportunity for us in the last four months. Severity 3 means decide now.</li>
 <li><b>Margins.</b> A competitor's own margin fell two points or more on the previous period in its latest results.</li>
 <li><b>What it means for us.</b> Latest results read as negative or positive for us on the company page.</li>
-<li><b>Late results.</b> Results more than two weeks past the expected date on the results calendar.</li>
-<li><b>Radar.</b> A trend that moved into Act now, or entered the radar there, in the latest edition.</li></ul><p>Alerts are worked out from the facts on this site each time the page opens; nothing is scored by hand.</p></details>`;
-  return `${head(`${word(all.filter((a) => a.level === 'high').length)} high ${all.filter((a) => a.level === 'high').length === 1 ? 'alert' : 'alerts'}${bu ? ` in ${UNIT_NAME[bu]}` : ''}, ${all.length} in all`, 'Threats, opportunities, late results and radar moves, most pressing first.')}
-<div class="v2-tools">${seg(url, 'kind', { '': `All (${all.length})`, threat: `Threats (${n('threat')})`, opportunity: `Opportunities (${n('opportunity')})`, radar: `Radar (${n('radar')})`, late: `Late results (${n('late')})` }, kind, 'Kind of alert')}</div>
-<div class="v2-cols">${groups.length ? groups.map(([lv, l]) => `<section class="v2-p" aria-labelledby="lv-${lv}"><h2 class="v2-at" id="lv-${lv}">${esc(LEVELS[lv])} <span class="v2-faint">${l.length}</span></h2><ul class="v2-als">${l.map((a) => alertRow(a)).join('')}</ul></section>`).join('') : '<section class="v2-p"><p>No alert for this choice. Pick another unit or kind above.</p></section>'}</div>${rules}`;
+<li><b>Radar.</b> A trend that moved into Act now, or entered the radar there, in the latest edition.</li></ul><p>One line per company: when a company is flagged twice, its other reasons show under it. Late results are on the results calendar. Alerts are worked out from the facts on this site each time the page opens; nothing is scored by hand.</p></details>`;
+  const title = hi ? `${word(hi)} ${hi === 1 ? 'decision' : 'decisions'} to make${bu ? ` in ${UNIT_NAME[bu]}` : ''}, ${word(mid, false)} to follow` : `Nothing to decide now${bu ? ` in ${UNIT_NAME[bu]}` : ''}; ${word(mid, false)} to follow`;
+  return `${head(title, `Threats, opportunities and radar moves, most pressing first, one line per company.${late ? ` ${word(late)} ${late === 1 ? 'company is' : 'companies are'} late to report: <a href="/results${bu ? `?bu=${bu}` : ''}">results calendar</a>.` : ''}`)}
+<div class="v2-tools">${seg(url, 'kind', { '': `All (${all.length})`, threat: `Threats (${n('threat')})`, opportunity: `Opportunities (${n('opportunity')})`, radar: `Radar (${n('radar')})` }, kind, 'Kind of alert')}</div>
+<div class="v2-cols">${groups.length ? groups.map(([lv, l]) => `<section class="v2-p${lv === 'high' ? ' v2-p--decide' : ''}" aria-labelledby="lv-${lv}"><h2 class="v2-at" id="lv-${lv}">${esc(LEVELS[lv])} <span class="v2-faint">${l.length}</span></h2><ul class="v2-als">${l.map((a) => alertRow(a)).join('')}</ul></section>`).join('') : '<section class="v2-p"><p>No alert for this choice. Pick another unit or kind above.</p></section>'}</div>${rules}`;
 }
 
 export function resultsBody(ws, url, bu, now = Date.now()) {
@@ -80,11 +82,11 @@ export function movesBody(ws, url, bu) {
   const impact = g('impact', IMPACTS), kind = g('kind', MOVE_KINDS), role = g('role', ROLES);
   const scoped = ws.moves.filter((m) => inUnit(m.units, bu));
   const list = scoped.filter((m) => (!impact || m.impact === impact) && (!kind || m.kind === kind) && roleOk(m.role, role));
-  const title = `${list.length} ${list.length === 1 ? 'move' : 'moves'}${impact === 'threat' ? ' that threaten us' : impact === 'opportunity' ? ' that open a door' : impact === 'watch' ? ' to watch' : ''}${kind ? `: ${MOVE_KINDS[kind].toLowerCase()}` : ''}${role ? `, by ${ROLES[role].toLowerCase()}` : ''}${bu ? ` in ${UNIT_NAME[bu]}` : ''}`;
+  const title = `${list.length} ${list.length === 1 ? 'move' : 'moves'}${impact === 'threat' ? ': threats' : impact === 'opportunity' ? ': opportunities' : impact === 'watch' ? ' to watch' : ''}${kind ? `: ${MOVE_KINDS[kind].toLowerCase()}` : ''}${role ? `, by ${ROLES[role].toLowerCase()}` : ''}${bu ? ` in ${UNIT_NAME[bu]}` : ''}`;
   const count = (f) => scoped.filter(f).length;
   const kinds = Object.keys(MOVE_KINDS).filter((k) => scoped.some((m) => m.kind === k));
   const companies = new Set(list.map((m) => m.company_slug)).size;
-  const rows = list.map((m) => `<tr><td class="v2-mvt__d">${esc(m.date ? day(m.date) : m.period ?? '')}</td><td><a href="/companies/${esc(m.company_slug)}">${esc(m.company)}</a><br><span class="v2-faint">${m.role === 'customer' ? 'Customer' : m.role === 'both' ? 'Customer and competitor' : 'Competitor'}</span></td><td><b class="v2-mvt__t">${esc(m.title)}</b>${m.means ? `<span class="v2-mvt__m">${esc(m.means)}</span>` : ''}</td><td><span class="v2-faint">${esc(MOVE_KINDS[m.kind] ?? m.kind ?? '')}</span></td><td>${IMPACTS[m.impact] ? `<span class="v2-lv v2-lv--${esc(m.impact)}">${esc(IMPACTS[m.impact])}</span>` : ''}${m.severity === 3 ? ' <span class="v2-hi">High</span>' : ''}</td><td><span class="v2-rl__u">${unitTags(m.units)}</span></td><td>${m.url ? `<a href="${esc(m.url)}" rel="noopener" target="_blank">Source</a>` : ''}</td></tr>`).join('');
+  const rows = list.map((m) => `<tr><td class="v2-mvt__d">${esc(m.date ? day(m.date) : m.period ?? '')}</td><td><a href="/companies/${esc(m.company_slug)}">${esc(m.company)}</a><br><span class="v2-faint">${m.role === 'customer' ? 'Customer' : m.role === 'both' ? 'Customer and competitor' : 'Competitor'}</span></td><td><b class="v2-mvt__t">${esc(m.title)}</b>${m.means ? `<span class="v2-mvt__m">${esc(m.means)}</span>` : ''}</td><td><span class="v2-faint">${esc(MOVE_KINDS[m.kind] ?? m.kind ?? '')}</span></td><td>${IMPACTS[m.impact] ? `<span class="v2-lv v2-lv--${esc(m.impact)}">${esc(IMPACTS[m.impact])}</span>` : ''}${m.severity === 3 ? ' <span class="v2-hi">Decide now</span>' : ''}</td><td><span class="v2-rl__u">${unitTags(m.units)}</span></td><td>${m.url ? `<a href="${esc(m.url)}" rel="noopener" target="_blank">Source</a>` : ''}</td></tr>`).join('');
   return `${head(title, `${companies} ${companies === 1 ? 'company' : 'companies'}. Each row is one move (a plant, a deal, a price step), so a company can appear more than once. Newest first.`)}
 <div class="v2-tools">${seg(url, 'impact', { '': `All (${scoped.length})`, threat: `Threats (${count((m) => m.impact === 'threat')})`, opportunity: `Opportunities (${count((m) => m.impact === 'opportunity')})`, watch: `To watch (${count((m) => m.impact === 'watch')})` }, impact, 'Impact for us')}
 ${seg(url, 'role', { '': 'Everyone', competitor: 'Competitors', customer: 'Customers' }, role, 'Customers or competitors')}
