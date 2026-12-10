@@ -29,7 +29,7 @@ export const ANALYSIS_ROLES = {
   quarter: { label: 'Quarter read-through', what: 'After a reporting season, writes one page per business unit on what customers\' and competitors\' results add up to, as the strategy team does. Only the Claude task does it.', claude: true },
 };
 // The unit is called Mobility everywhere a reader sees it; "automotive" is only its slug in the data.
-const UNIT_TEXT = 'Mobility (tyre cord, airbag and seatbelt yarn; slug automotive), Lifestyle (apparel and home textile fibre and yarn; slug lifestyle) and Nonwovens (hygiene fibre and spunmelt; slug nonwovens)';
+const UNIT_TEXT = 'Mobility (tyre cord, airbag and seatbelt yarn; slug automotive), Lifestyle (apparel and home textile fibre and yarn; slug lifestyle) and Hygiene (hygiene fibre and spunmelt nonwovens; slug nonwovens; the unit once called Nonwovens: name it Hygiene)';
 export const ANALYSIS_PROMPTS = {
   moves: `You keep the "key moves" list of a dashboard about the customers and competitors of a polyester fibres business with three units: ${UNIT_TEXT}. You are given signals the radar already kept, each tied to one company and its role (customer, competitor or both). For each, write one move.
 - title: what the company did, one plain sentence of at most 18 words, with the figure or place if the signal gives one. No adjectives. Never invent a figure.

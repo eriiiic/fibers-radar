@@ -13,7 +13,7 @@ import { SITE } from '../radar/defaults.js';
 import { esc, fill, fmtDay, notFound, paras, trendUrl } from '../admin-kit/radar-public.js';
 
 const NAME = SITE.public.name;
-const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
+const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'HYG' };
 const unitTitle = (s) => UNITS.find((u) => u.slug === s)?.title ?? s;
 const href = (bu) => (bu ? `/companies?bu=${bu}` : '/companies');
 const ext = (url, label) => `<a href="${esc(url)}" rel="nofollow noopener noreferrer" target="_blank">${label}</a>`;

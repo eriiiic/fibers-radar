@@ -7,7 +7,7 @@ import { UNITS } from '../radar/packs.js';
 import { esc, fmtDay, trendUrl } from '../admin-kit/radar-public.js';
 
 export const MAX_COMPARE = 4;
-const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
+const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'HYG' };
 const FOOTPRINT = new Set(['capacity', 'closure', 'relocation', 'exit']);
 const KIND_NAMES = { annual: 'Annual report', quarterly: 'Quarterly results' };
 const ext = (url, label) => `<a href="${esc(url)}" rel="nofollow noopener noreferrer" target="_blank">${label}</a>`;

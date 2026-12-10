@@ -246,7 +246,7 @@ test('own: two sheets of one unit combine (tonnes and US$m add, per-tonne figure
   assert.equal(t.title, 'NWF + NW');
 });
 
-test('own: with the Fibers total loaded, the all-units pages show it and the units side by side; Nonwovens figures read Hygiene', async () => {
+test('own: with the Fibers total loaded, the all-units pages show it and the units side by side; the third unit reads Hygiene', async () => {
   const env = await seeded();
   forgetOwn(); forgetWorkspace();
   const t = readPaste(SHEET);
@@ -262,4 +262,13 @@ test('own: with the Fibers total loaded, the all-units pages show it and the uni
   assert.match(await (await call(env, '/radar')).text(), /Our numbers, Fibers, Q3 2026/);
   assert.match(await (await call(env, '/admin/own')).text(), /<b>Hygiene<\/b>[\s\S]*<b>Fibers<\/b>/);
   for (const u of ['automotive', 'nonwovens', 'fibers']) await (await import('../worker/own/db.js')).deleteSet(env.DB, u);
+});
+
+test('units: the third unit is called Hygiene, tag HYG, on every page; its address keeps the slug nonwovens', async () => {
+  const env = await seeded();
+  for (const p of ['/radar', '/radar?bu=nonwovens', '/companies?bu=nonwovens', '/markets', '/alerts']) {
+    const html = await (await call(env, p)).text();
+    assert.match(html, /href="[^"]*bu=nonwovens[^"]*"[^>]*><b>HYG<\/b><span class="v2-lng">Hygiene<\/span>/, `${p}: the unit switch`);
+    assert.doesNotMatch(html, /<b>NW<\/b>|>Nonwovens and hygiene</, `${p}: no old unit name`);
+  }
 });

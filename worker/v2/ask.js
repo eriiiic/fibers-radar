@@ -35,7 +35,7 @@ export async function askModel(db) {
 export const answerText = (r) => String(r?.response ?? r?.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
 const fold = (s) => ` ${String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 const ROLE = { customer: 'customer', competitor: 'competitor', both: 'customer and competitor' };
-const UNIT_WORDS = { automotive: /\b(mobility|mob|tyre|tire|airbag|automotive|cord)\b/, lifestyle: /\b(lifestyle|apparel|textile|ls|fashion)\b/, nonwovens: /\b(nonwoven|nonwovens|hygiene|nw|diaper|wipes)\b/ };
+const UNIT_WORDS = { automotive: /\b(mobility|mob|tyre|tire|airbag|automotive|cord)\b/, lifestyle: /\b(lifestyle|apparel|textile|ls|fashion)\b/, nonwovens: /\b(nonwoven|nonwovens|hygiene|hyg|nw|diaper|wipes)\b/ };
 const STOP = new Set(['group', 'industries', 'industry', 'company', 'limited', 'corporation', 'international', 'holdings', 'global', 'the', 'and', 'textile', 'textiles', 'fibre', 'fibres', 'fiber', 'fibers', 'chemical', 'chemicals', 'polyester']);
 
 const clipT = (t, n) => { const x = String(t ?? '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1)}…` : x; };
@@ -111,7 +111,7 @@ export function askContext(ws, q, bu = '') {
   return { lines, facts, sources };
 }
 
-const SYSTEM = `You are the analyst behind the Fibers Radar. You answer questions for the strategy team of a polyester fibres business (units: Mobility, Lifestyle, Nonwovens), using ONLY the facts given below. They come from this site's radar of trends, the key moves of customers and competitors, their published results, official market series and, when given, our own unit's internal key data (write "our" for it, and set it against peers and the outlook when the question allows).
+const SYSTEM = `You are the analyst behind the Fibers Radar. You answer questions for the strategy team of a polyester fibres business (units: Mobility, Lifestyle, Hygiene; Hygiene is the unit once called Nonwovens, so name the unit Hygiene), using ONLY the facts given below. They come from this site's radar of trends, the key moves of customers and competitors, their published results, official market series and, when given, our own unit's internal key data (write "our" for it, and set it against peers and the outlook when the question allows).
 Rules: never invent a figure, a date, a cause or a company; if the facts do not answer, say plainly what is missing. Do not give investment advice. Never write "Automotive" for the unit: it is "Mobility".
 Write for a busy executive who reads in 20 seconds, in exactly this shape and nothing else:
 **One sentence that answers the question, with the key figure.**
@@ -120,7 +120,7 @@ KPI: label | value | change
 ## Why
 - up to 3 bullets, each one fact with its figure or date
 ## For us
-- up to 3 bullets: the read-across for Mobility, Lifestyle or Nonwovens, only what the facts support
+- up to 3 bullets: the read-across for Mobility, Lifestyle or Hygiene, only what the facts support
 ## Watch
 - 1 or 2 bullets: what to check next, with a date if the facts give one
 Each bullet at most 20 words. Keep periods exactly as written (Q3 2026, H1 FY2026): never add months to them. For year to date, add up the current year's quarters given in the figures and say you did. No other text, no preamble, no closing remark, no tables. Name companies and trends exactly as written. If the facts do not answer the question, write one sentence saying what is missing.`;

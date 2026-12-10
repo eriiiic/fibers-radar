@@ -1180,7 +1180,7 @@ h1, h2, h3 { font-weight: 700; }
 .qt-units__u { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
 .qt-units__h { display: block; font-size: 0.9rem; line-height: 1.4; color: var(--rd-ink-soft); }
 
-/* Outlook: each unit opens with its name on a band in the unit's colour (MOB blue, LS copper, NW green). */
+/* Outlook: each unit opens with its name on a band in the unit's colour (MOB blue, LS copper, HYG green). */
 .co-unit { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 9px 14px; border-radius: 8px; color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: -.005em; background: var(--u, #12325f); }
 .co-unit b { font-size: .72rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(255,255,255,.2); letter-spacing: .04em; }
 .co-unit--automotive { --u: #2f6496; } .co-unit--lifestyle { --u: #a2653a; } .co-unit--nonwovens { --u: #3e7d6a; }

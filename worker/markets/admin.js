@@ -9,7 +9,7 @@ import { ensureMarkets, getSeries, listSeries, saveObs } from './db.js';
 import { marketsTick, refreshOne } from './fetch.js';
 import { marketData, fmt, fmtChg } from './brief.js';
 
-const CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
+const CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'HYG' };
 const setting = async (db, k, d) => (await db.prepare(`SELECT value FROM radar_settings WHERE key = ?`).bind(k).first().catch(() => null))?.value ?? d;
 
 export async function marketsAdminPage(env, url, v, badges) {

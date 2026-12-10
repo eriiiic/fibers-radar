@@ -2,7 +2,7 @@
    column, top bar) and the overview, and restyles the shared pages through radar.css's own variables.
    Direction: a strategy slide you can click. Ink on paper, one typeface (Libre Franklin, tabular figures), colour only
    for meaning: red tint for threats, green for opportunities, grey for watch, one muted colour per business unit
-   (MOB steel blue, LS copper, NW pine). No coloured top or side stripes on cards. Light by default. */
+   (MOB steel blue, LS copper, HYG pine). No coloured top or side stripes on cards. Light by default. */
 body.v2 {
   --paper: #ffffff; --canvas: #f3f5f8; --ink: #0e1e36; --ink-2: #46546a; --ink-3: #6b778a; --rule: #dce1e8; --rule-2: #c7cfda;
   --brand: #12325f; --brand-ink: #ffffff;
