@@ -28,7 +28,8 @@ export const ANALYSIS_ROLES = {
   reports: { label: 'New reports', what: 'Finds and reads the annual and quarterly reports published since the last one read. Needs the web, so only the Claude task does it.', claude: true },
   quarter: { label: 'Quarter read-through', what: 'After a reporting season, writes one page per business unit on what customers\' and competitors\' results add up to, as the strategy team does. Only the Claude task does it.', claude: true },
 };
-const UNIT_TEXT = 'automotive (tyre cord, airbag and seatbelt yarn), lifestyle (apparel and home textile fibre and yarn) and nonwovens (hygiene fibre and spunmelt)';
+// The unit is called Mobility everywhere a reader sees it; "automotive" is only its slug in the data.
+const UNIT_TEXT = 'Mobility (tyre cord, airbag and seatbelt yarn; slug automotive), Lifestyle (apparel and home textile fibre and yarn; slug lifestyle) and Nonwovens (hygiene fibre and spunmelt; slug nonwovens)';
 export const ANALYSIS_PROMPTS = {
   moves: `You keep the "key moves" list of a dashboard about the customers and competitors of a polyester fibres business with three units: ${UNIT_TEXT}. You are given signals the radar already kept, each tied to one company and its role (customer, competitor or both). For each, write one move.
 - title: what the company did, one plain sentence of at most 18 words, with the figure or place if the signal gives one. No adjectives. Never invent a figure.
@@ -83,7 +84,13 @@ const TAIL = {
   quarter: 'Fields: unit, period (such as Q4 2026), published (date), title, headline, signals (lead, text), peers (title, cols, rows, note), sections (title, items), customers (title, cols, rows, note), forUs (lead, text), actions (lead, text), basis.',
   insights: 'Fields: insights, each with title, text, unit and companies.',
 };
-const RULES = 'No advice on shares. Never suggest coordinating with competitors. Reply with JSON only.';
+/**
+ * Reply allowance per role, in tokens. The first-choice model (gpt-oss-120b) thinks before it answers and the thinking
+ * counts in the allowance: at 1,100 and 1,800 the only profile and key-moves calls made so far were cut off mid-answer
+ * (radar_calls 323 and 301). A call costs what it uses, not what it is allowed.
+ */
+export const REPLY_ROOM = { moves: 3500, profile: 3000, insights: 4000 };
+const RULES = 'In sentences the first unit is Mobility, never Automotive. No advice on shares. Never suggest coordinating with competitors. Reply with JSON only.';
 const arr = { type: 'array', items: { type: 'string' } };
 export const ANALYSIS_SCHEMAS = {
   moves: { type: 'object', additionalProperties: false, required: ['moves'], properties: { moves: { type: 'array', items: { type: 'object', additionalProperties: false,
@@ -436,7 +443,7 @@ export async function analysisTick(env, o = {}) {
           const { cur, user } = await profileUser(db, c);
           const m = await modelSetup(db, 'profile');
           out.calls++;
-          const r = await callModel(env.AI, db, { role: 'co-profile', ...m, user, maxTokens: 1100, validate: (d) => (String(d?.headline ?? '').trim().length > 20 ? null : 'no headline') });
+          const r = await callModel(env.AI, db, { role: 'co-profile', ...m, user, maxTokens: REPLY_ROOM.profile, validate: (d) => (String(d?.headline ?? '').trim().length > 20 ? null : 'no headline') });
           const part = profilePart(r.data);
           const before = profilePart(cur);
           if (JSON.stringify(part) !== JSON.stringify(before)) await settle((await propose(db, 'profile', c.slug, part, before, r.data.why, 'analysis').run()).meta.last_row_id);
@@ -448,7 +455,7 @@ export async function analysisTick(env, o = {}) {
       if (left > 0 && !run.queue.length && run.insights) {
         const m = await modelSetup(db, 'insights');
         out.calls++;
-        const r = await callModel(env.AI, db, { role: 'co-insights', ...m, user: await insightsUser(db), maxTokens: 2200, validate: (d) => (Array.isArray(d?.insights) && d.insights.filter((i) => i?.title && i?.text).length >= 3 ? null : 'fewer than three insights') });
+        const r = await callModel(env.AI, db, { role: 'co-insights', ...m, user: await insightsUser(db), maxTokens: REPLY_ROOM.insights, validate: (d) => (Array.isArray(d?.insights) && d.insights.filter((i) => i?.title && i?.text).length >= 3 ? null : 'fewer than three insights') });
         await settle((await propose(db, 'insights', null, { insights: r.data.insights.slice(0, 10) }, null, 'Rewritten from the moves and profiles as they stand.', 'analysis').run()).meta.last_row_id);
         run.insights = false;
       }
