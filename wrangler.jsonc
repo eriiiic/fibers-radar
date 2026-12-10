@@ -20,6 +20,9 @@
   // so it never runs at the same moment as the sister sites' radars). Prompts, models, budget, sources and publishing
   // are set in /admin/radar and kept in D1.
   "ai": { "binding": "AI" },
+  // Cloudflare Browser Run, for company pages that refuse a plain fetch (worker/companies/page-reader.js). Workers Paid
+  // includes 10 browser hours a month; the reader keeps to 10 minutes a day by default (setting co_browser_secs).
+  "browser": { "binding": "BROWSER" },
   "triggers": { "crons": ["8,38 * * * *"] },
   // Keep variables and secrets set in the Cloudflare dashboard across deploys.
   "keep_vars": true,
