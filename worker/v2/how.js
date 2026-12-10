@@ -53,8 +53,18 @@ export async function totals(db) {
     if (r.role in roles) roles[r.role]++;
     for (const u of parse(r.units)) if (u in units) units[u]++;
   }
+  // The funnel covers last calendar month (this month until a month has passed since the first article).
+  const now = new Date();
+  const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  let month = prev.toISOString().slice(0, 7);
+  const first = (await db.prepare(`SELECT MIN(collected_at) AS d FROM radar_items`).first().catch(() => null))?.d;
+  if (!first || String(first).slice(0, 7) > month) month = now.toISOString().slice(0, 7);
+  const m = (await db.prepare(`SELECT COUNT(*) AS n, SUM(status IN ('shortlisted', 'kept', 'dropped')) AS sh, SUM(status = 'kept') AS k,
+    (SELECT COUNT(DISTINCT ti.trend_id) FROM radar_trend_items ti JOIN radar_items j ON j.id = ti.item_id WHERE substr(j.collected_at, 1, 7) = ?1) AS t
+    FROM radar_items WHERE substr(collected_at, 1, 7) = ?1`).bind(month).first().catch(() => null)) ?? {};
+  const funnelMonth = { month, read: Number(m.n ?? 0), shortlisted: Number(m.sh ?? 0), kept: Number(m.k ?? 0), trends: Number(m.t ?? 0) };
   // Noise is cleared after 90 days, so the feeds' own counters are the better total of what was read.
-  return { sources, sourcesAll, read: Math.max(feedItems, stored), shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights, roles, units };
+  return { funnel: funnelMonth, sources, sourcesAll, read: Math.max(feedItems, stored), shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights, roles, units };
 }
 
 // The engine in numbers: six headline figures, then two drawings (the funnel from news to radar, the companies).
@@ -69,19 +79,29 @@ function numbers(t, agents) {
     [fmt(t.series), 'market series', `${fmt(t.points)} data points from FRED, Eurostat and the ECB`],
   ];
   const tile = ([v, k, w]) => `<div class="hp-t"><p class="hp-t__v">${v}</p><h3>${esc(k)}</h3><p class="hp-t__w">${esc(w)}</p></div>`;
+  const fm = t.funnel;
+  const monthName = new Date(`${fm.month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const steps = [
-    ['Articles read', t.read, 'every item the feeds brought in'],
-    ['Shortlisted by the scout', t.shortlisted, 'noise and repeats thrown out'],
-    ['Kept as signals', t.kept, 'the analyst kept it and the challenger could not fault it'],
-    ['Trends on the radar', t.trends, 'what the signals add up to'],
+    ['Articles read', fm.read, 'every item the feeds brought in'],
+    ['Shortlisted by the scout', fm.shortlisted, 'noise and repeats thrown out'],
+    ['Kept as signals', fm.kept, 'the analyst kept it and the challenger could not fault it'],
+    ['Trends fed', fm.trends, 'trends on the radar these signals support'],
   ];
-  const top = Math.max(1, t.read);
-  // A bar's length is its share of what was read, with a floor so that the small stages stay visible.
-  const bar = ([k, v, w], i) => {
-    const share = Math.max(2.5, Math.sqrt(v / top) * 100);
-    return `<li><div class="hp-f__k"><b>${esc(k)}</b><span>${esc(w)}</span></div><div class="hp-f__bar"><i style="width:calc((100% - 190px) * ${(share / 100).toFixed(3)})"></i><b>${fmt(v)}</b>${i ? `<em>${pct(v, steps[i - 1][1])}% of the step before</em>` : ''}</div></li>`;
-  };
-  const funnel = `<section class="v2-p hp-p"><h2 class="hp-h">From news to radar</h2><p class="hp-sub">Each step keeps only what the one before could not rule out. Bars on a square-root scale, so the small stages stay readable.</p><ol class="hp-f">${steps.map(bar).join('')}</ol></section>`;
+  // A funnel: each band's width is its share of what was read (square root, with a floor so the last bands show).
+  const top = Math.max(1, fm.read), FW = 300, BH = 62, GAP = 4;
+  const wOf = (v) => FW * Math.max(0.2, Math.min(1, Math.sqrt(v / top)));
+  const widths = [...steps.map(([, v]) => wOf(v)), wOf(fm.trends) * 0.8];
+  const f1 = (x) => x.toFixed(1);
+  const bands = steps.map(([k, v, w], i) => {
+    const y = i * (BH + GAP), a = widths[i] / 2, b = widths[i + 1] / 2, cx = FW / 2;
+    const conv = i ? `${pct(v, steps[i - 1][1])}% of the step before` : '';
+    return `<g class="hp-fb b${i}"><path d="M${f1(cx - a)} ${y}H${f1(cx + a)}L${f1(cx + b)} ${y + BH}H${f1(cx - b)}Z"/><text x="${cx}" y="${y + BH / 2 + 7}" class="hp-fn">${fmt(v)}</text>
+<text x="${FW + 28}" y="${y + 22}" class="hp-fk">${esc(k)}</text><text x="${FW + 28}" y="${y + 40}" class="hp-fw">${esc(w)}</text>${conv ? `<text x="${FW + 28}" y="${y + 57}" class="hp-fc">${esc(conv)}</text>` : ''}
+<path d="M${f1(cx + a + 6)} ${y + BH / 2}H${FW + 20}" class="hp-fl"/></g>`;
+  }).join('');
+  const H = steps.length * (BH + GAP) - GAP;
+  const svg = `<svg class="hp-funnel" viewBox="0 0 680 ${H}" role="img" aria-label="${esc(`${monthName}: ${steps.map(([k, v]) => `${k} ${v}`).join(', ')}`)}">${bands}</svg>`;
+  const funnel = `<section class="v2-p hp-p"><h2 class="hp-h">From news to radar, ${esc(monthName)}</h2><p class="hp-sub">${fm.month === new Date().toISOString().slice(0, 7) ? 'This month so far' : 'Last month\'s numbers'}. Each step keeps only what the one before could not rule out; widths on a square-root scale so the narrow end stays readable.</p>${svg}</section>`;
   const roleRows = [['Customers', t.roles.customer], ['Competitors', t.roles.competitor], ['Both', t.roles.both]].filter(([, v]) => v);
   const maxU = Math.max(1, ...Object.values(t.units));
   const unitRows = UNITS.map((u) => `<li><span class="hp-u__k"><b>${esc(UNIT_CODE[u.slug])}</b>${esc(UNIT_NAME[u.slug])}</span><span class="hp-u__bar"><i class="u-${esc(u.slug)}" style="width:${((100 * t.units[u.slug]) / maxU).toFixed(1)}%"></i></span><b class="hp-u__v">${fmt(t.units[u.slug])}</b></li>`).join('');
@@ -113,16 +133,17 @@ const STYLE = `<style>
 .hp-p{padding:18px 20px}
 .hp-h{margin:0 0 2px;font-size:17px;font-weight:700}
 .hp-sub{margin:0 0 14px;font-size:12.5px;color:var(--ink-3)}
-.hp-f{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.hp-f li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
-.hp-f__k b{display:block;font-size:13.5px}.hp-f__k span{font-size:12px;color:var(--ink-3);line-height:1.35}
-.hp-f__bar{display:flex;align-items:center;gap:10px;min-width:0}
-.hp-f__bar i{display:block;height:26px;border-radius:4px;background:var(--brand);flex:none}
-.hp-f li:nth-child(2) .hp-f__bar i{background:color-mix(in srgb,var(--brand) 78%,var(--paper))}
-.hp-f li:nth-child(3) .hp-f__bar i{background:color-mix(in srgb,var(--brand) 60%,var(--paper))}
-.hp-f li:nth-child(4) .hp-f__bar i{background:color-mix(in srgb,var(--brand) 44%,var(--paper))}
-.hp-f__bar b{font-size:18px;font-weight:700;white-space:nowrap}
-.hp-f__bar em{font-style:normal;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.hp-funnel{width:100%;height:auto;display:block;max-width:720px}
+.hp-fb path:first-child{fill:var(--brand)}
+.hp-fb.b1 path:first-child{fill:color-mix(in srgb,var(--brand) 80%,var(--paper))}
+.hp-fb.b2 path:first-child{fill:color-mix(in srgb,var(--brand) 62%,var(--paper))}
+.hp-fb.b3 path:first-child{fill:color-mix(in srgb,var(--brand) 46%,var(--paper))}
+.hp-fn{text-anchor:middle;font:700 20px var(--f);fill:#fff}
+[data-theme=dark] .hp-fn{fill:var(--canvas)}
+.hp-fk{font:600 14px var(--f);fill:var(--ink)}
+.hp-fw{font:12px var(--f);fill:var(--ink-3)}
+.hp-fc{font:600 12px var(--f);fill:var(--ink-2)}
+.hp-fl{stroke:var(--rule-2);stroke-width:1;stroke-dasharray:2 3}
 .hp-split{display:flex;gap:3px;margin:0 0 16px;border-radius:6px;overflow:hidden}
 .hp-split span{min-width:max-content;padding:9px 10px;font-size:12.5px;color:#fff;background:var(--brand)}
 .hp-split span.r1{background:color-mix(in srgb,var(--brand) 62%,var(--paper));color:var(--ink)}
@@ -142,7 +163,7 @@ const STYLE = `<style>
 .hp .hw-ring .hw-c1{font-family:var(--f)}
 @media (max-width:1200px){.hp-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hp-t:nth-child(4){border-left:0}.hp-t:nth-child(n+4){border-top:1px solid var(--rule)}.hp-two{grid-template-columns:1fr}}
 @media (max-width:640px){.hp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-t{border-left:0;border-top:1px solid var(--rule)}.hp-t:nth-child(-n+2){border-top:0}.hp-t:nth-child(even){border-left:1px solid var(--rule)}
-  .hp-f li{grid-template-columns:1fr;gap:4px}.hp-title{font-size:20px}}
+  .hp-title{font-size:20px}}
 </style>`;
 
 const section = (title, sub, inner) => `<section class="v2-p hp-p hp-sec"><h2 class="hp-h">${esc(title)}</h2><p class="hp-sub">${esc(sub)}</p>${inner}</section>`;

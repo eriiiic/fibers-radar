@@ -210,7 +210,8 @@ test('how it works: a public page with live totals and the loops, no admin links
   assert.match(main, /class="hp-tiles"/);
   assert.match(main, /companies tracked/);
   assert.match(main, /sources on file/);
-  assert.match(main, /From news to radar/);
+  assert.match(main, /From news to radar, \w+ \d{4}/);
+  assert.match(main, /(Last month's numbers|This month so far)\. Each step/);
   assert.equal((main.match(/<svg class="hw-ring"/g) ?? []).length, 2);
   // A checked step is two boxes: the doer and its checker.
   assert.match(main, /class="hw-pairbox"[\s\S]*?>Analyst<[\s\S]*?>Challenger</);
