@@ -199,3 +199,24 @@ test('v2: ?ui= previews the other front end for the visit; the admin switch chan
   assert.equal((await save('new')).status, 303);
   assert.match(await text(env, '/radar'), /class="v2-ov"/);
 });
+
+test('how it works: a public page with live totals and the loops, no admin links, set apart in both menus', async () => {
+  const env = await seeded();
+  const res = await call(env, '/how-it-works');
+  assert.equal(res.status, 200);
+  const h = await res.text();
+  const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  assert.doesNotMatch(main, /href="\/admin/);
+  assert.match(main, /class="hp-tiles"/);
+  assert.match(main, /companies tracked/);
+  assert.match(main, /From news to radar/);
+  assert.equal((main.match(/<svg class="hw-ring"/g) ?? []).length, 2);
+  // A checked step is two boxes: the doer and its checker.
+  assert.match(main, /class="hw-pairbox"[\s\S]*?>Analyst<[\s\S]*?>Challenger</);
+  assert.match(main, /class="hw-pairbox"[\s\S]*?>Results agent<[\s\S]*?>Number check</);
+  assert.doesNotMatch(main, /Analyst \+ challenger|Strategist \+ reviewer/);
+  for (const gone of ['The week', 'Where to find it in this admin', 'Your routine', 'You publish']) assert.ok(!main.includes(gone), gone);
+  assert.match(h, /<ul class="v2-side__end"><li><a href="\/how-it-works"[^>]*class="on"/);
+  const classic = await text(env, '/radar?ui=classic');
+  assert.match(classic, /class="sb-how" href="\/how-it-works"/);
+});
