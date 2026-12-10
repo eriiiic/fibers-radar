@@ -366,3 +366,83 @@ a.v2-kpi:hover .v2-kpi__go { color: var(--ink); text-decoration-color: currentCo
   .v2-seg { flex: 0 1 auto; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .v2-seg a { white-space: nowrap; }
 }
+
+/* Five views (Brief, Trends, Peers, Companies, Markets), 10 Dec 2026. A view with several pages shows them as tabs
+   above the page; the Brief is the home page; the top bar is lightly frosted as content scrolls under it. */
+.v2-bar { background: color-mix(in srgb, var(--paper) 82%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+@media (prefers-reduced-transparency: reduce) { .v2-bar { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.v2-tabs { display: flex; gap: 2px; margin: -4px 0 18px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+.v2-tabs a { flex: none; padding: 9px 14px 10px; font-size: 14.5px; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.v2-tabs a:hover { color: var(--ink); }
+.v2-tabs a[aria-current] { color: var(--ink); font-weight: 650; border-bottom-color: var(--brand); }
+.v2-tabs a:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
+/* Readable sizes: what a reader needs is 14px or more; grey small type is for sources only. */
+.v2-sub { font-size: 14px; }
+.v2-al__t { font-size: 14.5px; }
+.v2-al__x { font-size: 14px; }
+.v2-al__m { font-size: 12.5px; }
+.v2-al__also { font-size: 13px; color: var(--ink-2); margin-top: 4px !important; }
+.v2-next { font-size: 14px; }
+.v2-next__d { font-size: 13px; }
+.v2-src { font-size: 12.5px; }
+/* Only decisions are tinted; other panels stay plain. */
+.v2-p--decide { background: var(--threat-t); border-color: color-mix(in srgb, var(--threat) 22%, var(--rule)); }
+/* The floating Ask button never covers the last row. */
+.v2-main { padding-bottom: 96px; }
+/* Peers, Peer map: the matrix and the scores; the counts and the act-on list are on the Brief and the bell. */
+.v2 [data-v2-tab="map"] .ws-pos__stand, .v2 [data-v2-tab="map"] .dash-act { display: none; }
+@media (min-width: 72rem) { .v2 [data-v2-tab="map"] .ws-pos { grid-template-columns: minmax(0, 1fr); } }
+.v2 [data-v2-tab="map"] .ws-pos .dash-mx { max-width: 1080px; }
+
+/* The Brief */
+.v2-br { display: grid; gap: 14px; max-width: 1360px; }
+.v2-br__top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.v2-br__head { padding: 4px 0 0; }
+.v2-br__h { margin: 4px 0 14px; font-size: 32px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; max-width: 30ch; text-wrap: balance; }
+.v2-br__so { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.v2-br__so li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.5; max-width: 68ch; }
+.v2-br__so li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 1px; background: var(--brand); }
+.v2-br__so b { font-weight: 650; }
+.v2-br__head .v2-src { border-top: 0; padding-top: 0; margin-top: 14px; }
+.v2-br__dec { background: var(--threat-t); border-color: color-mix(in srgb, var(--threat) 22%, var(--rule)); }
+.v2-dn { list-style: none; margin: 0; padding: 0; }
+.v2-dn li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--threat) 16%, var(--rule)); }
+.v2-dn li:first-child { border-top: 0; padding-top: 2px; }
+.v2-dn a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.v2-dn b { font-weight: 650; }
+.v2-dn__t { font-size: 14.5px; }
+.v2-dn__x { margin: 3px 0 0; font-size: 14px; color: var(--ink-2); }
+.v2-br__dec .v2-src { border-top-color: color-mix(in srgb, var(--threat) 16%, var(--rule)); }
+.v2-br__units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.v2-br__units.is-one { grid-template-columns: minmax(0, 1fr); }
+.v2-br__units.is-one .v2-br__u dl { max-width: 900px; }
+.v2-br__uh { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 17px; }
+.v2-br__uh .v2-tag { font-size: 11px; }
+.v2-br__u dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 9px 12px; margin: 0; font-size: 14.5px; line-height: 1.45; }
+.v2-br__u dt { color: var(--ink-3); font-size: 13px; padding-top: 1px; }
+.v2-br__u dd { margin: 0; }
+.v2-br__u dd b { font-weight: 650; }
+.v2-br__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.v2-br__l { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.v2-br__l li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.v2-br__l li:first-child { border-top: 0; }
+.v2-br__l li > a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.v2-br__l .v2-next__d { width: 52px; flex: none; }
+.v2-br__l .v2-rl__u { margin-left: auto; }
+.v2-trends { gap: 14px; }
+@media (max-width: 1100px) { .v2-br__top { grid-template-columns: 1fr; gap: 16px; } .v2-br__units { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .v2-br__h { font-size: 25px; }
+  .v2-br__row { grid-template-columns: 1fr; }
+  .v2-dn li { grid-template-columns: minmax(0, 1fr) auto; }
+  .v2-dn li > .v2-lv { grid-column: 1 / -1; }
+  .v2-br__u dl { grid-template-columns: 1fr; gap: 2px; }
+  .v2-br__u dd { margin-bottom: 8px; }
+  .v2-tabs { margin: 0 -12px 14px; padding: 0 6px; }
+}
+.v2-dn__t { color: var(--ink); }
+.v2-dn .v2-rl__u, .v2-br__l .v2-rl__u { align-self: start; display: inline-flex; gap: 4px; }
+.v2-due { font-size: 12px; font-weight: 600; color: var(--threat); }
+/* Trends: the radar has the page to itself, so the chart is held to a readable size beside its list. */
+.v2-trends .v2-radar { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .v2-trends .v2-radar { grid-template-columns: 1fr; } }

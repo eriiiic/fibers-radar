@@ -17,11 +17,12 @@ import { ROLES } from '../companies/db.js';
 import { workspace } from './data.js';
 import { highCount } from './alerts.js';
 import { nextRelease } from './calendar.js';
-import { overviewBody, unitTags } from './overview.js';
+import { trendsBody, unitTags } from './overview.js';
+import { briefBody } from './brief.js';
 import { alertsBody, marginsBody, movesBody, resultsBody, searchIndex } from './pages.js';
 import { askApi } from './ask.js';
 import { marketsBody } from './markets.js';
-import { reframe, v2Page } from './shell.js';
+import { reframe, tabLabel, v2Page, v2Where } from './shell.js';
 import { howBody } from './how.js';
 
 const longDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -64,10 +65,16 @@ export async function v2Route(request, env, url, ui) {
     const body = p === '/alerts' ? alertsBody(ws, url, bu) : resultsBody(ws, url, bu);
     return v2Page({ title: p === '/alerts' ? 'Alerts' : 'Results calendar', body, url, alerts: highCount(ws) });
   }
-  // The overview replaces the classic radar home in the new front end. A preview of an edition (?preview) stays classic.
+  // The Brief replaces the classic radar home in the new front end. A preview of an edition (?preview) stays classic.
   if (p === '/radar' && ui === 'new' && !url.searchParams.has('preview')) {
     const ws = await workspace(env.DB);
-    return v2Page({ title: 'Overview', desc: 'The lasting shifts in polyester fibres and what customers and competitors are doing, on one screen.', body: overviewBody(ws, bu), url, alerts: highCount(ws), bodyClass: 'v2-home', scripts: ['/v2-ask.js'] });
+    return v2Page({ title: 'Brief', desc: 'This month for the Fibers business on one page: what it means for us, what needs a decision, each unit and what is coming.', body: await briefBody(env.DB, ws, bu), url, alerts: highCount(ws), bodyClass: 'v2-home', scripts: ['/v2-ask.js'] });
+  }
+  // Trends, first tab: the radar (the classic front end keeps it on /radar).
+  if (p === '/trends') {
+    if (ui !== 'new') return new Response(null, { status: 302, headers: { location: `/radar${bu ? `?bu=${bu}` : ''}` } });
+    const ws = await workspace(env.DB);
+    return v2Page({ title: 'Trends', desc: 'The lasting shifts in polyester fibres on one radar, by ring and area.', body: trendsBody(ws, bu), url, alerts: highCount(ws), scripts: ['/v2-ask.js'] });
   }
   return null;
 }
@@ -91,6 +98,17 @@ export async function v2Wrap(res, request, env, url) {
   const slug = /^\/companies\/([a-z0-9-]{1,60})\/?$/.exec(url.pathname)?.[1];
   const c = slug && slug !== 'compare' ? ws.bySlug.get(slug) : null;
   if (c) html = html.replace(/<section class="rd-hero[^"]*">[\s\S]*?<\/section>/, verdict(c));
+  // The /companies panes are tabs of Trends and Peers now: the title band says which, not "Customers and competitors".
+  if (url.pathname.replace(/\/+$/, '') === '/companies') {
+    const w = v2Where(url);
+    const name = tabLabel(w.view, w.tab);
+    const unit = UNITS.find((u) => u.slug === w.bu);
+    if (name) html = html.replace(/(<section class="rd-hero[^"]*">[\s\S]*?)<p class="rd-eyebrow">[\s\S]*?<\/p><h1>Customers and competitors<\/h1>/, `$1<h1>${esc(name)}${unit ? `: ${esc(unit.title)}` : ''}</h1>`)
+      .replace(/<title>Customers and competitors/, `<title>${esc(name)}`);
+    html = html.replace('<div class="ws"', `<div class="ws" data-v2-tab="${esc(w.tab)}"`);
+  }
+  // The edition's "See the whole radar" goes to the radar, now under Trends.
+  if (url.pathname.startsWith('/radar/')) html = html.replace('<a href="/radar">See the whole radar</a>', '<a href="/trends">See the whole radar</a>');
   const headers = new Headers(res.headers);
   return new Response(request.method === 'HEAD' ? null : html, { status: 200, headers });
 }

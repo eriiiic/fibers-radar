@@ -65,29 +65,48 @@ test('v2: the new front end is the default; every page is in the workspace frame
   }
 });
 
-test('v2: the overview is one screen of figures, the radar, alerts, results and peer margins', async () => {
+test('v2: five views in the menu; the Brief is the home page and opens on the conclusion', async () => {
   const env = await seeded();
   const html = await text(env, '/radar');
-  assert.match(html, /class="v2-ov"/);
-  assert.match(html, /class="v2-kpis"/);
-  assert.match(html, /<svg class="rd-svg"/);
+  const menu = /<nav class="v2-side"[\s\S]*?<\/nav>/.exec(html)[0];
+  assert.deepEqual([...menu.matchAll(/<span>([^<]+)<\/span><\/a>/g)].map((m) => m[1]), ['Brief', 'Trends', 'Peers', 'Companies', 'Markets', 'How it works']);
+  assert.match(html, /class="v2-br"/);
+  assert.match(html, /<h1 class="v2-br__h">[^<]+<\/h1>/, 'the edition title is the action title');
+  assert.equal((html.match(/<ul class="v2-br__so">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) ?? []).length, 3, 'three points');
+  const dec = /<ul class="v2-dn">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
+  assert.ok((dec.match(/<li>/g) ?? []).length <= 3, 'three decisions at most');
+  assert.equal((html.match(/class="v2-p v2-br__u"/g) ?? []).length, 3, 'one card per unit');
+  assert.doesNotMatch(html, /class="v2-kpis"/, 'no counting tiles');
   assert.match(html, /\/v2-ask\.js/);
-  assert.match(html, /href="\/radar\/edition\/latest"[^>]*>.*?<span>Monthly radar<\/span>/, 'the monthly radar is in the menu');
+  const mob = await text(env, '/radar?bu=automotive');
+  assert.match(mob, /href="\/radar\?bu=automotive" aria-current="true"/);
+  assert.equal((mob.match(/class="v2-p v2-br__u"/g) ?? []).length, 1, 'a unit shows its own card');
+  // Trends: the radar, the edition and the outlook as tabs.
+  const tr = await text(env, '/trends');
+  assert.match(tr, /<svg class="rd-svg"/);
+  assert.match(tr, /<nav class="v2-tabs" aria-label="Trends"><a href="\/trends" aria-current="page">Radar<\/a>/);
   const latest = await call(env, '/radar/edition/latest', { redirect: 'manual' });
   assert.equal(latest.status, 302);
   const to = latest.headers.get('location');
   assert.match(to, /^\/radar\/edition\/\d{4}-w\d{2}$/);
-  assert.match(await text(env, to), /href="\/radar\/edition\/latest"[^>]*class="on" aria-current="page"/);
-  const mob = await text(env, '/radar?bu=automotive');
-  assert.match(mob, /href="\/radar\?bu=automotive" aria-current="true"/);
+  const ed = await text(env, to);
+  assert.match(ed, /<a href="\/radar\/edition\/latest" aria-current="page">This month(&#39;|')s edition<\/a>/);
+  assert.match(ed, /class="on" aria-current="page"><svg[^>]*>[\s\S]*?<\/svg><span>Trends<\/span>/, 'the edition sits under Trends');
+  // Every older address lands on its view and tab.
+  for (const [p, view, tab] of [['/companies?tab=quarter', 'Peers', 'Quarter read-through'], ['/companies', 'Peers', 'Peer map'], ['/companies?tab=moves', 'Peers', 'SWOT'], ['/margins', 'Peers', 'Margins'], ['/companies?tab=numbers', 'Peers', 'Our numbers'], ['/companies?tab=readings', 'Trends', '18-month outlook'], ['/companies?tab=companies', 'Companies', 'All companies'], ['/moves', 'Companies', 'Moves'], ['/results', 'Companies', 'Results calendar']]) {
+    const h = await text(env, p);
+    assert.match(h, new RegExp(`<span>${view}</span></a>`), p);
+    assert.match(h, new RegExp(`aria-current="page">${tab}</a>`), `${p}: tab ${tab}`);
+  }
+  assert.match(await text(env, '/companies?tab=quarter&bu=lifestyle'), /<h1>Quarter read-through: Lifestyle<\/h1>/, 'the pane title says what it is');
   // The edition preview the admin uses is still the classic page.
-  assert.doesNotMatch(await text(env, '/radar?preview=1'), /class="v2-ov"/);
+  assert.doesNotMatch(await text(env, '/radar?preview=1'), /class="v2-br"/);
 });
 
 test('v2: alerts and the results calendar', async () => {
   const env = await seeded();
   const a = await text(env, '/alerts');
-  assert.match(a, /<h1[^>]*>[^<]*[Aa]lert/);
+  assert.match(a, /<h1[^>]*>[^<]*(decision|decide)/);
   const r = await text(env, '/results');
   assert.match(r, /Reported in the last 30 days|Due now|Late/);
   assert.equal(nextPeriod('Q4 2025'), 'Q1 2026');
@@ -100,20 +119,16 @@ test('v2: alerts and the results calendar', async () => {
   assert.equal(n.late, false);
 });
 
-test('v2: every key figure on the overview opens its full list, and the list matches the figure', async () => {
+test('v2: alerts are decisions, one line per company; late results stay on the calendar', async () => {
   const env = await seeded();
-  const html = await text(env, '/radar');
-  const tiles = [...html.matchAll(/<a class="v2-kpi[^"]*" href="([^"]+)"><h3>([^<]+)<\/h3>.*?<p class="v2-kpi__v">(\d+)/g)];
-  assert.equal(tiles.length, 5, 'five clickable key figures');
-  for (const [, href, label, n] of tiles.slice(0, 4)) {
-    const list = await text(env, href.replace(/&amp;/g, '&'));
-    assert.match(list, new RegExp(`<h1>${n} moves?`), `${label}: the list has ${n} moves`);
-    assert.equal((list.match(/<tr><td class="v2-mvt__d">/g) ?? []).length, Number(n), `${label}: ${n} rows`);
-  }
-  assert.match(tiles[3][1], /kind=capacity&amp;role=competitor/);
-  const m = await text(env, tiles[4][1]);
-  assert.match(m, new RegExp(`<h1>\\w+ of \\d+ peers lost margin`));
-  assert.match(html, /<a class="v2-btn" href="\/margins">All \d+ peers<\/a>/, 'the peer panel links to the full list');
+  const html = await text(env, '/alerts');
+  assert.match(html, /<h1>\w+ (decisions? to make|Nothing to decide now)/);
+  assert.doesNotMatch(html, /v2-lv--late/, 'no late results among the alerts');
+  const names = [...html.matchAll(/<div class="v2-al__b"><a href="(\/companies\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(names).size, names.length, 'one line per company');
+  assert.doesNotMatch(html, />High</);
+  const bell = Number(/class="v2-ib v2-bell"[^>]*>[\s\S]*?<b>(\d+)<\/b>/.exec(html)?.[1] ?? 0);
+  assert.match(html, new RegExp(`id="lv-high">Decide now <span class="v2-faint">${bell}</span>`), 'the bell counts the decisions');
 });
 
 test('v2: search lists companies, trends and moves', async () => {
@@ -184,7 +199,7 @@ test('v2: ?ui= previews the other front end for the visit; the admin switch chan
   assert.match(await text(env, '/radar', { headers: { cookie: 'fr_ui=classic' } }), /class="sb" id="sb"/);
   const back = await call(env, '/radar?ui=default', { headers: { cookie: 'fr_ui=classic' } });
   assert.match(back.headers.get('set-cookie') ?? '', /fr_ui=; .*Max-Age=0/);
-  assert.match(await back.text(), /class="v2-ov"/);
+  assert.match(await back.text(), /class="v2-br"/);
   // The admin: the page, then the switch.
   const auth = { authorization: `Basic ${btoa('admin:pw')}`, origin: B };
   const page = await call(env, '/admin/site', { headers: auth });
@@ -195,9 +210,9 @@ test('v2: ?ui= previews the other front end for the visit; the admin switch chan
   const classic = await text(env, '/radar');
   assert.match(classic, /class="sb" id="sb"/);
   assert.doesNotMatch(classic, /<body class="v2/);
-  assert.match(await text(env, '/radar?ui=new'), /class="v2-ov"/, 'the preview still works');
+  assert.match(await text(env, '/radar?ui=new'), /class="v2-br"/, 'the preview still works');
   assert.equal((await save('new')).status, 303);
-  assert.match(await text(env, '/radar'), /class="v2-ov"/);
+  assert.match(await text(env, '/radar'), /class="v2-br"/);
 });
 
 test('how it works: a public page with live totals and the loops, no admin links, set apart in both menus', async () => {

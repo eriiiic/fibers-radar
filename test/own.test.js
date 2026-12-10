@@ -177,7 +177,7 @@ test('own: nothing loaded, nothing shown; the admin loads a sheet and every page
   assert.doesNotMatch(lifestyle, /class="own /, 'another unit shows nothing until its own sheet is loaded');
   assert.match(await (await call(env, '/companies')).text(), /class="own own-full"/, 'all units: every loaded unit');
 
-  assert.match(await (await call(env, '/radar')).text(), /<section class="own own-band"[\s\S]*<div class="v2-ov__top">/, 'a band on the overview');
+  assert.match(await (await call(env, '/radar')).text(), /<section class="own own-band"[\s\S]*<div class="v2-br__units/, 'a band on the Brief');
   const ed = (await call(env, '/radar/edition/latest', { redirect: 'manual' })).headers.get('location');
   assert.match(await (await call(env, ed)).text(), /Where we stand as this edition lands, Mobility/);
   assert.match(await (await call(env, '/margins?bu=automotive')).text(), /class="own own-q"/);

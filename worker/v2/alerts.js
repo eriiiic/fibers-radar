@@ -7,12 +7,13 @@
 //   late       results more than two weeks past their expected date (worker/v2/calendar.js)
 //   radar      a trend that moved into Act now in the latest edition, or entered the radar there
 //
-// Levels: high, medium, note. The bell counts the high ones.
+// Levels, in plain words: Decide now (high), Follow (medium), For information (note). The bell counts Decide now, one
+// per company. Late results are listed on the results calendar, not among the alerts (decisions()).
 import { inUnit } from './data.js';
 import { nextRelease } from './calendar.js';
 
 const DAY = 864e5;
-export const LEVELS = { high: 'High', medium: 'Medium', note: 'Note' };
+export const LEVELS = { high: 'Decide now', medium: 'Follow', note: 'For information' };
 export const KINDS = { threat: 'Threat', opportunity: 'Opportunity', late: 'Late', radar: 'Radar' };
 const fresh = (d, now, days = 120) => d && now - Date.parse(`${String(d).slice(0, 10)}T00:00:00Z`) < days * DAY;
 const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -57,5 +58,24 @@ export function alertsOf(ws, { bu = '', now = Date.now() } = {}) {
   return out.sort((a, b) => R[a.level] - R[b.level] || K[a.kind] - K[b.kind] || String(b.date ?? '').localeCompare(String(a.date ?? '')));
 }
 
-/** How many high alerts there are: the number on the bell. */
-export const highCount = (ws, bu = '') => alertsOf(ws, { bu }).filter((a) => a.level === 'high').length;
+/**
+ * What a reader may have to act on: the alerts without late results (they belong to the results calendar), one per
+ * company or trend. A company flagged twice (a move and its results, say) keeps its most pressing alert; the others ride
+ * along in `also`.
+ */
+export function decisions(ws, opts = {}) {
+  const out = [], seen = new Map();
+  for (const a of alertsOf(ws, opts)) {
+    if (a.kind === 'late') continue;
+    const key = a.company ? `c:${a.company.slug}` : `t:${a.trend?.slug}`;
+    const first = seen.get(key);
+    if (first) { first.also.push(a); continue; }
+    const row = { ...a, also: [] };
+    seen.set(key, row);
+    out.push(row);
+  }
+  return out;
+}
+
+/** How many decisions there are: the number on the bell. */
+export const highCount = (ws, bu = '') => decisions(ws, { bu }).filter((a) => a.level === 'high').length;

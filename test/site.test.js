@@ -193,7 +193,7 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   assert.equal(r.status, 200);
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   let html = await r.text();
-  assert.match(html, /Customers and competitors/);
+  assert.match(html, /<h1>Peer map<\/h1>|Customers and competitors/);
   const n = (await env.DB.prepare(`SELECT COUNT(*) AS c FROM co_companies`).first()).c;
   const ka = (await import('../worker/companies/customers-2.json', { with: { type: 'json' } })).default;
   const l3 = (await import('../worker/companies/landscape-3.json', { with: { type: 'json' } })).default;

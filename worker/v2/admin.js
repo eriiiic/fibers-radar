@@ -6,7 +6,7 @@ import { FRONTENDS, SETTING, forgetFrontend, siteFrontend } from './mode.js';
 import { ASK_DAILY, ASK_MODELS, askModel } from './ask.js';
 
 const WHAT = {
-  new: 'Menu column on the left; top bar with the unit switch, search, alerts bell and theme; a one-screen overview with action titles; alerts, the results calendar, Ask the radar, and company pages that open with the verdict.',
+  new: 'Menu column on the left; top bar with the unit switch, search, alerts bell and theme; five views (Brief, Trends, Peers, Companies, Markets) with tabs; a one-page monthly Brief; alerts as decisions behind the bell, Ask the radar, and company pages that open with the verdict.',
   classic: 'The earlier look: header, the unit and view bar, the navy title band on every page, and the radar home with the board of trends. Alerts, the results calendar and Ask stay reachable by their addresses.',
 };
 
