@@ -184,6 +184,16 @@ test('own: nothing loaded, nothing shown; the admin loads a sheet and every page
   assert.doesNotMatch(await (await call(env, '/companies/inditex')).text(), /class="own /, 'a Lifestyle company is not set against Mobility figures');
   const cmp = await (await call(env, '/companies/compare?c=kordsa')).text();
   assert.match(cmp, /Our own numbers, Mobility \(internal key data, Q3 2026\)[\s\S]*Competitive position/);
+  // One unit chosen in our column: the column, the published figures and our own rows are that unit's only.
+  assert.match(cmp, /class="cmp-pick"[\s\S]*href="\/companies\/compare\?c=kordsa&amp;bu=automotive"/);
+  const one = await (await call(env, '/companies/compare?c=kordsa&bu=automotive')).text();
+  assert.match(one, /<span class="cmp-name">Indorama Ventures Mobility<\/span>/);
+  assert.match(one, /class="on" aria-current="true">Mobility</);
+  assert.match(one, /Our own numbers, Mobility \(internal key data/);
+  assert.doesNotMatch(one, /Our own numbers, Fibers/);
+  assert.doesNotMatch(one, />By unit</);
+  assert.match(one, /name="bu" value="automotive"/, 'adding a company keeps the unit');
+  assert.doesNotMatch(await (await call(env, '/companies/compare?c=kordsa&bu=lifestyle')).text(), /Our own numbers, Mobility/, 'another unit never shows Mobility figures');
 
   // Ask the radar gets the figures as facts.
   let seen = '';

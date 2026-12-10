@@ -75,8 +75,8 @@ export async function withOwn(res, request, env, url) {
   } else if (p === '/companies/compare') {
     const cos = wanted(url).map((s) => own.ws.bySlug.get(s)).filter(Boolean);
     const m = /<tr class="cmp-sec"><th scope="rowgroup" colspan="(\d+)">Competitive position/.exec(html);
-    // The whole business first, then the units the compared companies are in.
-    const vs = [...(own.total ? [own.total] : []), ...own.byUnit.filter((v) => cos.some((c) => c.units.includes(v.unit)))];
+    // The whole business first, then the units the compared companies are in; with one unit chosen, that unit only.
+    const vs = bu ? own.byUnit.filter((v) => v.unit === bu) : [...(own.total ? [own.total] : []), ...own.byUnit.filter((v) => cos.some((c) => c.units.includes(v.unit)))];
     if (m && cos.length + 2 === Number(m[1])) html = `${html.slice(0, m.index)}${compareRows(vs, cos, m[1])}${html.slice(m.index)}`;
   } else if (p.startsWith('/companies/')) {
     const c = own.ws.bySlug.get(p.slice('/companies/'.length));

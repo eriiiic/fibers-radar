@@ -147,7 +147,7 @@ export function compareRows(views, cos, colspan) {
     const d = qPrev ? v.chg('ebitda_margin', qPrev, qA) : null, sv = qPrev ? v.pct('sales_value', qPrev, qA) : null;
     const rows = [
       v.val('ebitda_margin', qA.id) !== null ? row('Margin, latest period', 'Ours: EBITDA on sales value. Theirs: the margin they report', fig(f('ebitda_margin'), qA.id), (c) => (c.g?.mg ? fig(`${Number(c.g.mg.v).toFixed(1)}%`, `${c.g.mg.name}, ${c.latest.period}`) : '')) : '',
-      d !== null ? row('Margin change on the period before', '', `<span class="cmp-d cmp-d--${d < 0 ? 'down' : 'up'}">${pts(d)}</span>`, (c) => (c.step ? `<span class="cmp-d cmp-d--${c.step.chg < 0 ? 'down' : 'up'}">${pts(c.step.chg)}</span>` : '')) : '',
+      d !== null ? row('Margin change on the period before', '', `<span class="cmp-d cmp-d--${d < 0 ? 'up' : 'down'}">${pts(d)}</span>`, (c) => (c.step ? `<span class="cmp-d cmp-d--${c.step.chg < 0 ? 'down' : 'up'}">${pts(c.step.chg)}</span>` : '')) : '',
       sv !== null ? row('Sales change', 'Ours on the quarter before; theirs as reported', fig(fmtPct(sv), `sales value on ${qPrev.id}`), (c) => (c.g?.rev?.chg != null ? fig(fmtPct(c.g.rev.chg), `revenue on ${c.g.rev.vs ?? 'the year before'}`) : '')) : '',
       v.val('sales_volume', qA.id) !== null ? row('Volume and price', 'Internal', fig(f('sales_volume'), `sold in ${qA.id} at ${f('price')} EXW`), () => '<span class="rd-faint">Not published</span>') : '',
       v.val('ebitda', qA.id) !== null ? row('EBITDA', 'Internal', fig(f('ebitda'), `${qA.id}${v.val('ebitda_t', qA.id) !== null ? `, ${f('ebitda_t')} produced` : ''}`), () => '<span class="rd-faint">See their page</span>') : '',
