@@ -480,6 +480,9 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   await post('/admin/radar/prompts/save', { role: 'co:profile', do: 'use', v: '0', back: '/admin/radar/agents?agent=co-profile' });
   assert.equal(await set('co_prompt:profile'), undefined);
 
+  // The site's own model writes by default (every agent on Workers AI since 10 Dec 2026); the Claude task can still be chosen.
+  assert.equal((await A.analysisSettings(env.DB)).co_engine, 'site');
+  await post('/admin/companies/analysis/settings', { co_engine: 'claude', co_ai_task: 'on', co_ai_reports: 'on', co_ai_profiles: 'on', co_ai_insights: 'on', co_ai_auto: 'on' });
   // The Claude task is due on the day, once a month, or when asked for.
   const s0 = { co_engine: 'claude', co_ai_task: 'on', co_ai_month: '2026-11' };
   assert.equal(A.taskDue(s0, 3, new Date('2026-11-20T00:00:00Z')), false);
@@ -541,6 +544,32 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   const wait = await env.DB.prepare(`SELECT id, company FROM co_proposals WHERE status = 'proposed'`).first();
   await post('/admin/companies/analysis/proposal', { id: String(wait.id), do: 'apply' });
   assert.equal(JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = ?`).bind(wait.company).first()).data).posture, 'grow');
+
+  // The writers have their own models (the test's pick by default, a pick on their agent page wins); the key moves and the
+  // results agent keep the shared list.
+  let used = '';
+  env.AI.run = async (m, o) => { used = m; asked = o.messages[1].content; return { response: JSON.stringify({ headline: 'Another headline written by the site model for this company.', posture: 'defend', signal: 'watch', strengths: ['a'], weaknesses: ['b'], opportunities: ['c'], threats: ['d'], why: 'New move.' }), usage: { prompt_tokens: 100, completion_tokens: 50 } }; };
+  assert.deepEqual((await A.modelSetup(env.DB, 'profile')).models, A.WRITER_MODELS.profile);
+  assert.deepEqual((await A.modelSetup(env.DB, 'insights')).models, A.WRITER_MODELS.insights);
+  await post('/admin/radar/agents/models', { role: 'co-profile', m1: '@cf/google/gemma-4-26b-a4b-it' });
+  assert.equal(await set('co_models:profile'), '@cf/google/gemma-4-26b-a4b-it');
+  assert.equal((await A.modelSetup(env.DB, 'profile')).models[0], '@cf/google/gemma-4-26b-a4b-it');
+  assert.deepEqual((await A.modelSetup(env.DB, 'moves')).models, (await A.modelSetup(env.DB, 'moves')).models.filter((x) => !x.includes('gemma')), 'the key moves keep the shared list');
+  // The writers leave room for the radar: with today's budget nearly spent, the run waits and nothing is called.
+  await env.DB.prepare(`UPDATE co_profiles SET updated_at = '2020-01-01 00:00:00'`).run();
+  await env.DB.prepare(`UPDATE co_proposals SET status = 'dismissed' WHERE status = 'proposed'`).run();
+  await env.DB.prepare(`INSERT INTO radar_settings (key, value) VALUES ('daily_neurons', '2000') ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run();
+  await env.DB.prepare(`INSERT INTO radar_calls (role, model, neurons) VALUES ('scout', 'x', 1150)`).run();
+  await A.openRun(env.DB, {});
+  used = '';
+  const t3 = await A.analysisTick(env, { batch: 1 });
+  assert.equal(t3.calls, 0);
+  assert.match(t3.note, /kept for the radar today/);
+  assert.equal(used, '', 'no call made');
+  assert.ok((await A.analysisSettings(env.DB)).run.queue.length, 'the run stays open');
+  await env.DB.prepare(`DELETE FROM radar_calls`).run();
+  const t4 = await A.analysisTick(env, { batch: 1 });
+  assert.deepEqual([t4.calls, used], [1, '@cf/google/gemma-4-26b-a4b-it'], t4.note);
 });
 
 test('open while ADMIN_PASSWORD is not set: no page asks for a password, not even the admin; admin forms must still come from the site', async () => {

@@ -63,13 +63,13 @@ export async function analysisPage(env, url, v, badges) {
   const prog = await runProgress(db);
   const settings = card('How it runs', `<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
 <form method="post" action="${HERE}/settings"><div class="form2">
-${f('Who writes profiles, insights and reports', `<select name="co_engine">${opts({ claude: 'Claude task (on the Claude plan, reads the web)', site: 'The site\'s own free model (no web, no new reports)' }, s.co_engine)}</select>`, 'the key moves are always worded by the site')}
+${f('Who writes profiles, insights and reports', `<select name="co_engine">${opts({ claude: 'Claude task (on the Claude plan, reads the web)', site: 'The site\'s own free model on Workers AI (no web, no new reports)' }, s.co_engine)}</select>`, 'the key moves are always worded by the site')}
 ${sw('co_ai_task', 'Claude task', 'Off: the task starts, sees this and stops')}
 ${sw('co_ai_reports', 'Find and read new reports', 'Claude task only')}
 ${sw('co_ai_profiles', 'Update company profiles and SWOT')}
 ${sw('co_ai_insights', 'Rewrite "What it adds up to"')}
 ${f('Publish', `<select name="co_ai_auto">${opts({ on: 'At once (each change can be undone below)', off: 'After my approval' }, s.co_ai_auto === 'on' ? 'on' : 'off')}</select>`)}
-${f('Site models', `<input type="text" name="co_models" value="${esc(s.co_models ?? '')}" maxlength="300" placeholder="the radar analyst's models" style="width:100%">`, 'Workers AI names, separated by commas; empty uses the radar\'s')}
+${f('Site models', `<input type="text" name="co_models" value="${esc(s.co_models ?? '')}" maxlength="300" placeholder="the radar analyst's models" style="width:100%">`, 'Key moves and results agent. Workers AI names, separated by commas; empty uses the radar\'s. The profile and insights writers have their own, on <a href="/admin/radar/agents?agent=co-profile">their agent pages</a>')}
 </div><button type="submit" class="sm primary">Save</button></form>`, { sub: 'No paid service: the Claude task runs on the Claude plan, the site model on Cloudflare\'s free allowance.',
     actions: `<form method="post" action="${HERE}/run" class="inline"><button class="sm" type="submit">${claude ? 'Ask for a run' : 'Run now'}</button></form> <a class="btn sm" href="/admin/radar/runs">Model calls</a>` });
 

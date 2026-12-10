@@ -338,7 +338,7 @@ export async function runOne(env, slug, o = {}) {
     try {
       const rs = await radarSettings(db);
       const { modelSetup } = await import('./analysis.js');
-      const m = await modelSetup(db, 'profile');
+      const m = await modelSetup(db, 'moves');
       const before = priorText(latest);
       const user = `Company: ${c.name} (${c.role}). Period: ${figs.period}, ended ${qEnd}. Radar trends you may link (slug: name): ${trends.map((t) => `${t.slug}: ${t.name}`).join('; ')}.\n\nFigures (${figs.unit}; margins in %):\n${JSON.stringify({ quarters: charts[0].periods, revenue: charts[0].series[0].values, margins: charts[1]?.series ?? [], latest: figs })}\n\n${before ? `The block of ${latest.period} said:\n${before}` : 'No earlier outlook is on file.'}\n\n${release ? `Page found (${release.title}, ${release.url}):\n${release.text}` : 'No release was found.'}`;
       // The latest market figures for the company's units, so the reading can set results against oil, gas and demand.
