@@ -4,6 +4,8 @@
 // arithmetic on the uploaded figures and comparison with facts already on the site: no model writes it.
 import { UNIT_NAME } from '../v2/shell.js';
 
+// What we call each set of our own figures. The two former Nonwovens units (NWF and NW) are one, reported as Hygiene.
+export const OWN_NAME = { automotive: 'Mobility', lifestyle: 'Lifestyle', nonwovens: 'Hygiene', fibers: 'Fibers' };
 const r1 = (v) => Math.round(v * 10) / 10;
 const sign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '');
 const int = (v) => Math.round(Math.abs(v)).toLocaleString('en-GB');
@@ -81,7 +83,7 @@ export function viewOf(set) {
   const yE = years.find((p) => p.basis !== 'A' && (!yA || p.ord > yA.ord)) ?? null;
   const chg = (k, a, b) => { const x = val(k, a?.id), y = val(k, b?.id); return x === null || y === null ? null : y - x; };
   const pct = (k, a, b) => pctChg(val(k, a?.id), val(k, b?.id));
-  return { set, unit: set.unit, name: UNIT_NAME[set.unit] ?? set.unit, periods, steps, years, qA, qPrev, qNext, yA, yE, val, raw, meta, chg, pct, has: (k) => by.has(k) };
+  return { set, unit: set.unit, name: OWN_NAME[set.unit] ?? set.unit, siteName: UNIT_NAME[set.unit] ?? 'Fibers', total: set.unit === 'fibers', periods, steps, years, qA, qPrev, qNext, yA, yE, val, raw, meta, chg, pct, has: (k) => by.has(k) };
 }
 /** "Q3 2026", with "estimate" or "budget" when it is not an actual. */
 export const pName = (p, long = false) => (p ? `${p.id}${p.basis === 'E' ? (long ? ' estimate' : 'E') : p.basis === 'B' ? (long ? ' budget' : 'B') : ''}` : '');
@@ -162,12 +164,12 @@ export function reads(v, ctx = {}) {
     add('quarter', 'Stock', 'neu', `Stock closed at ${f('stock', qA)}, about ${f('stock_days', qA)} of sales (${Math.round(d) === 0 ? 'unchanged' : `${sign(d)}${int(d)} days`} on ${qPrev.id})${v.val('stock_value', qA.id) !== null ? `, valued at ${f('stock_value', qA)}` : ''}.`);
   }
   const pe = againstPeers(v, ctx.peers);
-  if (pe) add('quarter', 'Against peers', pe.ours < pe.median - 0.5 ? 'neg' : pe.ours > pe.median + 0.5 ? 'pos' : 'neu', `Our EBITDA margin on sales value moved ${fmtChg(pe.ours, 'pct')} to ${pe.to.toFixed(1)}% in ${qA.id}; the median of ${pe.n} ${v.name} peers moved ${fmtChg(pe.median, 'pct')}${pe.same ? '' : ` in ${pe.period}`} and ${pe.fell} of them lost margin. ${pe.ours < pe.median - 0.5 ? 'We lost more margin than the typical peer.' : pe.ours > pe.median + 0.5 ? 'We held margin better than the typical peer.' : 'We moved in line with them.'}`);
+  if (pe) add('quarter', 'Against peers', pe.ours < pe.median - 0.5 ? 'neg' : pe.ours > pe.median + 0.5 ? 'pos' : 'neu', `Our EBITDA margin on sales value moved ${fmtChg(pe.ours, 'pct')} to ${pe.to.toFixed(1)}% in ${qA.id}; the median of ${pe.n} ${v.siteName} peers moved ${fmtChg(pe.median, 'pct')}${pe.same ? '' : ` in ${pe.period}`} and ${pe.fell} of them lost margin. ${pe.ours < pe.median - 0.5 ? 'We lost more margin than the typical peer.' : pe.ours > pe.median + 0.5 ? 'We held margin better than the typical peer.' : 'We moved in line with them.'}`);
   if (qA && qNext && v.val('ebitda', qNext.id) !== null) {
     const d = v.chg('ebitda', qA, qNext), sv = v.pct('sales_volume', qA, qNext), p = v.chg('price', qA, qNext), r = v.chg('rm_cost', qA, qNext);
     add('next', 'Next quarter', d < 0 ? 'neg' : 'pos', `The ${pName(qNext, true)} has EBITDA at ${f('ebitda', qNext)} (${fmtChg(d, 'usd')} on ${qA.id})${sv !== null ? `, on sales volume ${fmtPct(sv)}` : ''}${p !== null ? `, selling price ${fmtChg(p, 'pt')}` : ''}${r !== null ? ` and raw material cost ${fmtChg(r, 'pt')}` : ''}.`);
     const prices = outlookDir(ctx.outlook, 'Prices'), demand = outlookDir(ctx.outlook, 'Demand');
-    if (prices?.dir === 'down' && p !== null && p > 0) add('check', 'Price assumption', 'neg', `The estimate has our selling price rising ${fmt(p, 'pt')} in ${qNext.id}, while this site's outlook for ${v.name} reads prices and margins as falling${prices.short ? ` (${prices.short.toLowerCase()})` : ''}. The price line is the assumption to test first.`);
+    if (prices?.dir === 'down' && p !== null && p > 0) add('check', 'Price assumption', 'neg', `The estimate has our selling price rising ${fmt(p, 'pt')} in ${qNext.id}, while this site's outlook for ${v.siteName} reads prices and margins as falling${prices.short ? ` (${prices.short.toLowerCase()})` : ''}. The price line is the assumption to test first.`);
     if (demand && (demand.dir === 'flat' || demand.dir === 'down') && sv !== null && sv > 3) add('check', 'Volume assumption', 'neg', `The estimate has sales volume up ${sv.toFixed(1)}% in ${qNext.id}, while the outlook reads demand as ${demand.dir === 'flat' ? 'flat' : 'falling'}${demand.short ? ` (${demand.short.toLowerCase()})` : ''}.`);
     if (demand && demand.dir !== 'up' && sv !== null && sv < -3) add('check', 'Volume', 'neu', `The estimate already takes sales volume down ${Math.abs(sv).toFixed(1)}% in ${qNext.id}, in line with an outlook that reads demand as ${demand.dir === 'flat' ? 'flat' : demand.dir === 'down' ? 'falling' : 'mixed'}.`);
   }
@@ -214,10 +216,10 @@ export function ownAlerts(v, ctx = {}) {
 }
 
 /** Our figures as plain lines for the AI agents (Ask, the companies analysis, the results agent). */
-export function brief(v, ctx = {}) {
+export function brief(v, ctx = {}, { short = false } = {}) {
   const keys = ['production', 'sales_volume', 'price', 'rm_cost', 'delta_pl', 'variable_cost', 'coma_t', 'coma', 'fixed_cost', 'ebitda', 'ebitda_t', 'ebitda_margin', 'inv_gain', 'stock', 'stock_days'];
   const line = (p) => `${pName(p, true)}: ${keys.map((k) => (v.val(k, p.id) === null ? '' : `${v.meta(k).label.replace(/ \(.*\)$/, '').toLowerCase()} ${fmt(v.val(k, p.id), v.meta(k).kind)}`)).filter(Boolean).join(', ')}`;
-  const ps = [...v.years, ...v.steps.slice(-6)].sort((a, b) => a.ord - b.ord);
-  const rd = reads(v, ctx).map((r) => `${r.lead}: ${r.text}`);
-  return `Our own ${v.name} unit, internal key data (EXW basis; EBITDA margin is worked out on sales volume × EXW price; estimates are our own forecast):\n${ps.map(line).join('\n')}${rd.length ? `\nReading of our figures:\n${rd.join('\n')}` : ''}`;
+  const ps = (short ? [v.qPrev, v.qA, v.qNext, v.yA, v.yE].filter(Boolean) : [...v.years, ...v.steps.slice(-6)]).sort((a, b) => a.ord - b.ord);
+  const rd = reads(v, ctx).filter((r) => !short || ['Earnings', 'Against peers', 'Full year'].includes(r.lead)).map((r) => `${r.lead}: ${r.text}`);
+  return `Our own ${v.total ? 'Fibers business as a whole (all units)' : `${v.name} unit`}, internal key data (EXW basis; EBITDA margin is worked out on sales volume × EXW price; estimates are our own forecast):\n${ps.map(line).join('\n')}${rd.length ? `\nReading of our figures:\n${rd.join('\n')}` : ''}`;
 }

@@ -8,9 +8,9 @@ import { UNIT_CODE } from '../v2/shell.js';
 import { GOOD, againstPeers, bridge, fmt, fmtChg, fmtPct, headline, ownAlerts, pName, reads } from './model.js';
 
 const day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
-const tag = (v) => `<span class="own-tag own-tag--${esc(v.unit)}">${UNIT_CODE[v.unit] ?? ''}</span>`;
+const tag = (v) => `<span class="own-tag own-tag--${esc(v.unit)}">${UNIT_CODE[v.unit] ?? 'ALL'}</span>`;
 const tone = (k, d) => { const g = (GOOD[k] ?? 0) * Math.sign(d ?? 0); return g > 0 ? ' own-up' : g < 0 ? ' own-dn' : ''; };
-export const numbersHref = (unit) => `/companies?tab=numbers${unit ? `&bu=${unit}` : ''}`;
+export const numbersHref = (unit) => `/companies?tab=numbers${unit && unit !== 'fibers' ? `&bu=${unit}` : ''}`;
 const src = (v, extra = '') => `<p class="own-src">Source: ${esc(v.name)} internal key data${v.set.uploaded_at ? `, loaded ${esc(day(v.set.uploaded_at))}` : ''}. EXW basis; E marks our own estimate. Internal: please do not forward outside the company.${extra}</p>`;
 const readList = (list) => (list.length ? `<ul class="own-reads">${list.map((r) => `<li class="own-read own-read--${r.tone}"><b>${esc(r.lead)}.</b> ${esc(r.text)}</li>`).join('')}</ul>` : '');
 
@@ -54,12 +54,26 @@ export function fullPanel(v, ctx = {}) {
   const by = (w) => rd.filter((r) => r.where === w);
   const bridges = `${bridgeBlock(v, v.qPrev, v.qA, `Why EBITDA moved, ${v.qPrev?.id ?? ''} to ${v.qA?.id ?? ''}, US$m`)}${bridgeBlock(v, v.yA, v.yE, `Why the ${pName(v.yE, true)} differs from ${v.yA?.id ?? ''}, US$m`)}`;
   const group = (title, list) => (list.length ? `<section class="own-g"><h3>${esc(title)}</h3>${readList(list)}</section>` : '');
-  return `<section class="own own-full" aria-labelledby="own-${v.unit}-h"><p class="own-kick">${tag(v)}Our own key data, ${esc(v.name)}</p><h2 class="own-at" id="own-${v.unit}-h">${esc(headline(v))}</h2>
+  return `<section class="own own-full" aria-labelledby="own-${v.unit}-h"><p class="own-kick">${tag(v)}Our own key data, ${esc(v.total ? 'Fibers, all units' : v.name)}</p><h2 class="own-at" id="own-${v.unit}-h">${esc(headline(v))}</h2>
 ${tiles ? `<div class="own-tiles">${tiles}</div>` : ''}
 ${bridges ? `<div class="own-two">${bridges}</div>` : ''}
 <div class="own-cols">${group(`The quarter, ${v.qA?.id ?? ''}`, by('quarter'))}${group('The estimate', [...by('next'), ...by('year')])}${group('What to test', by('check'))}</div>
 <details class="own-all" open><summary>All figures by period</summary>${fullTable(v)}</details>
 ${src(v, ' Sales value, EBITDA margin, stock cover and fixed cost per tonne are worked out from the sheet.')}</section>`;
+}
+
+/** The units side by side for the latest quarter: one column per unit, the change on the quarter before under each figure. */
+export function unitsTable(views) {
+  const units = views.filter((v) => v.qA);
+  if (units.length < 2) return '';
+  const q = units[0].qA, prev = units[0].qPrev;
+  const keys = ['sales_volume', 'price', 'delta_pl', 'coma_t', 'fixed_cost', 'ebitda', 'ebitda_t', 'ebitda_margin'].filter((k) => units.some((v) => v.val(k, v.qA.id) !== null));
+  const cell = (v, k) => { const m = v.meta(k), now = v.val(k, v.qA.id); if (now === null) return '<td class="n"></td>'; const d = v.qPrev ? v.chg(k, v.qPrev, v.qA) : null; return `<td class="n${v.total ? ' own-tot' : ''}"><b>${esc(fmt(now, m.kind))}</b>${d === null ? '' : `<span class="own-d${tone(k, d)}">${esc(fmtChg(d, m.kind))}</span>`}</td>`; };
+  const best = [...units].filter((v) => !v.total && v.val('ebitda_t', v.qA.id) !== null).sort((a, b) => b.val('ebitda_t', b.qA.id) - a.val('ebitda_t', a.qA.id));
+  const title = best.length > 1 ? `${best[0].name} earned the most per tonne in ${q.id}, ${best.at(-1).name} the least` : `The units side by side, ${q.id}`;
+  return `<section class="own own-units" aria-labelledby="own-units-h"><p class="own-kick">Our own key data, unit by unit</p><h2 class="own-at" id="own-units-h">${esc(title)}</h2>
+<div class="own-scroll"><table class="own-t"><thead><tr><th scope="col">${esc(q.id)}${prev ? `, change on ${esc(prev.id)}` : ''}</th>${units.map((v) => `<th scope="col" class="n">${v.total ? 'Fibers total' : `<a href="${numbersHref(v.unit)}">${esc(v.name)}</a>`}</th>`).join('')}</tr></thead><tbody>${keys.map((k) => `<tr><th scope="row">${esc(units[0].meta(k).label.replace(/ \(.*\)$/, '').replace(/^Reported /, ''))}</th>${units.map((v) => cell(v, k)).join('')}</tr>`).join('')}</tbody></table></div>
+${src(units[0]).replace(/Source: \w+ internal key data/, 'Source: internal key data by unit')}</section>`;
 }
 
 /** A slim band for pages about something else: the headline, four figures and the way to the full view. */
@@ -76,7 +90,8 @@ export function quarterPanel(v, ctx = {}, { max = 6 } = {}) {
   const rd = reads(v, ctx).filter((r) => r.where === 'quarter');
   if (!pe && !rd.length) return '';
   const pts = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(1)}`;
-  const title = pe ? (pe.ours < pe.median - 0.5 ? `We lost more margin than the typical ${v.name} peer in ${v.qA.id}` : pe.ours > pe.median + 0.5 ? `We held margin better than the typical ${v.name} peer in ${v.qA.id}` : `Our margin moved in line with ${v.name} peers in ${v.qA.id}`) : headline(v);
+  const who = v.total ? 'We' : v.name;
+  const title = pe ? (pe.ours < pe.median - 0.5 ? `${who} lost more margin than the typical ${v.siteName} peer in ${v.qA.id}` : pe.ours > pe.median + 0.5 ? `${who} held margin better than the typical ${v.siteName} peer in ${v.qA.id}` : `${who === 'We' ? 'Our' : `${who}'s`} margin moved in line with ${v.siteName} peers in ${v.qA.id}`) : headline(v);
   const rows = pe ? `<div class="own-scroll"><table class="own-t own-t--peers"><thead><tr><th scope="col">Company</th><th scope="col">Margin read</th><th scope="col" class="n">Before</th><th scope="col" class="n">Latest</th><th scope="col" class="n">Change, pts</th></tr></thead><tbody>
 <tr class="own-us"><th scope="row">Us, ${esc(v.name)}</th><td class="own-faint">EBITDA on sales value, ${esc(v.qA.id)}</td><td class="n">${pe.from.toFixed(1)}%</td><td class="n"><b>${pe.to.toFixed(1)}%</b></td><td class="n${pe.ours < 0 ? ' own-dn' : pe.ours > 0 ? ' own-up' : ''}">${pts(pe.ours)}</td></tr>
 <tr class="own-med"><th scope="row">Median of ${pe.n} peers</th><td class="own-faint">Each peer's own margin, ${esc(pe.period)}</td><td></td><td></td><td class="n${pe.median < 0 ? ' own-dn' : pe.median > 0 ? ' own-up' : ''}">${pts(pe.median)}</td></tr>

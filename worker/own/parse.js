@@ -51,12 +51,14 @@ export function metricKey(name, munit = '') {
   return k ?? `x_${slug(`${n}_${munit}`)}`;
 }
 
-/** The business unit a title names, or ''. */
+/** The business unit a sheet title or a sheet name stands for, or '': "Mobility - Key Data", "MO", "LS", "NWF", "NW",
+ * and "Conso" or "Fibers" for the whole business ('fibers'). */
 export function unitOf(title) {
-  const s = String(title ?? '').toLowerCase();
-  if (/mobility|\bmob\b|tyre|airbag/.test(s)) return 'automotive';
-  if (/lifestyle|\bls\b|apparel/.test(s)) return 'lifestyle';
-  if (/nonwoven|hygiene|\bnw\b/.test(s)) return 'nonwovens';
+  const s = String(title ?? '').toLowerCase().trim();
+  if (/mobility|^mob?\b|\bmob\b|tyre|airbag/.test(s)) return 'automotive';
+  if (/lifestyle|^ls\b|\bls\b|apparel/.test(s)) return 'lifestyle';
+  if (/non ?woven|hygiene|^nwf?\b|\bnwf?\b/.test(s)) return 'nonwovens';
+  if (/conso|total|^fibers|^fibres|all units|group/.test(s)) return 'fibers';
   return '';
 }
 
@@ -130,14 +132,9 @@ const unxml = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').repla
 const texts = (xml) => [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => unxml(m[1])).join('');
 const colIndex = (ref) => { let n = 0; for (const ch of ref.replace(/\d+/g, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
 
-/** The first sheet of an .xlsx file, as rows of cells. */
-export async function xlsxRows(buf) {
-  const files = await unzip(buf, (n) => n === 'xl/sharedStrings.xml' || /^xl\/worksheets\/sheet\d+\.xml$/.test(n));
-  const shared = [...(files.get('xl/sharedStrings.xml') ?? '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => texts(m[1]));
-  const sheet = [...files.keys()].filter((n) => n.startsWith('xl/worksheets/')).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]))[0];
-  if (!sheet) throw new Error('no worksheet in the file');
+function sheetRows(xml, shared) {
   const rows = [];
-  for (const r of files.get(sheet).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
+  for (const r of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
     const row = [];
     for (const c of r[1].matchAll(/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
       const ref = /r="([A-Z]+\d+)"/.exec(c[1])?.[1], t = /t="(\w+)"/.exec(c[1])?.[1], inner = c[2] ?? '';
@@ -149,4 +146,55 @@ export async function xlsxRows(buf) {
   }
   return rows;
 }
-export const readXlsx = async (buf) => readTable(await xlsxRows(buf));
+
+/** Every visible sheet of an .xlsx file, in the workbook's order: [{ name, rows }]. */
+export async function xlsxSheets(buf) {
+  const files = await unzip(buf, (n) => n === 'xl/sharedStrings.xml' || n === 'xl/workbook.xml' || n === 'xl/_rels/workbook.xml.rels' || /^xl\/worksheets\/sheet\d+\.xml$/.test(n));
+  const shared = [...(files.get('xl/sharedStrings.xml') ?? '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => texts(m[1]));
+  const paths = [...files.keys()].filter((n) => n.startsWith('xl/worksheets/')).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  if (!paths.length) throw new Error('no worksheet in the file');
+  const attr = (tag, k) => new RegExp(`\\b${k}="([^"]*)"`).exec(tag)?.[1];
+  const rels = new Map([...(files.get('xl/_rels/workbook.xml.rels') ?? '').matchAll(/<Relationship\s[^>]*>/g)].map((m) => [attr(m[0], 'Id'), `xl/${String(attr(m[0], 'Target') ?? '').replace(/^\/?xl\//, '').replace(/^\//, '')}`]));
+  const listed = [...(files.get('xl/workbook.xml') ?? '').matchAll(/<sheet\s[^>]*>/g)].filter((m) => !/state="(hidden|veryHidden)"/.test(m[0]))
+    .map((m) => ({ name: unxml(attr(m[0], 'name') ?? ''), path: rels.get(attr(m[0], 'r:id')) })).filter((x) => files.has(x.path));
+  const sheets = listed.length ? listed : paths.map((path, i) => ({ name: `Sheet${i + 1}`, path }));
+  return sheets.map((x) => ({ name: x.name, rows: sheetRows(files.get(x.path), shared) }));
+}
+
+/**
+ * A workbook as one table per unit: each sheet that holds a key-data table, with its unit read from the sheet's title
+ * or, failing that, its name. `tables` = [{ sheet, unit, ...table }]; `skipped` = the sheets with no table.
+ */
+export async function readWorkbook(buf) {
+  const tables = [], skipped = [];
+  for (const sh of await xlsxSheets(buf)) {
+    const t = readTable(sh.rows);
+    if (t.error) { skipped.push(sh.name); continue; }
+    tables.push({ ...t, sheet: sh.name, unit: t.unit || unitOf(sh.name), title: t.title || sh.name });
+  }
+  return { tables, skipped };
+}
+export const readXlsx = async (buf) => readTable((await xlsxSheets(buf))[0].rows);
+
+/**
+ * Several tables of one unit as one (the two Nonwovens sheets, NWF and NW): tonnes and US$m add up; a figure per tonne
+ * is the average weighted by tonnes, sold tonnes for the selling price and produced tonnes for everything else, which
+ * is how the workbook's own consolidated sheet is built.
+ */
+export function combine(tables, title = '') {
+  if (tables.length === 1) return tables[0];
+  const get = (t, k, p) => { const v = t.metrics.find((m) => m.key === k)?.values?.[p]; return v === undefined ? null : v; };
+  const metrics = tables[0].metrics.map((m) => {
+    const perTonne = /\/ ?t/i.test(m.munit);
+    const w = m.key === 'price' ? 'sales_volume' : 'production';
+    const values = {};
+    for (const p of tables[0].periods) {
+      const parts = tables.map((t) => ({ v: get(t, m.key, p.id), w: get(t, w, p.id) })).filter((x) => x.v !== null);
+      if (!parts.length) continue;
+      if (!perTonne) values[p.id] = Math.round(parts.reduce((a, x) => a + x.v, 0) * 10) / 10;
+      else { const tw = parts.reduce((a, x) => a + (x.w ?? 0), 0); if (tw) values[p.id] = Math.round(parts.reduce((a, x) => a + x.v * (x.w ?? 0), 0) / tw); }
+    }
+    return { ...m, values };
+  }).filter((m) => Object.keys(m.values).length);
+  return { ...tables[0], title: title || tables.map((t) => t.sheet ?? t.title).join(' + '), metrics };
+}
