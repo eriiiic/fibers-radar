@@ -860,6 +860,10 @@ h1, h2, h3 { font-weight: 700; }
 .cmp-col--us, .cmp td.cmp-us { background: var(--tint-us); }
 .cmp-name { display: block; font-size: 1.05rem; font-weight: 700; color: var(--tint-us-ink); }
 .cmp-role { display: block; font-size: .78rem; color: var(--rd-ink-faint); font-weight: 500; }
+.cmp-pick { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .4rem; }
+.cmp-pick a { display: inline-flex; align-items: center; min-height: 1.6rem; padding: 0 .5rem; border: 1px solid var(--tint-us-rule); border-radius: 4px; background: var(--color-base-100); font-size: .76rem; font-weight: 600; text-decoration: none; }
+.cmp-pick a.on { background: var(--cat-us); border-color: var(--cat-us); color: #fff; }
+:root[data-theme="dark"] .cmp-pick a.on { color: #041127; }
 .cmp-x { display: inline-block; margin-top: .3rem; font-size: .78rem; font-weight: 500; }
 .cmp-sec th { background: var(--color-base-200); font-size: .8rem; font-weight: 700; color: var(--tint-us-ink); padding: .45rem .8rem; position: static; }
 .cmp-fig { display: block; font-size: 1.15rem; font-weight: 700; color: var(--tint-us-ink); font-variant-numeric: tabular-nums; }
@@ -882,7 +886,7 @@ h1, h2, h3 { font-weight: 700; }
 .cmp-figs dt { color: var(--rd-ink-faint); }
 .cmp-figs dd { margin: 0; font-weight: 600; }
 .cmp-foot { margin-top: .8rem; font-size: .8rem; max-width: 75ch; }
-@media print { .cmp-add, .cmp-x, .cmp-back { display: none; } .cmp-scroll { overflow: visible; border: 0; } .cmp tbody th[scope="row"], .cmp-corner { position: static; } }
+@media print { .cmp-add, .cmp-x, .cmp-back, .cmp-pick a:not(.on) { display: none; } .cmp-scroll { overflow: visible; border: 0; } .cmp tbody th[scope="row"], .cmp-corner { position: static; } }
 
 /* Competitive position: pick competitors to compare. */
 .dash-heat .hm-pick { width: 2rem; text-align: center; }

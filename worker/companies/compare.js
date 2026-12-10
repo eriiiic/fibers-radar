@@ -1,6 +1,7 @@
 // /companies/compare?c=<slug>,<slug>: Indorama Ventures Fibers side by side with up to four companies. One column per
 // company, one row per question: who they are, the numbers, the six scores behind the Competitive position table,
-// footprint, the SWOT, the latest moves and reports, and the radar trends their moves bear on.
+// footprint, the SWOT, the latest moves and reports, and the radar trends their moves bear on. `bu=<unit>` narrows our
+// own column to one business unit (chosen in the column's head), so a competitor of one unit is read like for like.
 import { ROLES, getCompany, listCompanies } from './db.js';
 import { AXES, MOVE_KINDS, POSTURES, RATES, SIGNALS, getOwn, getProfile, movesFor, trendLinks } from './strategy.js';
 import { UNITS } from '../radar/packs.js';
@@ -25,6 +26,8 @@ export function wanted(url) {
 
 export async function comparePage(db, url) {
   const slugs = wanted(url);
+  const bu = UNITS.some((u) => u.slug === url.searchParams.get('bu')) ? url.searchParams.get('bu') : '';
+  const unit = UNITS.find((u) => u.slug === bu) ?? null;
   const own = (await getOwn(db)) ?? {};
   const { names: trendNames, of } = await trendLinks(db);
   const cos = [];
@@ -33,14 +36,20 @@ export async function comparePage(db, url) {
     if (!c || !c.active) continue;
     cos.push({ ...c, p: (await getProfile(db, c.id)) ?? {}, moves: (await movesFor(db, c.id)).filter((m) => m.status === 'live') });
   }
-  const us = { us: true, slug: 'us', name: 'Indorama Ventures Fibers', role: 'us', country: 'Thailand (group head office)', units: UNITS.map((u) => u.slug), p: own, moves: [], reports: [], what: 'Fibers segment of Indorama Ventures: Mobility, Lifestyle and Hygiene.' };
+  // One unit chosen: our numbers are that unit's, as published; the scores and the SWOT stay those of the whole business.
+  const ub = unit ? own.bu?.[bu] ?? {} : null;
+  const us = { us: true, slug: 'us', name: unit ? `Indorama Ventures ${unit.title}` : 'Indorama Ventures Fibers', role: 'us', country: 'Thailand (group head office)', units: unit ? [bu] : UNITS.map((u) => u.slug), p: unit ? { ...own, usd: ub.usd, usd_label: ub.usd_label, growth: ub.growth, growth_label: ub.growth_label, margin: ub.margin, margin_label: ub.margin_label } : own, moves: [], reports: [], what: unit ? unit.about : 'Fibers segment of Indorama Ventures: Mobility, Lifestyle and Hygiene.' };
   const cols = [us, ...cos];
   const ref = own.scores ?? {};
-  const all = (await listCompanies(db)).filter((c) => c.role !== 'customer' && !slugs.includes(c.slug));
+  // With a unit chosen, the list offers that unit's competitors.
+  const all = (await listCompanies(db)).filter((c) => c.role !== 'customer' && !slugs.includes(c.slug) && (!bu || (c.units ?? []).includes(bu)));
   const keep = (drop) => cos.filter((c) => c.slug !== drop).map((c) => c.slug).join(',');
-  const addForm = cos.length < MAX_COMPARE ? `<form class="cmp-add" method="get" action="/companies/compare">${cos.length ? `<input type="hidden" name="c" value="${esc(cos.map((c) => c.slug).join(','))}">` : ''}<label for="cmp-add">Add a company</label><select id="cmp-add" name="c" required><option value="">Choose a competitor</option>${all.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}</select><button type="submit">Add</button></form>` : `<p class="rd-faint">Up to ${MAX_COMPARE} companies side by side.</p>`;
+  const href = (c, b) => { const q = [c ? `c=${esc(c)}` : '', b ? `bu=${b}` : ''].filter(Boolean).join('&amp;'); return `/companies/compare${q ? `?${q}` : ''}`; };
+  const here = cos.map((c) => c.slug).join(',');
+  const pickUnit = `<span class="cmp-pick" role="group" aria-label="Show Indorama Ventures as">${[{ slug: '', title: 'All Fibers' }, ...UNITS].map((u) => `<a href="${href(here, u.slug)}"${u.slug === bu ? ' class="on" aria-current="true"' : ''}>${esc(u.title)}</a>`).join('')}</span>`;
+  const addForm = cos.length < MAX_COMPARE ? `<form class="cmp-add" method="get" action="/companies/compare">${cos.length ? `<input type="hidden" name="c" value="${esc(here)}">` : ''}${bu ? `<input type="hidden" name="bu" value="${bu}">` : ''}<label for="cmp-add">Add a company</label><select id="cmp-add" name="c" required><option value="">Choose a ${unit ? `${esc(unit.title)} ` : ''}competitor</option>${all.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}</select><button type="submit">Add</button></form>` : `<p class="rd-faint">Up to ${MAX_COMPARE} companies side by side.</p>`;
 
-  const head = (c) => `<th scope="col" class="cmp-col${c.us ? ' cmp-col--us' : ''}"><span class="cmp-name">${c.us ? esc(c.name) : `<a href="/companies/${esc(c.slug)}">${esc(c.name)}</a>`}</span><span class="cmp-role">${c.us ? 'Us' : esc(ROLES[c.role] ?? c.role)}</span>${c.us ? '' : `<a class="cmp-x" href="/companies/compare${keep(c.slug) ? `?c=${esc(keep(c.slug))}` : ''}" aria-label="Remove ${esc(c.name)}">Remove</a>`}</th>`;
+  const head = (c) => `<th scope="col" class="cmp-col${c.us ? ' cmp-col--us' : ''}"><span class="cmp-name">${c.us ? esc(c.name) : `<a href="/companies/${esc(c.slug)}">${esc(c.name)}</a>`}</span><span class="cmp-role">${c.us ? 'Us' : esc(ROLES[c.role] ?? c.role)}</span>${c.us ? pickUnit : `<a class="cmp-x" href="${href(keep(c.slug), bu)}" aria-label="Remove ${esc(c.name)}">Remove</a>`}</th>`;
   const section = (title) => `<tr class="cmp-sec"><th scope="rowgroup" colspan="${cols.length + 1}">${esc(title)}</th></tr>`;
   const row = (label, cell, note) => `<tr><th scope="row">${esc(label)}${note ? `<span class="cmp-note">${esc(note)}</span>` : ''}</th>${cols.map((c) => `<td${c.us ? ' class="cmp-us"' : ''}>${cell(c) || (c.us ? '' : '<span class="rd-faint">n/a</span>')}</td>`).join('')}</tr>`;
   const fig = (v, label) => (v === '' ? '' : `<strong class="cmp-fig">${v}</strong>${label ? `<span class="cmp-sub">${esc(label)}</span>` : ''}`);
@@ -56,7 +65,7 @@ export async function comparePage(db, url) {
   const moves = (c, filter, n) => { const l = c.moves.filter(filter).slice(0, n); return l.length ? `<ul class="cmp-list cmp-moves">${l.map(moveLine).join('')}</ul>` : ''; };
   const reports = (c) => (c.reports?.length ? `<ul class="cmp-list cmp-moves">${c.reports.slice(0, 2).map((r) => `<li><span class="cmp-sub">${esc(KIND_NAMES[r.kind] ?? r.kind)}, ${esc(r.period)}${r.published ? `, published ${esc(fmtDay(r.published))}` : ''}</span>${r.url ? ext(r.url, esc(r.title || 'Report')) : esc(r.title || '')}${r.figures?.length ? `<dl class="cmp-figs">${r.figures.slice(0, 4).map((g) => `<div><dt>${esc(g.what)}</dt><dd>${esc(g.value)}</dd></div>`).join('')}</dl>` : ''}${r.outlook ? `<p class="cmp-sub">Outlook: ${esc(r.outlook)}</p>` : ''}</li>`).join('')}</ul>` : '');
   const trends = (c) => { const s = [...new Set(c.moves.flatMap((m) => of(m)))]; return s.length ? s.map((t) => `<a class="rd-chip" href="${trendUrl(esc(t))}">${esc(trendNames.get(t)?.name ?? t)}</a>`).join(' ') : ''; };
-  const ownUnits = (c) => (c.us && own.bu ? `<dl class="cmp-figs">${UNITS.map((u) => { const b = own.bu[u.slug]; return b ? `<div><dt>${esc(u.title)}</dt><dd>${usd(b.usd)}, ${pct(b.growth)} revenue, ${pct(b.margin).replace('+', '')} margin</dd></div>` : ''; }).join('')}</dl>` : '');
+  const ownUnits = (c) => (c.us && own.bu && !unit ? `<dl class="cmp-figs">${UNITS.map((u) => { const b = own.bu[u.slug]; return b ? `<div><dt>${esc(u.title)}</dt><dd>${usd(b.usd)}, ${pct(b.growth)} revenue, ${pct(b.margin).replace('+', '')} margin</dd></div>` : ''; }).join('')}</dl>` : '');
 
   const table = `<div class="cmp-scroll" tabindex="0" role="region" aria-label="Side-by-side comparison"><table class="cmp">
 <thead><tr><th scope="col" class="cmp-corner">Compared on</th>${cols.map(head).join('')}</tr></thead><tbody>
@@ -72,8 +81,8 @@ ${section('Numbers')}
 ${row('Revenue', (c) => fig(usd(c.p.usd), c.p.usd_label), 'In USD, latest year or annualised')}
 ${row('Growth', (c) => fig(pct(c.p.growth), c.p.growth_label))}
 ${row('Margin', (c) => fig(c.p.margin == null ? '' : pct(c.p.margin).replace('+', ''), c.p.margin_label), 'Operating, EBIT or EBITDA as reported')}
-${row('By unit', ownUnits)}
-${section('Competitive position, 1 (weak) to 5 (strong)')}
+${unit ? '' : row('By unit', ownUnits)}
+${section(`Competitive position, 1 (weak) to 5 (strong)${unit ? '; our scores are for the whole Fibers business' : ''}`)}
 ${AXES.map((a) => row(a[1], (c) => score(c, a[0]), a[2])).join('\n')}
 ${row('Average', (c) => (avg(c) ? `<strong class="cmp-fig">${avg(c)}</strong>` : ''))}
 ${section('Footprint and geography')}
@@ -91,7 +100,7 @@ ${row('Radar trends their moves bear on', trends)}
 ${row('Sources', (c) => (c.us ? (own.source ? ext(own.source, 'Indorama Ventures annual report') : '') : c.ir_url ? ext(c.ir_url, 'Investor and reports page') : ''))}
 </tbody></table></div>`;
 
-  const body = `<div class="cmp-wrap"><div class="cmp-bar"><p class="cmp-lead">${cos.length ? `Indorama Ventures Fibers against ${cos.length} ${cos.length === 1 ? 'company' : 'companies'}. Scores are Claude's reading of each company's latest reports; figures come from the reports named under each number.` : 'Choose up to four competitors to set beside Indorama Ventures Fibers.'}</p>${addForm}<a class="cmp-back" href="/companies">Back to the landscape</a></div>
+  const body = `<div class="cmp-wrap"><div class="cmp-bar"><p class="cmp-lead">${cos.length ? `${esc(us.name)} against ${cos.length} ${cos.length === 1 ? 'company' : 'companies'}. Scores are Claude's reading of each company's latest reports; figures come from the reports named under each number.` : `Choose up to four competitors to set beside ${esc(us.name)}.`}</p>${addForm}<a class="cmp-back" href="/companies">Back to the landscape</a></div>
 ${table}
 <p class="rd-faint cmp-foot">Public sources only. Not investment advice, and nothing here is said about share prices. ${esc(RATES ?? '')}</p></div>`;
   return {
