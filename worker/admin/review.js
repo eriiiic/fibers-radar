@@ -6,30 +6,12 @@ import { nextEditionAt, radarSettings } from '../admin-kit/radar-db.js';
 import { radarStatusNeeds } from '../admin-kit/radar-admin.js';
 import { agentsData } from '../admin-kit/radar-agents.js';
 import { nextRefresh, refreshSettings } from '../companies/refresh.js';
+import { ROUTINE } from './routine.js';
 import { page } from './ui.js';
 
 const one = async (db, sql) => Number((await db.prepare(sql).first().catch(() => null))?.c ?? 0);
 const fmtDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const daysTo = (iso) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
-
-/** The routine, as data: the How it works page shows the same steps. */
-export const ROUTINE = [
-  { when: 'Each week', sub: '10 minutes, optional', steps: [
-    ['Glance at the signals the agents kept', '/admin/radar/signals', 'Reject one that is noise, or add an article they missed.'],
-    ['Check the radar overview', '/admin/radar', 'AI allowance, failed runs, sources that stopped loading.'],
-  ] },
-  { when: 'Each month', sub: 'around the edition, about an hour', steps: [
-    ['Read and publish the edition', '/admin/radar/editions', 'The agents draft it on the edition day; nothing is public until you publish.'],
-    ['Publish or drop the deep dives', '/admin/radar/editions', 'The 3 to 5 topics that moved most, with the case against.'],
-    ['Approve the key moves', '/admin/companies/strategy#waiting', 'Moves of customers and competitors found in the month\'s news.'],
-    ['Review the analysis proposals', '/admin/companies/analysis', 'Profile, SWOT and insight changes; each can be undone.'],
-  ] },
-  { when: 'Each quarter', sub: 'after the reporting season', steps: [
-    ['Upload our own numbers', '/admin/own', 'The business units\' key figures workbook, once the quarter closes.'],
-    ['Check the quarterly results', '/admin/companies/results-agent', 'Which companies are complete, which are late or figures only.'],
-    ['Read the quarter bulletin', '/quarter', 'One read-through per unit and for all Fibers.'],
-  ] },
-];
 
 export async function reviewPage(env, url, v, badges) {
   const db = env.DB;
@@ -86,6 +68,6 @@ export async function reviewPage(env, url, v, badges) {
 .rv-routine li span{display:block;font-size:12.5px;color:var(--muted)}
 @media (max-width:1000px){.rv-grid,.rv-routine{grid-template-columns:1fr}}
 </style>`;
-  const body = `${needs}<div class="rv-grid">${coming}${card('Your routine', routine, { sub: 'The recurring work, in order. Setup and tuning are not part of it: see <a href="/admin/guide">How it works</a>.' })}</div>`;
+  const body = `${needs}<div class="rv-grid">${coming}${card('Your routine', routine, { sub: 'The recurring work, in order. Setup and tuning are not part of it: see <a href="/admin/radar/guide">How it works</a>.' })}</div>`;
   return page(v, { title: 'To review', sub: 'What waits for you across the radar, the companies and the figures, and what comes next.', body, head, badges, periodic: false });
 }

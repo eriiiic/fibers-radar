@@ -14,7 +14,7 @@
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
-import { recordTick } from './admin/activity.js';
+import { recordTick } from './admin-kit/radar-activity.js';
 import { adminRoute } from './admin/index.js';
 import { radarRoute } from './radar/public.js';
 import { marketsTick } from './markets/fetch.js';

@@ -5,7 +5,8 @@
 //   Regular work   what the weekly and monthly cycle asks of a person: one inbox, then one group per area
 //                  (radar, companies and news, figures), each with what to read, check and publish;
 //   Setup and tuning  how the engine is configured: sources, agents and prompts, schedules, budgets, the site look.
-// /admin/guide explains the whole system with drawings; /admin/review gathers everything waiting for a person.
+// /admin/radar/guide explains the whole system with drawings (shared kit page, this site's streams added in
+// ./guide.js); /admin/review gathers everything waiting for a person; /admin/radar/activity lists every job.
 import { ICONS, createAdmin } from '../admin-kit/index.js';
 
 export { HEADERS, card, esc, href, needsYou, notice, redirect, sameOrigin, viewOf } from '../admin-kit/index.js';
@@ -30,12 +31,12 @@ export function menuGroups(v, b = {}) {
   return [
     { items: [
       { path: '/admin/review', label: 'To review', icon: 'inbox', badge: waiting(total, 'Waiting for you across the site'), what: 'Everything waiting for you, and the dates of this cycle.' },
-      { path: '/admin/activity', label: 'Activity', icon: 'pulse', badge: waiting(b.failed ?? 0, 'Runs that failed in the last 24 hours'), what: 'Every job and agent: its state, last and next run, Run now or Run all.' },
+      { path: '/admin/radar/activity', label: 'Activity', icon: 'pulse', badge: waiting(b.failed ?? 0, 'Runs that failed in the last 24 hours'), what: 'Every job and agent: its state, last and next run, Run now or Run all.' },
       { path: '/admin/radar', label: 'Radar overview', icon: 'overview', exact: true, what: 'Today\'s AI use, the last runs and the latest edition.' },
-      { path: '/admin/guide', label: 'How it works', icon: 'book', what: 'The whole system in drawings: loops, agents, who checks what.' },
+      { path: '/admin/radar/guide', label: 'How it works', icon: 'book', what: 'The whole system in drawings: loops, agents, who checks whom.' },
     ] },
     { title: 'Radar · monthly edition', work: true, items: [
-      { path: '/admin/radar/editions', label: 'Editions', icon: 'campaign', badge: { count: (b.radar ?? 0) + (b.dives ?? 0), tone: 'info', title: 'Edition or deep dives waiting for your approval' }, what: 'Read, correct and publish each edition and its deep dives.' },
+      { path: '/admin/radar/editions', label: 'Editions', icon: 'campaign', badge: { count: (b.radar ?? 0) + (b.dives ?? 0), tone: 'info', title: 'Edition waiting for your approval' }, what: 'Read, correct and publish each edition.' },
       { path: '/admin/radar/trends', label: 'Trends', icon: 'radar', what: 'The trends on the radar, their ring and segment; edit the wording.' },
       { path: '/admin/radar/signals', label: 'Signals', icon: 'funnel', what: 'What the agents kept or dropped this cycle; add or reject one.' },
     ] },

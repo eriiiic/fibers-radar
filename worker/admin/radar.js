@@ -2,7 +2,9 @@
 // (radar/defaults.js). This file gives them the site's page shell, and tells the AI agents page (/admin/radar/agents)
 // about the agents of the Economic analysis section (worker/companies/), whose prompts are versioned like the radar's
 // (drafts, Compare, test on a sample, change log) on the same agent pages.
-import { page } from './ui.js';
+import { menuGroups, page } from './ui.js';
+import { SITE_JOBS, siteRunning, siteSchedule } from './activity.js';
+import { siteGuide } from './guide.js';
 import { useRadarAdmin } from '../admin-kit/radar-admin.js';
 import { DAYS } from '../admin-kit/agents.js';
 import { num, prompts, radarSettings } from '../admin-kit/radar-db.js';
@@ -82,7 +84,10 @@ async function companyAgents(env, { calls, runner }) {
   return { agents, lanes, week, jobs, runner };
 }
 
-useRadarAdmin({ page, agents: { runner: 'workers-ai', cron: '8,38 * * * *', extra: companyAgents } });
+useRadarAdmin({
+  page, agents: { runner: 'workers-ai', cron: '8,38 * * * *', extra: companyAgents },
+  activity: { jobs: SITE_JOBS, schedule: siteSchedule, running: siteRunning }, guide: siteGuide(menuGroups),
+});
 
 export * from '../admin-kit/radar-admin.js';
 export { agentsJson, agentsModelsSave, agentsPage } from '../admin-kit/radar-agents.js';

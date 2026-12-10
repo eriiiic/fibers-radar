@@ -799,7 +799,7 @@ test('admin: one side menu splits the regular work from setup and tuning; To rev
   // The side menu carries every page, in the order of the work; no second menu of tabs on the company pages.
   const menu = (html) => [...html.matchAll(/<div class="nav-t">([^<]+)<\/div>/g)].map((m) => m[1]);
   assert.deepEqual(menu(setup), ['Radar · monthly edition', 'Companies and news · monthly', 'Figures · quarterly and daily', 'Setup and tuning']);
-  for (const p of ['/admin/companies', '/admin/companies/strategy', '/admin/companies/analysis', '/admin/companies/results-agent', '/admin/companies/setup', '/admin/markets', '/admin/own', '/admin/review', '/admin/guide']) {
+  for (const p of ['/admin/companies', '/admin/companies/strategy', '/admin/companies/analysis', '/admin/companies/results-agent', '/admin/companies/setup', '/admin/markets', '/admin/own', '/admin/review', '/admin/radar/guide', '/admin/radar/activity']) {
     const html = await get(p);
     assert.doesNotMatch(html, /<nav class="co-tabs"/, p);
     assert.match(html, new RegExp(`<a href="${p}" class="on" aria-current="page">`), p);
@@ -817,7 +817,7 @@ test('admin: one side menu splits the regular work from setup and tuning; To rev
   assert.match(review, /Coming up/);
   assert.match(review, /Each quarter[\s\S]*href="\/admin\/own"/);
   // How it works: the system map, the two loops drawn from the live schedule, the agents and the menu map.
-  const guide = await get('/admin/guide');
+  const guide = await get('/admin/radar/guide');
   assert.match(guide, /<h1>How it works<\/h1>/);
   assert.match(guide, /class="hw-map"/);
   assert.equal((guide.match(/<svg class="hw-ring"/g) ?? []).length, 2);
@@ -825,16 +825,16 @@ test('admin: one side menu splits the regular work from setup and tuning; To rev
   for (const a of ['Scout', 'Challenger', 'Strategist', 'Reviewer', 'Results agent', 'Key moves writer']) assert.match(guide, new RegExp(`<b>${a}</b>`), a);
   assert.match(guide, /<h3>Setup and tuning<\/h3>[\s\S]*href="\/admin\/radar\/settings"/);
   // Activity: every job with Run now; a run by hand is recorded and shown; an unknown job is refused.
-  const act = await get('/admin/activity');
+  const act = await get('/admin/radar/activity');
   assert.match(act, /<h1>Activity<\/h1>/);
-  for (const j of ['radar', 'collect', 'edition', 'monthly', 'sources', 'refresh', 'analysis', 'results', 'markets']) assert.match(act, new RegExp(`id="job-${j}"`), j);
+  for (const j of ['radar', 'collect', 'edition', 'sources', 'refresh', 'analysis', 'results', 'markets']) assert.match(act, new RegExp(`id="job-${j}"`), j);
   assert.match(act, /data-confirm="Write the edition now/);
-  const post = (job) => worker.fetch(new Request(B + '/admin/activity/run', { method: 'POST', headers: { origin: B, accept: 'application/json' }, body: new URLSearchParams({ job }) }), env, ctx);
+  const post = (job) => worker.fetch(new Request(B + '/admin/radar/activity/run', { method: 'POST', headers: { origin: B, accept: 'application/json' }, body: new URLSearchParams({ job }) }), env, ctx);
   const r = await (await post('refresh')).json();
   assert.equal(r.job, 'refresh');
   assert.ok(r.summary);
   assert.equal((await post('nope')).status, 400);
-  assert.match(await get('/admin/activity'), /Key moves refresh<\/b>[\s\S]*?by hand/);
+  assert.match(await get('/admin/radar/activity'), /Key moves refresh<\/b>[\s\S]*?by hand/);
 });
 
 test('quarter read-through: the strategy team review shows per unit, merges what it means for us into results, and proposes moves and profiles', async () => {
