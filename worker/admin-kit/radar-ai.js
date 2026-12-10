@@ -6,8 +6,12 @@
  * radar_calls per call, which is the audit trail shown in /admin/radar/runs.
  */
 import { neuronsToday, setRadarSetting } from './radar-db.js';
-/** USD per million tokens [in, out], from the Workers AI catalogue (20 Nov 2026): used only when a reply has no neuron count. */
+/** USD per million tokens [in, out], from the Workers AI catalogue (checked 10 Dec 2026): used only when a reply has no neuron count. */
 const PRICES = {
+    '@cf/deepseek-ai/deepseek-v4.1-flash-1017': [0.3, 1.2],
+    '@cf/thinkingmachines/inkling-2-small': [0.3, 1.0],
+    '@cf/qwen/qwen3.8-27b': [0.45, 3.2],
+    '@cf/zai-org/glm-5.3': [1.4, 4.4],
     '@cf/openai/gpt-oss-120b': [0.35, 0.75],
     '@cf/openai/gpt-oss-20b': [0.2, 0.3],
     '@cf/mistralai/mistral-small-3.1-24b-instruct': [0.351, 0.555],
@@ -15,6 +19,18 @@ const PRICES = {
     '@cf/meta/llama-3.3-70b-instruct-fp8-fast': [0.293, 2.253],
     '@cf/google/gemma-4-26b-a4b-it': [0.1, 0.3],
     '@cf/zai-org/glm-4.7-flash': [0.0605, 0.4],
+};
+/**
+ * Extra request options by model (10 Dec 2026). Thinking models spend their max_tokens on reasoning first, so a long JSON
+ * reply gets cut off and every token of thinking is paid for: the radar's roles ask for structured JSON, not reasoning,
+ * so thinking is turned off where the model allows it (gpt-oss always thinks: it is left as it is).
+ */
+export const MODEL_OPTS = {
+    '@cf/google/gemma-4-26b-a4b-it': { chat_template_kwargs: { enable_thinking: false } },
+    '@cf/zai-org/glm-4.7-flash': { chat_template_kwargs: { enable_thinking: false } },
+    '@cf/qwen/qwen3.8-27b': { chat_template_kwargs: { enable_thinking: false } },
+    '@cf/deepseek-ai/deepseek-v4.1-flash-1017': { reasoning_effort: 'none' },
+    '@cf/thinkingmachines/inkling-2-small': { reasoning_effort: 'low' },
 };
 /** 1,000 neurons cost $0.011. */
 export const neuronsFor = (model, tin, tout) => {
@@ -107,6 +123,7 @@ export async function callModel(ai, db, o) {
                 ...(o.schema ? { response_format: { type: 'json_schema', json_schema: o.schema } } : {}),
                 max_tokens: o.maxTokens ?? 2500,
                 temperature: 0.3,
+                ...(MODEL_OPTS[model] ?? {}),
             });
             const rep = readReply(r);
             const ms = Date.now() - t;

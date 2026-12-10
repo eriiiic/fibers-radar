@@ -10,6 +10,8 @@ export interface AiBinding {
     run(model: string, input: Record<string, unknown>): Promise<unknown>;
 }
 /** 1,000 neurons cost $0.011. */
+/** Extra request options by model: thinking off for the models that allow it. */
+export declare const MODEL_OPTS: Record<string, Record<string, unknown>>;
 export declare const neuronsFor: (model: string, tin: number, tout: number) => number;
 export declare const usd: (neurons: number) => number;
 export declare class BudgetError extends Error {

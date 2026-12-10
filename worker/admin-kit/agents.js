@@ -21,23 +21,27 @@ export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 /** The three ways a model can be paid for. */
 export const TIERS = {
-  free: { label: 'Free allowance', short: 'Free', note: 'Workers AI: 10,000 neurons a day for the whole Cloudflare account, no bill below that.' },
+  free: { label: 'Free allowance', short: 'Free', note: 'Workers AI: 10,000 neurons a day for the whole Cloudflare account, no bill below that; on Workers Paid, above it 1,000 neurons cost $0.011.' },
   plan: { label: 'Claude plan', short: 'Plan', note: 'Claude Code in a GitHub Action, signed in with your Claude plan: no per-call cost, counts toward the plan\'s usage limits.' },
   paid: { label: 'Paid API', short: 'Paid', note: 'Billed per token. Shown so you can compare; not enabled anywhere.' },
   none: { label: 'No AI', short: 'Code', note: 'Plain code: no model, no cost.' },
 };
 
 /**
- * Every model an agent can use. price = USD per million tokens [in, out] (Workers AI catalogue 20 Nov 2026; Anthropic list
+ * Every model an agent can use. price = USD per million tokens [in, out] (Workers AI catalogue checked 10 Dec 2026; Anthropic list
  * prices, Nov 2026). Workers AI prices are what the account pays once the free allowance is spent.
  */
 export const MODEL_CATALOG = [
-  { id: '@cf/openai/gpt-oss-120b', name: 'gpt-oss 120B', maker: 'OpenAI', tier: 'free', price: [0.35, 0.75], good: 'Best reasoning on Workers AI: analyst, strategist, deep analysis.' },
-  { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', name: 'Llama 3.3 70B', maker: 'Meta', tier: 'free', price: [0.293, 2.253], good: 'Careful checker; a different family from gpt-oss, so it suits the reviewer.' },
-  { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', name: 'Mistral Small 3.1', maker: 'Mistral', tier: 'free', price: [0.351, 0.555], good: 'Cheap, reliable triage of headline batches; second opinion for the challenger.' },
+  { id: '@cf/google/gemma-4-26b-a4b-it', name: 'Gemma 4 26B', maker: 'Google', tier: 'free', price: [0.1, 0.3], good: 'Scout: cheapest per token, answered 4 of 4 headline batches (about 80 neurons) and ranked kept items highest (test 10 Dec 2026). Thinking off.' },
+  { id: '@cf/deepseek-ai/deepseek-v4.1-flash-1017', name: 'DeepSeek V4.1 Flash', maker: 'DeepSeek', tier: 'free', price: [0.3, 1.2], good: 'Long writers (strategist, deep analysis, editor, librarian): 1M context, no thinking, never cut off; fast (5 s). Followed the analyst rules better than gpt-oss on a 2-item test. Ask the radar uses it.' },
+  { id: '@cf/openai/gpt-oss-120b', name: 'gpt-oss 120B', maker: 'OpenAI', tier: 'free', price: [0.35, 0.75], good: 'Analyst: reliable (92% of calls). Its thinking counts in the reply room, so long writers get cut off (strategist 12 of 23).' },
+  { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', name: 'Mistral Small 3.1', maker: 'Mistral', tier: 'free', price: [0.351, 0.555], good: 'Challenger and desk: short replies work (97%). As scout it was cut off on a third of batches.' },
+  { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', name: 'Llama 3.3 70B', maker: 'Meta', tier: 'free', price: [0.293, 2.253], good: 'Reviewer: a different family from the writers. Short 24k context and dear output.' },
+  { id: '@cf/thinkingmachines/inkling-2-small', name: 'Inkling 2 Small', maker: 'Thinking Machines', tier: 'free', price: [0.3, 1.0], good: 'New (Dec 2026). Good concrete analyst reading on a test (about 200 neurons); cut off as scout.' },
+  { id: '@cf/qwen/qwen3.8-27b', name: 'Qwen 3.8 27B', maker: 'Alibaba', tier: 'free', price: [0.45, 3.2], good: 'Dear output: a scout batch cost 670 neurons, 3.5x Mistral. Thinking off.' },
+  { id: '@cf/zai-org/glm-5.3', name: 'GLM 5.3', maker: 'Z.ai', tier: 'free', price: [1.4, 4.4], good: 'Flagship reasoning model, 4-6x the neurons of DeepSeek: only for a rare hard job.' },
+  { id: '@cf/zai-org/glm-4.7-flash', name: 'GLM 4.7 Flash', maker: 'Z.ai', tier: 'free', price: [0.0605, 0.4], good: 'Very cheap, but scored nearly everything high as scout (test 10 Dec 2026). Thinking off.' },
   { id: '@cf/meta/llama-4-scout-17b-16e-instruct', name: 'Llama 4 Scout', maker: 'Meta', tier: 'free', price: [0.27, 0.85], good: 'Last-resort fallback.' },
-  { id: '@cf/google/gemma-4-26b-a4b-it', name: 'Gemma 4 26B', maker: 'Google', tier: 'free', price: [0.1, 0.3], good: 'Cheapest per token; not yet tried on the radar.' },
-  { id: '@cf/zai-org/glm-4.7-flash', name: 'GLM 4.7 Flash', maker: 'Z.ai', tier: 'free', price: [0.0605, 0.4], good: 'Very cheap input; not yet tried on the radar.' },
   { id: '@cf/openai/gpt-oss-20b', name: 'gpt-oss 20B', maker: 'OpenAI', tier: 'free', price: [0.2, 0.3], good: 'Avoid: returned empty lists in JSON mode (20 Nov 2026).', avoid: true },
   { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', maker: 'Anthropic', tier: 'plan', good: 'Volume work and checking, on your Claude plan.' },
   { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', maker: 'Anthropic', tier: 'plan', good: 'Most capable: strategist, deep analysis, challenger.' },
