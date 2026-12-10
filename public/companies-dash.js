@@ -411,7 +411,7 @@
       drillCard.appendChild(h('ul', { class: 'dash-plain' }, (o[d.own] || []).map(function (t) { return h('li', { text: t }); })));
       var sc = h('ul', { class: 'dash-plain' });
       D.axes.forEach(function (a) { var v = (o.scores || {})[a[0]]; if (v != null && (d.own === 'strengths' ? v >= 4 : v <= 2)) sc.appendChild(h('li', null, [h('strong', { text: a[1] + ' ' + v + ' of 5. ' }), a[2] + '.'])); });
-      if (sc.childNodes.length) { drillCard.appendChild(h('p', { class: 'dash-note', text: 'From the competitive position scores (Claude\'s reading):' })); drillCard.appendChild(sc); }
+      if (sc.childNodes.length) { drillCard.appendChild(h('p', { class: 'dash-note', text: 'From the competitive position scores (the radar\'s reading):' })); drillCard.appendChild(sc); }
       drillCard.appendChild(h('p', { class: 'dash-fold__f' }, [h('button', { type: 'button', class: 'dash-link', text: 'Our full profile', onclick: function () { select('us', true); } })]));
       return;
     }
@@ -699,7 +699,7 @@
     rows.sort(function (a, b) { return (key === 'avg' ? avg(b.p.scores) - avg(a.p.scores) : (b.p.scores[key] || 0) - (a.p.scores[key] || 0)) || a.name.localeCompare(b.name); });
     if (us && us.p.scores) rows.unshift(us);
     hmCard.appendChild(h('div', { class: 'dash-card__head' }, [h('h3', { id: 'hm-h', text: 'Competitive position' })]));
-    hmCard.appendChild(h('p', { class: 'dash-note', text: 'Claude\'s reading of each competitor\'s latest reports, 1 (weak) to 5 (strong), with our own row on top for comparison. Click a column to sort, a row for the profile.' }));
+    hmCard.appendChild(h('p', { class: 'dash-note', text: 'The radar\'s reading of each competitor\'s latest reports, 1 (weak) to 5 (strong), with our own row on top for comparison. Click a column to sort, a row for the profile.' }));
     if (rows.length < 2) { hmCard.appendChild(h('p', { class: 'rd-faint', text: 'No competitor scored in this view yet.' })); return; }
     var pick = state.pick || (state.pick = []);
     var cmpLink = h('a', { href: '/companies/compare' + (pick.length ? '?c=' + pick.join(',') : ''), class: pick.length ? '' : 'is-off', 'aria-disabled': pick.length ? null : 'true', text: pick.length ? 'Compare ' + pick.length + ' with Indorama Ventures' : 'Compare with Indorama Ventures' });

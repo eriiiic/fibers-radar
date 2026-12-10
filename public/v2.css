@@ -357,3 +357,12 @@ a.v2-kpi:hover .v2-kpi__go { color: var(--ink); text-decoration-color: currentCo
 .v2-rg--prepare .v2-rg__n { background: var(--brand); }
 .v2-rg__a { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
 @media (max-width: 900px) { .v2-radar { grid-template-columns: 1fr; } }
+/* Phone width: nothing may push the page sideways. Screen-reader labels are absolutely placed, so the boxes that scroll
+   sideways must hold them; the workspace bar spans the page padding, not more; segmented filters scroll in place. */
+.co-scroll, .v2-scroll, .dash-scroll { position: relative; }
+.v2 .ws-bar { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; }
+@media (max-width: 760px) {
+  .v2 .ws-bar { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  .v2-seg { flex: 0 1 auto; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .v2-seg a { white-space: nowrap; }
+}

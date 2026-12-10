@@ -100,7 +100,7 @@ ${row('Radar trends their moves bear on', trends)}
 ${row('Sources', (c) => (c.us ? (own.source ? ext(own.source, 'Indorama Ventures annual report') : '') : c.ir_url ? ext(c.ir_url, 'Investor and reports page') : ''))}
 </tbody></table></div>`;
 
-  const body = `<div class="cmp-wrap"><div class="cmp-bar"><p class="cmp-lead">${cos.length ? `${esc(us.name)} against ${cos.length} ${cos.length === 1 ? 'company' : 'companies'}. Scores are Claude's reading of each company's latest reports; figures come from the reports named under each number.` : `Choose up to four competitors to set beside ${esc(us.name)}.`}</p>${addForm}<a class="cmp-back" href="/companies">Back to the landscape</a></div>
+  const body = `<div class="cmp-wrap"><div class="cmp-bar"><p class="cmp-lead">${cos.length ? `${esc(us.name)} against ${cos.length} ${cos.length === 1 ? 'company' : 'companies'}. Scores are the radar's reading of each company's latest reports; figures come from the reports named under each number.` : `Choose up to four competitors to set beside ${esc(us.name)}.`}</p>${addForm}<a class="cmp-back" href="/companies">Back to the landscape</a></div>
 ${table}
 <p class="rd-faint cmp-foot">Public sources only. Not investment advice, and nothing here is said about share prices. ${esc(RATES ?? '')}</p></div>`;
   return {
