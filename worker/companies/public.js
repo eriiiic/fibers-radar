@@ -89,6 +89,9 @@ const ARROW = {
 };
 const DIR_WORD = { up: 'Rising', flat: 'Flat', down: 'Falling', mixed: 'Mixed' };
 
+/** A reading's paragraphs with their lead in bold, so the eye finds "Customers", "Competitors", "For 2027" at once. */
+export const leadBold = (html) => String(html).replace(/<p>(?!<strong>)((?:[A-Z][A-Za-z' ]{2,28}:)|(?:Customers|Competitors|Suppliers|For 20\d\d|In [A-Z][a-z]+)(?=[ ,]))/g, '<p><strong>$1</strong>');
+
 /** The 18-month timeline of dated watch items, from now. */
 function watchTimeline(items, now = new Date()) {
   const start = now.getUTCFullYear() * 12 + now.getUTCMonth(), N = 18, end = start + N - 1;
@@ -151,7 +154,7 @@ async function homePage(db, bu) {
   const roles = `<div class="ws-seg ws-role" role="group" aria-label="Show" id="ws-role">${[['', 'All'], ['customer', 'Customers'], ['competitor', 'Competitors']].map(([r, t]) => `<button type="button" data-role="${r}" aria-pressed="${r ? 'false' : 'true'}">${t}</button>`).join('')}</div>`;
   const find = `<div class="ws-find"><label for="ws-find" class="sr">Find a company</label><input id="ws-find" type="search" list="ws-names" placeholder="Find a company" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><datalist id="ws-names">${all.map((c) => `<option value="${esc(c.name)}" data-slug="${esc(c.slug)}"></option>`).join('')}</datalist></div>`;
   const bar = `<div class="ws-bar" id="ws-bar"><div class="ws-bar__row">${roles}${find}<a class="ws-reset" href="${href(bu)}">Reset filters</a></div></div>`;
-  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${paras(read[u])}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
+  const reading = (bu ? [bu] : UNITS.map((u) => u.slug)).filter((u) => read[u] || look[u]).map((u) => `<section class="rd-view co-reading" aria-label="${esc(unitTitle(u))}">${outlookBlock(u, look[u])}${read[u] ? `<h3 class="co-reading__h">${esc(unitTitle(u))}: what the reports say</h3><div class="rd-prose">${leadBold(paras(read[u]))}</div>` : ''}${bu ? '' : `<p class="rd-more"><a href="${href(u)}">Open the ${esc(unitTitle(u))} view</a></p>`}</section>`).join('');
   // All units: the Fibers-wide bulletin, then one line per unit that opens its own. A unit: that unit's bulletin.
   const qUnits = bu ? [bu] : ['fibers', ...UNITS.map((u) => u.slug)];
   const qs = await latestQuarters(db, qUnits).catch(() => ({}));

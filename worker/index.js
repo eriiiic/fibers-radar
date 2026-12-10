@@ -3,7 +3,10 @@
 //   GET  /                      -> /radar
 //   GET  /radar, /radar/<trend>, /radar/edition/<week>, /radar/feed.xml   the radar's pages (worker/radar/public.js)
 //   GET  /companies, /companies/<slug>   customers and competitors: what their reports say (worker/companies/)
-//   *    /admin, /admin/*       the radar's back office (open: no password since 2026-11-25, Eric's choice)
+//   our own key data per unit, loaded in /admin/own, shown on the pages it bears on (worker/own/)
+//   *    /admin, /admin/*       the radar's back office
+//   *    /sign-in, /sign-out    the site's one password (secret ADMIN_PASSWORD, worker/access.js): the whole site and its
+//                               admin sit behind it once the secret is set (Eric's choice, 2026-12-10)
 //   Cron every 30 minutes       one small step of the radar's pipeline (collect; scout and analyse when due; the edition),
 //                               and once a month the refresh of the companies dashboard (worker/companies/refresh.js),
 //                               and on its own days the quarterly results agent (worker/companies/results-agent.js)
@@ -23,6 +26,8 @@ import { analysisTick } from './companies/analysis.js';
 import { resultsTick } from './companies/results-agent.js';
 import { frontendOf, uiCookie } from './v2/mode.js';
 import { v2Route, v2Wrap } from './v2/index.js';
+import { withOwn } from './own/index.js';
+import { accessGate } from './access.js';
 
 const NOINDEX = 'noindex, nofollow, noarchive';
 
@@ -44,8 +49,7 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
   const p = url.pathname;
   if (p === '/admin' || p.startsWith('/admin/')) return adminRoute(request, env, url);
-  // No password anywhere (Eric's choice, 2026-11-25): the site and its admin are open. Pages stay out of search
-  // engines (X-Robots-Tag, robots.txt).
+  // Pages stay out of search engines (X-Robots-Tag, robots.txt) whether or not the password is set.
   if (p === '/') return new Response(null, { status: 302, headers: { location: '/radar' } });
   // Two front ends over the same pages (worker/v2/mode.js): the admin picks one at /admin/site, ?ui= previews the other.
   const ui = await frontendOf(request, env, url);
@@ -66,8 +70,13 @@ async function route(request, env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     try {
-      const res = closed(await route(request, env, ctx));
-      const cookie = uiCookie(new URL(request.url));
+      // Our own key data, when a unit's sheet is loaded (/admin/own), joins the pages it bears on.
+      const url = new URL(request.url);
+      // One password for the whole site once the secret ADMIN_PASSWORD is set (worker/access.js).
+      const stop = await accessGate(request, env, url);
+      if (stop) return closed(stop);
+      const res = closed(await withOwn(await route(request, env, ctx), request, env, url));
+      const cookie = uiCookie(url);
       if (cookie) res.headers.append('set-cookie', cookie);
       return res;
     } catch (e) {

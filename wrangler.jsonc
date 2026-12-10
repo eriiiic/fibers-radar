@@ -27,6 +27,8 @@
   "preview_urls": false,
   // Invocation logs are off: the radar's audit trail is in D1 (/admin/radar/runs).
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }
-  // Secret (dashboard, or `npx wrangler secret put ADMIN_PASSWORD`):
-  //   ADMIN_PASSWORD  - password for /admin (user name: admin). /admin stays closed until it is set.
+  // Secrets (dashboard, or `npx wrangler secret put <NAME>`):
+  //   ADMIN_PASSWORD - the one password for the whole site and its admin (worker/access.js). Until it is set the
+  //                     site is open and our own key data cannot be loaded.
+  //   ADMIN_PROXY_SECRET - lets the dashboard open this admin without the password (32 characters or more).
 }

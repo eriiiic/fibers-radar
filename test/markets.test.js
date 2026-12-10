@@ -36,7 +36,8 @@ const assets = { fetch: async (req) => {
   return new Response('Not found', { status: 404 });
 } };
 const ctx = { waitUntil: () => {} };
-const call = (env, path, init = {}) => site.fetch(new Request(B + path, init), env, ctx);
+// The site sits behind its password (worker/access.js): the tests sign in on every call.
+const call = (env, path, init = {}) => site.fetch(new Request(B + path, { ...init, headers: { authorization: `Basic ${btoa('admin:pw')}`, ...(init.headers ?? {}) } }), env, ctx);
 const text = async (env, path, init) => (await call(env, path, init)).text();
 
 let shared;
