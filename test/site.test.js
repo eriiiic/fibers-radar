@@ -824,6 +824,17 @@ test('admin: one side menu splits the regular work from setup and tuning; To rev
   assert.match(guide, /1st Monday of the month/);
   for (const a of ['Scout', 'Challenger', 'Strategist', 'Reviewer', 'Results agent', 'Key moves writer']) assert.match(guide, new RegExp(`<b>${a}</b>`), a);
   assert.match(guide, /<h3>Setup and tuning<\/h3>[\s\S]*href="\/admin\/radar\/settings"/);
+  // Activity: every job with Run now; a run by hand is recorded and shown; an unknown job is refused.
+  const act = await get('/admin/activity');
+  assert.match(act, /<h1>Activity<\/h1>/);
+  for (const j of ['radar', 'collect', 'edition', 'monthly', 'sources', 'refresh', 'analysis', 'results', 'markets']) assert.match(act, new RegExp(`id="job-${j}"`), j);
+  assert.match(act, /data-confirm="Write the edition now/);
+  const post = (job) => worker.fetch(new Request(B + '/admin/activity/run', { method: 'POST', headers: { origin: B, accept: 'application/json' }, body: new URLSearchParams({ job }) }), env, ctx);
+  const r = await (await post('refresh')).json();
+  assert.equal(r.job, 'refresh');
+  assert.ok(r.summary);
+  assert.equal((await post('nope')).status, 400);
+  assert.match(await get('/admin/activity'), /Key moves refresh<\/b>[\s\S]*?by hand/);
 });
 
 test('quarter read-through: the strategy team review shows per unit, merges what it means for us into results, and proposes moves and profiles', async () => {

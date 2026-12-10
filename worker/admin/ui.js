@@ -17,6 +17,7 @@ ICONS.flag = '<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>';
 ICONS.check = '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
 ICONS.sliders = '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>';
 ICONS.factory = '<path d="M2 21V10l6 4V10l6 4V6l8 4v11z"/><path d="M6 17h2M11 17h2M16 17h2"/>';
+ICONS.pulse = '<path d="M3 12h4l3-8 4 16 3-8h4"/>';
 ICONS.look = '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h9"/>';
 
 /** The menu's badges: what waits for a person in each place (set by worker/admin/index.js). */
@@ -29,6 +30,7 @@ export function menuGroups(v, b = {}) {
   return [
     { items: [
       { path: '/admin/review', label: 'To review', icon: 'inbox', badge: waiting(total, 'Waiting for you across the site'), what: 'Everything waiting for you, and the dates of this cycle.' },
+      { path: '/admin/activity', label: 'Activity', icon: 'pulse', badge: waiting(b.failed ?? 0, 'Runs that failed in the last 24 hours'), what: 'Every job and agent: its state, last and next run, Run now or Run all.' },
       { path: '/admin/radar', label: 'Radar overview', icon: 'overview', exact: true, what: 'Today\'s AI use, the last runs and the latest edition.' },
       { path: '/admin/guide', label: 'How it works', icon: 'book', what: 'The whole system in drawings: loops, agents, who checks what.' },
     ] },
