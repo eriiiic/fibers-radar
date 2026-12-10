@@ -57,8 +57,8 @@ ${f('Publish', `<select name="co_res_auto"><option value="on"${s.auto ? ' select
   const rs = await radarSettings(env.DB);
   const pv = Number(rs['co_prompt_v:results'] || 0);
   const promptCard = card('Its instructions', `<pre style="white-space:pre-wrap;font-size:12.5px;margin:0">${esc(rs['co_prompt:results'] || AGENT_PROMPT)}</pre>`, { sub: `${pv ? `Version ${pv}.` : 'Built-in prompt.'} Any sentence with a number that is not in the figures or the release is dropped before saving.`, actions: '<a class="btn sm" href="/admin/radar/agents?agent=co-results">Edit, compare, test</a>' });
-  const body = `${notice(url.searchParams.get('msg'))}${settings}${queueCard}${logCard}${promptCard}`;
-  return coPage(v, 'agent', await sectionCounts(db), { title: 'Quarterly results agent', sub: 'Keeps every listed company\'s results block up to date, spread over the month.', body, badges, periodic: false });
+  const body = `${notice(url.searchParams.get('msg'))}${queueCard}${logCard}<details class="co-fold" id="setup"${url.searchParams.get('msg') ? ' open' : ''}><summary>When it runs and its instructions <span>setup and tuning</span></summary>${settings}${promptCard}</details>`;
+  return coPage(v, 'agent', await sectionCounts(db), { title: 'Quarterly results', sub: 'Which listed companies have this quarter\'s results, which are due, and what the results agent did. Its schedule and instructions are folded at the end.', body, badges, periodic: false });
 }
 
 export async function resultsAgentSave(req, env) {

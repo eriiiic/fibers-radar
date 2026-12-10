@@ -14,6 +14,7 @@
 // The engine is the shared radar engine (worker/admin-kit/radar-*.js, source in eriiiic/dashboard admin-kit/); what
 // makes it this radar is worker/radar/ (charter, prompts, areas, sources). No store, no packs, no payments, no email.
 // Never indexed: X-Robots-Tag on every answer, noindex in every page, robots.txt closed.
+import { recordTick } from './admin/activity.js';
 import { adminRoute } from './admin/index.js';
 import { radarRoute } from './radar/public.js';
 import { marketsTick } from './markets/fetch.js';
@@ -106,6 +107,13 @@ export default {
       if (mi.added || mi.note) console.log(JSON.stringify({ msg: 'markets radar item', ...mi }));
       const q = await resultsTick(env);
       if (q.ran || q.note) console.log(JSON.stringify({ msg: 'results agent', ...q }));
+      // What did something (or failed) on this tick, for Admin > Activity. The radar's own runs are in radar_runs.
+      const done = [];
+      if (c.ran) done.push(['refresh', 'ok', `${c.found} signals about listed companies, ${c.added} moves added`]);
+      if (a.calls || a.applied) done.push(['analysis', 'ok', `${a.calls} AI calls, ${a.proposed} proposals, ${a.applied} published`]);
+      if (q.ran) done.push(['results', /: (error|source)\b|failed/.test(String(q.note ?? '')) ? 'error' : 'ok', q.note || 'one company brought up to date']);
+      if (mk.ran || mk.errors?.length) { const bad = mk.errors?.length ?? 0, ok = Math.max(0, (mk.ran ?? 0) - bad); done.push(['markets', bad ? (ok ? 'partial' : 'error') : 'ok', `${ok} of ${mk.ran ?? 0} series fetched${bad ? `; failed: ${mk.errors.slice(0, 2).join('; ')}` : ''}`]); }
+      if (done.length) await recordTick(env.DB, done);
     })().catch((e) => console.error(JSON.stringify({ msg: 'radar run failed', error: String(e) }))));
   },
 };

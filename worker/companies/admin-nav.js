@@ -95,7 +95,8 @@ details.co-fold[open]>summary{margin-bottom:10px}
 </style>`;
 
 /** The section's page: its menu above the body, its styles in the head. */
-export const coPage = (v, active, n, o) => page(v, { ...o, head: CO_HEAD + (o.head ?? ''), body: `${coTabs(active, n)}${o.body}`, crumbs: o.crumbs ?? [['Economic analysis', `${CO}/setup`]] });
+// The side menu carries these pages (worker/admin/ui.js, with the counts as badges), so no second menu on top of them.
+export const coPage = (v, active, n, o) => page(v, { ...o, head: CO_HEAD + (o.head ?? ''), body: o.body, crumbs: o.crumbs ?? [[active === 'setup' ? 'Setup and tuning' : 'Companies and news', active === 'setup' ? '/admin/guide' : CO]] });
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const step = (title, what, o = {}) => `<li class="co-step${o.cls ? ` ${o.cls}` : ''}"><b>${title}</b><span>${what}</span>${o.state ? `<span>${o.state}</span>` : ''}${o.href ? `<a href="${o.href}">${o.link ?? 'Settings'}</a>` : ''}</li>`;
@@ -178,13 +179,13 @@ ${checkRow(noPage ? 'preview' : 'on', 'Figures pages', noPage ? `${noPage} liste
 
   const where = `<div class="co-where">
 <a href="${CO}"><b>Companies</b><span>Add or edit a company, its reports, results, profile and moves; the readings per unit</span></a>
-<a href="${CO}/strategy"><b>Dashboard data</b><span>Insights, our own profile, the monthly refresh and every key move</span></a>
-<a href="${CO}/analysis"><b>Automatic analysis</b><span>Who writes profiles and insights, the prompts, proposals and undo</span></a>
-<a href="${CO}/results-agent"><b>Results agent</b><span>Days, companies a day, the month's calendar, its queue and log</span></a>
+<a href="${CO}/strategy"><b>Moves and insights</b><span>Key moves waiting for you, the insights, our own profile, the monthly refresh</span></a>
+<a href="${CO}/analysis"><b>Analysis proposals</b><span>Profile and insight changes to publish or undo; who writes them, the prompts</span></a>
+<a href="${CO}/results-agent"><b>Quarterly results</b><span>Days, companies a day, the month's calendar, its queue and log</span></a>
 <a href="/admin/radar/settings"><b>Radar settings</b><span>The daily neuron budget and the radar's scouting days</span></a>
 <a href="/admin/radar/runs"><b>Model calls</b><span>Every AI call, its cost in neurons and its result</span></a>
 </div>`;
 
   const body = `${sum}${needs}${card('How the work flows', flow, { sub: 'Three pipelines feed the Customers and competitors pages. Each box links to where it is set.' })}${card('The week', week, { sub: 'Who uses the day\'s AI allowance, by weekday (UTC).' })}${card('Setup checklist', checks, { sub: 'Green is ready. Amber works but is worth a look.' })}${card('Where to change what', where)}`;
-  return coPage(v, 'setup', n, { title: 'Setup and workflows', sub: 'Customers and competitors: where the data comes from, what writes it and when.', body, badges, periodic: false });
+  return coPage(v, 'setup', n, { title: 'Company scouting setup', sub: 'Customers and competitors: where the data comes from, what writes it and when.', body, badges, periodic: false });
 }
