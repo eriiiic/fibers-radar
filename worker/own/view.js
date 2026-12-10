@@ -12,7 +12,14 @@ const tag = (v) => `<span class="own-tag own-tag--${esc(v.unit)}">${UNIT_CODE[v.
 const tone = (k, d) => { const g = (GOOD[k] ?? 0) * Math.sign(d ?? 0); return g > 0 ? ' own-up' : g < 0 ? ' own-dn' : ''; };
 export const numbersHref = (unit) => `/companies?tab=numbers${unit && unit !== 'fibers' ? `&bu=${unit}` : ''}`;
 const src = (v, extra = '') => `<p class="own-src">Source: ${esc(v.name)} internal key data${v.set.uploaded_at ? `, loaded ${esc(day(v.set.uploaded_at))}` : ''}. EXW basis; E marks our own estimate. Internal: please do not forward outside the company.${extra}</p>`;
-const readList = (list) => (list.length ? `<ul class="own-reads">${list.map((r) => `<li class="own-read own-read--${r.tone}"><b>${esc(r.lead)}.</b> ${esc(r.text)}</li>`).join('')}</ul>` : '');
+/** The rationale behind a sentence, closed until asked for: the rule, the figures it rests on and the sum. */
+function whyBlock(w) {
+  if (!w) return '';
+  const t = w.rows?.length ? `<table class="own-why__t"><thead><tr><th scope="col"></th>${w.heads.map((h) => `<th scope="col" class="n">${esc(h)}</th>`).join('')}</tr></thead><tbody>${w.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td class="n">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  const c = w.calc?.length ? `<p class="own-why__h">${esc(w.calcTitle ?? 'The sum')}</p><ul class="own-why__c">${w.calc.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  return `<details class="own-why"><summary>Why we say this</summary><div class="own-why__b"><p>${esc(w.note)}</p>${t}${w.rowsNote ? `<p class="own-faint">${esc(w.rowsNote)}</p>` : ''}${c}</div></details>`;
+}
+const readList = (list) => (list.length ? `<ul class="own-reads">${list.map((r) => `<li class="own-read own-read--${r.tone}"><b>${esc(r.lead)}.</b> ${esc(r.text)}${whyBlock(r.why)}</li>`).join('')}</ul>` : '');
 
 /** One key figure: the latest actual, its change on the step before, and the steps as small bars. */
 function tile(v, k) {

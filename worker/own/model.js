@@ -130,6 +130,23 @@ export function outlookDir(text, driver) {
 }
 
 const fall = (v) => (v < 0 ? 'fell' : 'rose');
+
+/** The bridge between two periods, step by step, with the sum each step is. For the "Why we say this" notes. */
+function bridgeLines(v, a, b) {
+  const br = bridge(v, a, b);
+  if (!br) return [];
+  const g = (k, p) => v.val(k, p.id), F = (k, p) => fmt(g(k, p), v.meta(k).kind);
+  const how = {
+    volume: () => `production ${fmtChg(g('production', b) - g('production', a), 'kt')} × ${F('coma_t', a)} contribution per tonne in ${a.id}`,
+    delta: () => `price less raw material ${fmtChg(g('delta_pl', b) - g('delta_pl', a), 'pt')} × ${F('production', b)} produced in ${b.id}`,
+    vc: () => `variable cost ${fmtChg(g('variable_cost', b) - g('variable_cost', a), 'pt')} × ${F('production', b)} produced in ${b.id}`,
+    margin: () => `contribution ${fmtChg(g('coma_t', b) - g('coma_t', a), 'pt')} × ${F('production', b)} produced in ${b.id}`,
+    fixed: () => `fixed cost ${F('fixed_cost', a)} to ${F('fixed_cost', b)}`,
+    other: () => `other and trading income ${F('other_income', a)} to ${F('other_income', b)}`,
+    rest: () => 'what the lines above do not explain: stock variation, inventory gain or loss, rounding',
+  };
+  return [`EBITDA ${a.id}: ${fmt(br.from, 'usd')}`, ...br.steps.map((x) => `${x.label}: ${fmtChg(x.v, 'usd')} (${how[x.key]?.() ?? ''})`), `EBITDA ${pName(b)}: ${fmt(br.to, 'usd')}`];
+}
 /**
  * The reading: short sentences, each with a lead, a tone (neg, pos, neu) and where it belongs (quarter, year, next,
  * check). `ctx` = { peers, outlook } from the rest of the site, both optional.
@@ -137,8 +154,12 @@ const fall = (v) => (v < 0 ? 'fell' : 'rose');
 export function reads(v, ctx = {}) {
   const out = [];
   const f = (k, p) => fmt(v.val(k, p?.id), v.meta(k).kind);
-  const add = (where, lead, tone, text) => out.push({ where, lead, tone, text });
+  const add = (where, lead, tone, text, why = null) => out.push({ where, lead, tone, text, why });
   const { qA, qPrev, qNext, yA, yE } = v;
+  // The figures behind a sentence: one row per metric, the two periods and the change.
+  const table = (a, b, keys) => ({ heads: [pName(a), pName(b), 'Change'], rows: keys.filter((k) => v.val(k, a.id) !== null && v.val(k, b.id) !== null).map((k) => { const m = v.meta(k), p = m.kind === 'pct' ? null : v.pct(k, a, b); return [m.label.replace(/ \(.*\)$/, ''), fmt(v.val(k, a.id), m.kind), fmt(v.val(k, b.id), m.kind), `${fmtChg(v.chg(k, a, b), m.kind)}${p === null ? '' : ` (${fmtPct(p)})`}`]; }) });
+  const DRIVERS = ['sales_volume', 'production', 'price', 'rm_cost', 'delta_pl', 'variable_cost', 'coma_t', 'fixed_cost', 'other_income', 'ebitda'];
+  const outlookSays = (d) => (d ? `This site's ${v.siteName} outlook reads it as "${d.dir}"${d.short ? `: ${d.short}` : ''}. The outlook is written from public sources (company results, market data), not from our figures.` : '');
   if (qA && qPrev && v.val('ebitda', qA.id) !== null && v.val('ebitda', qPrev.id) !== null) {
     const d = v.chg('ebitda', qPrev, qA);
     const b = bridge(v, qPrev, qA);
@@ -167,22 +188,30 @@ export function reads(v, ctx = {}) {
   if (pe) add('quarter', 'Against peers', pe.ours < pe.median - 0.5 ? 'neg' : pe.ours > pe.median + 0.5 ? 'pos' : 'neu', `Our EBITDA margin on sales value moved ${fmtChg(pe.ours, 'pct')} to ${pe.to.toFixed(1)}% in ${qA.id}; the median of ${pe.n} ${v.siteName} peers moved ${fmtChg(pe.median, 'pct')}${pe.same ? '' : ` in ${pe.period}`} and ${pe.fell} of them lost margin. ${pe.ours < pe.median - 0.5 ? 'We lost more margin than the typical peer.' : pe.ours > pe.median + 0.5 ? 'We held margin better than the typical peer.' : 'We moved in line with them.'}`);
   if (qA && qNext && v.val('ebitda', qNext.id) !== null) {
     const d = v.chg('ebitda', qA, qNext), sv = v.pct('sales_volume', qA, qNext), p = v.chg('price', qA, qNext), r = v.chg('rm_cost', qA, qNext);
-    add('next', 'Next quarter', d < 0 ? 'neg' : 'pos', `The ${pName(qNext, true)} has EBITDA at ${f('ebitda', qNext)} (${fmtChg(d, 'usd')} on ${qA.id})${sv !== null ? `, on sales volume ${fmtPct(sv)}` : ''}${p !== null ? `, selling price ${fmtChg(p, 'pt')}` : ''}${r !== null ? ` and raw material cost ${fmtChg(r, 'pt')}` : ''}.`);
+    add('next', 'Next quarter', d < 0 ? 'neg' : 'pos', `The ${pName(qNext, true)} has EBITDA at ${f('ebitda', qNext)} (${fmtChg(d, 'usd')} on ${qA.id})${sv !== null ? `, on sales volume ${fmtPct(sv)}` : ''}${p !== null ? `, selling price ${fmtChg(p, 'pt')}` : ''}${r !== null ? ` and raw material cost ${fmtChg(r, 'pt')}` : ''}.`,
+      { note: `The ${qNext.id} figure is our own estimate, taken as it stands in the loaded sheet. The site does not forecast: it sets the estimate beside the last actual quarter (${qA.id}) and splits the difference into its drivers.`, ...table(qA, qNext, DRIVERS), calc: bridgeLines(v, qA, qNext), calcTitle: `How ${fmtChg(d, 'usd')} splits` });
     const prices = outlookDir(ctx.outlook, 'Prices'), demand = outlookDir(ctx.outlook, 'Demand');
-    if (prices?.dir === 'down' && p !== null && p > 0) add('check', 'Price assumption', 'neg', `The estimate has our selling price rising ${fmt(p, 'pt')} in ${qNext.id}, while this site's outlook for ${v.siteName} reads prices and margins as falling${prices.short ? ` (${prices.short.toLowerCase()})` : ''}. The price line is the assumption to test first.`);
-    if (demand && (demand.dir === 'flat' || demand.dir === 'down') && sv !== null && sv > 3) add('check', 'Volume assumption', 'neg', `The estimate has sales volume up ${sv.toFixed(1)}% in ${qNext.id}, while the outlook reads demand as ${demand.dir === 'flat' ? 'flat' : 'falling'}${demand.short ? ` (${demand.short.toLowerCase()})` : ''}.`);
-    if (demand && demand.dir !== 'up' && sv !== null && sv < -3) add('check', 'Volume', 'neu', `The estimate already takes sales volume down ${Math.abs(sv).toFixed(1)}% in ${qNext.id}, in line with an outlook that reads demand as ${demand.dir === 'flat' ? 'flat' : demand.dir === 'down' ? 'falling' : 'mixed'}.`);
+    if (prices?.dir === 'down' && p !== null && p > 0) add('check', 'Price assumption', 'neg', `The estimate has our selling price rising ${fmt(p, 'pt')} in ${qNext.id}, while this site's outlook for ${v.siteName} reads prices and margins as falling${prices.short ? ` (${prices.short.toLowerCase()})` : ''}. The price line is the assumption to test first.`,
+      { note: `Raised when the estimate has our selling price rising while the outlook reads prices and margins as falling. ${outlookSays(prices)}`, ...table(qA, qNext, ['price', 'rm_cost', 'delta_pl']), calc: v.val('sales_volume', qNext.id) !== null ? [`At stake: ${fmt(p, 'pt')} × ${f('sales_volume', qNext)} sold in ${qNext.id} = ${fmt(p * v.val('sales_volume', qNext.id) / 1000, 'usd')} of EBITDA if the price only holds at the ${qA.id} level.`] : [], calcTitle: 'What it is worth' });
+    if (demand && (demand.dir === 'flat' || demand.dir === 'down') && sv !== null && sv > 3) add('check', 'Volume assumption', 'neg', `The estimate has sales volume up ${sv.toFixed(1)}% in ${qNext.id}, while the outlook reads demand as ${demand.dir === 'flat' ? 'flat' : 'falling'}${demand.short ? ` (${demand.short.toLowerCase()})` : ''}.`,
+      { note: `Raised when the estimate has sales volume up more than 3% while the outlook reads demand as flat or falling. ${outlookSays(demand)}`, ...table(qA, qNext, ['sales_volume', 'production']), calc: v.val('coma_t', qNext.id) !== null ? [`At stake: ${fmtChg(v.chg('sales_volume', qA, qNext), 'kt')} × ${f('coma_t', qNext)} contribution per tonne = ${fmt(v.chg('sales_volume', qA, qNext) * v.val('coma_t', qNext.id) / 1000, 'usd')} of EBITDA if volume only holds at the ${qA.id} level.`] : [], calcTitle: 'What it is worth' });
+    if (demand && demand.dir !== 'up' && sv !== null && sv < -3) add('check', 'Volume', 'neu', `The estimate already takes sales volume down ${Math.abs(sv).toFixed(1)}% in ${qNext.id}, in line with an outlook that reads demand as ${demand.dir === 'flat' ? 'flat' : demand.dir === 'down' ? 'falling' : 'mixed'}.`,
+      { note: `Shown when the estimate takes sales volume down more than 3% and the outlook does not read demand as rising: the two agree. ${outlookSays(demand)}`, ...table(qA, qNext, ['sales_volume', 'production']) });
   }
   if (yA && yE && v.val('ebitda', yE.id) !== null && v.val('ebitda', yA.id) !== null) {
     const d = v.chg('ebitda', yA, yE), b = bridge(v, yA, yE);
     const main = b ? [...b.steps].sort((x, y) => (d < 0 ? x.v - y.v : y.v - x.v))[0] : null;
-    add('year', 'Full year', d < 0 ? 'neg' : 'pos', `The ${pName(yE, true)} has EBITDA at ${f('ebitda', yE)} against ${f('ebitda', yA)} in ${yA.id} (${fmtPct(v.pct('ebitda', yA, yE))})${v.pct('sales_volume', yA, yE) !== null ? `, on sales volume ${fmtPct(v.pct('sales_volume', yA, yE))}` : ''}.${main && Math.sign(main.v) === Math.sign(d) ? ` The largest driver is ${main.label.toLowerCase()} (${fmtChg(main.v, 'usd')}).` : ''}`);
+    add('year', 'Full year', d < 0 ? 'neg' : 'pos', `The ${pName(yE, true)} has EBITDA at ${f('ebitda', yE)} against ${f('ebitda', yA)} in ${yA.id} (${fmtPct(v.pct('ebitda', yA, yE))})${v.pct('sales_volume', yA, yE) !== null ? `, on sales volume ${fmtPct(v.pct('sales_volume', yA, yE))}` : ''}.${main && Math.sign(main.v) === Math.sign(d) ? ` The largest driver is ${main.label.toLowerCase()} (${fmtChg(main.v, 'usd')}).` : ''}`,
+      { note: `The ${yE.id} figure is our own estimate, taken as it stands in the loaded sheet (actual quarters plus the estimate for the rest of the year). The site does not forecast: it sets the estimate beside ${yA.id} and splits the difference into its drivers. The largest driver is the line that moves EBITDA most in the direction of the total change.`, ...table(yA, yE, DRIVERS), calc: bridgeLines(v, yA, yE), calcTitle: `How ${fmtChg(d, 'usd')} splits` });
     const fx = v.pct('fixed_cost', yA, yE), pr = v.pct('production', yA, yE);
-    if (fx !== null && pr !== null && pr < -2 && fx > pr + 1) add('check', 'Fixed cost absorption', 'neg', `Production is down ${Math.abs(pr).toFixed(1)}% in ${yE.id} while fixed cost is ${fx < 0 ? `down only ${Math.abs(fx).toFixed(1)}%` : `up ${fx.toFixed(1)}%`}: fixed cost per tonne goes from ${f('fixed_t', yA)} to ${f('fixed_t', yE)}. Loading the plants, or taking fixed cost out, is the lever.`);
+    if (fx !== null && pr !== null && pr < -2 && fx > pr + 1) add('check', 'Fixed cost absorption', 'neg', `Production is down ${Math.abs(pr).toFixed(1)}% in ${yE.id} while fixed cost is ${fx < 0 ? `down only ${Math.abs(fx).toFixed(1)}%` : `up ${fx.toFixed(1)}%`}: fixed cost per tonne goes from ${f('fixed_t', yA)} to ${f('fixed_t', yE)}. Loading the plants, or taking fixed cost out, is the lever.`,
+      { note: 'Raised when production falls more than 2% in the year estimate and fixed cost falls at least one point less (or rises). Fixed cost per tonne is fixed cost divided by tonnes produced.', ...table(yA, yE, ['production', 'fixed_cost', 'fixed_t']), calc: [`Had fixed cost moved with production (${fmtPct(pr)}), it would be ${fmt(v.val('fixed_cost', yA.id) * (1 + pr / 100), 'usd')} in ${yE.id}, not ${f('fixed_cost', yE)}.`, `The gap is ${fmt(v.val('fixed_cost', yE.id) - v.val('fixed_cost', yA.id) * (1 + pr / 100), 'usd')} of fixed cost carried by fewer tonnes.`], calcTitle: 'What it is worth' });
     const vc = v.chg('variable_cost', yA, yE);
-    if (vc !== null && vc > 0 && v.pct('variable_cost', yA, yE) >= 5) add('check', 'Variable cost', 'neg', `Variable cost per tonne is up ${fmtPct(v.pct('variable_cost', yA, yE))} in ${yE.id} (${f('variable_cost', yA)} to ${f('variable_cost', yE)}): energy, utilities and yields are worth a line-by-line look.`);
+    if (vc !== null && vc > 0 && v.pct('variable_cost', yA, yE) >= 5) add('check', 'Variable cost', 'neg', `Variable cost per tonne is up ${fmtPct(v.pct('variable_cost', yA, yE))} in ${yE.id} (${f('variable_cost', yA)} to ${f('variable_cost', yE)}): energy, utilities and yields are worth a line-by-line look.`,
+      { note: 'Raised when variable cost per tonne is 5% or more above last year in the year estimate. The sheet gives one variable cost line, so the site cannot say which item moved: that is the line-by-line look.', ...table(yA, yE, ['variable_cost', 'production']), calc: v.val('production', yE.id) !== null ? [`${fmtChg(vc, 'pt')} × ${f('production', yE)} produced in ${yE.id} = ${fmt(vc * v.val('production', yE.id) / 1000, 'usd')} of EBITDA against ${yA.id} cost per tonne.`] : [], calcTitle: 'What it is worth' });
   }
-  if (pe && pe.ours < pe.median - 0.5) add('check', 'Margin gap', 'neg', `Our margin fell further than the peer median in ${qA.id} (${fmtChg(pe.ours, 'pct')} against ${fmtChg(pe.median, 'pct')}). The peers that held margin are the ones to read on the Quarter view.`);
+  if (pe && pe.ours < pe.median - 0.5) add('check', 'Margin gap', 'neg', `Our margin fell further than the peer median in ${qA.id} (${fmtChg(pe.ours, 'pct')} against ${fmtChg(pe.median, 'pct')}). The peers that held margin are the ones to read on the Quarter view.`,
+      { note: `Raised when our margin change is more than half a point below the median change of the ${v.siteName} competitors with results for ${ctx.peers.period}. Ours is EBITDA on sales value (sales volume × EXW price); each peer's is the margin it reports (gross, EBITDA or operating), so the change is compared, not the level.`, heads: ['Margin change', ''], rows: [[`Ours, ${qPrev.id} to ${qA.id}`, `${fmtChg(pe.ours, 'pct')} (${pe.from.toFixed(1)}% to ${pe.to.toFixed(1)}%)`], [`Peer median, ${pe.n} peers`, fmtChg(pe.median, 'pct')], ['Peers that lost margin', `${pe.fell} of ${pe.n}`], ...[...ctx.peers.rows].sort((x, y) => y.step.chg - x.step.chg).slice(0, 5).map((c) => [c.name, fmtChg(r1(c.step.chg), 'pct')])], rowsNote: 'The five peers whose margin held best are listed.' });
   return out;
 }
 
