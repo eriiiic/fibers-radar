@@ -58,6 +58,7 @@ test('v2: the new front end is the default; every page is in the workspace frame
     const html = await r.text();
     assert.match(html, /<body class="v2/, `frame on ${p}`);
     assert.match(html, /class="v2-side"/, `menu on ${p}`);
+    assert.match(html, /<button type="button" class="v2-askbar" id="v2-askbar"[\s\S]*?<script src="\/v2-ask\.js" defer><\/script>/, `Ask in the top bar on ${p}`);
     assert.match(html, /<nav class="v2-units" aria-label="Business unit">/, `unit switch on ${p}`);
     assert.doesNotMatch(html, /class="sb" id="sb"/, `no classic bar on ${p}`);
     assert.doesNotMatch(html, BANNED, `banned words on ${p}`);
