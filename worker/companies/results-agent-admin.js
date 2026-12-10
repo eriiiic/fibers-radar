@@ -3,6 +3,7 @@
 import { card, empty, esc, notice, pill, redirect, tbl } from '../admin-kit/index.js';
 import { radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
 import { coPage, sectionCounts } from './admin-nav.js';
+import { BROWSER_SECS_DEFAULT } from './page-reader.js';
 import { AGENT_PROMPT, DAY_NAMES, agentLog, agentQueue, agentSettings, expectedQuarter, monthPlan, runOne } from './results-agent.js';
 
 const HERE = '/admin/companies/results-agent';
@@ -32,6 +33,10 @@ export async function resultsAgentPage(env, url, v, badges) {
   const resultsDays = plan.filter((d) => d.results).length;
   const capacity = resultsDays * s.perDay;
   const behind = queue.filter((q) => q.behind && q.url).length;
+  const brow = Object.fromEntries((await db.prepare(`SELECT key, value FROM radar_settings WHERE key IN ('co_browser_secs', 'co_browser_used')`).all().catch(() => ({ results: [] }))).results.map((r) => [r.key, r.value]));
+  const browserMins = Math.round(Number(brow.co_browser_secs ?? BROWSER_SECS_DEFAULT) / 60);
+  const [bDay, bUsed] = String(brow.co_browser_used ?? '').split(':');
+  const usedMins = bDay === new Date().toISOString().slice(0, 10) ? `${Math.round((Number(bUsed) || 0) / 60)} min` : 'none';
   const checks = DAY_NAMES.map((n, i) => `<label style="display:inline-flex;gap:4px;align-items:center;width:auto;margin:0;font-weight:400"><input type="checkbox" name="day" value="${i}"${s.days.includes(i) ? ' checked' : ''}> ${n}${s.radarDays.includes(i) ? ' <span class="muted">(radar)</span>' : ''}</label>`).join('');
   const settings = card('When it runs', `<p style="margin-top:0">${s.on ? `On. It runs on ${s.days.map((d) => DAY_NAMES[d]).join(', ') || 'no day'}, at most ${s.perDay} ${s.perDay === 1 ? 'company' : 'companies'} a day, one per Cron tick, inside the radar's daily cap of ${s.budget || 'no'} neurons. This month: ${resultsDays} results days, room for about ${capacity} companies; ${behind} ${behind === 1 ? 'is' : 'are'} behind ${esc(expectedQuarter(new Date(), s.lag))}.` : 'Off.'}</p>
 ${overlap.length ? `<div class="note warn">${overlap.map((d) => DAY_NAMES[d]).join(', ')} ${overlap.length === 1 ? 'is' : 'are'} also a radar scouting day: the two would share that day's neurons.</div>` : ''}
@@ -42,8 +47,9 @@ ${f('Agent', `<select name="co_res_agent"><option value="on"${s.on ? ' selected'
 ${f('Companies a day', `<input type="number" name="co_res_per_day" min="1" max="6" value="${s.perDay}">`, 'one AI call each, about 300 to 450 neurons')}
 ${f('Days', `<div style="display:flex;flex-wrap:wrap;gap:6px 14px">${checks}</div>`, 'by default the days the radar does not scout')}
 ${f('Due after the quarter end', `<input type="number" name="co_res_lag" min="10" max="90" value="${s.lag}"> days`, 'most companies report within 30 to 45 days')}
+${f('Browser time a day', `<input type="number" name="co_browser_mins" min="0" max="20" value="${browserMins}"> minutes`, `for investor pages that refuse a plain fetch; used today: ${usedMins}. Cloudflare includes 10 hours a month; 0 turns the browser off`)}
 ${f('Publish', `<select name="co_res_auto"><option value="on"${s.auto ? ' selected' : ''}>At once (undo on the analysis page)</option><option value="off"${s.auto ? '' : ' selected'}>After my approval (on the analysis page)</option></select>`)}
-</div><button type="submit" class="sm primary">Save</button></form>`, { sub: 'Figures from stockanalysis.com, the release from a radar item or the news, one Workers AI call to write it. No paid service.',
+</div><button type="submit" class="sm primary">Save</button></form>`, { sub: 'Figures from stockanalysis.com; the release from the company\'s investor page (read in Cloudflare\'s browser when a plain fetch is refused), else a radar item or the news; one Workers AI call to write it. No paid service.',
     actions: `<form method="post" action="${HERE}/run" class="inline"><button class="sm" type="submit">Run the next one now</button></form> <a class="btn sm" href="/admin/companies/analysis">Proposals and undo</a>` });
 
   const qrow = (q) => `<tr><td><a href="/admin/companies/edit?id=${q.id}">${esc(q.name)}</a></td><td>${esc(q.latest ?? 'none')}</td><td>${q.due ? pill('Due', 'warn') : q.behind ? pill(q.url ? `Waits until ${esc(q.next?.toISOString().slice(0, 10) ?? '')}` : 'No figures page', 'mid') : pill('Up to date', 'ok')}</td><td class="muted" style="font-size:12px">${q.last ? `${esc(OUT[q.last.outcome]?.[0] ?? q.last.outcome)}, ${when(q.last.at)}` : ''}</td>
@@ -69,6 +75,7 @@ export async function resultsAgentSave(req, env) {
   await setRadarSetting(env.DB, 'co_res_per_day', String(n));
   const lag = Math.min(90, Math.max(10, Number(fd.get('co_res_lag')) || 35));
   await setRadarSetting(env.DB, 'co_res_lag', String(lag));
+  if (fd.has('co_browser_mins')) await setRadarSetting(env.DB, 'co_browser_secs', String(Math.min(20, Math.max(0, Math.round(Number(fd.get('co_browser_mins')) || 0))) * 60));
   const d = [...new Set(fd.getAll('day').map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x <= 6))].sort().join(',');
   await setRadarSetting(env.DB, 'co_res_days', d || 'none');
   return back('Settings saved.');

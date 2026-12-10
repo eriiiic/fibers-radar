@@ -12,6 +12,7 @@ import keyAccounts from './customers-2.json' with { type: 'json' };
 import landscape3 from './landscape-3.json' with { type: 'json' };
 import outlook1 from './outlook-1.json' with { type: 'json' };
 import outlook2 from './outlook-2.json' with { type: 'json' };
+import ir1 from './ir-1.json' with { type: 'json' };
 import { UNITS } from '../radar/packs.js';
 import { ensureRadar } from '../admin-kit/radar-db.js';
 
@@ -85,6 +86,14 @@ export async function ensureCompanies(db) {
       if (set.length) st.push(db.prepare(`UPDATE co_companies SET ${set.map(([k]) => `${k} = ?`).join(', ')}, updated_at = datetime('now') WHERE slug = ?`).bind(...set.map(([, v]) => v), u.slug));
     }
     for (let i = 0; i < st.length; i += 60) await db.batch(st.slice(i, i + 60));
+  }
+  // Investor pages for the results agent's page reader (co_ir_1, 2026-12-10): set only where none is set yet, and a
+  // dead address cleared only while it is still the one on file, so an edit in the admin always wins.
+  if (!(await db.prepare(`SELECT value FROM radar_settings WHERE key = 'co_ir_1'`).first().catch(() => null))) {
+    const st = [db.prepare(`INSERT INTO radar_settings (key, value, updated_at) VALUES ('co_ir_1', 'done', datetime('now')) ON CONFLICT(key) DO NOTHING`)];
+    for (const [slug, url] of Object.entries(ir1.set ?? {})) st.push(db.prepare(`UPDATE co_companies SET ir_url = ?, updated_at = datetime('now') WHERE slug = ? AND (ir_url IS NULL OR ir_url = '')`).bind(url, slug));
+    for (const [slug, url] of Object.entries(ir1.clear ?? {})) st.push(db.prepare(`UPDATE co_companies SET ir_url = NULL, updated_at = datetime('now') WHERE slug = ? AND ir_url = ?`).bind(slug, url));
+    await db.batch(st);
   }
   // The 18-month market outlook per business unit (added 2026-11-25): its own column, written once, then edited in the admin.
   const rc = new Set((await db.prepare(`SELECT name FROM pragma_table_info('co_readings')`).all()).results.map((r) => r.name));

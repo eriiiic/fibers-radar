@@ -1,0 +1,31 @@
+{
+  "note": "Investor relations pages for listed companies that had none, each opened in Cloudflare Browser Run on 2026-12-10 and found to be the company's investor page. Loaded once (key co_ir_1), only where the company has no address yet; edit in /admin/companies. Hengan's irasia address answered 404 and is cleared.",
+  "set": {
+    "3m": "https://investors.3m.com/",
+    "adidas": "https://www.adidas-group.com/en/investors/",
+    "apollo-tyres": "https://corporate.apollotyres.com/investors/",
+    "arvind": "https://www.arvind.com/investors",
+    "asahi-kasei": "https://www.asahi-kasei.com/ir/",
+    "bekaert": "https://www.bekaert.com/en/investors",
+    "coats": "https://www.coats.com/en/investors",
+    "edgewell-personal-care": "https://ir.edgewell.com/",
+    "fast-retailing": "https://www.fastretailing.com/eng/ir/",
+    "forvia": "https://www.forvia.com/en/investors",
+    "gildan-activewear": "https://gildancorp.com/en/investors/",
+    "inditex": "https://www.inditex.com/itxcomweb/en/investors",
+    "lear": "https://ir.lear.com/",
+    "lenzing": "https://www.lenzing.com/investors",
+    "lululemon": "https://corporate.lululemon.com/investors",
+    "nike": "https://investors.nike.com/",
+    "nokian-tyres": "https://www.nokiantyres.com/company/investors/",
+    "puma": "https://about.puma.com/en/investor-relations",
+    "semperit": "https://www.semperitgroup.com/en/ir",
+    "sumitomo-rubber-industries": "https://www.srigroup.co.jp/english/ir/",
+    "teijin": "https://www.teijin.com/ir/",
+    "toyoda-gosei": "https://www.toyoda-gosei.com/ir/",
+    "unicharm": "https://www.unicharm.co.jp/en/ir.html",
+    "vf-corporation": "https://www.vfc.com/investors",
+    "yokohama-rubber": "https://www.y-yokohama.com/global/ir/"
+  },
+  "clear": { "hengan-international": "https://irasia.com/listco/hk/hengan/press/index.htm" }
+}

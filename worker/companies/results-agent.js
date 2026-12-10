@@ -2,8 +2,10 @@
 //
 //   Figures   The company's quarterly income statement on stockanalysis.com (the address kept in its results sources),
 //             read as an HTML table, no AI. Quarters are mapped to calendar quarters by their period end.
-//   Release   The company's own results release or a press report of it: first a radar item that names the company
-//             and its results, else Bing News (RSS, no key). robots.txt is honoured for every page.
+//   Release   The company's own results release or a press report of it: first the company's investor page (ir_url)
+//             and the results link on it, read by page-reader.js (plain fetch, else Cloudflare's browser; a PDF
+//             through Workers AI toMarkdown); else a radar item that names the company and its results; else Bing
+//             News (RSS, no key). robots.txt is honoured for every page.
 //   Writing   One Workers AI call turns the figures and the release into the headline, recap, outlook and radar links.
 //             Any sentence with a number that is not in the figures or the release is dropped. Without budget or
 //             release the block is written from the figures alone and shows as "Figures only".
@@ -17,6 +19,7 @@ import { articleText, fetchFeed, getText, mayRead, textOf } from '../admin-kit/r
 import { listCompanies } from './db.js';
 import { matcher } from './refresh.js';
 import { cleanResult, ensureResults, order, resultsFor } from './results.js';
+import { looksEmpty, periodWords, readPage, releaseLinks } from './page-reader.js';
 
 export const AGENT_DEFAULTS = { co_res_agent: 'on', co_res_days: '0,1,3,5', co_res_per_day: '2', co_res_auto: 'on', co_res_lag: '35' };
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -158,7 +161,7 @@ export function figuresBlock(f) {
   return { charts, figs };
 }
 
-// ---- Release: radar items, then Bing News ------------------------------------------------------------------------
+// ---- Release: the investor page, radar items, then Bing News ------------------------------------------------------------------------
 
 const RESULT_WORDS = /\b(results?|quarter|quarterly|Q[1-4]|nine[- ]month|half[- ]year|interim|earnings|profit|net sales|revenue)\b/i;
 /**
@@ -184,6 +187,35 @@ export async function findRelease(db, c, since) {
     }
   }
   return out.slice(0, 4);
+}
+
+/**
+ * The release from the company's investor page (its ir_url): the best results link on it for the period, read as
+ * text (a PDF too), else the page itself when it carries the period's results text (Michelin puts the release there).
+ */
+export async function fromInvestorPage(env, c, qEnd) {
+  const db = env.DB;
+  if (!(await mayRead(db, c.ir_url).catch(() => false))) return { release: null, note: 'investor page: robots.txt does not allow it' };
+  const ir = await readPage(env, c.ir_url);
+  if (looksEmpty(ir.text, ir.status)) return { release: null, note: `investor page unread (${ir.error || `HTTP ${ir.status}`})` };
+  for (const l of releaseLinks(ir.links, qEnd, RESULT_WORDS, NOT_RESULTS)) {
+    if (!(await mayRead(db, l.href).catch(() => false))) continue;
+    const r = await readPage(env, l.href);
+    if ((r.text ?? '').length >= 500) return { release: { url: r.url || l.href, title: l.text || `${c.name} results release`, from: 'company', via: r.via, text: excerpt(r.text, qEnd) }, note: '' };
+  }
+  const p = periodWords(qEnd);
+  if (p && p.period.test(ir.text) && RESULT_WORDS.test(ir.text) && ir.text.length >= 1500) {
+    return { release: { url: ir.url || c.ir_url, title: `${c.name} investor page`, from: 'company', via: ir.via, text: excerpt(ir.text, qEnd) }, note: '' };
+  }
+  return { release: null, note: `investor page read (${ir.via}), no release for the period on it` };
+}
+/** At most 8,000 characters of a page, from a little before the first mention of the period. */
+export function excerpt(text, qEnd, max = 8000) {
+  const t = String(text ?? '');
+  const p = periodWords(qEnd);
+  const at = p ? t.search(p.period) : -1;
+  const from = at > 600 ? at - 600 : 0;
+  return t.slice(from, from + max);
 }
 
 // ---- Writing -----------------------------------------------------------------------------------------------------
@@ -323,8 +355,12 @@ export async function runOne(env, slug, o = {}) {
 
   // The release: from the end of the quarter on.
   const qEnd = f.ends.at(-1) || new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
-  let release = null;
-  for (const cand of await findRelease(db, c, qEnd).catch(() => [])) {
+  let release = null, irNote = '';
+  // First the company's own investor page (plain fetch, else Cloudflare's browser): the release itself, not a report.
+  if (c.ir_url) {
+    try { ({ release, note: irNote } = await fromInvestorPage(env, c, qEnd)); } catch (e) { irNote = `investor page: ${String(e?.message ?? e).slice(0, 100)}`; }
+  }
+  if (!release) for (const cand of await findRelease(db, c, qEnd).catch(() => [])) {
     if (!(await mayRead(db, cand.url).catch(() => false))) continue;
     const r = await getText(cand.url, 'text/html', 600_000, 12000, (next) => mayRead(db, next.href)).catch(() => null);
     const text = r?.text ? articleText(r.text, 8000) : '';
@@ -380,9 +416,9 @@ export async function runOne(env, slug, o = {}) {
   if (!entry) { await log(db, slug, figs.period, 'error', 'The block could not be built.'); return { outcome: 'error', note: 'Block not built.' }; }
   const outcome = release && words.outlook.length && !ai ? 'written' : 'figures';
   const { proposeResults } = await import('./analysis.js');
-  const pid = await proposeResults(db, slug, entry, `${figs.period} from stockanalysis.com${release ? ` and ${release.from === 'radar' ? 'a radar item' : 'the news'}` : ''}.${ai ? ` ${ai}.` : ''}`, o.auto ?? (await agentSettings(db)).auto);
+  const pid = await proposeResults(db, slug, entry, `${figs.period} from stockanalysis.com${release ? ` and ${release.from === 'radar' ? 'a radar item' : release.from === 'company' ? "the company's own page" : 'the news'}` : ''}.${ai ? ` ${ai}.` : ''}`, o.auto ?? (await agentSettings(db)).auto);
   const issues = lint(entry, Boolean(release));
-  await log(db, slug, figs.period, outcome, `${release ? `Release: ${release.url}` : skipped ? `Page set aside, not the results: ${skipped}` : 'No release found'}${ai ? `. ${ai}` : ''}${issues.length ? `. Checks: ${issues.join('; ')}` : ''}`);
+  await log(db, slug, figs.period, outcome, `${release ? `Release: ${release.url}${release.via ? ` (company page, ${release.via === 'browser' ? 'read in the browser' : 'plain fetch'})` : ''}` : skipped ? `Page set aside, not the results: ${skipped}` : `No release found${irNote ? ` (${irNote})` : ''}`}${ai ? `. ${ai}` : ''}${issues.length ? `. Checks: ${issues.join('; ')}` : ''}`);
   return { outcome, note: ai || (release ? release.url : 'no release found'), proposal: pid };
 }
 
