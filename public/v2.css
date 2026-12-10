@@ -387,8 +387,6 @@ a.v2-kpi:hover .v2-kpi__go { color: var(--ink); text-decoration-color: currentCo
 .v2-src { font-size: 12.5px; }
 /* Only decisions are tinted; other panels stay plain. */
 .v2-p--decide { background: var(--threat-t); border-color: color-mix(in srgb, var(--threat) 22%, var(--rule)); }
-/* The floating Ask button never covers the last row. */
-.v2-main { padding-bottom: 96px; }
 /* Peers, Peer map: the matrix and the scores; the counts and the act-on list are on the Brief and the bell. */
 .v2 [data-v2-tab="map"] .ws-pos__stand, .v2 [data-v2-tab="map"] .dash-act { display: none; }
 @media (min-width: 72rem) { .v2 [data-v2-tab="map"] .ws-pos { grid-template-columns: minmax(0, 1fr); } }
@@ -446,3 +444,10 @@ a.v2-kpi:hover .v2-kpi__go { color: var(--ink); text-decoration-color: currentCo
 /* Trends: the radar has the page to itself, so the chart is held to a readable size beside its list. */
 .v2-trends .v2-radar { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: start; }
 @media (max-width: 900px) { .v2-trends .v2-radar { grid-template-columns: 1fr; } }
+
+/* Ask the radar sits in the top bar, after the search, on every page (Eric, 10 Dec 2026). */
+.v2-askbar { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px; border: 0; border-radius: 9px; background: var(--brand); color: var(--brand-ink); font: 650 14.5px/1 var(--f); cursor: pointer; white-space: nowrap; }
+.v2-askbar:hover { background: color-mix(in srgb, var(--brand) 88%, var(--ink)); }
+.v2-askbar:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.v2-askbar[aria-expanded="true"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--brand-ink) 40%, transparent); }
+@media (max-width: 760px) { .v2-askbar { order: 6; flex-basis: 100%; justify-content: center; height: 40px; } }

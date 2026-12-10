@@ -141,6 +141,7 @@ function bar(where, url, alerts) {
   return `<header class="v2-bar"><button type="button" class="v2-ib v2-menubtn" id="v2-menu" aria-controls="v2-side" aria-expanded="false" aria-label="Open the menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <p class="v2-bar__title"><span>Fibers Radar</span>${esc(title)}</p>${units(where, url)}
 <form class="v2-find" action="/companies" role="search"><label class="sr" for="v2-find">Find a company, trend or move</label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="v2-find" name="q" type="search" placeholder="Find a company, trend or move" autocomplete="off" spellcheck="false" aria-controls="v2-find-list" aria-expanded="false"><kbd aria-hidden="true">/</kbd><ul class="v2-find__list" id="v2-find-list" role="listbox" aria-label="Matches" hidden></ul></form>
+<button type="button" class="v2-askbar" id="v2-askbar" aria-controls="v2-ask" aria-expanded="false" title="Ask about a company, a trend or a unit; answers come only from this site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg><span>Ask the radar</span></button>
 <div class="v2-bar__tools">${bell}<button type="button" class="v2-ib v2-theme" id="v2-theme" aria-label="Switch to dark theme" title="Switch theme"><svg class="v2-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="v2-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></div></header>`;
 }
 
@@ -157,7 +158,7 @@ export function frame(inner, url, { alerts = 0, foot = true } = {}) {
 
 /** A whole page of the new front end. */
 export function v2Page({ title, desc = '', body, url, alerts = 0, scripts = [], status = 200, bodyClass = '' }) {
-  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">${THEME_BOOT}<link rel="icon" href="/favicon.svg" type="image/svg+xml">${FONTS}<link rel="stylesheet" href="/radar.css"><link rel="stylesheet" href="/v2.css"><title>${esc(title)} | Fibers Radar</title>${desc ? `<meta name="description" content="${esc(desc)}">` : ''}</head><body class="v2${bodyClass ? ` ${bodyClass}` : ''}">${frame(body, url, { alerts })}<script src="/v2.js" defer></script>${scripts.map((s) => `<script src="${esc(s)}" defer></script>`).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">${THEME_BOOT}<link rel="icon" href="/favicon.svg" type="image/svg+xml">${FONTS}<link rel="stylesheet" href="/radar.css"><link rel="stylesheet" href="/v2.css"><title>${esc(title)} | Fibers Radar</title>${desc ? `<meta name="description" content="${esc(desc)}">` : ''}</head><body class="v2${bodyClass ? ` ${bodyClass}` : ''}">${frame(body, url, { alerts })}<script src="/v2.js" defer></script><script src="/v2-ask.js" defer></script>${scripts.filter((x) => x !== '/v2-ask.js').map((s) => `<script src="${esc(s)}" defer></script>`).join('')}</body></html>`;
   return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, max-age=60' } });
 }
 
@@ -175,5 +176,5 @@ export function reframe(html, url, { alerts = 0 } = {}) {
   if (start < 0 || end < 0) return h;
   const inner = h.slice(start + '<main id="main">'.length, end).replace(/<svg class="rd-hero__mark"[\s\S]*?<\/svg>/, '');
   const head = h.slice(0, h.indexOf('<body'));
-  return `${head}<body class="v2 v2-classic">${frame(inner, url, { alerts })}<script src="/v2.js" defer></script></body></html>`;
+  return `${head}<body class="v2 v2-classic">${frame(inner, url, { alerts })}<script src="/v2.js" defer></script><script src="/v2-ask.js" defer></script></body></html>`;
 }

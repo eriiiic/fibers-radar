@@ -1,11 +1,10 @@
-// Ask the radar: a side column on the overview. Questions go to POST /api/ask, which answers only from this site's
+// Ask the radar: a side column, opened from the button in the top bar on every page (worker/v2/shell.js). Questions go to POST /api/ask, which answers only from this site's
 // facts and lists the pages it used. Plain text in, plain text out. Questions on one topic form a thread: each
 // follow-up is sent with the earlier turns, until "New topic" starts afresh. The thread lasts for the browser tab.
 (function () {
   var bu = new URLSearchParams(location.search).get('bu') || '';
-  var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'v2-askbtn is-hello'; btn.setAttribute('aria-controls', 'v2-ask');
-  btn.innerHTML = '<span class="v2-askbtn__i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg></span><span class="v2-askbtn__t">Ask the radar<small>Companies, trends, markets</small></span>';
+  var btn = document.getElementById('v2-askbar');
+  if (!btn) return;
   var box = document.createElement('aside');
   box.className = 'v2-ask'; box.id = 'v2-ask'; box.hidden = true; box.setAttribute('aria-labelledby', 'v2-ask-h');
   var INTRO = '<div class="v2-ask__intro"><p>Answers come only from this site: the trends on the radar, the key moves of customers and competitors, and their published results. Each answer lists the pages it used. Ask a follow-up to dig deeper; start a new topic when you change subject.</p>'
@@ -13,11 +12,10 @@
   box.innerHTML = '<header><h2 id="v2-ask-h">Ask the radar</h2><button type="button" class="v2-btn v2-ask__new" data-new hidden>New topic</button><button type="button" class="v2-ib" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>'
     + '<div class="v2-ask__out" id="v2-ask-out" aria-live="polite">' + INTRO + '</div>'
     + '<form id="v2-ask-form"><label class="sr" for="v2-ask-q">Your question</label><textarea id="v2-ask-q" rows="2" maxlength="400" placeholder="Ask about a company, a trend or a unit"></textarea><button type="submit" class="v2-btn v2-btn--pr">Ask</button></form>';
-  document.body.appendChild(btn); document.body.appendChild(box);
+  document.body.appendChild(box);
   var out = box.querySelector('#v2-ask-out'), q = box.querySelector('#v2-ask-q'), form = box.querySelector('form');
-  function open(o) { box.hidden = !o; btn.hidden = o; if (o) q.focus(); else btn.focus(); }
-  setTimeout(function () { btn.classList.remove('is-hello'); }, 4500);
-  btn.addEventListener('click', function () { open(true); });
+  function open(o) { box.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (o) q.focus(); else btn.focus(); }
+  btn.addEventListener('click', function () { open(box.hidden); });
   box.querySelector('[data-close]').addEventListener('click', function () { open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) open(false); });
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
