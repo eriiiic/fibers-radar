@@ -177,6 +177,9 @@ h1 + .rd-move { margin: 0.6rem 0 0; }
 @media (min-width: 40rem) { .rd-views { grid-template-columns: 1fr 1fr; } }
 .rd-ask { display: grid; gap: 0 2rem; }
 @media (min-width: 40rem) { .rd-ask { grid-template-columns: 1fr 1fr; } }
+/* The page's gap between stacked sections would push the second column down. */
+.rd-ask { align-items: start; }
+.radar .rd-ask > section + section { margin-top: 0; }
 .rd-ask h2 { font-size: 1.2rem; margin-top: 2rem !important; }
 .rd-views > div { padding: 1rem 1.15rem; border: 1px solid var(--rd-rule); background: var(--rd-raised); }
 .rd-views h2 { margin-top: 0 !important; font-size: 1.05rem; }
