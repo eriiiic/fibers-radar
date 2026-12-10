@@ -221,3 +221,19 @@ the drawings: `agentMap` (workflow lanes, author and checker pairs, nodes tinted
 `/agents`) and `POST /admin/radar/agents/models` (saves `models:<role>`, or the `key` of a site agent). A site describes
 its runner and extra agents through `useRadarAdmin({ agents: { runner, runnerText, cron, work, extra } })`;
 `growthAgents()` adds the growth task for repos that have it. Route the three paths next to the other radar pages.
+
+## Activity and How it works
+
+Two more radar pages, routed by each site like the others and re-exported by `radar-admin.js`:
+
+- `radar-activity.js`: `/admin/radar/activity` (`activityPage`) and `POST /admin/radar/activity/run` (`activityRun`, field
+  `job`). Every job with its schedule, state and last run, Run now on each, Run all for the jobs marked `inAll`. Runs are
+  kept in `activity_runs`; a site's Cron can add what it did with `recordTick(db, [[job, status, summary]])`.
+  `activityFailed(db)` counts the last day's failures for a menu badge. A site adds jobs with
+  `useRadarAdmin({ activity: { jobs, schedule, running } })`.
+- `radar-guide.js`: `/admin/radar/guide` (`guidePage`): the system map, the edition loop drawn as a ring from the live
+  schedule, who checks whom, the routine, the agents, the week, and where to find each page. A site adds its own rows,
+  loop steps, loops, checks and routine with `useRadarAdmin({ guide: { ... } })` (keys at the top of the file).
+
+With `tabs: true` the radar's tab strip shows two groups: the regular work (Overview, Editions, Trends, Signals, Activity)
+and "Setup and tuning" (Sources, Agents and prompts, Settings, How it works).

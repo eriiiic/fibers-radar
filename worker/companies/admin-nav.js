@@ -96,7 +96,7 @@ details.co-fold[open]>summary{margin-bottom:10px}
 
 /** The section's page: its menu above the body, its styles in the head. */
 // The side menu carries these pages (worker/admin/ui.js, with the counts as badges), so no second menu on top of them.
-export const coPage = (v, active, n, o) => page(v, { ...o, head: CO_HEAD + (o.head ?? ''), body: o.body, crumbs: o.crumbs ?? [[active === 'setup' ? 'Setup and tuning' : 'Companies and news', active === 'setup' ? '/admin/guide' : CO]] });
+export const coPage = (v, active, n, o) => page(v, { ...o, head: CO_HEAD + (o.head ?? ''), body: o.body, crumbs: o.crumbs ?? [[active === 'setup' ? 'Setup and tuning' : 'Companies and news', active === 'setup' ? '/admin/radar/guide' : CO]] });
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const step = (title, what, o = {}) => `<li class="co-step${o.cls ? ` ${o.cls}` : ''}"><b>${title}</b><span>${what}</span>${o.state ? `<span>${o.state}</span>` : ''}${o.href ? `<a href="${o.href}">${o.link ?? 'Settings'}</a>` : ''}</li>`;
