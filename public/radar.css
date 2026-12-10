@@ -1222,6 +1222,8 @@ h1, h2, h3 { font-weight: 700; }
 .own-br__end th, .own-br__end .n { font-weight: 600; } .own-br__end:first-child td, .own-br__end:first-child th { border-bottom: 1px solid var(--rd-rule, #dce1e8); }
 .own-br__end:last-child td, .own-br__end:last-child th { border-top: 1px solid var(--rd-rule, #dce1e8); }
 .own-cols { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; margin: 0 0 14px; }
+/* The page's own gap between stacked sections would push the second and third column down. */
+.own .own-cols > section.own-g { margin-top: 0; }
 .own-g h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--rd-ink-soft, #46546a); }
 .own-reads { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .own-read { font-size: 13.5px; line-height: 1.45; padding: 7px 10px; border-radius: 6px; background: var(--rd-sunk, #f3f5f8); max-width: 78ch; }
