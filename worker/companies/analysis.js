@@ -390,7 +390,10 @@ ${moves.map((m) => `${m.date ?? m.period ?? ''} | ${MOVE_KINDS[m.kind] ?? m.kind
 async function marketPart(db, bu = '') {
   const { marketBrief } = await import('../markets/brief.js');
   const b = await marketBrief(db, bu).catch(() => '');
-  return b ? `\n\n${b}` : '';
+  // Our own key data, when loaded (/admin/own): the reading can set peers and the outlook against our own figures.
+  const { ownBrief } = await import('../own/index.js');
+  const o = await ownBrief(db, bu).catch(() => '');
+  return `${b ? `\n\n${b}` : ''}${o ? `\n\n${o}` : ''}`;
 }
 
 async function insightsUser(db) {

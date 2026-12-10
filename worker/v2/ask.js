@@ -9,6 +9,8 @@ import { alertsOf } from './alerts.js';
 import { nextRelease } from './calendar.js';
 import { UNIT_NAME } from './shell.js';
 import { marketBrief } from '../markets/brief.js';
+import { ownBrief } from '../own/index.js';
+import { accessOn } from '../access.js';
 
 /** How many earlier turns of a topic go with a follow-up. */
 export const MAX_TURNS = 4;
@@ -109,7 +111,7 @@ export function askContext(ws, q, bu = '') {
   return { lines, facts, sources };
 }
 
-const SYSTEM = `You are the analyst behind the Fibers Radar. You answer questions for the strategy team of a polyester fibres business (units: Mobility, Lifestyle, Nonwovens), using ONLY the facts given below. They come from this site's radar of trends, the key moves of customers and competitors, their published results, and official market series.
+const SYSTEM = `You are the analyst behind the Fibers Radar. You answer questions for the strategy team of a polyester fibres business (units: Mobility, Lifestyle, Nonwovens), using ONLY the facts given below. They come from this site's radar of trends, the key moves of customers and competitors, their published results, official market series and, when given, our own unit's internal key data (write "our" for it, and set it against peers and the outlook when the question allows).
 Rules: never invent a figure, a date, a cause or a company; if the facts do not answer, say plainly what is missing. Do not give investment advice. Never write "Automotive" for the unit: it is "Mobility".
 Write for a busy executive who reads in 20 seconds, in exactly this shape and nothing else:
 **One sentence that answers the question, with the key figure.**
@@ -154,7 +156,11 @@ export async function askApi(request, env) {
   const topic = [...history.map((t) => t.q), q].join(' \n ');
   const ctx = askContext(ws, topic, bu);
   const market = /\b(oil|brent|wti|gas|lng|energy|price|prices|cost|costs|feedstock|px|pta|meg|cotton|rubber|currenc|yuan|baht|rupee|dollar|euro|rate|rates|inflation|demand|production|output|macro|economy|market|markets)\b/i.test(topic) ? await marketBrief(env.DB, bu).catch(() => '') : '';
-  const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}${market ? `\n${market}` : ''}`;
+  // Our own key data (loaded in /admin/own), for the unit in question or every unit loaded.
+  const units = UNITS.map((u) => u.slug).filter((u) => UNIT_WORDS[u].test(fold(topic)));
+  const own = accessOn(env) ? await ownBrief(env.DB, units.length === 1 ? units[0] : bu).catch(() => '') : '';
+  if (own) ctx.sources.unshift({ title: 'Our numbers', href: `/companies?tab=numbers${units.length === 1 ? `&bu=${units[0]}` : bu ? `&bu=${bu}` : ''}` });
+  const facts = `${ctx.lines.join('\n')}\n${ctx.facts.length ? `Companies:\n${ctx.facts.join('\n')}` : 'No company named in the question.'}${market ? `\n${market}` : ''}${own ? `\n${own}` : ''}`;
   // Without the model, say so in one line and point to the pages that hold the facts; never dump the raw facts.
   const fallback = (why) => out({ q, answer: `${why}${ctx.sources.length ? ' The pages below hold the facts on your question.' : ''}`, sources: ctx.sources.slice(0, 12), fallback: true });
   try {

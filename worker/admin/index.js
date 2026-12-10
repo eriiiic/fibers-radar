@@ -1,4 +1,4 @@
-// /admin: the radar's back office, open without a password since 2026-11-25 (Eric's choice). The
+// /admin: the radar's back office, behind the site's one password with the rest of the site (worker/access.js). The
 // shared admin kit gives the design and every radar page. Besides the radar, the site keeps one
 // list of its own: the customers and competitors of the Fibers business and their reports (worker/companies/).
 import {
@@ -14,6 +14,7 @@ import { setupPage } from '../companies/admin-nav.js';
 import { page, sameOrigin, viewOf } from './ui.js';
 import { sitePage, siteSave } from '../v2/admin.js';
 import { marketsAdminPage, marketsAdminSave } from '../markets/admin.js';
+import { ownAdminPage, ownAdminSave } from '../own/admin.js';
 
 /** One sign-in for the whole site, admin and public pages alike: the browser asks for the password once. */
 export const REALM = 'Fibers Radar';
@@ -30,19 +31,19 @@ const POSTS = {
   '/admin/companies/report/delete': reportDelete, '/admin/companies/results/save': resultsSave, '/admin/companies/results/delete': resultsDelete, '/admin/companies/reading': readingSave,
   '/admin/companies/profile': profileSave, '/admin/companies/move/save': moveSave, '/admin/companies/move/delete': moveDelete, '/admin/companies/insight/save': insightSave, '/admin/companies/insight/delete': insightDelete, '/admin/companies/own': ownSave, '/admin/companies/move/approve': moveApprove, '/admin/companies/move/radar': moveToRadar, '/admin/companies/refresh': refreshNow, '/admin/companies/refresh/settings': refreshSave,
   '/admin/companies/analysis/settings': analysisSave, '/admin/companies/analysis/prompt': analysisPromptSave, '/admin/companies/analysis/run': analysisRun, '/admin/companies/analysis/proposal': proposalDecide,
-  '/admin/companies/results-agent/settings': resultsAgentSave, '/admin/site/save': siteSave, '/admin/markets/save': marketsAdminSave, '/admin/companies/results-agent/run': resultsAgentRun,
+  '/admin/companies/results-agent/settings': resultsAgentSave, '/admin/site/save': siteSave, '/admin/markets/save': marketsAdminSave, '/admin/own/save': ownAdminSave, '/admin/companies/results-agent/run': resultsAgentRun,
 };
 const PAGES = {
   '/admin/radar': radarOverview, '/admin/radar/editions': editionsPage, '/admin/radar/edition': editionPage, '/admin/radar/trends': trendsPage,
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
   '/admin/radar/prompts': promptsPage, '/admin/radar/agents': agentsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
-  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage, '/admin/companies/setup': setupPage, '/admin/site': sitePage, '/admin/markets': marketsAdminPage,
+  '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage, '/admin/companies/setup': setupPage, '/admin/site': sitePage, '/admin/markets': marketsAdminPage, '/admin/own': ownAdminPage,
 };
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
 /** Handles every /admin request. */
 export async function adminRoute(request, env, url) {
-  // No sign-in (Eric's choice, 2026-11-25); forms still have to come from this site (sameOrigin below).
+  // The sign-in is the site's own (worker/access.js, in front of every request); forms still have to come from this site.
   if (!env.DB) return plainPage(503, 'Database not connected', 'Bind a Cloudflare D1 database as <b>DB</b> (see wrangler.jsonc).');
   const p = url.pathname.replace(/\/+$/, '') || '/admin';
   const v = viewOf(url);

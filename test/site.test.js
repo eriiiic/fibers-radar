@@ -103,9 +103,9 @@ test('pages: an empty radar says so, is never indexed, and / leads to it', async
   assert.equal((await call(env, '/radar-shell/')).status, 404);
 });
 
-test('admin: open without a password, radar pages and JSON answer', async () => {
+test('admin: behind the site password when it is set, open when it is not; radar pages and JSON answer', async () => {
   const env = mkEnv();
-  assert.equal((await call(env, '/admin/radar', { headers: { 'x-test-anon': '1' } })).status, 200);
+  assert.equal((await call(env, '/admin/radar', { headers: { 'x-test-anon': '1' } })).status, 401);
   assert.equal((await call(mkEnv({ ADMIN_PASSWORD: '' }), '/admin/radar')).status, 200);
   assert.equal((await call(env, '/admin', { headers: auth })).headers.get('location'), '/admin/radar');
   for (const p of ['/admin/radar', '/admin/radar/editions', '/admin/radar/trends', '/admin/radar/signals', '/admin/radar/sources', '/admin/radar/prompts', '/admin/radar/settings', '/admin/radar/runs']) {
@@ -231,7 +231,7 @@ test('companies: the list is seeded once, shown per business unit, and editable 
   }
   assert.equal((await get('/companies/no-such-company')).status, 404);
   // Admin: open, then add, add a report tied to a trend, hide, delete.
-  assert.equal((await get('/admin/companies', { 'x-test-anon': '1' })).status, 200);
+  assert.equal((await get('/admin/companies', { 'x-test-anon': '1' })).status, 401);
   assert.equal((await get('/admin/companies', auth)).status, 200);
   r = await post('/admin/companies/save', { name: 'Test Tyres & Co', role: 'customer', tier: 'direct', units: 'automotive', country: 'Nowhere', listed: '1' });
   assert.equal(r.status, 303);
@@ -543,7 +543,7 @@ test('companies analysis: prompts are versioned, the Claude task writes proposal
   assert.equal(JSON.parse((await env.DB.prepare(`SELECT p.data FROM co_profiles p JOIN co_companies c ON c.id = p.company_id WHERE c.slug = ?`).bind(wait.company).first()).data).posture, 'grow');
 });
 
-test('open: no page asks for a password, not even the admin; admin forms must still come from the site', async () => {
+test('open while ADMIN_PASSWORD is not set: no page asks for a password, not even the admin; admin forms must still come from the site', async () => {
   forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults(); (await import('../worker/companies/analysis.js')).forgetAnalysis();
   const env = mkEnv({ ADMIN_PASSWORD: '' });
   const anon = (p, h = {}) => worker.fetch(new Request(B + p, { headers: { 'x-test-anon': '1', ...h } }), env, ctx);
