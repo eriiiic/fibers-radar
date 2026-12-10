@@ -3,7 +3,9 @@
 // upload (/admin/own) and are never written in the code, the tests or the logs.
 import { UNITS } from '../radar/packs.js';
 
-const SLUGS = UNITS.map((u) => u.slug);
+// The three units, and 'fibers' for the whole business (the workbook's consolidated sheet).
+export const OWN_UNITS = [...UNITS.map((u) => u.slug), 'fibers'];
+const SLUGS = OWN_UNITS;
 let ready = new WeakSet();
 export async function ensureOwn(db) {
   if (ready.has(db)) return;

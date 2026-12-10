@@ -232,3 +232,34 @@ test('outlook: the lead of each paragraph of a reading is bold', () => {
   assert.equal(leadBold('<p>Customers: Western tyre makers are not growing.</p><p>Competitors tell a different story.</p><p>For 2027 this points to flat volumes.</p><p>Numbers to watch: Michelin.</p><p>Nothing special here.</p>'),
     '<p><strong>Customers:</strong> Western tyre makers are not growing.</p><p><strong>Competitors</strong> tell a different story.</p><p><strong>For 2027</strong> this points to flat volumes.</p><p><strong>Numbers to watch:</strong> Michelin.</p><p>Nothing special here.</p>');
 });
+
+test('own: two sheets of one unit combine (tonnes and US$m add, per-tonne figures are weighted); sheet names give the unit', async () => {
+  const { combine, unitOf } = await import('../worker/own/parse.js');
+  assert.deepEqual(['MO', 'LS', 'NWF', 'NW', 'Conso', 'Notes'].map(unitOf), ['automotive', 'lifestyle', 'nonwovens', 'nonwovens', 'fibers', '']);
+  const sheet = (name, prod, sold, price, cost, ebitda) => ({ ...readPaste(['Metric\tUnit\t2025A\t2026E', `Production\tkt\t${prod}\t${prod}`, `Sales volume\tkt\t${sold}\t${sold}`, `EXW selling price\t$/t\t${price}\t${price}`, `Variable cost (VC)\t$/t\t${cost}\t${cost}`, `Reported EBITDA\tUS$M\t${ebitda}\t${ebitda}`].join('\n')), sheet: name, unit: 'nonwovens' });
+  const t = combine([sheet('NWF', 30, 20, 1000, 100, 5), sheet('NW', 10, 20, 2000, 300, 7)]);
+  const v = (k) => t.metrics.find((m) => m.key === k).values['2025'];
+  assert.equal(v('production'), 40);
+  assert.equal(v('ebitda'), 12);
+  assert.equal(v('price'), 1500, 'the selling price is weighted by tonnes sold');
+  assert.equal(v('variable_cost'), 150, 'costs per tonne are weighted by tonnes produced');
+  assert.equal(t.title, 'NWF + NW');
+});
+
+test('own: with the Fibers total loaded, the all-units pages show it and the units side by side; Nonwovens figures read Hygiene', async () => {
+  const env = await seeded();
+  forgetOwn(); forgetWorkspace();
+  const t = readPaste(SHEET);
+  for (const u of ['automotive', 'nonwovens', 'fibers']) await saveSet(env.DB, u, t, 'test');
+  const all = await (await call(env, '/companies?tab=numbers')).text();
+  assert.match(all, /Our own key data, Fibers, all units/);
+  assert.equal(all.match(/class="own own-full"/g).length, 1, 'one full panel: the total');
+  assert.match(all, /class="own own-units"[\s\S]*Fibers total/);
+  assert.match(all, /Our own estimate behind this outlook, Mobility[\s\S]*Our own estimate behind this outlook, Hygiene/);
+  const nw = await (await call(env, '/companies?tab=numbers&bu=nonwovens')).text();
+  assert.match(nw, /Our own key data, Hygiene/);
+  assert.doesNotMatch(nw, /own-units/);
+  assert.match(await (await call(env, '/radar')).text(), /Our numbers, Fibers, Q3 2026/);
+  assert.match(await (await call(env, '/admin/own')).text(), /<b>Hygiene<\/b>[\s\S]*<b>Fibers<\/b>/);
+  for (const u of ['automotive', 'nonwovens', 'fibers']) await (await import('../worker/own/db.js')).deleteSet(env.DB, u);
+});
