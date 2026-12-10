@@ -3,7 +3,7 @@ type Env = { DB: any; AI?: any; [k: string]: any };
 export type GuideKind = 'code' | 'ai' | 'you' | 'out' | 'none';
 export interface GuideCell { kind: GuideKind; title: string; what?: string; href?: string | null }
 export interface GuideRow { name: string; sub?: string; cells: GuideCell[] }
-/** A step on a ring. `check`: the step's checker, drawn as a second box under it. */
+/** A step on a ring. `check`: the step's checker, drawn as a second box beside it. */
 export interface GuideNode { t: string; s: string; kind: GuideKind; check?: { t: string; s: string; kind?: GuideKind } }
 export interface GuideLoop { id: string; title: string; center: [string, string]; nodes: GuideNode[] }
 export interface GuideFacts { sources: number; weekly: boolean; scoutDays: string; edition: string; budget: string }

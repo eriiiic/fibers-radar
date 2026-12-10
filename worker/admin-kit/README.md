@@ -234,7 +234,7 @@ Two more radar pages, routed by each site like the others and re-exported by `ra
 - `radar-guide.js`: `/admin/radar/guide` (`guidePage`): the system map, the edition loop drawn as a ring from the live
   schedule, who checks whom, the routine, the agents, the week, and where to find each page. A site adds its own rows,
   loop steps, loops, checks and routine with `useRadarAdmin({ guide: { ... } })` (keys at the top of the file). A step
-  that is checked carries `check: { t, s, kind }` and is drawn as two boxes, the doer over its checker.
+  that is checked carries `check: { t, s, kind }` and is drawn as two boxes side by side, the doer then its checker.
   `guideParts(env, { links: false, words })` gives the same parts as HTML for a site's own public version of the page.
 
 With `tabs: true` the radar's tab strip shows two groups: the regular work (Overview, Editions, Trends, Signals, Activity)

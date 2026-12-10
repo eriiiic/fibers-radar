@@ -70,11 +70,14 @@ ${rows.map((r) => `<div class="hw-r" role="row"><div class="hw-n" role="rowheade
 
 /**
  * A loop drawn as a ring: nodes around an ellipse, an arrowhead between each pair, the cadence in the middle.
- * A step that is checked carries `check: { t, s, kind }`: the doer and the checker are drawn as two boxes, one above the
- * other, with an arrow down (hands over) and a dashed arrow up (sends back to revise).
+ * A step that is checked carries `check: { t, s, kind }`: the doer and the checker are drawn as two boxes side by side,
+ * with an arrow across (hands over) and a dashed arrow back (sends back to revise). The drawing widens to make room.
  */
 export function ring(id, title, center, nodes) {
-  const W = 660, H = 560, cx = W / 2, cy = H / 2, R = 205, RX = R * 1.15, bw = 160, bh = 58, ph = 46, gap = 18;
+  const pw = 156, gap = 26, half = pw + gap / 2;
+  // A pair is twice as wide: the ellipse widens so that a pair on the side stays clear of the cadence in the middle.
+  const pairs = nodes.some((n) => n.check), R = 205, RX = R * (pairs ? 1.5 : 1.15);
+  const W = pairs ? Math.ceil(2 * (RX + half) + 12) : 660, H = 560, cx = W / 2, cy = H / 2, bw = 160, bh = 58;
   const at = (a) => [cx + RX * Math.cos(a), cy + R * Math.sin(a)];
   const pts = nodes.map((_, i) => at(-Math.PI / 2 + (i * 2 * Math.PI) / nodes.length));
   const track = `<ellipse cx="${cx}" cy="${cy}" rx="${RX.toFixed(1)}" ry="${R}" class="hw-arc"/>`;
@@ -84,19 +87,21 @@ export function ring(id, title, center, nodes) {
     return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)}" class="hw-arc" marker-end="url(#${id}-arr)"/>`;
   }).join('');
   const f = (v) => v.toFixed(1);
-  const one = (n, x, y, h) => `<g class="hw-node k-${n.kind}"><rect x="${f(x - bw / 2)}" y="${f(y - h / 2)}" width="${bw}" height="${h}" rx="9"/><text x="${f(x)}" y="${f(y - (h > 50 ? 5 : 3))}" class="t">${esc(n.t)}</text><text x="${f(x)}" y="${f(y + (h > 50 ? 14 : 12))}" class="s">${esc(String(n.s ?? '').slice(0, 28))}</text></g>`;
-  const box = (n, [x, y]) => {
-    if (!n.check) return one(n, x, y, bh);
-    const d = (ph + gap) / 2;
-    const link = `<path d="M${f(x - 12)} ${f(y - gap / 2 + 1)}V${f(y + gap / 2 - 3)}" class="hw-arc" marker-end="url(#${id}-chk)"/><path d="M${f(x + 12)} ${f(y + gap / 2 - 1)}V${f(y - gap / 2 + 3)}" class="hw-arc dash" marker-end="url(#${id}-chk)"/>`;
+  const one = (n, x, y, w = bw) => `<g class="hw-node k-${n.kind}"><rect x="${f(x - w / 2)}" y="${f(y - bh / 2)}" width="${w}" height="${bh}" rx="9"/><text x="${f(x)}" y="${f(y - 5)}" class="t">${esc(n.t)}</text><text x="${f(x)}" y="${f(y + 14)}" class="s">${esc(String(n.s ?? '').slice(0, 28))}</text></g>`;
+  const box = (n, [x, y], i) => {
+    if (!n.check) return one(n, x, y);
+    // The pair reads in the direction of travel: left to right on the upper half, right to left on the lower half.
+    const dir = Math.sin(-Math.PI / 2 + (i * 2 * Math.PI) / nodes.length) > 0.05 ? -1 : 1;
+    const d = (dir * (pw + gap)) / 2, g = (dir * gap) / 2;
+    const link = `<path d="M${f(x - g + dir)} ${f(y - 7)}H${f(x + g - 3 * dir)}" class="hw-arc" marker-end="url(#${id}-chk)"/><path d="M${f(x + g - dir)} ${f(y + 7)}H${f(x - g + 3 * dir)}" class="hw-arc dash" marker-end="url(#${id}-chk)"/>`;
     // The ring's track runs behind the pair: a plain card-coloured block hides it in the gap between the two boxes.
-    const mask = `<rect x="${f(x - bw / 2)}" y="${f(y - d - ph / 2)}" width="${bw}" height="${f(2 * ph + gap)}" class="hw-mask"/>`;
-    return `<g class="hw-pairbox">${mask}${one(n, x, y - d, ph)}${link}${one({ kind: 'ai', ...n.check }, x, y + d, ph)}</g>`;
+    const mask = `<rect x="${f(x - half)}" y="${f(y - bh / 2)}" width="${f(2 * half)}" height="${bh}" class="hw-mask"/>`;
+    return `<g class="hw-pairbox">${mask}${one(n, x - d, y, pw)}${link}${one({ kind: 'ai', ...n.check }, x + d, y, pw)}</g>`;
   };
   const label = (n) => `${esc(n.t)} (${esc(n.s)})${n.check ? `, checked by ${esc(n.check.t)} (${esc(n.check.s)})` : ''}`;
   const svg = `<svg class="hw-ring" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${esc(title)}: ${nodes.map(label).join(', then ')}</title>
 <defs><marker id="${id}-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" class="hw-head"/></marker><marker id="${id}-chk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="hw-head"/></marker></defs>
-${arcs}<text x="${cx}" y="${cy - 6}" class="hw-c1">${esc(center[0])}</text><text x="${cx}" y="${cy + 16}" class="hw-c2">${esc(center[1])}</text>${nodes.map((n, i) => box(n, pts[i])).join('')}</svg>`;
+${arcs}<text x="${cx}" y="${cy - 6}" class="hw-c1">${esc(center[0])}</text><text x="${cx}" y="${cy + 16}" class="hw-c2">${esc(center[1])}</text>${nodes.map((n, i) => box(n, pts[i], i)).join('')}</svg>`;
   // On a phone the ring would be too small to read: the same steps as a list, the checker under its doer.
   const item = (n) => `<li class="k-${n.kind}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span>${n.check ? `<div class="hw-chk k-${n.check.kind ?? 'ai'}"><b>${esc(n.check.t)}</b><span>${esc(n.check.s)}</span></div>` : ''}</li>`;
   const list = `<ol class="hw-steps">${nodes.map(item).join('')}</ol>`;
@@ -149,7 +154,8 @@ const STYLE = `<style>
 a.hw-c:hover{box-shadow:0 0 0 1px var(--ink-2);text-decoration:none}
 .hw-c b{font-size:13px}.hw-c span{font-size:12px;color:var(--muted)}
 .hw-ask{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--sunk);font-size:13px}
-.hw-loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hw-loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,720px),1fr));gap:16px}
+.hw-loop .hw-ring{max-width:980px;margin:0 auto}
 .hw-loops.one{grid-template-columns:minmax(0,640px)}
 .hw-loop{margin:0}
 .hw-loop figcaption{font-size:14px;margin:0 0 4px}
@@ -255,9 +261,9 @@ export async function guideParts(env, { links = true, words = (t) => t, v = null
     ...(has('editor') ? [{ t: 'Deep dives', s: 'the topics that moved most', kind: 'ai' }] : [{ t: 'Radar online', s: 'trends move ring by ring', kind: 'out' }]),
     ...(cfg.loopNodes ? await cfg.loopNodes(env, x) : []),
   ];
-  // With site steps added the ring gets crowded: the kept-signals stop gives its place.
+  // With site steps added the ring gets crowded (a checked step takes two boxes' width): the kept-signals stop gives its place.
   const said = (n) => ({ ...n, t: w(n.t), s: w(n.s), ...(n.check ? { check: { ...n.check, t: w(n.check.t), s: w(n.check.s) } } : {}) });
-  const nodes = (loopNodes.length > 8 ? loopNodes.filter((n) => n.t !== 'Kept signals') : loopNodes).map(said);
+  const nodes = (loopNodes.length > 6 ? loopNodes.filter((n) => n.t !== 'Kept signals') : loopNodes).map(said);
   const loops = [ring('lm', weekly ? 'The weekly loop' : 'The monthly loop', [cadence, `edition: ${x.edition}`], nodes), ...(cfg.loops ? await cfg.loops(env, x) : []).map((l) => ring(l.id, l.title, l.center, l.nodes.map(said)))];
   const pairs = [
     { a: 'Analyst', b: 'Challenger', what: 'tries to kill the case', result: 'A signal is kept only if the challenger, a different model, cannot show it is noise or not in the source.' },
@@ -290,7 +296,7 @@ export async function guidePage(env, url, v, badges) {
   const { weekly, rowCount: nRows, loopCount: nLoops } = g;
   const body = `<p class="hw-lede">${g.lede}</p>
 ${card('The system in one picture', `${g.key}${g.map}`, { sub: `${nRows > 1 ? `${nRows} streams of work. Read each row` : 'Read the row'} from left to right. Boxes with a link open the page where that step is set or reviewed.` })}
-${card(nLoops > 1 ? 'The loops' : 'The loop', `${g.key}${g.loops}`, { sub: `${nLoops > 1 ? 'The cycles run side by side. ' : ''}The ${weekly ? 'weekly' : 'monthly'} loop ends with an edition you publish. Where a step is checked, the checker sits under it. Days are UTC and come from the current settings.` })}
+${card(nLoops > 1 ? 'The loops' : 'The loop', `${g.key}${g.loops}`, { sub: `${nLoops > 1 ? 'The cycles run side by side. ' : ''}The ${weekly ? 'weekly' : 'monthly'} loop ends with an edition you publish. Where a step is checked, the checker sits beside it. Days are UTC and come from the current settings.` })}
 ${card('Who checks whom', g.checks, { sub: 'No AI draft goes straight to the page. A different model, or a rule in code, tries to fault it first.' })}
 ${card('Your routine', g.routine, { sub: 'What the cycle asks of a person.' })}
 ${card('The agents', g.agents, { sub: 'Each card opens the agent\'s page: its model, its prompt and the versions of that prompt.' })}
