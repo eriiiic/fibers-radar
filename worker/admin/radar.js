@@ -9,7 +9,7 @@ import { useRadarAdmin } from '../admin-kit/radar-admin.js';
 import { DAYS } from '../admin-kit/agents.js';
 import { num, prompts, radarSettings } from '../admin-kit/radar-db.js';
 import { registerPrompts } from '../admin-kit/radar-prompts.js';
-import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, ANALYSIS_SCHEMAS, REPLY_ROOM, analysisSettings, ensureAnalysis, insightsSample, modelSetup, profileSample, promptFor, systemFor, writeBrief } from '../companies/analysis.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, ANALYSIS_SCHEMAS, REPLY_ROOM, analysisSettings, ensureAnalysis, insightsSample, modelSetup, modelsFor, profileSample, promptFor, systemFor, writeBrief, WRITER_MODELS } from '../companies/analysis.js';
 import { movesSample, refreshSettings } from '../companies/refresh.js';
 import { AGENT_PROMPT, SCHEMA as RESULTS_SCHEMA, agentSettings, resultsSample } from '../companies/results-agent.js';
 
@@ -28,7 +28,7 @@ registerPrompts({
   'co:profile': site('profile', 'co-profile', { maxTokens: REPLY_ROOM.profile, sample: profileSample, sampleNote: 'The input is the latest profile with its reports and moves, as a run builds it; change it as you like.' }),
   'co:insights': site('insights', 'co-insights', { maxTokens: REPLY_ROOM.insights, sample: insightsSample, sampleNote: 'The input is today\'s profiles, key moves and market figures, as a run builds it; change it as you like.' }),
   'co:results': { label: 'Results agent', builtIn: AGENT_PROMPT, key: 'co_prompt:results', vkey: 'co_prompt_v:results', callRole: 'co-results', schema: RESULTS_SCHEMA, maxTokens: 1700,
-    system: (text) => text, models: async (db) => (await modelSetup(db, 'profile')).models, budget: async (db) => num(await radarSettings(db), 'daily_neurons'),
+    system: (text) => text, models: async (db) => (await modelSetup(db, 'moves')).models, budget: async (db) => num(await radarSettings(db), 'daily_neurons'),
     sample: resultsSample, sampleNote: 'The input is the latest stored results block (figures and the outlook said before), without a release: paste one to try that part.',
     locked: ['The figures, the earlier outlook and the release found, as the input', 'The answer format (JSON schema), sent with the call', 'After the call, code drops sentences whose numbers are not in the sources'] },
   'co:reports': claudeTask('reports'),
@@ -57,12 +57,14 @@ async function companyAgents(env, { calls, runner }) {
   const c = (role) => calls[role] ?? { n: 0, ok: 0, neurons: 0, last: null };
   const group = 'Companies and news';
   const shared = { group, models, defaults: p.models.analyst, key: 'co_models', editable: true, tier: 'free' };
+  // The profile and insights writers have their own models (picked by a test on live inputs), set on their own pages.
+  const writer = (role) => ({ models: modelsFor(as, role, p.models.analyst), defaults: WRITER_MODELS[role], key: `co_models:${role}` });
   const agents = [
     { ...shared, id: 'companies', label: 'Key moves writer', job: 'Turns kept radar signals that name a listed customer or competitor into key moves for the dashboard.', when: refreshOn ? `Monthly refresh, day ${ord(Number(rs.day))}` : 'Switched off', off: !refreshOn, prompt: pr('moves', 'companies'), promptRoles: ['co:moves'], calls: c('companies'), href: `${CO}/strategy#refresh` },
     { ...shared, id: 'co-results', label: 'Results agent', job: 'Writes the quarterly results block of a listed company from its figures page and its results release, with what the quarter means for us. Sentences with numbers not in the sources are dropped.', when: ag.on ? `${dayList(ag.days)}, ${ag.perDay} companies a day` : 'Switched off', off: !ag.on,
       prompt: { href: '/admin/radar/agents?agent=co-results', version: resV, custom: Boolean(as['co_prompt:results']), text: as['co_prompt:results'] || AGENT_PROMPT }, promptRoles: ['co:results'], calls: c('co-results'), href: `${CO}/results-agent` },
-    { ...shared, id: 'co-profile', label: 'Profile writer (site model)', job: 'Rewrites a company\'s posture, signal, headline and SWOT from the reports and moves already here. Figures and scores are never touched.', when: claude ? 'Off: the Claude task writes profiles' : `Monthly refresh, a few profiles per run`, off: claude, prompt: pr('profile', 'co-profile'), promptRoles: ['co:profile'], calls: c('co-profile') },
-    { ...shared, id: 'co-insights', label: 'Insights writer (site model)', job: 'Writes the 6 to 8 insights across moves and profiles shown on the dashboard.', when: claude ? 'Off: the Claude task writes insights' : 'Monthly refresh', off: claude, prompt: pr('insights', 'co-insights'), promptRoles: ['co:insights'], calls: c('co-insights') },
+    { ...shared, ...writer('profile'), id: 'co-profile', label: 'Profile writer (site model)', job: 'Rewrites a company\'s posture, signal, headline and SWOT from the reports and moves already here. Figures and scores are never touched.', when: claude ? 'Off: the Claude task writes profiles' : `Monthly refresh, a few profiles per run`, off: claude, prompt: pr('profile', 'co-profile'), promptRoles: ['co:profile'], calls: c('co-profile') },
+    { ...shared, ...writer('insights'), id: 'co-insights', label: 'Insights writer (site model)', job: 'Writes the 6 to 8 insights across moves and profiles shown on the dashboard.', when: claude ? 'Off: the Claude task writes insights' : 'Monthly refresh', off: claude, prompt: pr('insights', 'co-insights'), promptRoles: ['co:insights'], calls: c('co-insights') },
     { id: 'claude-task', label: 'Claude analysis task', group, job: 'Reads new annual and quarterly reports on the web, then proposes updated profiles, SWOT and insights, and after each reporting season one quarter read-through per business unit. Its proposals are checked and applied by the site, and can be undone.', models: [], modelLabel: 'Claude, on your plan', tier: 'plan', editable: false,
       when: taskOn ? `Checks daily 06:37 UTC; works from day ${ord(Number(rs.day))} or when asked` : 'Switched off', off: !taskOn, prompt: pr('reports', 'claude-task'), promptRoles: ['co:reports', 'co:quarter'], calls: null, href: `${CO}/analysis` },
   ];

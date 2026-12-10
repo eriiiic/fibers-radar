@@ -12,8 +12,8 @@
 //               replaces. It is applied at once or waits for approval, as set in the admin, and an applied one can
 //               be undone. Another writer (a scheduled Claude task, for instance) can put rows in the same table:
 //               the site checks and applies them the same way. Kinds: profile, insights, report, move.
-import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
-import { num, parse, prompts, radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
+import { BudgetError, callModel, estimateCall } from '../admin-kit/radar-ai.js';
+import { neuronsToday, num, parse, prompts, radarSettings, setRadarSetting } from '../admin-kit/radar-db.js';
 import { UNITS } from '../radar/packs.js';
 import { cleanReport, getCompany, listCompanies, upsertReport } from './db.js';
 import { cleanResult, saveResult } from './results.js';
@@ -102,9 +102,20 @@ export const ANALYSIS_SCHEMAS = {
     properties: { title: { type: 'string' }, text: { type: 'string' }, unit: { type: 'string', enum: [...UNITS.map((u) => u.slug), ''] }, companies: arr } } } } },
 };
 
-// co_engine: who writes profiles, insights and reports. "claude": a scheduled Claude task, through co_proposals (the
-// site then only words the key moves and applies what the task proposes). "site": the site's own free model.
-export const ANALYSIS_DEFAULTS = { co_engine: 'claude', co_ai_task: 'on', co_ai_profiles: 'on', co_ai_insights: 'on', co_ai_reports: 'on', co_ai_auto: 'on', co_ai_batch: '2' };
+// co_engine: who writes profiles, insights and reports. "site" (the default since 10 Dec 2026, when every agent moved
+// to Workers AI): the site's own free model. "claude": a scheduled Claude task, through co_proposals (the site then only
+// words the key moves and applies what the task proposes); that task is paused.
+// co_ai_room: neurons of the radar's daily budget (at most 40% of it) the profile and insights writers leave for the radar's own work, so
+// that a monthly run never stops the scout and the analyst; the run goes on at the next tick or day that has room.
+export const ANALYSIS_DEFAULTS = { co_engine: 'site', co_ai_task: 'on', co_ai_profiles: 'on', co_ai_insights: 'on', co_ai_reports: 'on', co_ai_auto: 'on', co_ai_batch: '2', co_ai_room: '800' };
+/**
+ * Workers AI models of the profile and insights writers, first choice first, unless set on their agent page
+ * (co_models:<role>). Picked on 11 Dec 2026 by running each candidate on the same live inputs: see WRITER_TEST.
+ */
+export const WRITER_MODELS = {
+  profile: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  insights: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+};
 const PER_RUN_MAX = 12; // companies queued by one run
 
 const DDL = `CREATE TABLE IF NOT EXISTS co_proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, company TEXT, data TEXT NOT NULL, before TEXT, why TEXT,
@@ -129,7 +140,7 @@ export async function ensureAnalysis(db) {
 export const forgetAnalysis = () => { ready = new WeakSet(); };
 
 export async function analysisSettings(db) {
-  const rows = (await db.prepare(`SELECT key, value FROM radar_settings WHERE key LIKE 'co_ai%' OR key LIKE 'co_prompt%' OR key IN ('co_run', 'co_models', 'co_engine')`).all()).results;
+  const rows = (await db.prepare(`SELECT key, value FROM radar_settings WHERE key LIKE 'co_ai%' OR key LIKE 'co_prompt%' OR key LIKE 'co_models%' OR key IN ('co_run', 'co_engine')`).all()).results;
   const s = { ...ANALYSIS_DEFAULTS, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) };
   return { ...s, batch: Math.min(5, Math.max(1, Number(s.co_ai_batch) || 2)), run: parse(s.co_run, null), last: parse(s.co_ai_last, null), taskLast: parse(s.co_ai_task_last, null) };
 }
@@ -230,9 +241,29 @@ export async function modelSetup(db, role) {
   const rs = await radarSettings(db);
   const p = await prompts(db, rs);
   const s = await analysisSettings(db);
-  const own = String(s.co_models ?? '').split(/[\s,]+/).filter((x) => x.startsWith('@cf/') || x.startsWith('@hf/'));
   const pr = promptFor(s, role, p.charter);
-  return { system: pr.system, promptVersion: pr.version, models: own.length ? own : p.models.analyst, budget: num(rs, 'daily_neurons'), schema: ANALYSIS_SCHEMAS[role] };
+  return { system: pr.system, promptVersion: pr.version, models: modelsFor(s, role, p.models.analyst), budget: num(rs, 'daily_neurons'), schema: ANALYSIS_SCHEMAS[role] };
+}
+const cfModels = (v) => String(v ?? '').split(/[\s,]+/).filter((x) => x.startsWith('@cf/') || x.startsWith('@hf/'));
+/** The models of a role: its own pick (co_models:<role>), else the writers' default, else the shared co_models, else the analyst's. */
+export function modelsFor(s, role, analyst = []) {
+  const mine = cfModels(s[`co_models:${role}`]);
+  if (mine.length) return mine;
+  if (WRITER_MODELS[role]) return WRITER_MODELS[role];
+  const shared = cfModels(s.co_models);
+  return shared.length ? shared : analyst;
+}
+/**
+ * Refuses a writer's call that would eat into what is left of today's budget for the radar itself (co_ai_room).
+ * Thrown as a BudgetError, so the run stays open and goes on later.
+ */
+async function leaveRoom(db, s, m, user, maxTokens, what) {
+  if (!m.budget) return;
+  // At most 40% of the budget, so that a small budget still leaves the writers something.
+  const room = Math.round(Math.min(Math.max(0, Number(s.co_ai_room) || 0), m.budget * 0.4));
+  const spent = await neuronsToday(db);
+  const est = Math.round(estimateCall(m.models[0] ?? '', m.system, user, maxTokens));
+  if (spent + est > m.budget - room) throw new BudgetError(`a call for ${what} (about ${est} neurons) would leave less than the ${room} neurons kept for the radar today (${Math.round(spent)} of ${m.budget} used)`);
 }
 
 // ---- Proposals --------------------------------------------------------------------------------------------------
@@ -442,6 +473,7 @@ export async function analysisTick(env, o = {}) {
         if (c) {
           const { cur, user } = await profileUser(db, c);
           const m = await modelSetup(db, 'profile');
+          await leaveRoom(db, s, m, user, REPLY_ROOM.profile, `${c.name}'s profile`);
           out.calls++;
           const r = await callModel(env.AI, db, { role: 'co-profile', ...m, user, maxTokens: REPLY_ROOM.profile, validate: (d) => (String(d?.headline ?? '').trim().length > 20 ? null : 'no headline') });
           const part = profilePart(r.data);
@@ -454,8 +486,10 @@ export async function analysisTick(env, o = {}) {
       }
       if (left > 0 && !run.queue.length && run.insights) {
         const m = await modelSetup(db, 'insights');
+        const user = await insightsUser(db);
+        await leaveRoom(db, s, m, user, REPLY_ROOM.insights, 'the insights');
         out.calls++;
-        const r = await callModel(env.AI, db, { role: 'co-insights', ...m, user: await insightsUser(db), maxTokens: REPLY_ROOM.insights, validate: (d) => (Array.isArray(d?.insights) && d.insights.filter((i) => i?.title && i?.text).length >= 3 ? null : 'fewer than three insights') });
+        const r = await callModel(env.AI, db, { role: 'co-insights', ...m, user, maxTokens: REPLY_ROOM.insights, validate: (d) => (Array.isArray(d?.insights) && d.insights.filter((i) => i?.title && i?.text).length >= 3 ? null : 'fewer than three insights') });
         await settle((await propose(db, 'insights', null, { insights: r.data.insights.slice(0, 10) }, null, 'Rewritten from the moves and profiles as they stand.', 'analysis').run()).meta.last_row_id);
         run.insights = false;
       }
