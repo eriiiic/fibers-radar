@@ -29,8 +29,9 @@ const parse = (s) => { try { const v = JSON.parse(s ?? '[]'); return Array.isArr
 
 /** The live totals. */
 export async function totals(db) {
-  const [sources, feedItems, stored, shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights] = await Promise.all([
+  const [sources, sourcesAll, feedItems, stored, shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights] = await Promise.all([
     n0(db, `SELECT COUNT(*) AS n FROM radar_sources WHERE active = 1`),
+    n0(db, `SELECT COUNT(*) AS n FROM radar_sources`),
     n0(db, `SELECT COALESCE(SUM(items_total), 0) AS n FROM radar_sources`),
     n0(db, `SELECT COUNT(*) AS n FROM radar_items`),
     n0(db, `SELECT COUNT(*) AS n FROM radar_items WHERE status IN ('shortlisted', 'kept', 'dropped')`),
@@ -53,13 +54,14 @@ export async function totals(db) {
     for (const u of parse(r.units)) if (u in units) units[u]++;
   }
   // Noise is cleared after 90 days, so the feeds' own counters are the better total of what was read.
-  return { sources, read: Math.max(feedItems, stored), shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights, roles, units };
+  return { sources, sourcesAll, read: Math.max(feedItems, stored), shortlisted, kept, trends, editions, companies, reports, quarters, moves, series, points, insights, roles, units };
 }
 
 // The engine in numbers: six headline figures, then two drawings (the funnel from news to radar, the companies).
 function numbers(t, agents) {
   const tiles = [
-    [fmt(t.sources), 'news sources', 'trade press, company and industry feeds, read every 30 minutes'],
+    // Every source on file, as the admin lists them; only the active ones have a feed the scout reads.
+    [fmt(t.sourcesAll), 'sources on file', t.sourcesAll > t.sources ? `${fmt(t.sources)} read automatically every 30 minutes; the other ${fmt(t.sourcesAll - t.sources)} are on file without a live feed` : 'trade press, company and industry feeds, read every 30 minutes'],
     [fmt(t.read), 'articles read', 'by the scout since the radar started'],
     [fmt(t.companies), 'companies tracked', 'customers and competitors, with a page each'],
     [fmt(t.reports + t.quarters), 'reports analysed', `${fmt(t.reports)} results reports and ${fmt(t.quarters)} quarters of figures`],
