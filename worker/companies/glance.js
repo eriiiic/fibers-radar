@@ -73,5 +73,5 @@ export function glanceStrip(g, prof) {
     tiles.push(`<div class="gl__t gl--${tint}"><p class="gl__k">For us</p><p class="gl__v gl__v--tags">${signalTag(prof.signal)}${postureTag(prof.posture)}</p><p class="gl__c">${prof.relevance ? `${relDots(prof.relevance)} <span class="ch__vs">relevance ${prof.relevance} of 5</span>` : ''}</p>${prof.headline ? `<p class="gl__h">${esc(prof.headline)}</p>` : ''}</div>`);
   }
   if (!tiles.length) return '';
-  return `<div class="gl" aria-label="At a glance">${tiles.join('')}</div><p class="gl__note">Changes worked out from the figures below. The outlook tone is Claude's reading of the company's own words.</p>`;
+  return `<div class="gl" aria-label="At a glance">${tiles.join('')}</div><p class="gl__note">Changes worked out from the figures below. The outlook tone is the radar's reading of the company's own words.</p>`;
 }

@@ -161,7 +161,7 @@ ${big ? bigStory(big.focus, big.pick, trends) : ''}`;
   return {
     title: `${e.title} (${fmtDay(e.published_at)})`,
     description: firstSentence(String(e.view ?? '').replace(/\*\*/g, '')).slice(0, 280),
-    head: `<p class="rd-eyebrow"><a href="/radar">${NAME}</a> <span aria-hidden="true">/</span> Week ${esc(String(e.week ?? '').replace(/^\d{4}-W/, ''))}</p><h1${long(e.title)}>${esc(e.title)}</h1><p class="rd-stamp">Edition of ${esc(fmtDay(e.published_at))}</p>`,
+    head: `<p class="rd-eyebrow"><a href="/radar">${NAME}</a> <span aria-hidden="true">/</span> Monthly radar</p><h1${long(e.title)}>${esc(e.title)}</h1><p class="rd-stamp">Edition of ${esc(fmtDay(e.published_at))}</p>`,
     body,
     canonical: weekUrl(e.week),
   };
