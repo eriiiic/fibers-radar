@@ -106,7 +106,7 @@ export function v2Where(url) {
 export function tabsOf({ view, tab, bu }) {
   const list = TABS[view];
   if (!list) return '';
-  return `<nav class="v2-tabs" aria-label="${esc(label(view))}">${list.map(([id, name, href]) => `<a href="${esc(withBu(href, bu))}"${id === tab ? ' aria-current="page"' : ''}>${esc(name)}</a>`).join('')}</nav>`;
+  return `<nav class="v2-tabs" aria-label="${esc(label(view))}"><span class="v2-tabs__in" aria-hidden="true">${esc(label(view))}</span>${list.map(([id, name, href]) => `<a href="${esc(withBu(href, bu))}"${id === tab ? ' aria-current="page"' : ''}>${esc(name)}</a>`).join('')}</nav>`;
 }
 
 /** The menu column. */

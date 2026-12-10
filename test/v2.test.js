@@ -85,7 +85,7 @@ test('v2: five views in the menu; the Brief is the home page and opens on the co
   // Trends: the radar, the edition and the outlook as tabs.
   const tr = await text(env, '/trends');
   assert.match(tr, /<svg class="rd-svg"/);
-  assert.match(tr, /<nav class="v2-tabs" aria-label="Trends"><a href="\/trends" aria-current="page">Radar<\/a>/);
+  assert.match(tr, /<nav class="v2-tabs" aria-label="Trends"><span class="v2-tabs__in" aria-hidden="true">Trends<\/span><a href="\/trends" aria-current="page">Radar<\/a>/);
   const latest = await call(env, '/radar/edition/latest', { redirect: 'manual' });
   assert.equal(latest.status, 302);
   const to = latest.headers.get('location');
