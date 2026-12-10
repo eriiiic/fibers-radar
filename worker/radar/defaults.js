@@ -264,14 +264,18 @@ export const BASELINE_REVIEW = `NOTE: this is the BASELINE EDITION of an empty r
 
 /** Workers AI models by role, first choice first (the sister sites' choices, 20 Nov 2026): a withdrawn model falls through to the next. */
 export const MODELS = {
-  scout: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-120b'],
-  analyst: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
-  challenger: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct'],
-  strategist: ['@cf/openai/gpt-oss-120b', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-4-scout-17b-16e-instruct'],
-  reviewer: ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-4-scout-17b-16e-instruct'],
-  desk: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-120b'],
-  deepdive: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
-  librarian: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  // Reviewed 10 Dec 2026 on live logs and tests (dashboard admin-kit/agents.js MODEL_CATALOG): Gemma 4 scouts a batch for
+  // ~80 neurons and answered every batch (Mistral ~190, cut off on a third of live batches); DeepSeek V4.1 Flash writes
+  // the long texts with thinking off (gpt-oss-120b spent its reply room thinking: strategist cut off 11 of 23 calls).
+  // gpt-oss stays the analyst, Mistral the challenger, Llama 3.3 the reviewer (another family); DeepSeek is their fallback.
+  scout: ['@cf/google/gemma-4-26b-a4b-it', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/deepseek-ai/deepseek-v4.1-flash-1017'],
+  analyst: ['@cf/openai/gpt-oss-120b', '@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
+  challenger: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
+  strategist: ['@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
+  reviewer: ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  desk: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b'],
+  deepdive: ['@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
+  librarian: ['@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
 };
 
 const DAYS = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thursday'], ['5', 'Friday'], ['6', 'Saturday'], ['0', 'Sunday']];

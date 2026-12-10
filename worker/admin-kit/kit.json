@@ -1,6 +1,6 @@
 {
   "note": "Shared admin kit. Source: eriiiic/dashboard admin-kit/. Do not edit these files here; change the source and run sync.mjs.",
-  "version": "b9b911054770",
+  "version": "3946bdaf34f4",
   "files": {
     "README.md": "b3f998ab2a95a3fa10e2b0e29ee7de5ef5f7249360dec8f880a32f518ab61fa3",
     "index.js": "f6fd3b405aa003de218651527038d1838815ece373effc5815e062b68a1e311e",
@@ -14,8 +14,8 @@
     "styles.js": "8342e59c971a225eb4260bd51ddf7055981a273fd7f93862165bb5e8988c8e87",
     "trend-client.js": "b8298ba963610957f8cf95c83d42555a262fbac009564ff6087f2942331c8bf4",
     "check.mjs": "32a273367cc7f9170328575c07c0edb70b1a08180561939326e082f793375bda",
-    "radar-ai.js": "db45f2421da820e52f9a0c4a0ba809996014f6586a3bf1c92c86087c15f72a57",
-    "radar-ai.d.ts": "3d996247344c6f1b15b562a758c01d039ae6166890b233ce6cbb27f03027cc5c",
+    "radar-ai.js": "e99242f40f6d6c9585f697a5292043a58cb14892ad7439913f2ccd9f60d61fdf",
+    "radar-ai.d.ts": "ad676a7519523f158c35df8f8065602ff33180c9524730a0a3712089f6788acd",
     "radar-confidence.js": "ed3652f8d2e17a1b1db2ae87deb27b51195cb3e562f408a58d5541f72303e87e",
     "radar-confidence.d.ts": "b9104347a24d0adc436cbb3c43775e3affbdc92165a0551d3c8a23bcedcd225f",
     "radar-db.js": "60cdc911255613b83a9bf8e69248d796e1eeabb7b2806ab0891488e05b06126c",
@@ -43,7 +43,7 @@
     "radar-public.d.ts": "581cb5108d3ebd2296d8dc631fcebb840ff514874e6cb0082bae7dc6164849ff",
     "radar-anim.js": "09c895b4918a2df11ac962545d5fe11144baaf0e423276c8c337807f87b1c316",
     "radar-anim.d.ts": "bc336c97761e51d584f26eb7ab92f7a49e51cb683cd9e536e4282628887916aa",
-    "agents.js": "560b3f4425fff1f142814f4844129b4506bc27ef343b0de67b3adfe69e927cd6",
+    "agents.js": "06034962fbfbb47042afd3059be02477a7fa05ce0b0aae90f1a5a43debd5aa64",
     "radar-agents.js": "58786aa2dbaec827e4e488c04c225c97fb7cf384e51653f9ab229589dd87c169",
     "radar-agents.d.ts": "c3dd65636df333dbbec25e324ea42973b869f7fac6f80f27a6c36e73f051cad0",
     "radar-settings.js": "da9b6ee166f11b221c40e19f321814aa34d0c290d2098dfb3e80dd36810c5e68",
