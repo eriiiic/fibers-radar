@@ -154,7 +154,7 @@ export async function howBody(env) {
 <header><p class="hp-kick">How it works</p><p class="hp-title">AI agents read the market every day; a second check and the editor stand between every draft and this site</p><p class="hw-lede">${lede}</p></header>
 ${numbers(t, agents)}
 ${section('The system in one picture', `${g.rowCount} streams of work. Read each row from left to right.`, `${g.key}${g.map}`)}
-${section(g.loopCount > 1 ? 'The loops' : 'The loop', `The cycles run side by side. Where a step is checked, the checker sits under it: the arrow down hands the draft over, the dashed arrow up sends it back to be revised.`, `${g.key}${g.loops}`)}
+${section(g.loopCount > 1 ? 'The loops' : 'The loop', `The cycles run side by side. Where a step is checked, the checker sits beside it: the arrow across hands the draft over, the dashed arrow back sends it to be revised.`, `${g.key}${g.loops}`)}
 ${section('Who checks whom', 'No AI draft goes straight to the page. A different model, or a rule in code, tries to fault it first.', g.checks)}
 ${section('The agents', 'Each agent has one job, its own prompt and a schedule.', g.agents)}
 </div>`;
