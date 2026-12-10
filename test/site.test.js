@@ -729,7 +729,7 @@ test('results agent: reads the figures page and a release, writes one block with
     // Again: nothing newer on the page, nothing written.
     assert.match(decodeURIComponent((await post('/admin/companies/results-agent/run', { slug: 'huvis' })).headers.get('location')), /no newer quarter/);
     const html = await (await call(env, '/admin/companies/results-agent')).text();
-    assert.match(html, /Quarterly results agent/);
+    assert.match(html, /<h1>Quarterly results<\/h1>/);
     assert.match(html, /Written/);
     // Undo removes the new quarter.
     const pid = (await env.DB.prepare(`SELECT id FROM co_proposals WHERE kind = 'results' AND company = 'huvis'`).first()).id;
@@ -785,24 +785,45 @@ test('direction cues: the at-a-glance strip on a company page, tone arrows on th
   assert.doesNotMatch(list, /—/);
 });
 
-test('admin: the economic analysis section has a setup page with its workflows, and one menu across its pages', async () => {
+test('admin: one side menu splits the regular work from setup and tuning; To review and How it works pages', async () => {
   forgetSeed(); (await import('../worker/companies/db.js')).forgetCompanies(); (await import('../worker/companies/strategy.js')).forgetStrategy(); (await import('../worker/companies/results.js')).forgetResults();
   const env = mkEnv();
   for (let i = 0; i < 60; i++) await applySeed(env.DB);
   const get = async (p) => (await worker.fetch(new Request(B + p), env, ctx)).text();
   const setup = await get('/admin/companies/setup');
-  assert.match(setup, /<h1>Setup and workflows<\/h1>/);
+  assert.match(setup, /<h1>Company scouting setup<\/h1>/);
   assert.match(setup, /Key moves, every month/);
   assert.match(setup, /Quarterly results, spread over the month/);
   assert.match(setup, /class="co-week"/);
   assert.match(setup, /<ul class="checks">/);
-  for (const p of ['/admin/companies', '/admin/companies/strategy', '/admin/companies/analysis', '/admin/companies/results-agent', '/admin/companies/setup']) {
+  // The side menu carries every page, in the order of the work; no second menu of tabs on the company pages.
+  const menu = (html) => [...html.matchAll(/<div class="nav-t">([^<]+)<\/div>/g)].map((m) => m[1]);
+  assert.deepEqual(menu(setup), ['Radar · monthly edition', 'Companies and news · monthly', 'Figures · quarterly and daily', 'Setup and tuning']);
+  for (const p of ['/admin/companies', '/admin/companies/strategy', '/admin/companies/analysis', '/admin/companies/results-agent', '/admin/companies/setup', '/admin/markets', '/admin/own', '/admin/review', '/admin/guide']) {
     const html = await get(p);
-    assert.match(html, /<nav class="co-tabs" aria-label="Economic analysis">/, p);
+    assert.doesNotMatch(html, /<nav class="co-tabs"/, p);
     assert.match(html, new RegExp(`<a href="${p}" class="on" aria-current="page">`), p);
   }
-  assert.match(await get('/admin/companies/analysis'), /id="prompts"[\s\S]*href="\/admin\/radar\/agents\?agent=co-profile"/);
+  const analysis = await get('/admin/companies/analysis');
+  assert.match(analysis, /<h1>Analysis proposals<\/h1>/);
+  assert.match(analysis, /<details class="co-fold" id="setup">[\s\S]*id="prompts"[\s\S]*href="\/admin\/radar\/agents\?agent=co-profile"/, 'the setup is folded below the proposals');
   assert.match(await get('/admin/companies'), /id="co-q"/);
+  // To review: everything waiting, across the site, with its count on the menu.
+  await env.DB.prepare(`UPDATE co_moves SET status = 'proposed' WHERE id = (SELECT MIN(id) FROM co_moves)`).run();
+  const review = await get('/admin/review');
+  assert.match(review, /<h1>To review<\/h1>/);
+  assert.match(review, /Key moves of customers and competitors wait for your approval/);
+  assert.match(review, /<a href="\/admin\/review" class="on" aria-current="page">[\s\S]*?<span class="badge warn"[^>]*>1<\/span>/);
+  assert.match(review, /Coming up/);
+  assert.match(review, /Each quarter[\s\S]*href="\/admin\/own"/);
+  // How it works: the system map, the two loops drawn from the live schedule, the agents and the menu map.
+  const guide = await get('/admin/guide');
+  assert.match(guide, /<h1>How it works<\/h1>/);
+  assert.match(guide, /class="hw-map"/);
+  assert.equal((guide.match(/<svg class="hw-ring"/g) ?? []).length, 2);
+  assert.match(guide, /1st Monday of the month/);
+  for (const a of ['Scout', 'Challenger', 'Strategist', 'Reviewer', 'Results agent', 'Key moves writer']) assert.match(guide, new RegExp(`<b>${a}</b>`), a);
+  assert.match(guide, /<h3>Setup and tuning<\/h3>[\s\S]*href="\/admin\/radar\/settings"/);
 });
 
 test('quarter read-through: the strategy team review shows per unit, merges what it means for us into results, and proposes moves and profiles', async () => {

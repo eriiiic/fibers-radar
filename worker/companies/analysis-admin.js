@@ -60,7 +60,8 @@ export async function analysisPage(env, url, v, badges) {
       : s.last ? `Last run ended ${when(s.last.ended)}: ${s.last.done} profiles read, ${s.last.proposed} proposals, ${s.last.applied} applied.${(s.last.notes ?? []).length ? ` ${esc(s.last.notes.at(-1))}` : ''}` : 'No run yet.';
   const stale = claude ? [] : await staleProfiles(db);
   const next = nextRefresh(rs);
-  const settings = card('How it runs', `${progressBox(await runProgress(db))}<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
+  const prog = await runProgress(db);
+  const settings = card('How it runs', `<p style="margin-top:0">${state}</p><p class="muted">Key moves come from the radar's kept signals at the monthly refresh (${next ? `next: ${esc(next)}` : 'switched off'}; day and switches on <a href="/admin/companies/strategy">the dashboard page</a>).${stale.length ? ` Profiles older than their newest report or move: ${stale.map((c) => esc(c.name)).join(', ')}.` : ''}</p>
 <form method="post" action="${HERE}/settings"><div class="form2">
 ${f('Who writes profiles, insights and reports', `<select name="co_engine">${opts({ claude: 'Claude task (on the Claude plan, reads the web)', site: 'The site\'s own free model (no web, no new reports)' }, s.co_engine)}</select>`, 'the key moves are always worded by the site')}
 ${sw('co_ai_task', 'Claude task', 'Off: the task starts, sees this and stops')}
@@ -85,8 +86,10 @@ ${f('Site models', `<input type="text" name="co_models" value="${esc(s.co_models
   const prompts = card('Prompts', tbl('<th>Prompt</th><th>Version in use</th>', roles.map(promptRow).join('')), { id: 'prompts', flush: true, sub: 'Open a prompt to edit it as a draft, compare versions, test it on a sample and put a version in use. The radar\'s <a href="/admin/radar/agents?agent=charter">editorial charter</a> is sent before each.' });
   const flowStep = (t, w, cls = '') => `<li class="co-step${cls ? ` ${cls}` : ''}"><b>${t}</b><span>${w}</span></li>`;
   const flow = `<ol class="co-steps" style="margin-bottom:14px">${claude ? flowStep('Daily start', `the Claude task checks for work at ${esc(nextTaskStart().toISOString().slice(11, 16))} UTC`, `is-ai${s.co_ai_task === 'off' ? ' is-off' : ''}`) + flowStep('New reports', s.co_ai_reports === 'off' ? 'off' : 'reads reports on the web', `is-ai${s.co_ai_reports === 'off' ? ' is-off' : ''}`) : flowStep('Site model', 'Workers AI, a few profiles per Cron tick', 'is-ai')}${flowStep('Profiles and SWOT', s.co_ai_profiles === 'off' ? 'off' : 'rewrites what changed', `is-ai${s.co_ai_profiles === 'off' ? ' is-off' : ''}`)}${flowStep('Insights', s.co_ai_insights === 'off' ? 'off' : 'What it adds up to', `is-ai${s.co_ai_insights === 'off' ? ' is-off' : ''}`)}${flowStep('Proposals', s.co_ai_auto === 'on' ? 'published at once, undo below' : `${waiting.length} waiting for you`, s.co_ai_auto === 'on' ? '' : 'is-you')}${flowStep('Dashboard', 'public page', 'is-out')}</ol>`;
-  const body = `${notice(url.searchParams.get('msg'))}${flow}${settings}${waitCard}${doneCard}${prompts}`;
-  return coPage(v, 'analysis', await sectionCounts(db), { title: 'Automatic analysis', sub: 'Who writes profiles, insights and new reports, when, and with which prompts. The quarterly results agent has its own page.', body, badges, periodic: false });
+  const none = waiting.length ? '' : '<div class="note" style="margin-bottom:16px">Nothing waits for your approval. Changes the agents published are listed below; each can be undone.</div>';
+  const setupFold = `<details class="co-fold" id="setup"${url.searchParams.get('msg') ? ' open' : ''}><summary>How it runs and its prompts <span>setup and tuning, not needed for the monthly review</span></summary>${flow}${settings}${prompts}</details>`;
+  const body = `${notice(url.searchParams.get('msg'))}${progressBox(prog)}${none}${waitCard}${doneCard}${setupFold}`;
+  return coPage(v, 'analysis', await sectionCounts(db), { title: 'Analysis proposals', sub: 'Profile, SWOT and insight changes the agents propose: publish, dismiss or undo them. How it runs and its prompts are folded at the end.', body, badges, periodic: false });
 }
 
 /** GET /admin/companies/analysis/progress: the progress bar's markup, for the page to refresh it. JSON, never cached. */

@@ -53,7 +53,7 @@ async function companyAgents(env, { calls, runner }) {
   const pr = (role, agent) => { const x = promptFor(as, role); return { href: `/admin/radar/agents?agent=${agent}`, version: x.version, custom: x.custom, text: x.text }; };
   const resV = Number(as['co_prompt_v:results'] ?? 0);
   const c = (role) => calls[role] ?? { n: 0, ok: 0, neurons: 0, last: null };
-  const group = 'Economic analysis';
+  const group = 'Companies and news';
   const shared = { group, models, defaults: p.models.analyst, key: 'co_models', editable: true, tier: 'free' };
   const agents = [
     { ...shared, id: 'companies', label: 'Key moves writer', job: 'Turns kept radar signals that name a listed customer or competitor into key moves for the dashboard.', when: refreshOn ? `Monthly refresh, day ${ord(Number(rs.day))}` : 'Switched off', off: !refreshOn, prompt: pr('moves', 'companies'), promptRoles: ['co:moves'], calls: c('companies'), href: `${CO}/strategy#refresh` },

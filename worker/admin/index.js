@@ -15,6 +15,8 @@ import { page, sameOrigin, viewOf } from './ui.js';
 import { sitePage, siteSave } from '../v2/admin.js';
 import { marketsAdminPage, marketsAdminSave } from '../markets/admin.js';
 import { ownAdminPage, ownAdminSave } from '../own/admin.js';
+import { reviewPage } from './review.js';
+import { guidePage } from './guide.js';
 
 /** One sign-in for the whole site, admin and public pages alike: the browser asks for the password once. */
 export const REALM = 'Fibers Radar';
@@ -38,7 +40,18 @@ const PAGES = {
   '/admin/radar/signals': signalsPage, '/admin/radar/item': itemPage, '/admin/radar/call': callPage, '/admin/radar/sources': sourcesPage,
   '/admin/radar/prompts': promptsPage, '/admin/radar/agents': agentsPage, '/admin/radar/settings': radarSettingsPage, '/admin/radar/runs': runsPage,
   '/admin/companies': companiesPage, '/admin/companies/edit': companyEditPage, '/admin/companies/strategy': strategyPage, '/admin/companies/analysis': analysisPage, '/admin/companies/results-agent': resultsAgentPage, '/admin/companies/setup': setupPage, '/admin/site': sitePage, '/admin/markets': marketsAdminPage, '/admin/own': ownAdminPage,
+  '/admin/review': reviewPage, '/admin/guide': guidePage,
 };
+/** What waits for a person, for the menu's badges: one query, zero when a table does not exist yet. */
+async function menuBadges(db) {
+  const one = async (sql) => Number((await db.prepare(sql).first().catch(() => null))?.c ?? 0);
+  return {
+    radar: await one(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'ready'`),
+    dives: await one(`SELECT COUNT(*) AS c FROM radar_monthly WHERE state = 'ready'`),
+    moves: await one(`SELECT COUNT(*) AS c FROM co_moves WHERE status = 'proposed'`),
+    proposals: await one(`SELECT COUNT(*) AS c FROM co_proposals WHERE status = 'proposed'`),
+  };
+}
 const json = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
 /** Handles every /admin request. */
@@ -64,8 +77,7 @@ export async function adminRoute(request, env, url) {
   // What the dashboard shows across sites: only the radar's open items here.
   if (p === '/admin/status.json') return json({ v: 1, site: 'Fibers Radar', checks: [], needs: await radarStatusNeeds(env) });
 
-  const ed = await env.DB.prepare(`SELECT COUNT(*) AS c FROM radar_editions WHERE status = 'ready'`).first().catch(() => null);
-  const badges = { radar: Number(ed?.c ?? 0) };
+  const badges = await menuBadges(env.DB);
   if (PAGES[p]) return PAGES[p](env, url, v, badges);
   return page(v, { title: 'Page not found', body: '<div class="note warn">This admin page does not exist. <a href="/admin/radar">Go to the radar</a>.</div>', badges, periodic: false, status: 404 });
 }
