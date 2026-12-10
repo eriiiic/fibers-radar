@@ -1,8 +1,8 @@
 {
   "note": "Shared admin kit. Source: eriiiic/dashboard admin-kit/. Do not edit these files here; change the source and run sync.mjs.",
-  "version": "3946bdaf34f4",
+  "version": "339f38b1267e",
   "files": {
-    "README.md": "b3f998ab2a95a3fa10e2b0e29ee7de5ef5f7249360dec8f880a32f518ab61fa3",
+    "README.md": "c28f0b2fd90f95c47ce959bd6a0129ff82e2ee27b391c5f51a4896e0068c0d17",
     "index.js": "f6fd3b405aa003de218651527038d1838815ece373effc5815e062b68a1e311e",
     "index.d.ts": "d0c3a864c649cd1f74d94f9272e6af3c0b854406d31065820227245dc5c09d10",
     "ui.js": "58bea3328d461705a41f82e8a6574352b997f7dcdba9df912bd0e5148c6082ad",
@@ -30,8 +30,8 @@
     "radar-momentum.d.ts": "bf427624620c86bac37c5a03f3018842651e4c915087078af11d3a711b9e031e",
     "radar-monthly.js": "bb5d19b77366588a1ccbf78dedc49d7e66545ca6aa39037eda0d3047801aa501",
     "radar-monthly.d.ts": "e26579c731a26957d73fb2a46df6e8183d3ca4c89f06bd25f7ee9d9b4375dd58",
-    "radar-pipeline.js": "1ac333dc1debb838e691470da541fa8a55b8a61517d57f4da8f99ec254ea164b",
-    "radar-pipeline.d.ts": "22d7e31ca5931a58f39ab5afa530ef9670d4ff9fed531b26d416c043ad7dcdc1",
+    "radar-pipeline.js": "7381095ba67a9c5c379ec99de2ca188172b01d1ab7ed40daefacc0d73d269c6b",
+    "radar-pipeline.d.ts": "c946daa7508a5cdc4e0315a17364e419c4e16a2f5e073a81baacef514335c6dc",
     "radar-prompts.js": "e1cc58f750e38b74f61b9414b303c36976b077bce4394aa8ad7aa137140756a7",
     "radar-prompts.d.ts": "007ecbf1ef793adebdf75a791d5d69982a63a9770ea2b66985699ab0716e56d9",
     "radar-story.js": "53a4f39c5c0225727fc34da95bb9f2f1ed8421cfd2f0ad840034df57cde566d6",

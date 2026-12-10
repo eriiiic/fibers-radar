@@ -16,6 +16,7 @@
  */
 import { aiBlockedUntil, BudgetError, callModel } from './radar-ai.js';
 import { GROUPS, RINGS, SITE, PACK_SLUGS, RADAR_PACKS } from '../radar/profile.js';
+import * as PROFILE from '../radar/profile.js';
 import { ensureRadar, isEditionDay, isoWeek, num, on, parse, periodWord, prompts, radarSettings, releaseLock, setRadarSetting, slugify, takeLock, titleKey, urlKey, workDue } from './radar-db.js';
 import { discoverFeed, fetchFeed, mayHaveMoved, readArticle } from './radar-feeds.js';
 import { guardTrends, liveTrends, recordWeek } from './radar-momentum.js';
@@ -150,7 +151,7 @@ export async function runRadar(env, trigger, o = {}) {
     const work = trigger !== 'cron' || workDue(s);
     const plan = (o.only ? [o.only] : ['tidy', 'edition', ...(monthly ? ['monthly'] : []), ...(refresh ? ['sources'] : []), 'collect', ...(work ? ['scout', 'analyse'] : [])]).filter(ai);
     const run = await db.prepare(`INSERT INTO radar_runs (trigger, plan) VALUES (?, ?) RETURNING id`).bind(trigger, plan.join(',')).first();
-    const c = { db, ai: env.AI, s, p: await prompts(db, s), runId: Number(run?.id), did: [], errors: [], budget: num(s, 'daily_neurons'), reserve, fixes: await corrections(db) };
+    const c = { db, env, ai: env.AI, s, p: await prompts(db, s), runId: Number(run?.id), did: [], errors: [], budget: num(s, 'daily_neurons'), reserve, fixes: await corrections(db) };
     let stopped = false;
     const step = async (name, fn) => {
         // Stopped by hand (POST /admin/radar/stop) while the previous step ran: end here, and leave the lock alone (it was freed).
@@ -227,6 +228,8 @@ export async function runRadar(env, trigger, o = {}) {
     return { runId: c.runId, did: c.did, errors: c.errors, neurons: n };
 }
 // 2. Collect ------------------------------------------------------------------------------------------------------
+/** Feed errors after which the source is read as a page instead: a web page where a feed was expected, a refusal, a server error. */
+export const pageFallback = (e) => /Not an RSS|HTTP (401|403|429|5\d\d)|Too many redirects|timed? ?out|abort/i.test(String(e ?? ''));
 async function collect(c) {
     const { db } = c;
     const due = (await db.prepare(`SELECT * FROM radar_sources WHERE active = 1
@@ -251,6 +254,12 @@ async function collect(c) {
                     r = again;
                 }
             }
+        }
+        // A site with no feed, or one that refuses automated feed readers, is read as a web page when the site's profile
+        // brings a page reader (readSourcePage: the links of its news listing become items). Not for a feed that is gone.
+        if (!r.ok && typeof PROFILE.readSourcePage === 'function' && pageFallback(r.error)) {
+            const p = await PROFILE.readSourcePage(c.env, src).catch((e) => ({ ok: false, items: [], error: String(e).slice(0, 160) }));
+            r = p.ok ? p : { ...r, error: `${r.error}; read as a page: ${p.error || 'nothing found'}` };
         }
         if (!r.ok) {
             await db.prepare(`UPDATE radar_sources SET last_fetched_at = datetime('now'), last_status = 'error', last_error = ?, fails = fails + 1,

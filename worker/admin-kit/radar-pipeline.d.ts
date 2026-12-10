@@ -24,6 +24,8 @@ export interface RadarEnv {
 declare const WHY: string;
 /** Titles that are almost always news-cycle noise for this site's readers (SITE.noise): dropped before any model sees them. */
 export declare const NOISE: RegExp;
+/** Feed errors after which a source is read as a web page, when the site's profile exports readSourcePage(env, source). */
+export declare const pageFallback: (e: unknown) => boolean;
 type Ctx = {
     db: DB;
     ai?: AiBinding;

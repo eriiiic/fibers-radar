@@ -143,8 +143,10 @@ What makes a radar one site's is its **profile**: the engine imports `../radar/p
 `packHref`, `SOURCES` (the seed list) and `SITE`: the site's host and robots agent name, its field names (`fields.why`,
 `fields.implication`, `fields.lens`, each `{ ask, keep }`: what the model writes and what is stored), the big story's
 lens areas, the default group, the noise and banned-word patterns, the advice check, the packs wording, whether the
-technology test applies, the monthly bulletin's labels and the baseline edition's instructions. Usually it is a few
-re-exports, for example:
+technology test applies, the monthly bulletin's labels and the baseline edition's instructions. Optionally it exports
+`readSourcePage(env, source)` -> `{ ok, items, error }`: collect then reads a source whose feed is not a feed, refuses
+us (401/403/429) or fails on the server as a web page (Fibers Radar: links of the news listing, plain fetch then
+Cloudflare Browser Run). Usually it is a few re-exports, for example:
 
 ```js
 export * from './defaults.ts';
