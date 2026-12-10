@@ -14,7 +14,7 @@
 //   running   async (env) => ({ <job id>: 'what is running now, in words' })
 import { card, esc, kpi, needsYou, notice, pill, redirect } from './ui.js';
 import { lockHolder, runRadar } from './radar-pipeline.js';
-import { neuronsToday, num, radarSettings } from './radar-db.js';
+import { ensureRadar, neuronsToday, num, radarSettings } from './radar-db.js';
 import { agentsData } from './radar-agents.js';
 import { ROLES, SITE } from '../radar/profile.js';
 
@@ -33,6 +33,7 @@ const DDL = `CREATE TABLE IF NOT EXISTS activity_runs (id INTEGER PRIMARY KEY AU
   started_at TEXT NOT NULL DEFAULT (datetime('now')), finished_at TEXT, status TEXT NOT NULL DEFAULT 'running', summary TEXT)`;
 const ready = new WeakSet();
 export async function ensureActivity(db) {
+  await ensureRadar(db);
   if (ready.has(db)) return;
   await db.prepare(DDL).run();
   await db.prepare(`CREATE INDEX IF NOT EXISTS activity_runs_job ON activity_runs (job, started_at)`).run();
