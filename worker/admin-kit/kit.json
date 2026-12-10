@@ -1,8 +1,8 @@
 {
   "note": "Shared admin kit. Source: eriiiic/dashboard admin-kit/. Do not edit these files here; change the source and run sync.mjs.",
-  "version": "dd0585c65faf",
+  "version": "5ff2945ec5f1",
   "files": {
-    "README.md": "9e1fdc807d9a1e2c15991c93d734d97c3d065f493081dd8f82adcc84a37c9a5d",
+    "README.md": "6a8af7307b5054c606ae677d149dd4abde0be60b0aa2cbb019e19187d0e4f96d",
     "index.js": "f6fd3b405aa003de218651527038d1838815ece373effc5815e062b68a1e311e",
     "index.d.ts": "d0c3a864c649cd1f74d94f9272e6af3c0b854406d31065820227245dc5c09d10",
     "ui.js": "58bea3328d461705a41f82e8a6574352b997f7dcdba9df912bd0e5148c6082ad",
@@ -50,8 +50,8 @@
     "radar-settings.d.ts": "68393e874769170356e874d47982496c0c70e07389b51bc262b4d5ac11758185",
     "radar-activity.js": "ad126a1622cffc4edc7b131bf5ca6a3e0e6594adb2fd2956ea312a2bbc008989",
     "radar-activity.d.ts": "c5a7b71ea0a250173ac05d1d15cbbbb794908aea6a2b3f13beff64ae290975f0",
-    "radar-guide.js": "790352f087637de554486b06ad75997ab9d9ae3f99fa7c7038016fa833c16ff5",
-    "radar-guide.d.ts": "e52a77744a8e6e901d8a64783c34684f1a91b610e998c0f6d257c1a9d72cc873",
+    "radar-guide.js": "d29be3209106cf8d0700b0f3799ff7d39e0a36979ad2b732dd59ade704176314",
+    "radar-guide.d.ts": "a2c1f90fc65f6d56dd1e4fc1fa0308b3824c0f7662b06f8aedc2380d69eb499c",
     "growth-task.yml": "a26253b12b8314dd08fed585ec49f01e7ca1e8b75e267a66efa706384fc272ce",
     "growth-task-guard.mjs": "404a7d9338d3558395ff3be76a288e0d682b143bbf5187aa4d4d30763d097579",
     "growth-task.skill.md": "f53ee47871055dff81aa31a5e5c516fee2c334cae693cfaec33b6b5a53d104fb"

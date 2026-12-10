@@ -5,6 +5,7 @@
 //   GET  /results          the results calendar
 //   GET  /moves            every move, by impact, kind and role (the list behind the overview's key figures)
 //   GET  /margins          every peer's margin change in the latest quarter
+//   GET  /how-it-works     how the radar works: live totals, the system map, the loops and the checks
 //   GET  /api/search.json  what the top bar search offers
 //   POST /api/ask          Ask the radar
 //
@@ -21,6 +22,7 @@ import { alertsBody, marginsBody, movesBody, resultsBody, searchIndex } from './
 import { askApi } from './ask.js';
 import { marketsBody } from './markets.js';
 import { reframe, v2Page } from './shell.js';
+import { howBody } from './how.js';
 
 const longDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const unitOf = (url) => (UNITS.some((u) => u.slug === url.searchParams.get('bu')) ? url.searchParams.get('bu') : '');
@@ -47,6 +49,11 @@ export async function v2Route(request, env, url, ui) {
   if (p === '/markets') {
     const ws = await workspace(env.DB);
     return v2Page({ title: 'Markets', desc: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop, from official public series.', body: await marketsBody(env.DB, bu), url, alerts: highCount(ws) });
+  }
+  // How it works: the engine in numbers and in drawings, for readers (the editor's version is in the admin).
+  if (p === '/how-it-works') {
+    const ws = await workspace(env.DB);
+    return v2Page({ title: 'How it works', desc: 'How Fibers Radar turns the news, company results and market statistics into the radar: the engine in numbers, its loops and its checks.', body: await howBody(env), url, alerts: highCount(ws) });
   }
   if (p === '/moves' || p === '/margins') {
     const ws = await workspace(env.DB);

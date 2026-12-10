@@ -60,31 +60,46 @@ export const RADAR_ROUTINE = (weekly) => [
 
 // The system in one picture: one row per stream of work; four columns.
 const cell = (c) => `<${c.href ? `a href="${esc(c.href)}"` : 'div'} class="hw-c k-${c.kind}"><b>${esc(c.title)}</b>${c.what ? `<span>${esc(c.what)}</span>` : ''}</${c.href ? 'a' : 'div'}>`;
-function systemMap(rows, note) {
+function systemMap(rows, note, links = true) {
   const head = ['Where it comes from', 'What the AI agents do', 'Who checks', 'Where it shows'];
   return `<div class="hw-map" role="table" aria-label="The system in one picture">
 <div class="hw-r hw-h" role="row"><div role="columnheader"></div>${head.map((h) => `<div role="columnheader">${h}</div>`).join('')}</div>
-${rows.map((r) => `<div class="hw-r" role="row"><div class="hw-n" role="rowheader"><b>${esc(r.name)}</b><span>${esc(r.sub ?? '')}</span></div>${r.cells.map((c) => `<div role="cell" class="hw-cc">${cell(c)}</div>`).join('')}</div>`).join('')}
+${rows.map((r) => `<div class="hw-r" role="row"><div class="hw-n" role="rowheader"><b>${esc(r.name)}</b><span>${esc(r.sub ?? '')}</span></div>${r.cells.map((c) => `<div role="cell" class="hw-cc">${cell(links ? c : { ...c, href: '' })}</div>`).join('')}</div>`).join('')}
 </div>${note ? `<div class="hw-ask">${note}</div>` : ''}`;
 }
 
-/** A loop drawn as a ring: nodes around an ellipse, an arrowhead between each pair, the cadence in the middle. */
+/**
+ * A loop drawn as a ring: nodes around an ellipse, an arrowhead between each pair, the cadence in the middle.
+ * A step that is checked carries `check: { t, s, kind }`: the doer and the checker are drawn as two boxes, one above the
+ * other, with an arrow down (hands over) and a dashed arrow up (sends back to revise).
+ */
 export function ring(id, title, center, nodes) {
-  const W = 620, H = 560, cx = W / 2, cy = H / 2, R = 205, bw = 160, bh = 58;
-  const at = (a) => [cx + R * 1.08 * Math.cos(a), cy + R * Math.sin(a)];
+  const W = 660, H = 560, cx = W / 2, cy = H / 2, R = 205, RX = R * 1.15, bw = 160, bh = 58, ph = 46, gap = 18;
+  const at = (a) => [cx + RX * Math.cos(a), cy + R * Math.sin(a)];
   const pts = nodes.map((_, i) => at(-Math.PI / 2 + (i * 2 * Math.PI) / nodes.length));
-  const track = `<ellipse cx="${cx}" cy="${cy}" rx="${(R * 1.08).toFixed(1)}" ry="${R}" class="hw-arc"/>`;
+  const track = `<ellipse cx="${cx}" cy="${cy}" rx="${RX.toFixed(1)}" ry="${R}" class="hw-arc"/>`;
   const arcs = track + nodes.map((_, i) => {
     const m = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / nodes.length;
     const [x0, y0] = at(m - 0.03), [x1, y1] = at(m + 0.03);
     return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)}" class="hw-arc" marker-end="url(#${id}-arr)"/>`;
   }).join('');
-  const box = (n, [x, y]) => `<g class="hw-node k-${n.kind}"><rect x="${(x - bw / 2).toFixed(1)}" y="${(y - bh / 2).toFixed(1)}" width="${bw}" height="${bh}" rx="9"/><text x="${x.toFixed(1)}" y="${(y - 5).toFixed(1)}" class="t">${esc(n.t)}</text><text x="${x.toFixed(1)}" y="${(y + 14).toFixed(1)}" class="s">${esc(String(n.s).slice(0, 28))}</text></g>`;
-  const svg = `<svg class="hw-ring" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${esc(title)}: ${nodes.map((n) => `${esc(n.t)} (${esc(n.s)})`).join(', then ')}</title>
-<defs><marker id="${id}-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" class="hw-head"/></marker></defs>
+  const f = (v) => v.toFixed(1);
+  const one = (n, x, y, h) => `<g class="hw-node k-${n.kind}"><rect x="${f(x - bw / 2)}" y="${f(y - h / 2)}" width="${bw}" height="${h}" rx="9"/><text x="${f(x)}" y="${f(y - (h > 50 ? 5 : 3))}" class="t">${esc(n.t)}</text><text x="${f(x)}" y="${f(y + (h > 50 ? 14 : 12))}" class="s">${esc(String(n.s ?? '').slice(0, 28))}</text></g>`;
+  const box = (n, [x, y]) => {
+    if (!n.check) return one(n, x, y, bh);
+    const d = (ph + gap) / 2;
+    const link = `<path d="M${f(x - 12)} ${f(y - gap / 2 + 1)}V${f(y + gap / 2 - 3)}" class="hw-arc" marker-end="url(#${id}-chk)"/><path d="M${f(x + 12)} ${f(y + gap / 2 - 1)}V${f(y - gap / 2 + 3)}" class="hw-arc dash" marker-end="url(#${id}-chk)"/>`;
+    // The ring's track runs behind the pair: a plain card-coloured block hides it in the gap between the two boxes.
+    const mask = `<rect x="${f(x - bw / 2)}" y="${f(y - d - ph / 2)}" width="${bw}" height="${f(2 * ph + gap)}" class="hw-mask"/>`;
+    return `<g class="hw-pairbox">${mask}${one(n, x, y - d, ph)}${link}${one({ kind: 'ai', ...n.check }, x, y + d, ph)}</g>`;
+  };
+  const label = (n) => `${esc(n.t)} (${esc(n.s)})${n.check ? `, checked by ${esc(n.check.t)} (${esc(n.check.s)})` : ''}`;
+  const svg = `<svg class="hw-ring" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${esc(title)}: ${nodes.map(label).join(', then ')}</title>
+<defs><marker id="${id}-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" class="hw-head"/></marker><marker id="${id}-chk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="hw-head"/></marker></defs>
 ${arcs}<text x="${cx}" y="${cy - 6}" class="hw-c1">${esc(center[0])}</text><text x="${cx}" y="${cy + 16}" class="hw-c2">${esc(center[1])}</text>${nodes.map((n, i) => box(n, pts[i])).join('')}</svg>`;
-  // On a phone the ring would be too small to read: the same steps as a list.
-  const list = `<ol class="hw-steps">${nodes.map((n) => `<li class="k-${n.kind}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span></li>`).join('')}</ol>`;
+  // On a phone the ring would be too small to read: the same steps as a list, the checker under its doer.
+  const item = (n) => `<li class="k-${n.kind}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span>${n.check ? `<div class="hw-chk k-${n.check.kind ?? 'ai'}"><b>${esc(n.check.t)}</b><span>${esc(n.check.s)}</span></div>` : ''}</li>`;
+  const list = `<ol class="hw-steps">${nodes.map(item).join('')}</ol>`;
   return `<figure class="hw-loop"><figcaption><b>${esc(title)}</b></figcaption>${svg}${list}</figure>`;
 }
 
@@ -95,10 +110,11 @@ function checks(pairs) {
 }
 
 // The agents, grouped, from the live list.
-function agentCards(d) {
+function agentCards(d, links = true) {
   const groups = new Map();
   for (const a of d.agents) { const g = cfg.group ? cfg.group(a) : a.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(a); }
-  const cardOf = (a) => `<a class="hw-ag${a.off ? ' is-off' : ''}" href="${esc(a.prompt?.href ?? '/admin/radar/agents')}"><span class="hw-ag-h"><b>${esc(a.label)}</b>${a.off ? '<span class="pill mid">Off</span>' : ''}</span><span class="hw-ag-j">${esc(a.job)}</span><span class="hw-ag-w">${esc(a.when || '')}</span></a>`;
+  const tag = links ? 'a' : 'div';
+  const cardOf = (a) => `<${tag} class="hw-ag${a.off ? ' is-off' : ''}"${links ? ` href="${esc(a.prompt?.href ?? '/admin/radar/agents')}"` : ''}><span class="hw-ag-h"><b>${esc(a.label)}</b>${a.off ? '<span class="pill mid">Off</span>' : ''}</span><span class="hw-ag-j">${esc(a.job)}</span><span class="hw-ag-w">${esc(a.when || '')}</span></${tag}>`;
   return [...groups].filter(([, l]) => l.length).map(([g, list]) => `<section class="hw-ags">${groups.size > 1 ? `<h3>${esc(g)}</h3>` : ''}<div class="hw-ag-grid">${list.map(cardOf).join('')}</div></section>`).join('');
 }
 
@@ -140,6 +156,7 @@ a.hw-c:hover{box-shadow:0 0 0 1px var(--ink-2);text-decoration:none}
 .hw-ring{width:100%;height:auto;display:block}
 .hw-ring .hw-node rect{fill:var(--k-bg);stroke:var(--k-ln);stroke-width:1.2}
 .hw-ring .hw-node.k-code rect{fill:var(--card);stroke:var(--line-2)}
+.hw-ring .hw-mask{fill:var(--card);stroke:none}
 .hw-ring text{text-anchor:middle;fill:var(--ink);font-family:inherit}
 .hw-ring text.t{font-size:13.5px;font-weight:600}
 .hw-ring text.s{font-size:11.5px;fill:var(--muted)}
@@ -153,6 +170,9 @@ a.hw-c:hover{box-shadow:0 0 0 1px var(--ink-2);text-decoration:none}
 .hw-steps li.k-code{background:var(--card);box-shadow:0 0 0 1px var(--line-2)}
 .hw-steps li::before{content:counter(s);position:absolute;left:12px;top:8px;font-weight:700;color:var(--muted)}
 .hw-steps li span{font-size:12px;color:var(--muted)}
+.hw-chk{display:flex;flex-direction:column;margin:6px 0 0;padding:6px 9px;border-radius:7px;background:var(--k-bg);box-shadow:0 0 0 1px var(--k-ln)}
+.hw-chk.k-code{background:var(--card);box-shadow:0 0 0 1px var(--line-2)}
+.hw-chk b::before{content:'Checked by ';font-weight:400;color:var(--muted)}
 .hw-pairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .hw-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0;padding:12px;border-radius:10px;background:var(--sunk)}
 .hw-pair p{grid-column:1/-1;margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
@@ -194,7 +214,12 @@ const TAB_WHAT = {
   '/admin/radar/guide': 'This page.',
 };
 
-export async function guidePage(env, url, v, badges) {
+/**
+ * The page's parts as HTML, for the admin page and for a site's own public version of it.
+ * links: false drops every link into the admin; words maps each label (a public page says who, not "you").
+ */
+export async function guideParts(env, { links = true, words = (t) => t, v = null } = {}) {
+  const w = (t) => (t === undefined || t === null ? t : words(String(t)));
   const db = env.DB;
   const d = await agentsData(env);
   const row = (label) => d.week.find((r) => r.label === label);
@@ -223,36 +248,53 @@ export async function guidePage(env, url, v, badges) {
   const loopNodes = [
     { t: 'Collect the news', s: 'feeds, every 30 min', kind: 'code' },
     { t: 'Scout', s: `throws out noise, ${x.scoutDays}`, kind: 'ai' },
-    { t: 'Analyst + challenger', s: 'keep or drop each article', kind: 'ai' },
+    { t: 'Analyst', s: 'keeps or drops each article', kind: 'ai', check: { t: 'Challenger', s: 'tries to kill the case', kind: 'ai' } },
     { t: 'Kept signals', s: 'wait for the edition', kind: 'code' },
-    { t: 'Strategist + reviewer', s: 'draft the edition', kind: 'ai' },
+    { t: 'Strategist', s: 'drafts the edition', kind: 'ai', check: { t: 'Reviewer', s: 'checks against the evidence', kind: 'ai' } },
     { t: 'You publish', s: pub?.what?.startsWith('or it goes') ? 'or it goes out once passed' : 'read, correct, publish', kind: 'you' },
     ...(has('editor') ? [{ t: 'Deep dives', s: 'the topics that moved most', kind: 'ai' }] : [{ t: 'Radar online', s: 'trends move ring by ring', kind: 'out' }]),
     ...(cfg.loopNodes ? await cfg.loopNodes(env, x) : []),
   ];
   // With site steps added the ring gets crowded: the kept-signals stop gives its place.
-  const nodes = loopNodes.length > 8 ? loopNodes.filter((n) => n.t !== 'Kept signals') : loopNodes;
-  const loops = [ring('lm', weekly ? 'The weekly loop' : 'The monthly loop', [cadence, `edition: ${x.edition}`], nodes), ...(cfg.loops ? await cfg.loops(env, x) : []).map((l) => ring(l.id, l.title, l.center, l.nodes))];
+  const said = (n) => ({ ...n, t: w(n.t), s: w(n.s), ...(n.check ? { check: { ...n.check, t: w(n.check.t), s: w(n.check.s) } } : {}) });
+  const nodes = (loopNodes.length > 8 ? loopNodes.filter((n) => n.t !== 'Kept signals') : loopNodes).map(said);
+  const loops = [ring('lm', weekly ? 'The weekly loop' : 'The monthly loop', [cadence, `edition: ${x.edition}`], nodes), ...(cfg.loops ? await cfg.loops(env, x) : []).map((l) => ring(l.id, l.title, l.center, l.nodes.map(said)))];
   const pairs = [
     { a: 'Analyst', b: 'Challenger', what: 'tries to kill the case', result: 'A signal is kept only if the challenger, a different model, cannot show it is noise or not in the source.' },
     { a: 'Strategist', b: 'Reviewer', what: 'checks against the evidence', result: 'The edition is revised until the reviewer passes it. Then it still waits for you.' },
     ...(has('critic') ? [{ a: 'Deep dive writer', b: 'Critic', what: 'writes the case against', result: 'Each deep dive carries the strongest argument against its own conclusion.' }] : []),
     ...(cfg.checks ?? []),
   ];
-  const key = '<p class="hw-key"><span><i class="k-code"></i>Code, no AI</span><span><i class="k-ai"></i>AI agent</span><span><i class="k-you"></i>You decide</span><span><i class="k-out"></i>Where it shows</span></p>';
+  const key = `<p class="hw-key"><span><i class="k-code"></i>Code, no AI</span><span><i class="k-ai"></i>AI agent</span><span><i class="k-you"></i>${esc(w('You decide'))}</span><span><i class="k-out"></i>Where it shows</span></p>`;
+  const saidRows = rows.map((r) => ({ ...r, cells: r.cells.map((c) => ({ ...c, title: w(c.title), what: w(c.what) })) }));
+  const saidPairs = pairs.map((p) => ({ ...p, a: w(p.a), b: w(p.b), what: w(p.what), result: w(p.result) }));
   const routineList = cfg.routine ?? RADAR_ROUTINE(weekly);
   const routine = `<div class="hw-routine">${routineList.map((g, i) => `<section class="${['k-code', 'k-you', 'k-out'][i % 3]}"><h3>${esc(g.when)}</h3><p>${esc(g.sub)}</p><ol>${g.steps.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ol></section>`).join('')}</div>`;
-  const where = cfg.where ? cfg.where(v) : tabs ? whereMap([{ items: tabs.work.map(([p, l]) => ({ path: p, label: l, what: TAB_WHAT[p] })) }, { setup: true, items: tabs.setup.map(([p, l]) => ({ path: p, label: l, what: TAB_WHAT[p] })) }]) : '';
+  const where = !links ? '' : cfg.where ? cfg.where(v) : tabs ? whereMap([{ items: tabs.work.map(([p, l]) => ({ path: p, label: l, what: TAB_WHAT[p] })) }, { setup: true, items: tabs.setup.map(([p, l]) => ({ path: p, label: l, what: TAB_WHAT[p] })) }]) : '';
   const lede = cfg.lede ?? `${esc(NAME)} reads its news sources every day and turns them into a radar of what is changing, with an edition ${weekly ? 'each week' : 'each month'}. <b>AI agents do the reading and the first draft; a second model checks each draft; you approve what is published.</b> The agents work inside ${esc(x.budget)}.`;
   const note = cfg.mapNote ? await cfg.mapNote(env, x) : '';
 
-  const body = `<p class="hw-lede">${lede}</p>
-${card('The system in one picture', `${key}${systemMap(rows, note)}`, { sub: `${rows.length > 1 ? `${rows.length} streams of work. Read each row` : 'Read the row'} from left to right. Boxes with a link open the page where that step is set or reviewed.` })}
-${card(loops.length > 1 ? 'The loops' : 'The loop', `${key}<div class="hw-loops${loops.length === 1 ? ' one' : ''}">${loops.join('')}</div>`, { sub: `${loops.length > 1 ? 'The cycles run side by side. ' : ''}The ${weekly ? 'weekly' : 'monthly'} loop ends with an edition you publish. Days are UTC and come from the current settings.` })}
-${card('Who checks whom', checks(pairs), { sub: 'No AI draft goes straight to the page. A different model, or a rule in code, tries to fault it first.' })}
-${card('Your routine', routine, { sub: 'What the cycle asks of a person.' })}
-${card('The agents', agentCards(d), { sub: 'Each card opens the agent\'s page: its model, its prompt and the versions of that prompt.' })}
-${card('The week', weekGrid(d.week), { sub: 'Who uses the day\'s AI allowance, by weekday (UTC).' })}
-${where ? card('Where to find it in this admin', where, { sub: 'Two halves. The regular work is what you do each week and month; setup and tuning change how the agents work.' }) : ''}`;
-  return page(v, { title: 'How it works', sub: `The workflow, the loops and the agents behind ${esc(NAME)}, in pictures.`, body, head: AGENTS_HEAD + STYLE, badges, periodic: false });
+  return {
+    name: NAME, x, weekly, lede, key, note, style: STYLE, rowCount: rows.length, loopCount: loops.length,
+    map: systemMap(saidRows, note, links),
+    loops: `<div class="hw-loops${loops.length === 1 ? ' one' : ''}">${loops.join('')}</div>`,
+    checks: checks(saidPairs),
+    routine, where,
+    agents: agentCards(d, links),
+    week: weekGrid(d.week),
+  };
+}
+
+export async function guidePage(env, url, v, badges) {
+  const g = await guideParts(env, { v });
+  const { weekly, rowCount: nRows, loopCount: nLoops } = g;
+  const body = `<p class="hw-lede">${g.lede}</p>
+${card('The system in one picture', `${g.key}${g.map}`, { sub: `${nRows > 1 ? `${nRows} streams of work. Read each row` : 'Read the row'} from left to right. Boxes with a link open the page where that step is set or reviewed.` })}
+${card(nLoops > 1 ? 'The loops' : 'The loop', `${g.key}${g.loops}`, { sub: `${nLoops > 1 ? 'The cycles run side by side. ' : ''}The ${weekly ? 'weekly' : 'monthly'} loop ends with an edition you publish. Where a step is checked, the checker sits under it. Days are UTC and come from the current settings.` })}
+${card('Who checks whom', g.checks, { sub: 'No AI draft goes straight to the page. A different model, or a rule in code, tries to fault it first.' })}
+${card('Your routine', g.routine, { sub: 'What the cycle asks of a person.' })}
+${card('The agents', g.agents, { sub: 'Each card opens the agent\'s page: its model, its prompt and the versions of that prompt.' })}
+${card('The week', g.week, { sub: 'Who uses the day\'s AI allowance, by weekday (UTC).' })}
+${g.where ? card('Where to find it in this admin', g.where, { sub: 'Two halves. The regular work is what you do each week and month; setup and tuning change how the agents work.' }) : ''}`;
+  return page(v, { title: 'How it works', sub: `The workflow, the loops and the agents behind ${esc(NAME)}, in pictures.`, body, head: AGENTS_HEAD + g.style, badges, periodic: false });
 }

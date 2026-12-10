@@ -23,6 +23,7 @@ const ICONS = {
   edition: '<path d="M6 3.5h9l3.5 3.5v13.5H6Z"/><path d="M14.5 3.5V7.5h4M9 11.5h6M9 15h6M9 18h3.5"/>',
   markets: '<path d="M3.5 19.5h17"/><path d="M5 15.5l4-5 3.5 3 6.5-8"/><path d="M15 5.5h4v4"/>',
   alerts: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  how: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
 };
 const icon = (k, size = 20) => `<svg class="v2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const MARK = '<svg class="v2-mark" width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="14" r="6.5"/><path d="M14 14 22 6"/><circle cx="20" cy="9" r="2.2" fill="currentColor" stroke="none"/></svg>';
@@ -33,13 +34,14 @@ const GROUPS = [
   ['markets', 'results', 'alerts'],
   ['numbers'],
 ];
-const EXTRA = { markets: { label: 'Markets', what: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop' }, edition: { label: 'Monthly radar', what: 'The monthly strategic radar: the latest edition, its patterns, what moved and the deep dives' }, results: { label: 'Results', what: 'Who reports next, who is late' }, alerts: { label: 'Alerts', what: 'What needs a decision' } };
+const EXTRA = { markets: { label: 'Markets', what: 'Oil, gas, chemical chain prices, demand, currencies and the macro backdrop' }, edition: { label: 'Monthly radar', what: 'The monthly strategic radar: the latest edition, its patterns, what moved and the deep dives' }, results: { label: 'Results', what: 'Who reports next, who is late' }, alerts: { label: 'Alerts', what: 'What needs a decision' }, how: { label: 'How it works', what: 'How the radar is made: the engine in numbers, its loops and its checks' } };
 const label = (id) => EXTRA[id]?.label ?? VIEWS.find((v) => v.id === id)?.label ?? id;
 const what = (id) => EXTRA[id]?.what ?? VIEWS.find((v) => v.id === id)?.what ?? '';
 
 /** The address of a view for a unit, in the new front end. */
 export function v2Href(view, bu = '') {
   if (view === 'edition') return '/radar/edition/latest';
+  if (view === 'how') return '/how-it-works';
   if (view === 'results' || view === 'alerts' || view === 'markets') return `/${view}${bu ? `?bu=${bu}` : ''}`;
   return viewHref(view, bu);
 }
@@ -49,6 +51,7 @@ export function v2Where(url) {
   const bu = UNIT_IDS.includes(url.searchParams.get('bu')) ? url.searchParams.get('bu') : '';
   if (p === '/results' || p === '/alerts' || p === '/markets') return { view: p.slice(1), bu, page: true };
   if (p.startsWith('/radar/edition/')) return { view: 'edition', bu, page: true };
+  if (p === '/how-it-works') return { view: 'how', bu, page: true };
   // The full lists behind the overview's key figures sit under the views they belong to.
   if (p === '/moves') return { view: 'moves', bu, page: true };
   if (p === '/margins') return { view: 'quarter', bu, page: true };
@@ -57,8 +60,10 @@ export function v2Where(url) {
 
 /** The menu column. */
 function side({ view, bu, page }) {
-  const links = GROUPS.map((g) => g.map((id) => `<li><a href="${esc(v2Href(id, bu))}" title="${esc(what(id))}"${id === view ? ` class="on"${page ? ' aria-current="page"' : ''}` : ''}>${icon(id)}<span>${esc(label(id))}</span></a></li>`).join('')).join('<li class="v2-side__sep" role="separator"></li>');
-  return `<nav class="v2-side" id="v2-side" aria-label="Views"><a class="v2-brand" href="/radar" title="Fibers Radar">${MARK}<span class="sr">Fibers Radar</span></a><ul>${links}</ul></nav>`;
+  const li = (id) => `<li><a href="${esc(v2Href(id, bu))}" title="${esc(what(id))}"${id === view ? ` class="on"${page ? ' aria-current="page"' : ''}` : ''}>${icon(id)}<span>${esc(label(id))}</span></a></li>`;
+  const links = GROUPS.map((g) => g.map(li).join('')).join('<li class="v2-side__sep" role="separator"></li>');
+  // How it works sits apart at the foot of the column: it explains the site rather than being a view of the data.
+  return `<nav class="v2-side" id="v2-side" aria-label="Views"><a class="v2-brand" href="/radar" title="Fibers Radar">${MARK}<span class="sr">Fibers Radar</span></a><ul>${links}</ul><ul class="v2-side__end">${li('how')}</ul></nav>`;
 }
 
 /** The unit switch: keeps the view, changes the unit. */

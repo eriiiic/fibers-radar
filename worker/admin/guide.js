@@ -70,8 +70,7 @@ export const siteGuide = (menuGroups) => ({
     return [{ id: 'lq', title: 'The quarterly loop', center: ['Every quarter', 'after the reporting season'], nodes: [
       { t: 'Companies report', s: 'results releases', kind: 'code' },
       { t: 'Figures read', s: 'income statement, no AI', kind: 'code' },
-      { t: 'Results agent', s: f.resultsDays, kind: 'ai' },
-      { t: 'Number check', s: 'unsourced figures dropped', kind: 'code' },
+      { t: 'Results agent', s: f.resultsDays, kind: 'ai', check: { t: 'Number check', s: 'unsourced figures dropped', kind: 'code' } },
       { t: 'You upload ours', s: 'our own numbers workbook', kind: 'you' },
       { t: 'Compare + Outlook', s: 'us next to peers', kind: 'out' },
     ] }];
