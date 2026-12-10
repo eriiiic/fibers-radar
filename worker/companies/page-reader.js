@@ -91,13 +91,13 @@ async function inBrowser(env, url) {
   try {
     const page = await browser.newPage();
     await page.setUserAgent(UA.replace('compatible; ', 'Windows NT 10.0; Win64; x64; '));
+    // A PDF opened in the headless browser gives no text (it is a download, not a page). Open a page of the same
+    // site instead, so that its cookies and bot checks are passed, and fetch the PDF from inside that page.
+    if (isPdf('', url)) return { ...(await pdfFromPage(env, page, url)), pdf: true };
     const res = await page.goto(url, { waitUntil: 'networkidle2', timeout: 25000 });
     const final = page.url();
     const type = res?.headers()?.['content-type'] ?? '';
-    if (isPdf(type, final)) {
-      const buf = await res.buffer().catch(() => null);
-      return { status: res.status(), text: buf ? await pdfText(env, buf, final.split('/').pop()) : '', links: [], url: final, pdf: true };
-    }
+    if (isPdf(type, final)) return { ...(await pdfFromPage(env, page, final)), pdf: true };
     const got = await page.evaluate(() => ({
       text: document.body ? document.body.innerText : '',
       links: [...document.querySelectorAll('a[href]')].slice(0, 600).map((a) => ({ href: a.href, text: (a.innerText || a.title || '').trim() })),
@@ -106,6 +106,29 @@ async function inBrowser(env, url) {
   } finally {
     await browser.close().catch(() => null);
   }
+}
+
+/**
+ * A PDF read through the browser: open the home page of the PDF's own site (same origin, so no CORS), then fetch the
+ * PDF from inside it and hand the bytes to toMarkdown. Tested 2026-12-10 on Toray's quarterly statement PDF through
+ * Browser Run (395 KB, 12,000 characters of text). A PDF on another host than any page of its site will not read here.
+ */
+async function pdfFromPage(env, page, url) {
+  const u = new URL(url);
+  await page.goto(`${u.origin}/`, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => null);
+  const got = await page.evaluate(async (href, max) => {
+    try {
+      const r = await fetch(href, { credentials: 'include' });
+      const b = new Uint8Array(await r.arrayBuffer());
+      if (!r.ok || b.byteLength > max) return { status: r.status, b64: '' };
+      let s = '';
+      for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+      return { status: r.status, b64: btoa(s) };
+    } catch (e) { return { status: 0, b64: '', error: String(e) }; }
+  }, url, MAX_PDF);
+  if (!got?.b64) return { status: got?.status ?? 0, text: '', links: [], url, error: got?.error || 'PDF not readable in the browser' };
+  const bin = Uint8Array.from(atob(got.b64), (c) => c.charCodeAt(0));
+  return { status: got.status, text: await pdfText(env, bin, u.pathname.split('/').pop()), links: [], url };
 }
 
 /**
