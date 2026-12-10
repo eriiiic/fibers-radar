@@ -7,7 +7,7 @@ import { useRadarAdmin } from '../admin-kit/radar-admin.js';
 import { DAYS } from '../admin-kit/agents.js';
 import { num, prompts, radarSettings } from '../admin-kit/radar-db.js';
 import { registerPrompts } from '../admin-kit/radar-prompts.js';
-import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, ANALYSIS_SCHEMAS, analysisSettings, ensureAnalysis, insightsSample, modelSetup, profileSample, promptFor, systemFor, writeBrief } from '../companies/analysis.js';
+import { ANALYSIS_PROMPTS, ANALYSIS_ROLES, ANALYSIS_SCHEMAS, REPLY_ROOM, analysisSettings, ensureAnalysis, insightsSample, modelSetup, profileSample, promptFor, systemFor, writeBrief } from '../companies/analysis.js';
 import { movesSample, refreshSettings } from '../companies/refresh.js';
 import { AGENT_PROMPT, SCHEMA as RESULTS_SCHEMA, agentSettings, resultsSample } from '../companies/results-agent.js';
 
@@ -22,9 +22,9 @@ const site = (role, callRole, o) => ({
 const NO_SAMPLE = 'This prompt is run by the Claude analysis task, which reads reports on the web, so it cannot be tried from here. A version put in use reaches the task\'s brief at once.';
 const claudeTask = (role) => ({ label: ANALYSIS_ROLES[role].label, builtIn: ANALYSIS_PROMPTS[role], key: `co_prompt:${role}`, vkey: `co_prompt_v:${role}`, callRole: 'claude-task', noSample: NO_SAMPLE, after: (db) => writeBrief(db), locked: ['The radar\'s editorial charter, before this text', 'The list of fields, after it'] });
 registerPrompts({
-  'co:moves': site('moves', 'companies', { maxTokens: 1800, sample: movesSample, sampleNote: 'The input is built from the latest kept signals that name a listed company, as the monthly refresh builds it; change it as you like.' }),
-  'co:profile': site('profile', 'co-profile', { maxTokens: 1100, sample: profileSample, sampleNote: 'The input is the latest profile with its reports and moves, as a run builds it; change it as you like.' }),
-  'co:insights': site('insights', 'co-insights', { maxTokens: 2200, sample: insightsSample, sampleNote: 'The input is today\'s profiles, key moves and market figures, as a run builds it; change it as you like.' }),
+  'co:moves': site('moves', 'companies', { maxTokens: REPLY_ROOM.moves, sample: movesSample, sampleNote: 'The input is built from the latest kept signals that name a listed company, as the monthly refresh builds it; change it as you like.' }),
+  'co:profile': site('profile', 'co-profile', { maxTokens: REPLY_ROOM.profile, sample: profileSample, sampleNote: 'The input is the latest profile with its reports and moves, as a run builds it; change it as you like.' }),
+  'co:insights': site('insights', 'co-insights', { maxTokens: REPLY_ROOM.insights, sample: insightsSample, sampleNote: 'The input is today\'s profiles, key moves and market figures, as a run builds it; change it as you like.' }),
   'co:results': { label: 'Results agent', builtIn: AGENT_PROMPT, key: 'co_prompt:results', vkey: 'co_prompt_v:results', callRole: 'co-results', schema: RESULTS_SCHEMA, maxTokens: 1700,
     system: (text) => text, models: async (db) => (await modelSetup(db, 'profile')).models, budget: async (db) => num(await radarSettings(db), 'daily_neurons'),
     sample: resultsSample, sampleNote: 'The input is the latest stored results block (figures and the outlook said before), without a release: paste one to try that part.',

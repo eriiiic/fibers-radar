@@ -13,7 +13,7 @@
 // co_refresh_last and shown in /admin/companies/strategy.
 import { BudgetError, callModel } from '../admin-kit/radar-ai.js';
 import { parse, setRadarSetting, titleKey, urlKey } from '../admin-kit/radar-db.js';
-import { modelSetup, openRun } from './analysis.js';
+import { REPLY_ROOM, modelSetup, openRun } from './analysis.js';
 import { listCompanies } from './db.js';
 import { cleanMove, ensureStrategy, insertMove } from './strategy.js';
 
@@ -111,7 +111,7 @@ export async function refreshCompanies(env, o = {}) {
         const m = await modelSetup(db, 'moves');
         const user = picked.map(moveLine).join('\n\n');
         const ids = new Set(picked.map((x) => x.it.id));
-        const r = await callModel(env.AI, db, { role: 'companies', ...m, user, maxTokens: 1800,
+        const r = await callModel(env.AI, db, { role: 'companies', ...m, user, maxTokens: REPLY_ROOM.moves,
           validate: (d) => (Array.isArray(d?.moves) && d.moves.some((m) => ids.has(m.id)) ? null : 'no move for any of the given ids') });
         for (const m of r.data.moves) if (ids.has(m.id)) worded.set(m.id, m);
         out.ai = true;
