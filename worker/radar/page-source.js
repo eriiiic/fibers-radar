@@ -20,8 +20,9 @@ const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').t
 const siteOf = (h) => { const p = h.split('.'); return p.slice(/^(co|com|org|gov|ac|net)$/.test(p[p.length - 2] ?? '') ? -3 : -2).join('.'); };
 
 /**
- * The article links of a listing page, in page order, at most `max`. Rules, no AI: same site, a path deeper than one
- * segment or with words or numbers in it, a link text of a headline's length, no navigation words.
+ * The article links of a listing page, in page order, at most `max`. Rules, no AI: same site, an address whose last part
+ * is a slug of three words or more (or holds a number), a link text of a headline's length (four words or more), no
+ * navigation words.
  */
 export function articleLinks(links, base, max = 25) {
   const site = siteOf(hostOf(base));
@@ -37,8 +38,10 @@ export function articleLinks(links, base, max = 25) {
     u.hash = '';
     const path = u.pathname.replace(/\/$/, '');
     if (!path || path === basePath || NOT_ARTICLE.test(u.pathname + u.search)) continue;
-    const segs = path.split('/').filter(Boolean);
-    if (segs.length < 2 && !/[-_]\w+[-_]|\d{3,}/.test(segs[0] ?? '')) continue;
+    // An article's address names it: a slug of three words or more, or a number (menus point to /sectors/plastics).
+    const last = path.split('/').filter(Boolean).pop() ?? '';
+    if (!/\w[-_]\w+[-_]\w/.test(last) && !/\d{4,}/.test(path)) continue;
+    if (text.split(' ').length < 4) continue;
     const key = u.href.replace(/\/$/, '');
     if (seen.has(key)) continue;
     seen.add(key);

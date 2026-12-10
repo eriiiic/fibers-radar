@@ -27,3 +27,12 @@ test('a source falls back to its page on "not a feed", refusals and server error
   for (const e of ['Not an RSS or Atom feed', 'HTTP 403', 'HTTP 503', 'Error: Too many redirects']) assert.ok(pageFallback(e), e);
   for (const e of ['HTTP 404', 'HTTP 410', 'Address not allowed: x']) assert.ok(!pageFallback(e), e);
 });
+
+test('menu links to sections are not articles', () => {
+  const out = articleLinks([
+    { href: 'https://cms.law/en/int/expertise/funds-investment', text: 'Funds & Investment Management' },
+    { href: 'https://www.argusmedia.com/en/commodities/sulphur-and-sulphuric-acid', text: 'Sulphur and sulphuric acid' },
+    { href: 'https://www.chemanalyst.com/NewsAndDeals/NewsDetails/japans-bpa-import-duties-reshape-polycarbonate-feedstock-45885', text: "Japan's BPA import duties reshape polycarbonate feedstock" },
+  ], 'https://www.chemanalyst.com/NewsAndDeals/NewsHome');
+  assert.equal(out.length, 1);
+});
