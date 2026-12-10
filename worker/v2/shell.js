@@ -6,8 +6,8 @@ import { UNITS } from '../radar/packs.js';
 import { VIEWS, viewHref, whereAmI } from '../nav.js';
 import { esc } from '../admin-kit/radar-public.js';
 
-export const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
-export const UNIT_NAME = { automotive: 'Mobility', lifestyle: 'Lifestyle', nonwovens: 'Nonwovens' };
+export const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'HYG' };
+export const UNIT_NAME = { automotive: 'Mobility', lifestyle: 'Lifestyle', nonwovens: 'Hygiene' };
 const UNIT_IDS = UNITS.map((u) => u.slug);
 
 /** 24-unit icons drawn with currentColor strokes. */

@@ -1,7 +1,7 @@
 // One navigation for the whole site (Eric's choice, 1 Dec 2026): the business unit first, then one row of views.
 // The radar and the landscape were two sections with their own menus; they are now views of one site:
 //
-//   All units | Mobility | Lifestyle | Nonwovens
+//   All units | Mobility | Lifestyle | Hygiene
 //   Overview · Quarter · Position · Moves · Companies · Outlook · Our numbers
 //
 // Overview is /radar (the radar, the edition and the trends by ring); the other views are the panes of /companies.

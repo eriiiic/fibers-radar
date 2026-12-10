@@ -28,7 +28,7 @@ const NAME = PROFILE.public.name;
 /** The business units a trend is tagged for (the engine's "packs"). */
 const unitsOf = (t) => arr(t.packs).map(String);
 /** Short unit codes on each trend card in the ring columns, so a reader sees at once which units a trend touches. */
-const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'NW' };
+const UNIT_CODE = { automotive: 'MOB', lifestyle: 'LS', nonwovens: 'HYG' };
 function unitTags(html, trends) {
   const bySlug = new Map(trends.map((t) => [String(t.slug), t]));
   return html.replace(/<li class="rd-card"[\s\S]*?<\/li>/g, (li) => {

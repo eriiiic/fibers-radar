@@ -16,7 +16,7 @@ const day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T00:00:00Z`).toLocale
 const pct = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
 const pts = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 10) / 10).toFixed(1)}`;
 
-/** Unit tags (MOB, LS, NW) for a list of unit slugs. */
+/** Unit tags (MOB, LS, HYG) for a list of unit slugs. */
 export const unitTags = (units) => UNITS.filter((u) => (units ?? []).includes(u.slug)).map((u) => `<span class="v2-tag v2-tag--${u.slug}" title="${esc(u.title)}">${UNIT_CODE[u.slug]}</span>`).join('');
 
 /** A key figure with its split by unit: the big number is the chosen unit's (or all), the bars compare the three. */
