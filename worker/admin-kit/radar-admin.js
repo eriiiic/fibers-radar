@@ -30,6 +30,7 @@ import { weekUrl } from './radar-public.js';
 import { agentDetailPage, configureAgents } from './radar-agents.js';
 import { activateVersion, checkOf, discardVersion, isRole, runSample, saveDraft, testVersion } from './radar-prompts.js';
 import { MODEL_CATALOG } from './agents.js';
+import { settingsBody } from './radar-settings.js';
 import { addFeedback, changesDiff, editionVersions, FEEDBACK_ROLES, feedbackList, saveVersion, VERSION_SOURCE, wordDiff } from './radar-editorial.js';
 /** The site's own words and hooks (D68): SITE.admin in the profile; the page shell comes from useRadarAdmin. */
 const A = SITE.admin;
@@ -917,36 +918,13 @@ export function scheduleText(s, now = new Date(), taken = new Set()) {
 }
 /** Weeks that already have an edition: the edition step skips them, so the next date does too. */
 const takenWeeks = async (db) => new Set((await db.prepare(`SELECT week FROM radar_editions`).all()).results.map((r) => String(r.week)));
-const SCHEDULE_KEYS = ['enabled', 'edition_cadence', 'edition_week', 'edition_day', 'edition_hour', 'work_days', 'work_every_hours', 'scout_calls_per_run', 'analyse_per_run'];
-/** Words for site settings shown in the schedule card, now that the schedule is not every 30 minutes (D70). */
-const SCHEDULE_WORDS = {
-    enabled: { hint: 'On: the Cron trigger checks every 30 minutes and does what is due (see the schedule below).' },
-    edition_day: { label: 'Edition day', hint: 'The weekday of the edition (UTC).' },
-    edition_hour: { label: 'Edition hour (UTC)', hint: 'From this hour on the edition day. 2 = 9 AM Bangkok.' },
-    analyse_per_run: { label: 'Articles analysed per work run', hint: 'Each article: its page, the analyst and the challenger (about 80 neurons).' },
-};
 export async function radarSettingsPage(env, url, v, badges) {
     const db = await setup(env);
     const s = await radarSettings(db);
-    const all = [...SCHEDULE_SETTINGS, ...SETTINGS];
-    const field = (d) => {
-        const val = s[d.key] ?? d.def;
-        const w = SCHEDULE_WORDS[d.key] ?? {};
-        const input = d.kind === 'switch' ? `<select name="${d.key}"><option value="on"${val === 'on' ? ' selected' : ''}>On</option><option value="off"${val !== 'on' ? ' selected' : ''}>Off</option></select>`
-            : d.kind === 'select' ? `<select name="${d.key}">${d.options.map(([k, l]) => `<option value="${k}"${k === val ? ' selected' : ''}>${l}</option>`).join('')}</select>`
-                : d.kind === 'days' ? `<input type="hidden" name="${d.key}" value=""><div class="actions" style="gap:10px">${d.options.map(([k, l]) => `<label style="font-weight:400;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" name="${d.key}" value="${k}"${String(val).split(',').includes(k) ? ' checked' : ''}> ${l.slice(0, 3)}</label>`).join('')}</div>`
-                    : `<input type="text" inputmode="decimal" name="${d.key}" value="${esc(val)}">`;
-        return f(w.label ?? d.label, input, esc(w.hint ?? d.hint));
-    };
-    const sched = SCHEDULE_KEYS.map((k) => all.find((d) => d.key === k)).filter(Boolean).map(field).join('');
-    const rest = SETTINGS.filter((d) => !SCHEDULE_KEYS.includes(d.key)).map(field).join('');
-    const grid = (x) => `<div class="form2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${x}</div>`;
-    const body = `${notice(url.searchParams.get('msg'))}<form method="post" action="/admin/radar/settings/save">
-${card('Schedule', `<p style="margin-top:0">${esc(scheduleText(s, new Date(), await takenWeeks(db)))}</p>${grid(sched)}<button type="submit" class="sm primary">Save</button>`)}
-${card('Budget, thresholds and the rest', `${grid(rest)}<button type="submit" class="sm primary">Save</button>`)}
-</form>
-${card('What it costs', `<p style="margin-top:0">Workers AI is billed in neurons. The Workers Free plan includes 10,000 neurons a day and stops there; on Workers Paid the first 10,000 a day are free and the rest cost $0.011 per 1,000. A typical day here (about 300 items read, 15 articles analysed) uses 3,000 to 8,000 neurons; the weekly edition about 1,000 to 3,000. The daily budget above stops runs before it is spent.</p>`)}`;
-    return page(v, { title: 'Radar settings', sub: 'Schedule, budget and thresholds', body, badges, periodic: false });
+    const taken = await takenWeeks(db);
+    const all = [...SCHEDULE_SETTINGS, ...SETTINGS.filter((d) => !SCHEDULE_SETTINGS.some((x) => x.key === d.key))];
+    const body = settingsBody({ all, s, taken: [...taken], used: await neuronsToday(db), notice: notice(url.searchParams.get('msg')) });
+    return page(v, { title: 'Radar settings', sub: 'When the radar works, what it may spend and what reaches an edition', body, badges, periodic: false });
 }
 export async function radarSettingsSave(req, env) {
     const db = await setup(env);
@@ -970,7 +948,7 @@ export async function radarSettingsSave(req, env) {
             continue;
         await setRadarSetting(db, d.key, val === d.def ? null : val);
     }
-    return back('/admin/radar/settings', `Saved. ${scheduleText(await radarSettings(db), new Date(), await takenWeeks(db))}`);
+    return back('/admin/radar/settings', 'Saved. The calendar shows what the radar will do from now on.');
 }
 // Runs -------------------------------------------------------------------------------------------------------------
 export async function runsPage(env, url, v, badges) {
