@@ -163,6 +163,10 @@ test('own: nothing loaded, nothing shown; the admin loads a sheet and every page
 
   const numbers = await (await call(env, '/companies?tab=numbers&bu=automotive')).text();
   assert.match(numbers, /id="pane-numbers"[^>]*><section class="own own-full"/, 'the full view opens Our numbers');
+  // Each line of the estimate and of what to test opens on its rationale: the rule, the figures and the sum.
+  assert.match(numbers, /<b>Full year\.<\/b>[^<]*<details class="own-why"><summary>Why we say this<\/summary>[\s\S]*?our own estimate, taken as it stands in the loaded sheet[\s\S]*?class="own-why__t"[\s\S]*?How [^<]* splits[\s\S]*?Volume: /);
+  assert.match(numbers, /<b>Next quarter\.<\/b>[^<]*<details class="own-why">/);
+  assert.doesNotMatch(numbers.match(/<details class="own-why">[\s\S]*?<\/details>/g).join(''), /undefined|NaN|null/);
   assert.match(numbers, /Why EBITDA moved, Q2 2026 to Q3 2026/);
   assert.match(numbers, /<b>Price assumption\.<\/b>/);
   assert.match(numbers, /id="pane-quarter"[^>]*><section class="own own-q"/, 'our quarter against peers opens Quarter');
