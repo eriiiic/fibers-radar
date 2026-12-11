@@ -110,11 +110,15 @@ export const ANALYSIS_SCHEMAS = {
 export const ANALYSIS_DEFAULTS = { co_engine: 'site', co_ai_task: 'on', co_ai_profiles: 'on', co_ai_insights: 'on', co_ai_reports: 'on', co_ai_auto: 'on', co_ai_batch: '2', co_ai_room: '800' };
 /**
  * Workers AI models of the profile and insights writers, first choice first, unless set on their agent page
- * (co_models:<role>). Picked on 11 Dec 2026 by running each candidate on the same live inputs: see WRITER_TEST.
+ * (co_models:<role>). Picked on 11 Dec 2026 by running candidates on the same live inputs (Pirelli's profile, the
+ * insights): DeepSeek V4.1 Flash kept every figure from the material, put each insight under the right unit and wrote
+ * the sharpest "what it means for us", in 4 to 9 s, about 110 neurons a profile and 475 for the insights. gpt-oss 120B
+ * padded each SWOT list to 4 generic points (18 s, 186 neurons); Gemma 4 (31 and 149 neurons) was thin and filed a
+ * Mobility insight under Lifestyle.
  */
 export const WRITER_MODELS = {
-  profile: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
-  insights: ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'],
+  profile: ['@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
+  insights: ['@cf/deepseek-ai/deepseek-v4.1-flash-1017', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'],
 };
 const PER_RUN_MAX = 12; // companies queued by one run
 
